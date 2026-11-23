@@ -1,7 +1,20 @@
+
 rules_version = '2';
 
 service cloud.firestore {
   match /databases/{database}/documents {
+
+    // Users can read only their own assessments.
+    match /users/{userId}/assessments/{assessmentId} {
+
+      allow read: if request.auth != null
+                  && request.auth.uid == userId;
+
+      // Clients cannot create, edit or delete assessments.
+      allow create, update, delete: if false;
+    }
+
+    // Deny access to everything else.
     match /{document=**} {
       allow read, write: if false;
     }
