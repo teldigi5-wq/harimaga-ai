@@ -1,10 +1,11 @@
 
 import {HttpsError, onCall} from "firebase-functions/v2/https";
-import {FieldValue} from "firebase-admin/firestore";
-import {db} from "../config/firebase";
 import {validateAssessmentRequest} from "../utils/validation";
 import {evaluateAssessment} from "./assessmentService";
 import {AssessmentResult} from "./assessmentTypes";
+import {
+  saveRateLimitedAssessment,
+} from "../security/assessmentRateLimit";
 
 export const createAssessment = onCall(
   {region: "asia-south1"},
@@ -16,7 +17,6 @@ export const createAssessment = onCall(
       );
     }
 
-    // Prevent this prototype from writing to production.
     if (
       process.env.FUNCTIONS_EMULATOR !== "true" ||
       !process.env.FIRESTORE_EMULATOR_HOST
@@ -33,20 +33,14 @@ export const createAssessment = onCall(
 
     const result = evaluateAssessment(input);
 
-    const assessmentRef = db
-      .collection("users")
-      .doc(uid)
-      .collection("assessments")
-      .doc();
-
-    await assessmentRef.set({
-      applicationType: input.applicationType,
-      ...result,
-      createdAt: FieldValue.serverTimestamp(),
-    });
+    const assessmentId = await saveRateLimitedAssessment(
+      uid,
+      input,
+      result
+    );
 
     return {
-      assessmentId: assessmentRef.id,
+      assessmentId,
       ...result,
     };
   }

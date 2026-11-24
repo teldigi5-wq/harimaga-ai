@@ -248,3 +248,268 @@ test("Anonymous user cannot read assessment", async () => {
 
   assert.equal(response.status, 403);
 });
+
+/* =========================================
+   ASSESSMENT RATE-LIMIT SECURITY TESTS
+   ========================================= */
+
+const {after} = require("node:test");
+const {
+  initializeApp,
+  deleteApp,
+} = require("firebase-admin/app");
+const {
+  getFirestore,
+} = require("firebase-admin/firestore");
+const {
+  setTimeout: sleep,
+} = require("node:timers/promises");
+
+// Force administrative test operations to the local emulator.
+// Never connect these test fixtures to production Firestore.
+process.env.FIRESTORE_EMULATOR_HOST = "127.0.0.1:8080";
+
+const rateLimitApp = initializeApp(
+  {projectId: PROJECT},
+  "rate-limit-tests"
+);
+
+const testDb = getFirestore(rateLimitApp);
+
+const RATE_LIMIT = 10;
+const WINDOW_MS = 60_000;
+
+function currentWindow() {
+  return Math.floor(Date.now() / WINDOW_MS) * WINDOW_MS;
+}
+
+async function startTestWindow() {
+  const remaining = WINDOW_MS - (Date.now() % WINDOW_MS);
+
+  // Avoid starting a test close to a quota-window boundary.
+  if (remaining < 15_000) {
+    await sleep(remaining + 100);
+  }
+
+  return currentWindow();
+}
+
+function counterRef(user) {
+  return testDb
+    .collection("assessmentRateLimits")
+    .doc(user.localId);
+}
+
+async function countAssessments(user) {
+  const snapshot = await testDb
+    .collection("users")
+    .doc(user.localId)
+    .collection("assessments")
+    .get();
+
+  return snapshot.size;
+}
+
+after(async () => {
+  await deleteApp(rateLimitApp);
+});
+
+test("Rate limiter accepts 10 assessments and rejects the 11th", async () => {
+  const user = await createTestUser();
+  const window = await startTestWindow();
+
+  for (let i = 0; i < RATE_LIMIT; i++) {
+    const response = await callAssessment(validInput, user);
+    assert.equal(response.status, 200);
+  }
+
+  const rejected = await callAssessment(validInput, user);
+
+  assert.equal(currentWindow(), window, "Test crossed a quota window");
+  assert.equal(rejected.status, 429);
+  assert.equal(
+    rejected.body.error.status,
+    "RESOURCE_EXHAUSTED"
+  );
+
+  const counter = await counterRef(user).get();
+
+  assert.equal(counter.data().count, RATE_LIMIT);
+  assert.equal(await countAssessments(user), RATE_LIMIT);
+});
+
+test("Different users have independent assessment quotas", async () => {
+  const firstUser = await createTestUser();
+  const otherUser = await createTestUser();
+  const window = await startTestWindow();
+
+  await counterRef(firstUser).set({
+    windowStartMs: window,
+    count: RATE_LIMIT,
+  });
+
+  const blocked = await callAssessment(
+    validInput,
+    firstUser
+  );
+
+  const accepted = await callAssessment(
+    validInput,
+    otherUser
+  );
+
+  assert.equal(currentWindow(), window, "Test crossed a quota window");
+  assert.equal(blocked.status, 429);
+  assert.equal(accepted.status, 200);
+
+  const counter = await counterRef(otherUser).get();
+
+  assert.equal(counter.data().count, 1);
+});
+
+test("Invalid requests do not consume assessment quota", async () => {
+  const user = await createTestUser();
+
+  const invalid = await callAssessment(
+    {
+      ...validInput,
+      hasBirthCertificate: "invalid",
+    },
+    user
+  );
+
+  assert.equal(invalid.status, 400);
+
+  const before = await counterRef(user).get();
+
+  assert.equal(before.exists, false);
+  assert.equal(await countAssessments(user), 0);
+
+  const valid = await callAssessment(validInput, user);
+
+  assert.equal(valid.status, 200);
+
+  const afterRequest = await counterRef(user).get();
+
+  assert.equal(afterRequest.data().count, 1);
+  assert.equal(await countAssessments(user), 1);
+});
+
+test("Concurrent requests cannot bypass the rate limit", async () => {
+  const user = await createTestUser();
+  const window = await startTestWindow();
+
+  // Simulate a user with only two remaining quota slots.
+  await counterRef(user).set({
+    windowStartMs: window,
+    count: 8,
+  });
+
+  const responses = await Promise.all(
+    Array.from(
+      {length: 4},
+      () => callAssessment(validInput, user)
+    )
+  );
+
+  const accepted = responses.filter(
+    (response) => response.status === 200
+  );
+
+  const rejected = responses.filter(
+    (response) => response.status === 429
+  );
+
+  assert.equal(currentWindow(), window, "Test crossed a quota window");
+  assert.equal(accepted.length, 2);
+  assert.equal(rejected.length, 2);
+
+  const counter = await counterRef(user).get();
+
+  assert.equal(counter.data().count, RATE_LIMIT);
+  assert.equal(await countAssessments(user), 2);
+});
+
+test("Expired rate-limit window automatically resets", async () => {
+  const user = await createTestUser();
+  const window = await startTestWindow();
+
+  // Simulate a fully consumed quota from a previous window.
+  await counterRef(user).set({
+    windowStartMs: window - WINDOW_MS,
+    count: RATE_LIMIT,
+  });
+
+  const response = await callAssessment(validInput, user);
+
+  assert.equal(response.status, 200);
+
+  const counter = await counterRef(user).get();
+
+  assert.equal(counter.data().count, 1);
+  assert.equal(counter.data().windowStartMs, window);
+});
+
+test("Clients cannot read or manipulate rate-limit counters", async () => {
+  const user = await createTestUser();
+
+  const created = await callAssessment(validInput, user);
+
+  assert.equal(created.status, 200);
+
+  const url =
+    `${DB_URL}/assessmentRateLimits/${user.localId}`;
+
+  const headers = {
+    Authorization: `Bearer ${user.idToken}`,
+    "Content-Type": "application/json",
+  };
+
+  const read = await fetch(url, {headers});
+
+  assert.equal(read.status, 403);
+
+  const modify = await fetch(url, {
+    method: "PATCH",
+    headers,
+    body: JSON.stringify({
+      fields: {
+        count: {integerValue: "0"},
+      },
+    }),
+  });
+
+  assert.equal(modify.status, 403);
+
+  const remove = await fetch(url, {
+    method: "DELETE",
+    headers,
+  });
+
+  assert.equal(remove.status, 403);
+
+  const otherUser = await createTestUser();
+
+  const create = await fetch(
+    `${DB_URL}/assessmentRateLimits/${otherUser.localId}`,
+    {
+      method: "PATCH",
+      headers: {
+        Authorization: `Bearer ${otherUser.idToken}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        fields: {
+          count: {integerValue: "0"},
+        },
+      }),
+    }
+  );
+
+  assert.equal(create.status, 403);
+
+  const counter = await counterRef(user).get();
+
+  assert.equal(counter.exists, true);
+  assert.equal(counter.data().count, 1);
+});

@@ -131,8 +131,14 @@ The Firestore rules test suite clears emulator data.
 ## 8. Test Coverage
 
 - Firestore security tests: 6
-- API integration tests: 13
-- Total automated tests: 19
+- Core API integration tests: 13
+- Rate-limiting security tests: 6
+- Total automated tests: 25
+
+All tests have passed locally using an isolated
+Firebase demo project.
+
+GitHub-hosted CI verification remains pending.
 
 ## 9. Pending Integration
 
@@ -145,3 +151,54 @@ The Firestore rules test suite clears emulator data.
 
 Only fictional or synthetic documents should be used
 during prototype development.
+
+## 10. API Rate Limiting
+
+The createAssessment callable function enforces
+server-side per-user rate limiting.
+
+### Policy
+
+- Maximum successful assessments: 10
+- Fixed quota window: 60 seconds
+- Identity: Authenticated Firebase UID
+- Exceeded quota: HTTP 429
+- Firebase error code: resource-exhausted
+
+### Implementation
+
+Firestore transactions atomically update the
+rate-limit counter and create the assessment.
+
+Rate-limit records are stored at:
+
+assessmentRateLimits/{uid}
+
+Stored fields:
+
+- windowStartMs
+- count
+- updatedAt
+
+Direct client access to rate-limit records is denied.
+
+### Behaviour
+
+- Invalid requests do not consume assessment quota.
+- Different users have independent quotas.
+- Rejected requests do not create assessment documents.
+- Quotas reset when a new fixed window begins.
+- Concurrent requests cannot exceed the available
+  quota within the tested transaction scenario.
+
+### Limitations
+
+Fixed-window limits permit bursts across window
+boundaries.
+
+Per-user rate limiting does not replace Firebase
+App Check, global resource limits, or dedicated
+Gemini API usage controls.
+
+The current implementation is restricted to
+local emulator testing.
