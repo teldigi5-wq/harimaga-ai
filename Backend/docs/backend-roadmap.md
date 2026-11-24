@@ -170,11 +170,12 @@ flowchart TD
 
 - **Scope & Objectives:** Implement comprehensive multi-tier authorization distinguishing Citizens, Government Officers, and System Administrators, with department-level scoping and active token revocation guards.
 - **Technical Plan:**
+  - Phase 10 is implemented and locally verified with 262 passing regression tests. See [RBAC Authorization](rbac-authorization.md).
   - Utilize Firebase Authentication Custom Claims:
-    - Citizen: `{ role: "citizen" }`
-    - Officer: `{ role: "officer", departmentId: "department_immigration_emigration", employeeId: string }`
-    - Administrator: `{ role: "admin" }`
-  - **Stale Token & Revocation Defense:** Because Firebase custom claims persist in cached JWTs for up to 1 hour, custom claims alone are insufficient for immediate revocation. Sensitive officer operations (e.g., claiming applications, adjudicating decisions) must perform an active status check against an internal Firestore document (`officers/{uid}`) within the transaction.
+    - Citizen: Missing role claim or `{ role: "citizen" }`, without authorizationVersion or staff records.
+    - Officer: `{ role: "officer", authorizationVersion: 1 }`
+    - Administrator: `{ role: "admin", authorizationVersion: 1 }`
+  - **Stale Token & Revocation Defense:** Verify current identity and session revocation. Resolve versioned grants from officers/{uid} and administrators/{uid}. Department assignments originate from Firestore. Sensitive mutations must resolve authorization inside their transaction.
   - **Backend Admin SDK Authorization:** The Firebase Admin SDK bypasses Firestore security rules entirely. Therefore, all Cloud Functions callables must perform explicit authorization checks before performing any read or write.
   - Client-side Firestore access remains strictly read-only where explicitly permitted; no client write access is allowed for any role.
 - **Dependencies:** Phase 2 authentication baseline (completed).

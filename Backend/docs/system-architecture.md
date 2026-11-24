@@ -120,26 +120,28 @@ The system enforces strict role-based access control (RBAC) backed by Firebase A
   - Track real-time application timeline status.
 
 #### 2.1.2 Government Officer (`role: "officer"`)
+
 - **Profile:** Authorized public sector officials reviewing and adjudicating applications.
-- **Identity:** Authenticated via Firebase Authentication with administrative custom claims:
-  ```json
-  {
-    "role": "officer",
-    "departmentId": "department_immigration_emigration",
-    "employeeId": "OFFICER-7429"
-  }
-  ```
-- **Departmental Scoping:** Officers are bounded strictly to their assigned department (`department_immigration_emigration`, `department_registrar_general`, or `department_motor_traffic`).
-- **Client Access:** Strictly read-only to applications within their assigned department (`request.auth.token.role == "officer" && resource.data.departmentId == request.auth.token.departmentId`). **Zero direct client writes.**
-- **Active Revocation & Stale Token Defense:** Custom claims persist in client JWT tokens for up to 1 hour. Custom claims alone are insufficient for immediate permission revocation. Therefore, every sensitive Cloud Function callable verifies active officer status in an internal Firestore collection (`officers/{uid}`) within the transaction before performing any action.
-- **Assigned-Officer Authorization Requirement:** To adjudicate an application (`ACCEPT_FOR_PROCESSING`, `REJECT`, `REQUEST_CORRECTION`) or mark it completed, the calling officer **must hold the active, non-expired review lock** on that specific application. Unassigned officers or officers from other departments are rejected.
+- **Identity:** Firebase Authentication with server-issued role and authorizationVersion custom claims.
+- **Departmental Scoping:** Department assignments originate from authoritative Firestore records in officers/{uid}, not token claims.
+- **Client Access:** Direct officer database access is currently denied. Future application reads require explicit backend authorization.
+- **Active Revocation:** Protected callables verify current identity, session revocation, active staff status and matching authorization versions.
+- **Assigned-Officer Authorization:** Future adjudication and completion operations require matching department, assigned officer UID, review lock owner UID and a valid, non-expired review lock.
+- **Implementation Status:** Authorization guards are implemented and tested locally. Application workflow integration remains pending.
 
 #### 2.1.3 System Administrator (`role: "admin"`)
+
 - **Profile:** Technical and governance personnel.
-- **Client Access:** Read-only access to audit logs and system configuration documents. **Direct client writes are prohibited.**
-- **Permissions via Cloud Functions:** Provisioning and revoking officer assignments; updating active status records in `officers/{uid}`.
+- **Identity:** Server-issued admin role and authorizationVersion claims, supported by an active administrators/{uid} record.
+- **Department:** Administrator records require a null departmentId.
+- **Client Access:** Direct database access is denied.
+- **Permissions:** Administrators do not inherit citizen or officer permissions.
+- **Staff Lifecycle:** Provisioning and revocation are internal emulator-only utilities, not public callables.
+
 
 ### 2.2 Permissions Matrix
+
+This matrix describes intended future workflow permissions. Current implemented permissions are defined in [RBAC Authorization](rbac-authorization.md).
 
 | System Action | Citizen | Officer (Assigned Reviewer) | Officer (Unassigned / Other Dept) | Administrator |
 |---|---|---|---|---|
@@ -186,8 +188,8 @@ The following audit matrix clearly distinguishes existing, tested backend code f
 
 | Component / Module | Implementation Path | Current Status | Implemented Functionality / Scope | Proposed Upcoming Capability |
 |---|---|---|---|---|
-| **Entry Point & Gateway** | `src/index.ts` | **Implemented** | Exports `verifyBackendAccess` and `createAssessment` callables | Export remaining service callables (`submitApplication`, `recordOfficerDecision`, etc.) |
-| **Authentication Gate** | `src/index.ts` | **Implemented** | Validates Firebase Auth token; rejects unauthenticated requests | Integrate custom claims assertion & active revocation checks |
+| **Entry Point & Gateway** | `src/index.ts` | **Implemented** | Exports `verifyBackendAccess`, `createAssessment` and `getAccessContext` callables | Export remaining service callables (`submitApplication`, `recordOfficerDecision`, etc.) |
+| **Authentication Gate** | `src/security/callableAuthorization.ts` | **Implemented locally** | Current identity and session revocation verification | Production verification and App Check |
 | **Assessment Core Service** | `src/assessments/` | **Implemented** | Deterministic `evaluateAssessment` rules engine for prototype passport check | Upgrade into multi-service explainable readiness engine (`readinessService.ts`) |
 | **Rate Limiter** | `src/security/assessmentRateLimit.ts` | **Implemented** | Atomic Firestore transaction fixed-window rate limiter (10 assessments / 60s per user) | Expand fixed-window rate limiting to all public document analysis callables |
 | **Binary Ingestion Guard** | `src/documents/documentValidation.ts` | **Implemented** | Magic-byte checks for JPEG (`FF D8 FF`) and PNG (`89 50 4E 47`); 5 MiB bound | Support multi-document bundle ingestion envelopes |
@@ -196,8 +198,8 @@ The following audit matrix clearly distinguishes existing, tested backend code f
 | **Extraction Service** | `src/documents/documentExtractionService.ts` | **Implemented** | Orchestrates sanitization, provider execution, comparison, and domain assembly | Integrate with Phase 9 Gemini provider; bind to document versions |
 | **AI Runtime Validator** | `src/documents/aiResponseValidation.ts` | **Implemented** | Enforces own-properties, plain JSON, enum validation, confidence bounds `[0.0, 1.0]` | Retain exactly for Phase 9 extraction contract |
 | **Mock Provider** | `src/documents/mockExtractionProvider.ts` | **Implemented** | 12 deterministic test scenarios; zero PII; simulation flags | Preserve for local offline regression and automated CI testing |
-| **Gemini AI Provider** | `src/ai/geminiExtractionProvider.ts` | **Proposed** | None (Deterministic mock currently active) | Multimodal provider with configurable `GEMINI_MODEL`, bounded timeouts, sanitized errors |
-| **RBAC & Revocation** | `src/auth/rbacMiddleware.ts` | **Proposed** | None (Basic auth checking only) | Custom claims validation + database active revocation check in `officers/{uid}` |
+| **Gemini AI Provider** | `src/documents/geminiExtractionProvider.ts` | **Implemented** | Structured multimodal extraction, bounded deadlines and sanitized errors | Secure application workflow integration |
+| **RBAC & Revocation** | `src/security/` | **Implemented locally** | Versioned claims, authoritative staff grants and transactional authorization | Application workflow integration |
 | **Service Registry Engine**| `src/registry/serviceRegistry.ts` | **Proposed** | None (Hardcoded prototype types) | Declarative configuration registry for Passport, Birth, and Vehicle services |
 | **Cross-Document Engine** | `src/documents/crossDocumentComparison.ts` | **Proposed** | None | Entity comparison (advisory matching, inconclusive on missing, no unverified formulas) |
 | **Private Storage Manager**| `src/storage/documentStorageService.ts` | **Proposed** | None (In-memory processing only) | Cloud Storage integration, SHA-256 byte integrity, document versioning |
@@ -214,59 +216,57 @@ All persistence is managed in Cloud Firestore (`asia-south1`).
 
 ### 5.1 Authoritative Security Rules Boundary
 
+The following rules reflect the implemented Phase 10 security policy,
+verified through automated Firestore emulator tests.
+
+Only authorized citizens may directly read their own prototype
+assessment records. All direct client writes are prohibited.
+
+Staff records, application records, department queues, timelines
+and audit logs remain inaccessible to clients.
+
+Future sensitive resource access requires independently authorized
+backend operations. The proposed schemas in Section 5.2 do not grant
+database access.
+
 ```
 rules_version = '2';
+
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // Helper: Authenticated user
-    function isAuthenticated() {
-      return request.auth != null;
-    }
-
-    // Helper: Active officer in assigned department
-    function isDepartmentOfficer(deptId) {
-      return isAuthenticated()
-        && request.auth.token.role == 'officer'
-        && request.auth.token.departmentId == deptId;
-    }
-
-    // Existing prototype assessments
-    match /users/{userId}/assessments/{assessmentId} {
-      allow read: if isAuthenticated() && request.auth.uid == userId;
-      allow write: if false; // Zero client writes
-    }
-
-    // Application records: READ-ONLY where authorized. ZERO client writes.
-    match /applications/{applicationId} {
-      allow read: if isAuthenticated() && (
-        resource.data.citizenUid == request.auth.uid ||
-        isDepartmentOfficer(resource.data.departmentId)
-      );
-      allow write: if false; // All mutations flow through Cloud Functions
-
-      match /timeline/{eventId} {
-        allow read: if isAuthenticated() && (
-          get(/databases/$(database)/documents/applications/$(applicationId)).data.citizenUid == request.auth.uid ||
-          isDepartmentOfficer(get(/databases/$(database)/documents/applications/$(applicationId)).data.departmentId)
+    // Publicly registered citizens have no privileged staff records.
+    function isCitizen() {
+      return request.auth != null
+        && request.auth.token.get('role', 'citizen') == 'citizen'
+        && !('authorizationVersion' in request.auth.token)
+        && !exists(
+          /databases/$(database)/documents/officers/$(request.auth.uid)
+        )
+        && !exists(
+          /databases/$(database)/documents/administrators/$(request.auth.uid)
         );
-        allow write: if false;
-      }
     }
 
-    // Department queues: READ-ONLY to department officers. ZERO client writes.
-    match /departments/{departmentId}/queues/{applicationId} {
-      allow read: if isDepartmentOfficer(departmentId);
-      allow write: if false;
+    // Citizens may read only their own assessments.
+    match /users/{userId}/assessments/{assessmentId} {
+      allow read: if request.auth != null
+        && request.auth.uid == userId
+        && isCitizen();
+
+      allow create, update, delete: if false;
     }
 
-    // Audit logs: READ-ONLY to admins. ZERO client writes.
-    match /auditLogs/{logId} {
-      allow read: if isAuthenticated() && request.auth.token.role == 'admin';
-      allow write: if false;
+    // Staff authorization records are server-controlled.
+    match /officers/{uid} {
+      allow read, write: if false;
     }
 
-    // Deny all other access
+    match /administrators/{uid} {
+      allow read, write: if false;
+    }
+
+    // Deny every other operation by default.
     match /{document=**} {
       allow read, write: if false;
     }
@@ -443,7 +443,7 @@ export type ApplicationState =
 4. **Assigned Review Lock Expiration:** Review locks are granted with a 30-minute timestamp (`reviewLockExpiresAt`). If the officer does not record a decision within 30 minutes, any officer query or scheduled cleaner resets the state to `SUBMITTED_TO_DEPARTMENT`, freeing the application for other officers.
 5. **Assigned Officer Authorization Invariant:** Adjudication (`ACCEPTED_FOR_PROCESSING`, `REJECTED`, `ACTION_REQUIRED_BY_CITIZEN`) and service completion (`OFFICER_COMPLETED`) require:
    - `request.auth.uid == application.assignedOfficerUid`
-   - `request.auth.token.departmentId == application.departmentId`
+   - `grant.departmentId == application.departmentId`
    - Active officer verification in `officers/{uid}`.
 6. **Strict Prohibition on AI Adjudication:** AI extraction and readiness calculations **can never** transition an application into `ACCEPTED_FOR_PROCESSING`, `REJECTED`, or `OFFICER_COMPLETED`.
 
@@ -734,7 +734,7 @@ For AI Kasthiram 2026, demonstration boundaries are clearly maintained:
 | **Gemini Multimodal AI** | **Real** | Real Google Gen AI SDK API calls using configurable `GEMINI_MODEL` |
 | **Document Fixtures** | **Simulated / Synthetic** | 100% fictional test documents with explicit demonstration watermarks |
 | **Government Departments** | **Simulated** | Simulated queues for DIE, RGD, and DMT counters |
-| **Government Officers** | **Simulated** | Test officer accounts provisioned with department-scoped custom claims |
+| **Government Officers** | **Simulated** | Synthetic officer accounts with versioned claims and authoritative Firestore department assignments |
 | **Statutory Eligibility Rules** | **Research Placeholders**| Structured configuration schemas pending formal research team gazette sign-off |
 
 ---

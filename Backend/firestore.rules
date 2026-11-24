@@ -1,20 +1,40 @@
-
 rules_version = '2';
 
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // Users can read only their own assessments.
+    // Publicly registered citizens have no privileged staff records.
+    function isCitizen() {
+      return request.auth != null
+        && request.auth.token.get('role', 'citizen') == 'citizen'
+        && !('authorizationVersion' in request.auth.token)
+        && !exists(
+          /databases/$(database)/documents/officers/$(request.auth.uid)
+        )
+        && !exists(
+          /databases/$(database)/documents/administrators/$(request.auth.uid)
+        );
+    }
+
+    // Citizens may read only their own assessments.
     match /users/{userId}/assessments/{assessmentId} {
-
       allow read: if request.auth != null
-                  && request.auth.uid == userId;
+        && request.auth.uid == userId
+        && isCitizen();
 
-      // Clients cannot create, edit or delete assessments.
       allow create, update, delete: if false;
     }
 
-    // Deny access to everything else.
+    // Staff authorization records are server-controlled.
+    match /officers/{uid} {
+      allow read, write: if false;
+    }
+
+    match /administrators/{uid} {
+      allow read, write: if false;
+    }
+
+    // Deny every other operation by default.
     match /{document=**} {
       allow read, write: if false;
     }

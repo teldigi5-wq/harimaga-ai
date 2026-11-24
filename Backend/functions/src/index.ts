@@ -1,24 +1,32 @@
-
-import {HttpsError, onCall} from "firebase-functions/v2/https";
+import {onCall} from "firebase-functions/v2/https";
+import {
+  verifyDemoCallableIdentity,
+} from "./security/callableAuthorization";
+import {
+  readAuthorizationGrant,
+} from "./security/authorizationRepository";
 
 /**
- * Verifies that a user is authenticated with Firebase.
+ * Verifies current identity and account authorization.
  */
 export const verifyBackendAccess = onCall(
   {region: "asia-south1"},
-  (request) => {
-    if (!request.auth) {
-      throw new HttpsError(
-        "unauthenticated",
-        "Please sign in to access HARIMAGA AI."
-      );
-    }
+  async (request) => {
+    const identity = await verifyDemoCallableIdentity(request);
+
+    await readAuthorizationGrant(
+      identity.uid,
+      identity.claimedRole,
+      identity.claimedVersion
+    );
 
     return {
       authenticated: true,
-      uid: request.auth.uid,
+      uid: identity.uid,
       service: "HARIMAGA AI",
     };
   }
 );
+
 export {createAssessment} from "./assessments/createAssessment";
+export {getAccessContext} from "./security/getAccessContext";

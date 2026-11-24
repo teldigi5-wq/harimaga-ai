@@ -1,0 +1,132 @@
+import {HttpsError} from "firebase-functions/v2/https";
+import {Transaction} from "firebase-admin/firestore";
+import {db} from "../config/firebase";
+import {parseClaimedRole} from "./authorizationRoles";
+import {
+  AuthorizationGrant,
+  resolveAuthorizationGrant,
+} from "./authorizationGuards";
+
+export const OFFICER_COLLECTION = "officers";
+export const ADMIN_COLLECTION = "administrators";
+
+const supportedDepartments = new Set([
+  "department_immigration_emigration",
+  "department_registrar_general",
+  "department_motor_traffic",
+]);
+
+/**
+ * Resolves authorization from trusted staff documents.
+ * @param {unknown} claimedRole Verified token role.
+ * @param {unknown} claimedVersion Verified token version.
+ * @param {unknown} officerRecord Officer record or null.
+ * @param {unknown} adminRecord Administrator record or null.
+ * @return {AuthorizationGrant} Validated authorization grant.
+ */
+export function resolveStoredAuthorizationGrant(
+  claimedRole: unknown,
+  claimedVersion: unknown,
+  officerRecord: unknown,
+  adminRecord: unknown
+): AuthorizationGrant {
+  const role = parseClaimedRole(claimedRole);
+
+  if (
+    (officerRecord !== null && adminRecord !== null) ||
+    (officerRecord !== null && role !== "officer") ||
+    (adminRecord !== null && role !== "admin")
+  ) {
+    throw new HttpsError(
+      "permission-denied",
+      "Account authorization denied."
+    );
+  }
+
+  const record = officerRecord !== null ?
+    officerRecord : adminRecord;
+
+  const grant = resolveAuthorizationGrant(
+    claimedRole,
+    claimedVersion,
+    record
+  );
+
+  if (
+    grant.role === "officer" &&
+    !supportedDepartments.has(grant.departmentId)
+  ) {
+    throw new HttpsError(
+      "permission-denied",
+      "Account authorization denied."
+    );
+  }
+
+  return grant;
+}
+
+/**
+ * Reads current staff records before resolving authorization.
+ *
+ * Sensitive mutations must provide their existing transaction.
+ * All authorization reads must precede transaction writes.
+ *
+ * @param {string} uid Verified Firebase user ID.
+ * @param {unknown} claimedRole Verified token role.
+ * @param {unknown} claimedVersion Verified token version.
+ * @param {Transaction} [transaction] Existing transaction.
+ * @return {Promise<AuthorizationGrant>} Current authorization grant.
+ */
+export async function readAuthorizationGrant(
+  uid: string,
+  claimedRole: unknown,
+  claimedVersion: unknown,
+  transaction?: Transaction
+): Promise<AuthorizationGrant> {
+  if (
+    typeof uid !== "string" ||
+    uid.trim().length === 0 ||
+    uid.length > 128 ||
+    uid.includes("/") ||
+    uid === "." ||
+    uid === ".." ||
+    /^__.*__$/.test(uid)
+  ) {
+    throw new HttpsError(
+      "permission-denied",
+      "Account authorization denied."
+    );
+  }
+
+  let officerRecord: unknown;
+  let adminRecord: unknown;
+
+  try {
+    const officerRef = db.collection(OFFICER_COLLECTION).doc(uid);
+    const adminRef = db.collection(ADMIN_COLLECTION).doc(uid);
+
+    const snapshots = transaction ?
+      await transaction.getAll(officerRef, adminRef) :
+      await db.getAll(officerRef, adminRef);
+
+    const [officerSnapshot, adminSnapshot] = snapshots;
+
+    officerRecord = officerSnapshot.exists ?
+      officerSnapshot.data() : null;
+
+    adminRecord = adminSnapshot.exists ?
+      adminSnapshot.data() : null;
+  } catch {
+    throw new HttpsError(
+      "internal",
+      "Unable to verify account authorization."
+    );
+  }
+
+  return resolveStoredAuthorizationGrant(
+    claimedRole,
+    claimedVersion,
+    officerRecord,
+    adminRecord
+  );
+}
