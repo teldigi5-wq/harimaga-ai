@@ -11,17 +11,20 @@
     "logs": "firebase functions:log",
     "test:rules": "node --test tests/firestore.rules.test.cjs",
     "test:api": "node --test tests/assessment.api.test.cjs",
-    "test:ci": "npm run test:documents && npm run test:document-requests && npm run test:images && npm run test:extraction && npm run test:rules && npm run test:api",
+    "test:ci": "npm run test:documents && npm run test:document-requests && npm run test:images && npm run test:extraction && npm run test:gemini && npm run test:rules && npm run test:api",
     "test:documents": "node --test tests/document.validation.test.cjs",
     "test:document-requests": "node --test tests/document.request.test.cjs",
     "test:images": "node --test tests/image.sanitization.test.cjs",
-    "test:extraction": "node --test tests/document.extraction.test.cjs"
+    "test:extraction": "node --test tests/document.extraction.test.cjs",
+    "test:gemini": "node --test tests/gemini.provider.test.cjs",
+    "test:gemini:live": "node --test tests/gemini.smoke.test.cjs"
   },
   "engines": {
     "node": "24"
   },
   "main": "lib/index.js",
   "dependencies": {
+    "@google/genai": "3.6.1",
     "firebase-admin": "^14.5.1",
     "firebase-functions": "^7.0.0",
     "sharp": "0.35.5"
