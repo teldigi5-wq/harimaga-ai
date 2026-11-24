@@ -11,13 +11,16 @@
     "logs": "firebase functions:log",
     "test:rules": "node --test tests/firestore.rules.test.cjs",
     "test:api": "node --test tests/assessment.api.test.cjs",
-    "test:ci": "npm run test:documents && npm run test:document-requests && npm run test:images && npm run test:extraction && npm run test:gemini && npm run test:rules && npm run test:api",
+    "test:ci": "npm run test:documents && npm run test:document-requests && npm run test:images && npm run test:extraction && npm run test:gemini && npm run test:rules && npm run test:api && npm run test:rbac",
     "test:documents": "node --test tests/document.validation.test.cjs",
     "test:document-requests": "node --test tests/document.request.test.cjs",
     "test:images": "node --test tests/image.sanitization.test.cjs",
     "test:extraction": "node --test tests/document.extraction.test.cjs",
     "test:gemini": "node --test tests/gemini.provider.test.cjs",
-    "test:gemini:live": "node --test tests/gemini.smoke.test.cjs"
+    "test:gemini:live": "node --test tests/gemini.smoke.test.cjs",
+    "test:rbac:unit": "node --test tests/authorization.roles.test.cjs tests/authorization.guards.test.cjs tests/authorization.repository.test.cjs tests/authorization.identity.test.cjs tests/authorization.resources.test.cjs",
+    "test:rbac:integration": "node --test --test-concurrency=1 tests/authorization.firestore.test.cjs tests/authorization.auth-emulator.test.cjs tests/authorization.provisioning.test.cjs tests/authorization.context.api.test.cjs",
+    "test:rbac": "npm run test:rbac:unit && npm run test:rbac:integration"
   },
   "engines": {
     "node": "24"
