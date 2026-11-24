@@ -12,66 +12,60 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
 
-  <!-- Tailwind CSS Framework & Configuration -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="js/tailwind.config.js"></script>
-
-  <!-- External Stylesheets -->
+  <!-- Custom Stylesheets -->
   <link rel="stylesheet" href="css/styles.css">
-  <link rel="stylesheet" href="css/services.css">
+  <link rel="stylesheet" href="css/birth-certificate.css">
 </head>
-<body class="bg-surface font-body-md text-body-md text-on-surface min-h-screen flex flex-col">
+<body>
 
   <!-- Global Header Navigation -->
-  <header class="fixed top-0 left-0 w-full z-50 bg-surface-container-lowest border-b border-outline-variant/40 shadow-[0_1px_8px_rgba(0,0,0,0.04)]">
-    <div class="h-20 max-w-7xl mx-auto px-6 lg:px-12 flex items-center justify-between gap-4">
+  <header class="site-header">
+    <div class="container header-container">
       <!-- Portal Logo & Brand -->
-      <div class="flex items-center gap-space-md shrink-0">
-        <img alt="හරිMaga Civic Emblem Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrDVDcxgqCN3b08e7q6Ikk4xdTcZDC15ukvralaCuHxABjzmgffiR6CkE1kK78NGKqdi_mugHzDLlLthGBlFkNIHhHuUeGHOwdRq9JbxzMSThjzGKWGC3j9hWiUWpeu7QxVN4XZgwdcRoQ8UPxYeCX48Q0MFXn1renl92pMoGI4wi5gkmQ9rdi4tvy7VG6rmC9DpySz7RSf9Nkq3deYyRTtGpTojIdBegig44zNIs7rI">
-        <div class="flex flex-col">
-          <a class="flex items-baseline gap-1 focus:outline-none" data-path="home" href="Homepage.html">
-            <span class="font-headline-md text-headline-md tracking-tight">
-              <span class="text-primary font-bold">හරි</span><span class="text-on-surface font-bold">Maga</span>
-            </span>
+      <div class="brand-wrapper">
+        <img alt="හරිMaga Civic Emblem Logo" class="brand-emblem" src="https://lh3.googleusercontent.com/aida/ALJJyrDVDcxgqCN3b08e7q6Ikk4xdTcZDC15ukvralaCuHxABjzmgffiR6CkE1kK78NGKqdi_mugHzDLlLthGBlFkNIHhHuUeGHOwdRq9JbxzMSThjzGKWGC3j9hWiUWpeu7QxVN4XZgwdcRoQ8UPxYeCX48Q0MFXn1renl92pMoGI4wi5gkmQ9rdi4tvy7VG6rmC9DpySz7RSf9Nkq3deYyRTtGpTojIdBegig44zNIs7rI">
+        <div class="brand-text-col">
+          <a class="brand-link" data-path="home" href="Homepage.html">
+            <span class="brand-accent">හරි</span>Maga
           </a>
-          <span class="font-label-sm text-label-sm text-on-surface-variant font-medium hidden sm:inline-block leading-tight">
+          <span class="brand-subtitle">
             Sri Lanka Citizen Services Information Portal / ශ්‍රී ලංකා පුරවැසි සේවා
           </span>
         </div>
       </div>
 
       <!-- Navigation Links -->
-      <nav class="hidden xl:flex items-center gap-space-lg" data-active-classes="text-primary font-semibold border-b-2 border-primary">
-        <a class="text-on-surface-variant hover:text-on-surface font-body-sm text-body-sm py-2 transition-colors" data-path="home" href="Homepage.html">Home</a>
-        <a aria-current="page" class="py-2 transition-colors text-primary font-semibold border-b-2 border-primary" data-path="all-services" href="Homepage.html#services-section">All Services</a>
-        <a class="text-on-surface-variant hover:text-on-surface font-body-sm text-body-sm py-2 transition-colors" data-path="guidelines" href="#">Guidelines</a>
-        <a class="text-on-surface-variant hover:text-on-surface font-body-sm text-body-sm py-2 transition-colors" data-path="track-application" href="Homepage.html#track-section">Track Application</a>
-        <a class="text-on-surface-variant hover:text-on-surface font-body-sm text-body-sm py-2 transition-colors" data-path="contact-helpdesk" href="#">Contact &amp; Helpdesk</a>
+      <nav class="main-nav">
+        <a class="nav-link" data-path="home" href="Homepage.html">Home</a>
+        <a class="nav-link active" aria-current="page" data-path="all-services" href="Homepage.html#services-section">All Services</a>
+        <a class="nav-link" data-path="guidelines" href="#">Guidelines</a>
+        <a class="nav-link" data-path="track-application" href="Homepage.html#track-section">Track Application</a>
+        <a class="nav-link" data-path="contact-helpdesk" href="#">Contact &amp; Helpdesk</a>
       </nav>
 
       <!-- Language & Authentication Controls -->
-      <div class="flex items-center gap-space-md shrink-0">
+      <div class="header-actions">
         <!-- Language Switcher -->
-        <div class="hidden md:flex items-center bg-surface-container-low rounded-lg p-0.5 border border-outline-variant/50 text-label-sm font-label-sm">
-          <button class="px-2.5 py-1 rounded bg-primary text-on-primary font-medium transition-colors" type="button">සිංහල</button>
-          <button class="px-2.5 py-1 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" type="button">தமிழ்</button>
-          <button class="px-2.5 py-1 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" type="button">English</button>
+        <div class="lang-selector">
+          <button class="lang-btn active" type="button">සිංහල</button>
+          <button class="lang-btn" type="button">தமிழ்</button>
+          <button class="lang-btn" type="button">English</button>
         </div>
 
         <!-- Login / Register Button -->
-        <a class="hidden sm:inline-flex items-center justify-center h-10 px-4 rounded-lg bg-primary-container text-on-primary font-label-lg text-label-lg hover:bg-primary transition-colors shadow-sm" data-path="login" href="Logingpage.html">
+        <a class="btn-header-login" data-path="login" href="Logingpage.html">
           Login / ලියාපදිංචි වන්න
         </a>
 
         <!-- User Profile Pill -->
-        <div class="flex items-center gap-1.5 pl-1">
-          <div class="relative">
-            <img alt="Profile" class="w-8 h-8 rounded-full object-cover ring-2 ring-surface-container" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDxC9yE980ZjAkuRGJVKouygH8b6Mhs4HDxL4H9ZhkbdSP925knPcqbdghN2GR1_ZWK2iiWpUFpa0hes7B9wVTnUrexxa3zZHCGvhIKXgGPOC9l5GfLfaipDBu0JHIE94zgxvbiZUVoXDSS2Yms19PsDJOhzXbjvntSfOzQmLMW6FppYhSwlnhhU1eQup5CqjQ6OcR2gsUj9PFh6dnWX-Lpj9ugVtgRDIbrIjYzNc91">
-            <span class="absolute -bottom-1 -right-1 w-3.5 h-3.5 bg-primary rounded-full border-2 border-surface-container-lowest flex items-center justify-center">
-              <span class="material-symbols-outlined text-[9px] text-on-primary font-bold">check</span>
+        <div class="user-profile-badge">
+          <div class="avatar-wrapper">
+            <img alt="Profile" class="avatar-img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDxC9yE980ZjAkuRGJVKouygH8b6Mhs4HDxL4H9ZhkbdSP925knPcqbdghN2GR1_ZWK2iiWpUFpa0hes7B9wVTnUrexxa3zZHCGvhIKXgGPOC9l5GfLfaipDBu0JHIE94zgxvbiZUVoXDSS2Yms19PsDJOhzXbjvntSfOzQmLMW6FppYhSwlnhhU1eQup5CqjQ6OcR2gsUj9PFh6dnWX-Lpj9ugVtgRDIbrIjYzNc91">
+            <span class="avatar-verified">
+              <span class="material-symbols-outlined">check</span>
             </span>
           </div>
-          <span class="material-symbols-outlined text-on-surface-variant text-base cursor-pointer">keyboard_arrow_down</span>
+          <span class="material-symbols-outlined" style="color: var(--on-surface-variant); font-size: 16px;">keyboard_arrow_down</span>
         </div>
       </div>
     </div>
@@ -79,29 +73,29 @@
 
 <main class="w-full pt-20 bg-surface flex-1"><div class="flex flex-col w-full">
 <!-- Header & Fast Action Hub -->
-<section class="w-full bg-surface-container-low pb-10 pt-8">
+<section class="bc-header-section"><div class="container">
 <div class="max-w-7xl mx-auto px-6 lg:px-12 flex flex-col gap-6">
 <!-- Breadcrumbs -->
 <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-2 font-label-md text-label-md text-on-surface-variant">
-<a class="hover:text-primary transition-colors" href="#">Home</a>
+<a class="breadcrumb-link" href="#">Home</a>
 <span class="material-symbols-outlined text-sm text-outline">chevron_right</span>
-<a class="hover:text-primary transition-colors" href="#">All Services</a>
+<a class="breadcrumb-link" href="#">All Services</a>
 <span class="material-symbols-outlined text-sm text-outline">chevron_right</span>
-<a class="hover:text-primary transition-colors" href="#">Civil Registration (RGD)</a>
+<a class="breadcrumb-link" href="#">Civil Registration (RGD)</a>
 <span class="material-symbols-outlined text-sm text-outline">chevron_right</span>
 <span class="text-primary font-semibold">Birth Certificate Application &amp; Search</span>
 </nav>
 <!-- Badges & Code -->
 <div class="flex flex-wrap items-center gap-2.5">
-<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm font-semibold">
+<span class="badge badge-primary">
 <span class="material-symbols-outlined text-sm" class="material-symbols-outlined fill">verified</span>
           Registrar General's Department (RGD)
         </span>
-<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-lowest text-on-surface-variant font-label-sm text-label-sm shadow-sm">
+<span class="badge badge-light">
 <span class="material-symbols-outlined text-sm text-primary">gavel</span>
           Births &amp; Deaths Registration Act
         </span>
-<span class="inline-flex items-center px-3 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm font-mono font-semibold tracking-wider">
+<span class="badge badge-accent">
           CODE: RGD-BC-01
         </span>
 </div>
@@ -141,19 +135,19 @@
 </div>
 <!-- Fast Action Hub Buttons -->
 <div class="flex flex-wrap items-center gap-3 pt-2">
-<a class="inline-flex items-center justify-center gap-2 h-12 px-6 rounded-lg bg-primary text-on-primary font-label-lg text-label-lg hover:bg-primary-container transition-all shadow-sm" href="#step-2">
+<a class="btn btn-primary" href="#step-2">
 <span class="material-symbols-outlined text-xl">search</span>
           Search Birth Registry Online
         </a>
-<button class="inline-flex items-center justify-center gap-2 h-12 px-5 rounded-lg bg-surface-container-lowest text-primary font-label-lg text-label-lg hover:bg-surface-container transition-all shadow-sm" type="button">
+<button class="btn btn-secondary" type="button">
 <span class="material-symbols-outlined text-xl">download</span>
           Download Form B-4 (PDF 850 KB)
         </button>
-<a class="inline-flex items-center justify-center gap-2 h-12 px-5 rounded-lg bg-surface-container-lowest text-on-surface font-label-lg text-label-lg hover:bg-surface-container transition-all shadow-sm" href="#ds-finder">
+<a class="btn btn-light" href="#ds-finder">
 <span class="material-symbols-outlined text-xl text-primary">groups</span>
           Live DS Office Queue
         </a>
-<a class="inline-flex items-center justify-center gap-2 h-12 px-5 rounded-lg bg-surface-container-lowest text-on-surface font-label-lg text-label-lg hover:bg-surface-container transition-all shadow-sm" href="tel:1919">
+<a class="btn btn-light" href="tel:1919">
 <span class="material-symbols-outlined text-xl text-primary">support_agent</span>
           1919 GIC RGD Desk
         </a>
@@ -161,7 +155,7 @@
 </div>
 </section>
 <!-- Main 2-Column Content Grid -->
-<section class="w-full py-10">
+<section class="bc-main-section"><div class="container">
 <div class="max-w-7xl mx-auto px-6 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
 <!-- Left Main Column: 5-Step Vertical Procedural Roadmap -->
 <div class="lg:col-span-8 flex flex-col gap-6">
@@ -170,7 +164,7 @@
 <span class="font-label-sm text-label-sm text-primary uppercase tracking-widest font-semibold">PROCEDURAL ROADMAP</span>
 <h2 class="font-headline-md text-headline-md text-on-surface mt-1">5-Step Birth Certificate Application &amp; Search</h2>
 </div>
-<span class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container text-on-surface-variant font-label-md text-label-md">
+<span class="badge badge-secondary">
 <span class="w-2 h-2 rounded-full bg-primary"></span>
             5 Official Stages
           </span>
@@ -481,55 +475,53 @@
 </div></main>
 
   <!-- Floating AI Quick Assistant Button -->
-  <div class="fixed bottom-6 right-6 z-40">
-    <button class="floating-ai-btn flex items-center gap-2.5 h-12 pl-4 pr-5 rounded-full bg-primary text-on-primary shadow-lg hover:bg-primary-container hover:text-on-primary transition-all group focus:outline-none focus:ring-2 focus:ring-tertiary-fixed-dim" type="button">
-      <div class="relative flex items-center justify-center">
-        <span class="material-symbols-outlined text-xl text-tertiary-fixed-dim group-hover:rotate-12 transition-transform">auto_awesome</span>
-        <span class="absolute -top-1 -right-1 flex h-2.5 w-2.5">
-          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-on-tertiary-container opacity-75"></span>
-          <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-secondary-fixed-dim"></span>
+  <div class="floating-ai-wrapper">
+    <button class="floating-ai-btn" type="button">
+      <div class="ai-icon-group">
+        <span class="material-symbols-outlined">auto_awesome</span>
+        <span class="ai-pulse-dot">
+          <span class="ai-pulse-ping"></span>
+          <span class="ai-pulse-core"></span>
         </span>
       </div>
-      <span class="font-label-lg text-label-lg font-semibold tracking-wide">හරිMaga AI</span>
+      <span class="floating-ai-label">හරිMaga AI</span>
     </button>
   </div>
 
   <!-- Portal Footer -->
-  <footer class="w-full bg-surface-container-low border-t border-outline-variant/40 mt-auto">
-    <div class="max-w-7xl mx-auto px-6 lg:px-12 py-12 flex flex-col gap-8">
-      <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6 pb-8 border-b border-outline-variant/30">
-        <div class="space-y-1.5">
-          <div class="flex items-center gap-2">
-            <span class="material-symbols-outlined text-primary text-2xl">verified_user</span>
-            <h3 class="font-title-md text-title-md text-on-surface font-bold">Democratic Socialist Republic of Sri Lanka</h3>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-top">
+        <div class="footer-gov-info">
+          <div class="footer-gov-title-row">
+            <span class="material-symbols-outlined">verified_user</span>
+            <h3 class="footer-gov-title">Democratic Socialist Republic of Sri Lanka</h3>
           </div>
-          <p class="font-body-sm text-body-sm text-on-surface-variant max-w-xl">
+          <p class="footer-gov-desc">
             Official Citizen Services &amp; Administrative Procedural Gateway administered under the Presidential Secretariat and Ministry of Public Administration.
           </p>
         </div>
-        <div class="flex flex-wrap items-center gap-4 text-on-surface">
-          <div class="flex items-center gap-2 bg-surface-container-lowest px-4 py-2 rounded-lg border border-outline-variant/40 shadow-sm">
-            <span class="material-symbols-outlined text-primary text-xl">phone_in_talk</span>
-            <div>
-              <span class="font-label-sm text-label-sm text-on-surface-variant block">Citizen Helpdesk</span>
-              <span class="font-title-md text-title-md font-bold text-primary">1919 GIC</span>
-            </div>
+        <div class="footer-helpdesk-card">
+          <span class="material-symbols-outlined">phone_in_talk</span>
+          <div>
+            <span class="helpdesk-label">Citizen Helpdesk</span>
+            <span class="helpdesk-number">1919 GIC</span>
           </div>
         </div>
       </div>
-      <div class="flex flex-col md:flex-row justify-between items-center gap-4 text-center md:text-left">
-        <div class="flex flex-wrap items-center justify-center md:justify-start gap-x-6 gap-y-2">
-          <a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" data-path="guidelines" href="#">Privacy Policy</a>
-          <a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" data-path="guidelines" href="#">Accessibility Statement</a>
-          <a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" data-path="guidelines" href="#">Terms of Public Use</a>
-          <a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" data-path="contact-helpdesk" href="#">Citizen Feedback</a>
+      <div class="footer-bottom">
+        <div class="footer-links">
+          <a class="footer-link" data-path="guidelines" href="#">Privacy Policy</a>
+          <a class="footer-link" data-path="guidelines" href="#">Accessibility Statement</a>
+          <a class="footer-link" data-path="guidelines" href="#">Terms of Public Use</a>
+          <a class="footer-link" data-path="contact-helpdesk" href="#">Citizen Feedback</a>
         </div>
-        <p class="font-body-sm text-body-sm text-on-surface-variant">© 2025 Government Information Centre (GIC) Sri Lanka. All Rights Reserved.</p>
+        <p class="footer-copyright">© 2025 Government Information Centre (GIC) Sri Lanka. All Rights Reserved.</p>
       </div>
     </div>
   </footer>
 
-  <!-- External Application Scripts -->
+  <!-- Application Scripts -->
   <script src="js/main.js"></script>
   <script src="js/birth-certificate.js"></script>
 </body>

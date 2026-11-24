@@ -1,0 +1,341 @@
+/**
+ * හරිMaga Citizen Services Portal
+ * Birth Certificate Procedures Custom Stylesheet
+ */
+
+/* Header & Fast Action Hub */
+.bc-header-section {
+  width: 100%;
+  background-color: var(--surface-container-low);
+  padding-top: 2rem;
+  padding-bottom: 2.5rem;
+}
+
+.bc-header-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.bc-hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  align-items: flex-start;
+}
+
+@media (min-width: 1024px) {
+  .bc-hero-grid {
+    grid-template-columns: 8fr 4fr;
+  }
+}
+
+.bc-hero-main {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.bc-hero-title {
+  font-size: 1.75rem;
+  line-height: 2.25rem;
+  color: var(--on-surface);
+  letter-spacing: -0.02em;
+  font-weight: 700;
+  margin: 0;
+}
+
+@media (min-width: 768px) {
+  .bc-hero-title {
+    font-size: 2.25rem;
+    line-height: 2.75rem;
+  }
+}
+
+.bc-sinhala-subtitle {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--primary);
+  margin: 0;
+}
+
+.bc-lead-text {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--on-surface-variant);
+  max-width: 42rem;
+  margin: 0;
+}
+
+.bc-status-cards-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.bc-metric-card {
+  background-color: var(--surface-container-lowest);
+  border-radius: var(--radius-lg);
+  padding: 1rem;
+  box-shadow: var(--shadow-xs);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.bc-metric-icon {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.bc-metric-icon.blue {
+  background-color: var(--primary-fixed);
+  color: var(--primary);
+}
+
+.bc-metric-icon.teal {
+  background-color: var(--tertiary-fixed);
+  color: var(--on-tertiary-fixed);
+}
+
+.bc-metric-label {
+  font-size: 11px;
+  color: var(--on-surface-variant);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  display: block;
+}
+
+.bc-metric-value {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--on-surface);
+  margin: 0;
+}
+
+.bc-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  padding-top: 0.5rem;
+}
+
+/* Main Content Grid */
+.bc-main-section {
+  width: 100%;
+  padding: 2.5rem 0;
+}
+
+.bc-content-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  align-items: flex-start;
+}
+
+@media (min-width: 1024px) {
+  .bc-content-layout {
+    grid-template-columns: 8fr 4fr;
+  }
+}
+
+.bc-roadmap-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.bc-roadmap-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.bc-step-card {
+  background-color: var(--surface-container-lowest);
+  border-radius: var(--radius-xl);
+  padding: 1.75rem;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.bc-step-heading-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.bc-step-badge {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: var(--radius-full);
+  background-color: var(--primary);
+  color: var(--on-primary);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 14px;
+}
+
+.bc-step-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--on-surface);
+  margin: 0;
+}
+
+/* Sidebar Widgets: Checklist & DS Finder */
+.bc-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+@media (min-width: 1024px) {
+  .bc-sidebar {
+    position: sticky;
+    top: 6rem;
+  }
+}
+
+.checklist-card {
+  background-color: var(--surface-container-lowest);
+  border-radius: var(--radius-xl);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.checklist-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.checklist-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--on-surface);
+  margin: 0;
+}
+
+.checklist-counter-badge {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.checklist-progress-track {
+  width: 100%;
+  height: 6px;
+  background-color: var(--surface-container);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.checklist-progress-bar {
+  height: 100%;
+  background-color: var(--primary);
+  border-radius: var(--radius-full);
+  transition: width 0.3s ease;
+}
+
+.checklist-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+
+.checklist-checkbox-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.625rem;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--on-surface);
+  cursor: pointer;
+}
+
+.checklist-checkbox-item input[type="checkbox"] {
+  width: 1rem;
+  height: 1rem;
+  accent-color: var(--primary);
+  margin-top: 2px;
+  cursor: pointer;
+}
+
+/* Divisional Secretariat Office Finder */
+.ds-finder-card {
+  background-color: var(--surface-container-lowest);
+  border-radius: var(--radius-xl);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.ds-finder-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--on-surface);
+  margin: 0;
+}
+
+.ds-select-field {
+  width: 100%;
+  height: 2.75rem;
+  padding: 0 0.75rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-light);
+  background-color: var(--surface);
+  color: var(--on-surface);
+  font-size: 14px;
+  outline: none;
+}
+
+.ds-select-field:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px var(--primary-fixed);
+}
+
+.ds-office-results {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+
+.ds-office-item {
+  padding: 0.75rem;
+  border-radius: var(--radius-md);
+  background-color: var(--surface-container-low);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.ds-office-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--on-surface);
+  margin: 0;
+}
+
+.ds-office-info {
+  font-size: 12px;
+  color: var(--on-surface-variant);
+  margin: 0;
+}

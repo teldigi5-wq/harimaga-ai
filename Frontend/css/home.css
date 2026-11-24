@@ -1,28 +1,866 @@
 /**
- * හරිMaga Homepage Specific Stylesheet
+ * හරිMaga Citizen Services Portal
+ * Homepage Custom Stylesheet
  */
 
-/* Hero Section Subtle Institutional Guilloche Grid Overlay */
-.hero-guilloche-grid {
+/* ==========================================================================
+   1. Hero Banner & Search
+   ========================================================================== */
+.hero-section {
+  position: relative;
+  width: 100%;
+  background: linear-gradient(to bottom, #07132b, var(--primary), var(--tertiary));
+  color: var(--on-primary);
+  overflow: hidden;
+}
+
+.hero-grid-pattern {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.2;
   background-image: radial-gradient(#38bdf8 1px, transparent 1px);
   background-size: 24px 24px;
 }
 
-/* Glowing ambient card background */
-.hero-card-glow {
-  background: linear-gradient(135deg, rgba(147, 204, 255, 0.25), rgba(86, 179, 249, 0.25));
+.hero-glow-1 {
+  position: absolute;
+  top: -10rem;
+  left: -10rem;
+  width: 24rem;
+  height: 24rem;
+  border-radius: var(--radius-full);
+  background-color: rgba(147, 204, 255, 0.15);
+  filter: blur(48px);
+  pointer-events: none;
 }
 
-/* Search bar styling */
-.hero-search-wrapper {
-  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+.hero-glow-2 {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  width: 500px;
+  height: 500px;
+  border-radius: var(--radius-full);
+  background-color: rgba(86, 179, 249, 0.1);
+  filter: blur(100px);
+  pointer-events: none;
 }
 
-.hero-search-wrapper:focus-within {
-  box-shadow: 0 10px 30px -5px rgba(0, 35, 111, 0.2);
+.hero-container {
+  padding-top: 2rem;
+  padding-bottom: 4rem;
+  position: relative;
+  z-index: 10;
 }
 
-/* AI Assistant Message Bubble */
+@media (min-width: 1024px) {
+  .hero-container {
+    padding-top: 3.5rem;
+    padding-bottom: 6rem;
+  }
+}
+
+.hero-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+@media (min-width: 1024px) {
+  .hero-layout {
+    grid-template-columns: 7fr 5fr;
+    gap: 3rem;
+  }
+}
+
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.hero-sovereign-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  align-self: flex-start;
+  padding: 0.375rem 0.875rem;
+  border-radius: var(--radius-full);
+  background-color: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(12px);
+  box-shadow: var(--shadow-xs);
+}
+
+.badge-emblem-dot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: var(--radius-full);
+  background-color: rgba(245, 158, 11, 0.2);
+  color: #fcd34d;
+}
+
+.badge-emblem-dot .material-symbols-outlined {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.hero-badge-text {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--tertiary-fixed);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.hero-headline {
+  font-size: 2rem;
+  line-height: 2.5rem;
+  color: #ffffff;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+@media (min-width: 768px) {
+  .hero-headline {
+    font-size: 2.5rem;
+    line-height: 3rem;
+  }
+}
+
+.hero-headline .headline-highlight {
+  color: var(--tertiary-fixed-dim);
+}
+
+.hero-lead {
+  font-size: 1.125rem;
+  line-height: 1.75;
+  color: var(--secondary-fixed);
+  max-width: 42rem;
+  margin: 0;
+}
+
+.hero-search-area {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.hero-search-card {
+  background-color: var(--surface-container-lowest);
+  border-radius: var(--radius-xl);
+  padding: 0.5rem;
+  box-shadow: var(--shadow-2xl);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+@media (min-width: 640px) {
+  .hero-search-card {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+.hero-search-input-group {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.25rem 0.75rem;
+}
+
+.hero-search-input-group .material-symbols-outlined {
+  color: var(--secondary);
+  font-size: 1.5rem;
+}
+
+.hero-search-field {
+  width: 100%;
+  background: transparent;
+  border: none;
+  color: var(--on-surface);
+  font-size: 1rem;
+  line-height: 1.5rem;
+  outline: none;
+}
+
+.hero-search-field::placeholder {
+  color: var(--outline);
+}
+
+.hero-search-submit {
+  width: 100%;
+  height: 3rem;
+  padding: 0 1.5rem;
+  border-radius: var(--radius-md);
+  background-color: var(--primary);
+  color: var(--on-primary);
+  font-size: 14px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  box-shadow: var(--shadow-md);
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+@media (min-width: 640px) {
+  .hero-search-submit {
+    width: auto;
+  }
+}
+
+.hero-search-submit:hover {
+  background-color: var(--primary-container);
+}
+
+.hero-trending-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  padding-top: 0.25rem;
+}
+
+.trending-label {
+  font-size: 11px;
+  color: rgba(204, 229, 255, 0.8);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 500;
+}
+
+.trending-chip {
+  padding: 0.25rem 0.625rem;
+  border-radius: var(--radius-xs);
+  background-color: rgba(255, 255, 255, 0.15);
+  color: var(--tertiary-fixed);
+  font-size: 11px;
+  transition: background-color 0.2s ease;
+}
+
+.trending-chip:hover {
+  background-color: rgba(255, 255, 255, 0.25);
+}
+
+.hero-trust-indicators {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+  padding-top: 1rem;
+  color: var(--tertiary-fixed);
+  font-size: 11px;
+}
+
+.trust-item {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.trust-item .material-symbols-outlined {
+  font-size: 1rem;
+  color: var(--tertiary-fixed-dim);
+}
+
+/* ==========================================================================
+   2. Interactive AI Assistant Feature Card
+   ========================================================================== */
+.ai-assistant-wrapper {
+  position: relative;
+}
+
+.ai-ambient-glow {
+  position: absolute;
+  inset: -4px;
+  border-radius: var(--radius-xl);
+  background: linear-gradient(to right, rgba(147, 204, 255, 0.3), rgba(86, 179, 249, 0.3));
+  filter: blur(24px);
+  opacity: 0.75;
+}
+
+.ai-card {
+  position: relative;
+  background-color: var(--surface-container-lowest);
+  border-radius: var(--radius-xl);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-2xl);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  color: var(--on-surface);
+}
+
+.ai-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--surface-container);
+}
+
+.ai-agent-info {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.ai-agent-icon-box {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--radius-lg);
+  background-color: var(--surface-container);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--primary);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.ai-agent-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  margin: 0;
+}
+
+.ai-agent-caption {
+  font-size: 11px;
+  color: var(--on-surface-variant);
+}
+
+.ai-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.25rem 0.625rem;
+  border-radius: var(--radius-full);
+  background-color: #ecfdf5;
+  color: #065f46;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.status-pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-full);
+  background-color: #10b981;
+  animation: pulse 2s infinite;
+}
+
 .ai-message-bubble {
-  border-left: 3px solid var(--color-primary);
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.875rem;
+  border-radius: var(--radius-lg);
+  background-color: var(--surface-container-low);
+  color: var(--on-surface);
+}
+
+.ai-bubble-avatar {
+  width: 1.75rem;
+  height: 1.75rem;
+  flex-shrink: 0;
+  border-radius: var(--radius-full);
+  background-color: var(--primary);
+  color: var(--on-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  margin-top: 2px;
+}
+
+.ai-bubble-text {
+  font-size: 14px;
+  line-height: 1.45;
+  margin: 0;
+}
+
+.ai-bubble-text .text-bold {
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.ai-suggestions-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.suggestions-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--on-surface-variant);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.ai-chips-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.5rem;
+}
+
+@media (min-width: 640px) {
+  .ai-chips-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.ai-query-chip {
+  padding: 0.625rem;
+  border-radius: var(--radius-md);
+  background-color: var(--surface);
+  color: var(--on-surface);
+  text-align: left;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  box-shadow: var(--shadow-xs);
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.ai-query-chip:hover {
+  background-color: var(--surface-container);
+}
+
+.ai-query-chip .material-symbols-outlined {
+  font-size: 14px;
+  color: var(--primary);
+  flex-shrink: 0;
+}
+
+.chip-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 500;
+}
+
+.ai-form-wrap {
+  position: relative;
+  width: 100%;
+}
+
+.ai-query-input {
+  width: 100%;
+  height: 3rem;
+  padding-left: 0.875rem;
+  padding-right: 6rem;
+  border-radius: var(--radius-md);
+  background-color: var(--surface);
+  color: var(--on-surface);
+  font-size: 14px;
+  border: 1px solid var(--border-light);
+  outline: none;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.ai-query-input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px var(--primary-fixed);
+}
+
+.ai-submit-button {
+  position: absolute;
+  right: 0.375rem;
+  top: 0.375rem;
+  bottom: 0.375rem;
+  padding: 0 0.875rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--primary);
+  color: var(--on-primary);
+  font-size: 12px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  transition: background-color 0.2s ease;
+}
+
+.ai-submit-button:hover {
+  background-color: var(--primary-container);
+}
+
+.ai-dynamic-response-box {
+  padding: 0.75rem;
+  border-radius: var(--radius-md);
+  background-color: var(--surface-container);
+  color: var(--on-surface);
+  font-size: 14px;
+  line-height: 1.5;
+  animation: fadeIn 0.25s ease-out;
+}
+
+/* ==========================================================================
+   3. Featured Citizen Services Grid
+   ========================================================================== */
+.services-section {
+  width: 100%;
+  padding-top: 4rem;
+  padding-bottom: 4rem;
+  background-color: var(--surface);
+}
+
+@media (min-width: 1024px) {
+  .services-section {
+    padding-top: 6rem;
+    padding-bottom: 6rem;
+  }
+}
+
+.services-container {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+.services-section-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-width: 48rem;
+}
+
+.section-eyebrow {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--primary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.section-main-title {
+  font-size: 2rem;
+  line-height: 2.5rem;
+  font-weight: 700;
+  color: var(--on-surface);
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.section-main-desc {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--on-surface-variant);
+  margin: 0;
+}
+
+.services-cards-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.75rem;
+}
+
+@media (min-width: 768px) {
+  .services-cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1280px) {
+  .services-cards-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.civic-service-card {
+  position: relative;
+  background-color: var(--surface-container-lowest);
+  border-radius: var(--radius-xl);
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: var(--shadow-md);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  overflow: hidden;
+}
+
+.civic-service-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-xl);
+}
+
+.card-accent-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 6px;
+  background-color: var(--primary);
+}
+
+.card-body-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.card-top-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.card-icon-container {
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: var(--radius-lg);
+  background-color: var(--surface-container);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--primary);
+  transition: background-color 0.2s ease, color 0.2s ease;
+  box-shadow: var(--shadow-xs);
+}
+
+.civic-service-card:hover .card-icon-container {
+  background-color: var(--primary);
+  color: var(--on-primary);
+}
+
+.card-icon-container .material-symbols-outlined {
+  font-size: 1.875rem;
+}
+
+.card-category-badge {
+  padding: 0.25rem 0.625rem;
+  border-radius: var(--radius-xs);
+  background-color: var(--surface-container-low);
+  color: var(--on-secondary-container);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.card-title-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.card-heading {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--on-surface);
+  margin: 0;
+  transition: color 0.2s ease;
+}
+
+.civic-service-card:hover .card-heading {
+  color: var(--primary);
+}
+
+.card-description {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--on-surface-variant);
+  margin: 0;
+}
+
+.card-checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--surface-container);
+}
+
+.checklist-point {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  font-size: 14px;
+  color: var(--on-surface);
+}
+
+.checklist-point .material-symbols-outlined {
+  color: var(--primary);
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.card-bottom-action {
+  padding-top: 1.5rem;
+  margin-top: 1.5rem;
+  border-top: 1px solid var(--surface-container);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.card-time-estimate {
+  font-size: 11px;
+  color: var(--on-surface-variant);
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.card-action-link {
+  height: 2.5rem;
+  padding: 0 1.25rem;
+  border-radius: var(--radius-md);
+  background-color: var(--primary);
+  color: var(--on-primary);
+  font-size: 12px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  box-shadow: var(--shadow-xs);
+  transition: background-color 0.2s ease;
+}
+
+.card-action-link:hover {
+  background-color: var(--primary-container);
+}
+
+/* ==========================================================================
+   4. Application Live Tracking Section
+   ========================================================================== */
+.track-app-section {
+  width: 100%;
+  background-color: var(--surface-container);
+  padding: 3rem 1.5rem;
+  border-top: 1px solid var(--surface-container-high);
+  border-bottom: 1px solid var(--surface-container-high);
+}
+
+.track-app-card {
+  max-width: 48rem;
+  margin-left: auto;
+  margin-right: auto;
+  background-color: var(--surface-container-lowest);
+  border-radius: var(--radius-xl);
+  padding: 2rem;
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.track-form-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+@media (min-width: 640px) {
+  .track-form-row {
+    flex-direction: row;
+  }
+}
+
+.track-input-field {
+  flex: 1;
+  height: 3rem;
+  padding: 0 1rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--outline-variant);
+  font-size: 14px;
+  outline: none;
+}
+
+.track-input-field:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px var(--primary-fixed);
+}
+
+.track-submit-button {
+  height: 3rem;
+  padding: 0 1.5rem;
+  border-radius: var(--radius-md);
+  background-color: var(--primary);
+  color: var(--on-primary);
+  font-size: 14px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: background-color 0.2s ease;
+}
+
+.track-submit-button:hover {
+  background-color: var(--primary-container);
+}
+
+/* ==========================================================================
+   5. Helpful Civic Guidance Cards Grid
+   ========================================================================== */
+.guidance-section {
+  width: 100%;
+  padding: 4rem 0;
+  background-color: var(--surface-container-lowest);
+}
+
+.guidance-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .guidance-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.guidance-item-card {
+  background-color: var(--surface-container-low);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.guidance-icon {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: var(--radius-md);
+  background-color: var(--surface-container-lowest);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--primary);
+  box-shadow: var(--shadow-xs);
+}
+
+.guidance-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--on-surface);
+  margin: 0;
+}
+
+.guidance-text {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--on-surface-variant);
+  margin: 0;
 }

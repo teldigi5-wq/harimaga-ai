@@ -1,0 +1,280 @@
+/**
+ * හරිMaga Citizen Services Portal
+ * Driving License Procedures Custom Stylesheet
+ */
+
+/* Breadcrumb & Meta Bar */
+.dl-meta-bar {
+  width: 100%;
+  background-color: var(--surface-container-low);
+  padding: 1rem 1.5rem;
+}
+
+@media (min-width: 1024px) {
+  .dl-meta-bar {
+    padding: 1rem 3rem;
+  }
+}
+
+.dl-meta-container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 11px;
+  color: var(--on-surface-variant);
+}
+
+/* Hero Header Section */
+.dl-hero-section {
+  width: 100%;
+  background-color: var(--surface-container-lowest);
+  padding: 2.5rem 1.5rem;
+  box-shadow: var(--shadow-xs);
+  position: relative;
+  overflow: hidden;
+}
+
+@media (min-width: 1024px) {
+  .dl-hero-section {
+    padding: 2.5rem 3rem;
+  }
+}
+
+.dl-hero-accent-glow {
+  position: absolute;
+  top: -6rem;
+  right: -6rem;
+  width: 24rem;
+  height: 24rem;
+  border-radius: var(--radius-full);
+  background-color: rgba(0, 35, 111, 0.05);
+  filter: blur(48px);
+  pointer-events: none;
+}
+
+.dl-hero-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  position: relative;
+  z-index: 10;
+}
+
+@media (min-width: 1024px) {
+  .dl-hero-layout {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+}
+
+.dl-hero-info {
+  max-width: 48rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.dl-badges-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.dl-hero-title {
+  font-size: 1.75rem;
+  line-height: 2.25rem;
+  font-weight: 700;
+  color: var(--on-surface);
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+@media (min-width: 768px) {
+  .dl-hero-title {
+    font-size: 2.25rem;
+    line-height: 2.75rem;
+  }
+}
+
+.dl-sinhala-subtitle {
+  font-size: 1.25rem;
+  color: var(--primary);
+  font-weight: 600;
+  margin-top: 0.25rem;
+}
+
+.dl-lead-paragraph {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--on-surface-variant);
+  margin: 0;
+}
+
+.dl-fast-action-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  padding-top: 0.5rem;
+}
+
+.dl-trust-cards-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-width: 280px;
+}
+
+@media (min-width: 640px) {
+  .dl-trust-cards-col {
+    flex-direction: row;
+  }
+}
+
+@media (min-width: 1024px) {
+  .dl-trust-cards-col {
+    flex-direction: column;
+  }
+}
+
+.dl-trust-card {
+  padding: 1rem;
+  border-radius: var(--radius-lg);
+  background-color: var(--surface-container-low);
+  box-shadow: var(--shadow-xs);
+  display: flex;
+  align-items: flex-start;
+  gap: 0.875rem;
+}
+
+.dl-trust-icon-box {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.dl-trust-icon-box.medical {
+  background-color: var(--primary-fixed);
+  color: var(--primary);
+}
+
+.dl-trust-icon-box.statutory {
+  background-color: var(--secondary-fixed);
+  color: var(--secondary);
+}
+
+/* Main 2-Column Content Layout */
+.dl-main-section {
+  width: 100%;
+  padding: 2.5rem 0;
+}
+
+.dl-content-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+@media (min-width: 1024px) {
+  .dl-content-grid {
+    grid-template-columns: 8fr 4fr;
+  }
+}
+
+.dl-steps-column {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.dl-step-card {
+  background-color: var(--surface-container-lowest);
+  border-radius: var(--radius-xl);
+  padding: 1.75rem;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.dl-step-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.dl-step-number {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: var(--radius-full);
+  background-color: var(--primary);
+  color: var(--on-primary);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 14px;
+}
+
+.dl-step-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--on-surface);
+  margin: 0;
+}
+
+/* Driving License Categories Grid */
+.dl-categories-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+@media (min-width: 768px) {
+  .dl-categories-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.dl-category-item {
+  padding: 1.25rem;
+  border-radius: var(--radius-lg);
+  background-color: var(--surface-container-low);
+  border: 1px solid var(--border-light);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.dl-category-code {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.dl-category-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--on-surface);
+  margin: 0;
+}
+
+.dl-category-desc {
+  font-size: 12px;
+  color: var(--on-surface-variant);
+  line-height: 1.4;
+  margin: 0;
+}

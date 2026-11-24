@@ -12,15 +12,13 @@ function switchAuthTab(mode) {
   if (mode === 'signin') {
     signInView.classList.remove('hidden');
     registerView.classList.add('hidden');
-    
-    tabSignInBtn.className = 'py-3 px-6 rounded-lg font-label-lg text-label-lg font-semibold transition-all shadow-sm bg-primary text-on-primary';
-    tabRegisterBtn.className = 'py-3 px-6 rounded-lg font-label-lg text-label-lg font-semibold transition-all text-on-surface-variant hover:text-on-surface';
+    tabSignInBtn.classList.add('active');
+    tabRegisterBtn.classList.remove('active');
   } else {
     signInView.classList.add('hidden');
     registerView.classList.remove('hidden');
-
-    tabSignInBtn.className = 'py-3 px-6 rounded-lg font-label-lg text-label-lg font-semibold transition-all text-on-surface-variant hover:text-on-surface';
-    tabRegisterBtn.className = 'py-3 px-6 rounded-lg font-label-lg text-label-lg font-semibold transition-all shadow-sm bg-primary text-on-primary';
+    tabSignInBtn.classList.remove('active');
+    tabRegisterBtn.classList.add('active');
   }
 }
 
@@ -36,36 +34,36 @@ function setSignInMethod(method) {
   const submitBtn = document.getElementById('btnSignInSubmit');
 
   [btnNic, btnMobile, btnEmail].forEach(b => {
-    b.className = 'flex-1 min-w-[140px] py-2 px-3 rounded-lg text-center font-label-lg text-label-lg transition-all flex items-center justify-center gap-1.5 bg-surface-container-low text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-medium';
+    if (b) b.classList.remove('active');
   });
 
   if (method === 'nic') {
-    btnNic.className = 'flex-1 min-w-[140px] py-2 px-3 rounded-lg text-center font-label-lg text-label-lg transition-all flex items-center justify-center gap-1.5 bg-primary-container text-on-primary font-semibold shadow-xs';
-    fieldLabel.innerHTML = 'National Identity Card (NIC) / ජාතික හැඳුනුම්පත් අංකය <span class="text-error font-bold">*</span>';
+    if (btnNic) btnNic.classList.add('active');
+    fieldLabel.innerHTML = 'National Identity Card (NIC) / ජාතික හැඳුනුම්පත් අංකය <span class="required-star">*</span>';
     fieldIcon.innerText = 'contact_emergency';
     fieldInput.type = 'text';
     fieldInput.placeholder = 'e.g. 199512345678 or 851234567V';
-    fieldHelper.innerHTML = '<span class="material-symbols-outlined text-sm text-primary">info</span> Enter 9-digit with suffix V/X or modern 12-digit Smart ID.';
+    fieldHelper.innerHTML = '<span class="material-symbols-outlined">info</span> Enter 9-digit with suffix V/X or modern 12-digit Smart ID.';
     passGroup.style.display = 'block';
-    submitBtn.innerHTML = '<span class="material-symbols-outlined text-xl">verified_user</span><span>Sign In to හරිMaga / පිවිසෙන්න</span><span class="material-symbols-outlined text-base">arrow_forward</span>';
+    submitBtn.innerHTML = '<span class="material-symbols-outlined">verified_user</span><span>Sign In to හරිMaga / පිවිසෙන්න</span><span class="material-symbols-outlined">arrow_forward</span>';
   } else if (method === 'mobile') {
-    btnMobile.className = 'flex-1 min-w-[140px] py-2 px-3 rounded-lg text-center font-label-lg text-label-lg transition-all flex items-center justify-center gap-1.5 bg-primary-container text-on-primary font-semibold shadow-xs';
-    fieldLabel.innerHTML = 'Registered Sri Lankan Mobile Number / ජංගම දුරකථන අංකය <span class="text-error font-bold">*</span>';
+    if (btnMobile) btnMobile.classList.add('active');
+    fieldLabel.innerHTML = 'Registered Sri Lankan Mobile Number / ජංගම දුරකථන අංකය <span class="required-star">*</span>';
     fieldIcon.innerText = 'phone_android';
     fieldInput.type = 'tel';
     fieldInput.placeholder = '07X XXX XXXX (e.g. 0771234567)';
-    fieldHelper.innerHTML = '<span class="material-symbols-outlined text-sm text-primary">bolt</span> We will send a secure single-use 6-digit passcode.';
+    fieldHelper.innerHTML = '<span class="material-symbols-outlined">bolt</span> We will send a secure single-use 6-digit passcode.';
     passGroup.style.display = 'none';
-    submitBtn.innerHTML = '<span class="material-symbols-outlined text-xl">send_to_mobile</span><span>Request Secure OTP / කේතය ලබාගන්න</span><span class="material-symbols-outlined text-base">arrow_forward</span>';
+    submitBtn.innerHTML = '<span class="material-symbols-outlined">send_to_mobile</span><span>Request Secure OTP / කේතය ලබාගන්න</span><span class="material-symbols-outlined">arrow_forward</span>';
   } else if (method === 'email') {
-    btnEmail.className = 'flex-1 min-w-[140px] py-2 px-3 rounded-lg text-center font-label-lg text-label-lg transition-all flex items-center justify-center gap-1.5 bg-primary-container text-on-primary font-semibold shadow-xs';
-    fieldLabel.innerHTML = 'Registered Email Address / විද්‍යුත් තැපෑල <span class="text-error font-bold">*</span>';
+    if (btnEmail) btnEmail.classList.add('active');
+    fieldLabel.innerHTML = 'Registered Email Address / විද්‍යුත් තැපෑල <span class="required-star">*</span>';
     fieldIcon.innerText = 'mail';
     fieldInput.type = 'email';
     fieldInput.placeholder = 'citizen@example.gov.lk or name@mail.com';
-    fieldHelper.innerHTML = '<span class="material-symbols-outlined text-sm text-primary">shield</span> Official notification address registered in your profile.';
+    fieldHelper.innerHTML = '<span class="material-symbols-outlined">shield</span> Official notification address registered in your profile.';
     passGroup.style.display = 'block';
-    submitBtn.innerHTML = '<span class="material-symbols-outlined text-xl">login</span><span>Sign In with Email / පිවිසෙන්න</span><span class="material-symbols-outlined text-base">arrow_forward</span>';
+    submitBtn.innerHTML = '<span class="material-symbols-outlined">login</span><span>Sign In with Email / පිවිසෙන්න</span><span class="material-symbols-outlined">arrow_forward</span>';
   }
 }
 
@@ -87,10 +85,10 @@ function triggerAuthSim() {
   const submitBtns = document.querySelectorAll('button[type="submit"]');
   submitBtns.forEach(btn => {
     const originalText = btn.innerHTML;
-    btn.innerHTML = '<span class="material-symbols-outlined text-xl animate-spin">refresh</span><span>Connecting to GovLK DRP Gateway...</span>';
+    btn.innerHTML = '<span class="material-symbols-outlined animate-spin">refresh</span><span>Connecting to GovLK DRP Gateway...</span>';
     btn.disabled = true;
     setTimeout(() => {
-      btn.innerHTML = '<span class="material-symbols-outlined text-xl text-emerald-300">verified</span><span>Authenticated Successfully!</span>';
+      btn.innerHTML = '<span class="material-symbols-outlined" style="color: var(--success);">verified</span><span>Authenticated Successfully!</span>';
       setTimeout(() => {
         btn.innerHTML = originalText;
         btn.disabled = false;

@@ -1,0 +1,265 @@
+/**
+ * හරිMaga Citizen Services Portal
+ * Sri Lankan Passport Procedures Custom Stylesheet
+ */
+
+/* Hero & Header Panel */
+.passport-hero-section {
+  background-color: var(--surface-container-lowest);
+  padding: 2rem 0;
+  box-shadow: var(--shadow-xs);
+}
+
+@media (min-width: 1024px) {
+  .passport-hero-section {
+    padding: 2.5rem 0;
+  }
+}
+
+.passport-hero-header {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+@media (min-width: 1024px) {
+  .passport-hero-header {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.passport-meta-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.passport-main-title {
+  font-size: 1.75rem;
+  line-height: 2.25rem;
+  font-weight: 700;
+  color: var(--on-surface);
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.passport-sinhala-subtitle {
+  display: block;
+  font-size: 1.25rem;
+  color: var(--primary);
+  font-weight: 600;
+  margin-top: 0.25rem;
+}
+
+.passport-quick-metrics {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  flex-shrink: 0;
+}
+
+@media (min-width: 640px) {
+  .passport-quick-metrics {
+    flex-direction: row;
+  }
+}
+
+@media (min-width: 1024px) {
+  .passport-quick-metrics {
+    flex-direction: column;
+  }
+}
+
+.metric-pill-card {
+  background-color: var(--surface-container-low);
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.metric-icon-circle {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.metric-icon-circle.urgent {
+  background-color: var(--primary-container);
+  color: var(--on-primary);
+}
+
+.metric-icon-circle.normal {
+  background-color: var(--surface-container);
+  color: var(--primary);
+}
+
+.passport-action-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  padding-top: 1rem;
+}
+
+/* Procedural Roadmap Grid */
+.procedure-grid-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  padding: 2.5rem 0;
+}
+
+@media (min-width: 1024px) {
+  .procedure-grid-layout {
+    grid-template-columns: 8fr 4fr;
+  }
+}
+
+.procedure-steps-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.step-card {
+  background-color: var(--surface-container-lowest);
+  border-radius: var(--radius-xl);
+  padding: 1.75rem;
+  box-shadow: var(--shadow-sm);
+  position: relative;
+}
+
+.step-badge-number {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: var(--radius-full);
+  background-color: var(--primary);
+  color: var(--on-primary);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 14px;
+}
+
+.step-title-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.step-heading {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--on-surface);
+  margin: 0;
+}
+
+.step-body-text {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--on-surface-variant);
+  margin: 0 0 1rem;
+}
+
+.step-box-alert {
+  padding: 1rem;
+  border-radius: var(--radius-md);
+  background-color: var(--surface-container-low);
+  border-left: 4px solid var(--primary);
+  font-size: 14px;
+  line-height: 1.5;
+  margin-bottom: 1rem;
+}
+
+/* Fees Table */
+.fees-summary-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+  font-size: 14px;
+}
+
+.fees-summary-table th,
+.fees-summary-table td {
+  padding: 0.75rem;
+  text-align: left;
+  border-bottom: 1px solid var(--surface-container);
+}
+
+.fees-summary-table th {
+  background-color: var(--surface-container-low);
+  color: var(--on-surface);
+  font-weight: 600;
+}
+
+/* Biometric Studio Card */
+.studio-code-card {
+  background-color: var(--surface-container-low);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+  border: 1px dashed var(--primary);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+/* Sidebar Sticky Assistance */
+.passport-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+@media (min-width: 1024px) {
+  .passport-sidebar {
+    position: sticky;
+    top: 6rem;
+  }
+}
+
+.sidebar-card {
+  background-color: var(--surface-container-lowest);
+  border-radius: var(--radius-xl);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* Real-Time Queue Modal */
+.queue-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background-color: rgba(33, 49, 69, 0.65);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.queue-modal-card {
+  background-color: var(--surface-container-lowest);
+  max-width: 32rem;
+  width: 100%;
+  border-radius: var(--radius-xl);
+  padding: 1.75rem;
+  box-shadow: var(--shadow-xl);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
