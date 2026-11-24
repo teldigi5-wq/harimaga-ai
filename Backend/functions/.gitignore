@@ -8,3 +8,11 @@ typings/
 # Node.js dependency directory
 node_modules/
 *.local
+
+# Environment variables and API secrets
+.env
+.env.*
+!.env.example
+.secret
+.secret.*
+!.secret.example
