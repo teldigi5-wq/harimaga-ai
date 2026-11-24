@@ -9,7 +9,8 @@
     "start": "npm run shell",
     "deploy": "firebase deploy --only functions",
     "logs": "firebase functions:log",
-    "test:rules": "node --test tests/firestore.rules.test.cjs"
+    "test:rules": "node --test tests/firestore.rules.test.cjs",
+    "test:api": "node --test tests/assessment.api.test.cjs"
   },
   "engines": {
     "node": "24"
