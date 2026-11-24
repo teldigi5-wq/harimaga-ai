@@ -10,7 +10,8 @@
     "deploy": "firebase deploy --only functions",
     "logs": "firebase functions:log",
     "test:rules": "node --test tests/firestore.rules.test.cjs",
-    "test:api": "node --test tests/assessment.api.test.cjs"
+    "test:api": "node --test tests/assessment.api.test.cjs",
+    "test:ci": "npm run test:rules && npm run test:api"
   },
   "engines": {
     "node": "24"

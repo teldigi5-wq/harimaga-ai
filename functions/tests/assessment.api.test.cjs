@@ -3,7 +3,8 @@ const {test, before} = require("node:test");
 const assert = require("node:assert/strict");
 const {randomUUID} = require("node:crypto");
 
-const PROJECT = "harimaga-ai-2026";
+const PROJECT =
+  process.env.HARIMAGA_TEST_PROJECT || "harimaga-ai-2026";
 
 const AUTH_URL =
   "http://127.0.0.1:9099/identitytoolkit.googleapis.com/v1";

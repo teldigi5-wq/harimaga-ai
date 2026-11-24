@@ -1,0 +1,75 @@
+
+name: HARIMAGA AI Backend CI
+
+on:
+  push:
+    branches:
+      - main
+      - feature/firebase-backend
+
+  pull_request:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  backend-checks:
+    name: Backend Security and Quality Checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    env:
+      HARIMAGA_TEST_PROJECT: demo-harimaga-ai
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Configure Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: '24.22.1'
+          cache: npm
+          cache-dependency-path: functions/package-lock.json
+
+      - name: Configure Java
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Install Firebase CLI
+        run: npm install -g firebase-tools@15.37.0
+
+      - name: Install backend dependencies
+        working-directory: functions
+        run: npm ci
+
+      - name: Check code quality
+        working-directory: functions
+        run: npm run lint
+
+      - name: Compile TypeScript
+        working-directory: functions
+        run: npm run build
+
+      - name: Audit production dependencies
+        working-directory: functions
+        run: npm audit --omit=dev
+
+      - name: Audit all dependencies
+        working-directory: functions
+        run: npm audit
+
+      - name: Run Firebase security and API tests
+        run: |
+          firebase emulators:exec \
+            --project demo-harimaga-ai \
+            --only auth,firestore,functions \
+            "npm --prefix functions run test:ci"

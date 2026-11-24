@@ -23,7 +23,8 @@ const assessmentPath = "users/alice/assessments/sample";
 
 before(async () => {
   testEnv = await initializeTestEnvironment({
-    projectId: "harimaga-ai-2026",
+    projectId:
+    process.env.HARIMAGA_TEST_PROJECT || "harimaga-ai-2026",
     firestore: {
       host: "127.0.0.1",
       port: 8080,
