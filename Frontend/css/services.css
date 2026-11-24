@@ -1,0 +1,47 @@
+/**
+ * හරිMaga Citizen Portal — Services & Application Procedures Stylesheet
+ * Shared across Passport, Driving License, and Birth Certificate pages
+ */
+
+/* Document Checklist Custom Styles */
+.checklist-item {
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.checklist-item:hover {
+  background-color: var(--color-surface-container);
+}
+
+.checklist-cb:checked + .checklist-label {
+  color: var(--color-on-surface-variant);
+}
+
+/* Animated Progress Bar */
+#checklist-progress {
+  transition: width 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Queue Status Modal & Overlays */
+.modal-overlay {
+  backdrop-filter: blur(4px);
+  background-color: rgba(11, 28, 48, 0.65);
+}
+
+/* Step Timeline Connectors */
+.procedure-step {
+  position: relative;
+}
+
+.procedure-step::before {
+  content: '';
+  position: absolute;
+  top: 3.5rem;
+  bottom: -1rem;
+  left: 1.5rem;
+  width: 2px;
+  background-color: var(--color-surface-container-high);
+}
+
+.procedure-step:last-child::before {
+  display: none;
+}

@@ -1,0 +1,28 @@
+/**
+ * හරිMaga Citizen Portal — Login & Registration Stylesheet
+ */
+
+/* Auth Card Elevation & Styling */
+.auth-container {
+  min-height: calc(100vh - 5rem);
+}
+
+.auth-card {
+  box-shadow: 0 12px 40px -10px rgba(0, 35, 111, 0.08);
+}
+
+/* Tab Active Transitions */
+.auth-tab-btn {
+  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Method Selector Buttons */
+.auth-method-btn {
+  transition: all 0.2s ease;
+}
+
+/* Passcode / OTP Input Styling */
+.otp-input {
+  letter-spacing: 0.25em;
+  font-weight: 700;
+}
