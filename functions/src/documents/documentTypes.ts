@@ -2,10 +2,35 @@
 import {
   SupportedDocumentMime,
 } from "./documentValidation";
+import {
+  DeclaredDocumentType,
+  DetectedDocumentType,
+  DocumentExtractionProvider,
+  DocumentExtractionResult,
+  DocumentReadability,
+  DocumentTypeComparison,
+  ExtractionProviderRequest,
+  ExtractionStatus,
+  ReadabilityIssue,
+  SUPPORTED_READABILITY_ISSUES,
+  ValidatedAiExtractionPayload,
+} from "./extractionTypes";
 
-export type DocumentType =
-  "birth_certificate" |
-  "national_identity_card";
+export type DocumentType = DeclaredDocumentType;
+
+export {
+  DeclaredDocumentType,
+  DetectedDocumentType,
+  DocumentExtractionProvider,
+  DocumentExtractionResult,
+  DocumentReadability,
+  DocumentTypeComparison,
+  ExtractionProviderRequest,
+  ExtractionStatus,
+  ReadabilityIssue,
+  SUPPORTED_READABILITY_ISSUES,
+  ValidatedAiExtractionPayload,
+};
 
 export interface DocumentProcessingRequest {
   documentType: DocumentType;
@@ -18,16 +43,4 @@ export interface ValidatedDocumentRequest {
   mimeType: SupportedDocumentMime;
   content: Buffer;
   sizeBytes: number;
-}
-
-export type ExtractionStatus =
-  "needs_review" |
-  "unreadable";
-
-export interface DocumentExtractionResult {
-  documentType: DocumentType;
-  status: ExtractionStatus;
-  readable: boolean;
-  manualVerificationRequired: true;
-  provider: "mock" | "gemini";
 }
