@@ -1,0 +1,43 @@
+{
+  "name": "functions",
+  "scripts": {
+    "lint": "eslint --ext .js,.ts .",
+    "build": "tsc",
+    "build:watch": "tsc --watch",
+    "serve": "npm run build && firebase emulators:start --only functions",
+    "shell": "npm run build && firebase functions:shell",
+    "start": "npm run shell",
+    "deploy": "firebase deploy --only functions",
+    "logs": "firebase functions:log",
+    "test:rules": "node --test tests/firestore.rules.test.cjs",
+    "test:api": "node --test tests/assessment.api.test.cjs",
+    "test:ci": "npm run test:documents && npm run test:document-requests && npm run test:images && npm run test:extraction && npm run test:rules && npm run test:api",
+    "test:documents": "node --test tests/document.validation.test.cjs",
+    "test:document-requests": "node --test tests/document.request.test.cjs",
+    "test:images": "node --test tests/image.sanitization.test.cjs",
+    "test:extraction": "node --test tests/document.extraction.test.cjs"
+  },
+  "engines": {
+    "node": "24"
+  },
+  "main": "lib/index.js",
+  "dependencies": {
+    "firebase-admin": "^14.5.1",
+    "firebase-functions": "^7.0.0",
+    "sharp": "0.35.5"
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "^6.0.0",
+    "@typescript-eslint/eslint-plugin": "^8.0.0",
+    "@typescript-eslint/parser": "^8.0.0",
+    "eslint": "^8.57.0",
+    "eslint-config-google": "^0.14.0",
+    "eslint-plugin-import": "^2.25.4",
+    "firebase": "^13.4.0",
+    "typescript": "^6.0.0"
+  },
+  "private": true,
+  "overrides": {
+    "@grpc/grpc-js": "1.14.5"
+  }
+}
