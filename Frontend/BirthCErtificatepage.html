@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"on-secondary-container":"#3c5182","error-container":"#ffdad6","outline-variant":"#c5c5d3","secondary-fixed-dim":"#b0c6fe","primary":"#00236f","on-primary-fixed":"#00164e","tertiary":"#002d48","on-tertiary-container":"#56b3f9","surface-container":"#e5eeff","secondary":"#485d8f","primary-fixed":"#dce1ff","surface":"#f8f9ff","tertiary-container":"#004469","inverse-primary":"#b6c4ff","secondary-container":"#b0c6fe","on-tertiary-fixed":"#001d31","error":"#ba1a1a","background":"#f8f9ff","tertiary-fixed-dim":"#93ccff","primary-container":"#1e3a8a","on-error":"#ffffff","on-background":"#0b1c30","on-secondary-fixed":"#001945","outline":"#757682","surface-container-high":"#dce9ff","inverse-surface":"#213145","on-primary-fixed-variant":"#264191","on-error-container":"#93000a","on-tertiary-fixed-variant":"#004b73","on-surface":"#0b1c30","on-secondary-fixed-variant":"#304576","surface-variant":"#d3e4fe","inverse-on-surface":"#eaf1ff","primary-fixed-dim":"#b6c4ff","tertiary-fixed":"#cce5ff","surface-dim":"#cbdbf5","on-tertiary":"#ffffff","surface-container-lowest":"#ffffff","secondary-fixed":"#d9e2ff","surface-container-low":"#eff4ff","on-primary":"#ffffff","surface-bright":"#f8f9ff","surface-tint":"#4059aa","on-surface-variant":"#444651","on-primary-container":"#90a8ff","surface-container-highest":"#d3e4fe","on-secondary":"#ffffff"},borderRadius:{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},spacing:{"space-sm":"0.5rem","space-2xl":"3rem","gutter":"1.5rem","gutter-mobile":"1rem","margin-desktop":"3rem","space-3xl":"4rem","space-md":"1rem","space-xs":"0.25rem","margin":"2rem","space-xl":"2rem","margin-mobile":"1rem","space-lg":"1.5rem"},fontFamily:{"title-lg":["Inter"],"headline-lg":["Inter"],"title-md":["Inter"],"body-md":["Inter"],"label-sm":["Inter"],"body-sm":["Inter"],"headline-xl-mobile":["Inter"],"headline-lg-mobile":["Inter"],"headline-md":["Inter"],"label-md":["Inter"],"label-lg":["Inter"],"headline-sm":["Inter"],"headline-xl":["Inter"],"body-lg":["Inter"]},fontSize:{"title-lg":["18px",{lineHeight:"26px",letterSpacing:"0em",fontWeight:"600"}],"headline-lg":["32px",{lineHeight:"40px",letterSpacing:"-0.02em",fontWeight:"700"}],"title-md":["16px",{lineHeight:"24px",letterSpacing:"0.005em",fontWeight:"600"}],"body-md":["16px",{lineHeight:"24px",letterSpacing:"0.005em",fontWeight:"400"}],"label-sm":["11px",{lineHeight:"16px",letterSpacing:"0.05em",fontWeight:"500"}],"body-sm":["14px",{lineHeight:"20px",letterSpacing:"0.01em",fontWeight:"400"}],"headline-xl-mobile":["30px",{lineHeight:"38px",letterSpacing:"-0.015em",fontWeight:"700"}],"headline-lg-mobile":["24px",{lineHeight:"32px",letterSpacing:"-0.01em",fontWeight:"600"}],"headline-md":["24px",{lineHeight:"32px",letterSpacing:"-0.01em",fontWeight:"600"}],"label-md":["12px",{lineHeight:"16px",letterSpacing:"0.04em",fontWeight:"600"}],"label-lg":["14px",{lineHeight:"20px",letterSpacing:"0.02em",fontWeight:"600"}],"headline-sm":["20px",{lineHeight:"28px",letterSpacing:"0em",fontWeight:"600"}],"headline-xl":["40px",{lineHeight:"48px",letterSpacing:"-0.02em",fontWeight:"700"}],"body-lg":["18px",{lineHeight:"28px",letterSpacing:"0em",fontWeight:"400"}]}}}};</script></head><body class="bg-surface font-body-md text-body-md text-on-surface min-h-screen flex flex-col"><header class="fixed top-0 left-0 w-full z-50 bg-surface-container-lowest border-b border-outline-variant/40 shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-20 max-w-7xl mx-auto px-6 lg:px-12 flex items-center justify-between gap-4"><div class="flex items-center gap-space-md shrink-0"><img alt="හරිMaga Civic Emblem Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrDVDcxgqCN3b08e7q6Ikk4xdTcZDC15ukvralaCuHxABjzmgffiR6CkE1kK78NGKqdi_mugHzDLlLthGBlFkNIHhHuUeGHOwdRq9JbxzMSThjzGKWGC3j9hWiUWpeu7QxVN4XZgwdcRoQ8UPxYeCX48Q0MFXn1renl92pMoGI4wi5gkmQ9rdi4tvy7VG6rmC9DpySz7RSf9Nkq3deYyRTtGpTojIdBegig44zNIs7rI"/><div class="flex flex-col"><a class="flex items-baseline gap-1 focus:outline-none" data-path="home" href="#"><span class="font-headline-md text-headline-md tracking-tight"><span class="text-primary font-bold">හරි</span><span class="text-on-surface font-bold">Maga</span></span></a><span class="font-label-sm text-label-sm text-on-surface-variant font-medium hidden sm:inline-block leading-tight">Sri Lanka Citizen Services Information Portal / ශ්‍රී ලංකා පුරවැසි සේවා</span></div></div><nav class="hidden xl:flex items-center gap-space-lg" data-active-classes="text-primary font-semibold border-b-2 border-primary"><a class="text-on-surface-variant hover:text-on-surface font-body-sm text-body-sm py-2 transition-colors" data-path="home" href="#">Home</a><a class="text-on-surface-variant hover:text-on-surface font-body-sm text-body-sm py-2 transition-colors" data-path="all-services" href="#">All Services</a><a class="text-on-surface-variant hover:text-on-surface font-body-sm text-body-sm py-2 transition-colors" data-path="guidelines" href="#">Guidelines</a><a class="text-on-surface-variant hover:text-on-surface font-body-sm text-body-sm py-2 transition-colors" data-path="track-application" href="#">Track Application</a><a class="text-on-surface-variant hover:text-on-surface font-body-sm text-body-sm py-2 transition-colors" data-path="contact-helpdesk" href="#">Contact &amp; Helpdesk</a></nav><div class="flex items-center gap-space-md shrink-0"><div class="hidden md:flex items-center bg-surface-container-low rounded-lg p-0.5 border border-outline-variant/50 text-label-sm font-label-sm"><button class="px-2.5 py-1 rounded bg-primary text-on-primary font-medium transition-colors" type="button">සිංහල</button><button class="px-2.5 py-1 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" type="button">தமிழ்</button><button class="px-2.5 py-1 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" type="button">English</button></div><a class="hidden sm:inline-flex items-center justify-center h-10 px-4 rounded-lg bg-primary-container text-on-primary font-label-lg text-label-lg hover:bg-primary transition-colors shadow-sm" data-path="login" href="#">Login / ලියාපදිංචි වන්න</a><div class="flex items-center gap-1.5 pl-1"><div class="relative"><img alt="Profile" class="w-8 h-8 rounded-full object-cover ring-2 ring-surface-container" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDxC9yE980ZjAkuRGJVKouygH8b6Mhs4HDxL4H9ZhkbdSP925knPcqbdghN2GR1_ZWK2iiWpUFpa0hes7B9wVTnUrexxa3zZHCGvhIKXgGPOC9l5GfLfaipDBu0JHIE94zgxvbiZUVoXDSS2Yms19PsDJOhzXbjvntSfOzQmLMW6FppYhSwlnhhU1eQup5CqjQ6OcR2gsUj9PFh6dnWX-Lpj9ugVtgRDIbrIjYzNc91"/><span class="absolute -bottom-1 -right-1 w-3.5 h-3.5 bg-primary rounded-full border-2 border-surface-container-lowest flex items-center justify-center"><span class="material-symbols-outlined text-[9px] text-on-primary font-bold">check</span></span></div><span class="material-symbols-outlined text-on-surface-variant text-base cursor-pointer">keyboard_arrow_down</span></div></div></div></header><main class="w-full pt-20 bg-surface flex-1"><div class="flex flex-col w-full">
+<!-- Header & Fast Action Hub -->
+<section class="w-full bg-surface-container-low pb-10 pt-8">
+<div class="max-w-7xl mx-auto px-6 lg:px-12 flex flex-col gap-6">
+<!-- Breadcrumbs -->
+<nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-2 font-label-md text-label-md text-on-surface-variant">
+<a class="hover:text-primary transition-colors" href="#">Home</a>
+<span class="material-symbols-outlined text-sm text-outline">chevron_right</span>
+<a class="hover:text-primary transition-colors" href="#">All Services</a>
+<span class="material-symbols-outlined text-sm text-outline">chevron_right</span>
+<a class="hover:text-primary transition-colors" href="#">Civil Registration (RGD)</a>
+<span class="material-symbols-outlined text-sm text-outline">chevron_right</span>
+<span class="text-primary font-semibold">Birth Certificate Application &amp; Search</span>
+</nav>
+<!-- Badges & Code -->
+<div class="flex flex-wrap items-center gap-2.5">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">verified</span>
+          Registrar General's Department (RGD)
+        </span>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-lowest text-on-surface-variant font-label-sm text-label-sm shadow-sm">
+<span class="material-symbols-outlined text-sm text-primary">gavel</span>
+          Births &amp; Deaths Registration Act
+        </span>
+<span class="inline-flex items-center px-3 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm font-mono font-semibold tracking-wider">
+          CODE: RGD-BC-01
+        </span>
+</div>
+<!-- Title & Right-Hand Status Cards -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<div class="lg:col-span-8 flex flex-col gap-3">
+<h1 class="font-headline-xl text-headline-xl text-on-surface tracking-tight">
+            Sri Lankan Birth Certificate Application &amp; Search Guide
+          </h1>
+<p class="font-title-lg text-title-lg text-primary font-semibold">
+            උප්පැන්න සහතික අයදුම්පත් සහ සෙවුම් මාර්ගෝපදේශය
+          </p>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl">
+            Official step-by-step civic guide for registering a new birth, searching historical e-BMD digital records, obtaining certified copies at Divisional Secretariats, and requesting English translations for passport or visa use.
+          </p>
+</div>
+<div class="lg:col-span-4 flex flex-col gap-3">
+<div class="bg-surface-container-lowest rounded-xl p-4 shadow-sm flex items-center gap-4">
+<div class="w-11 h-11 rounded-lg bg-primary-fixed text-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-2xl">schedule</span>
+</div>
+<div class="min-w-0">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider block">CERTIFIED COPY ISSUE</span>
+<span class="font-title-md text-title-md text-on-surface font-bold block truncate">Same-Day / 2–5 Working Days</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-4 shadow-sm flex items-center gap-4">
+<div class="w-11 h-11 rounded-lg bg-tertiary-fixed text-on-tertiary-fixed flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-2xl">manage_search</span>
+</div>
+<div class="min-w-0">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider block">ONLINE SEARCH</span>
+<span class="font-title-md text-title-md text-on-surface font-bold block truncate">e-BMD Digital Registry (1960–Present)</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Fast Action Hub Buttons -->
+<div class="flex flex-wrap items-center gap-3 pt-2">
+<a class="inline-flex items-center justify-center gap-2 h-12 px-6 rounded-lg bg-primary text-on-primary font-label-lg text-label-lg hover:bg-primary-container transition-all shadow-sm" href="#step-2">
+<span class="material-symbols-outlined text-xl">search</span>
+          Search Birth Registry Online
+        </a>
+<button class="inline-flex items-center justify-center gap-2 h-12 px-5 rounded-lg bg-surface-container-lowest text-primary font-label-lg text-label-lg hover:bg-surface-container transition-all shadow-sm" type="button">
+<span class="material-symbols-outlined text-xl">download</span>
+          Download Form B-4 (PDF 850 KB)
+        </button>
+<a class="inline-flex items-center justify-center gap-2 h-12 px-5 rounded-lg bg-surface-container-lowest text-on-surface font-label-lg text-label-lg hover:bg-surface-container transition-all shadow-sm" href="#ds-finder">
+<span class="material-symbols-outlined text-xl text-primary">groups</span>
+          Live DS Office Queue
+        </a>
+<a class="inline-flex items-center justify-center gap-2 h-12 px-5 rounded-lg bg-surface-container-lowest text-on-surface font-label-lg text-label-lg hover:bg-surface-container transition-all shadow-sm" href="tel:1919">
+<span class="material-symbols-outlined text-xl text-primary">support_agent</span>
+          1919 GIC RGD Desk
+        </a>
+</div>
+</div>
+</section>
+<!-- Main 2-Column Content Grid -->
+<section class="w-full py-10">
+<div class="max-w-7xl mx-auto px-6 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<!-- Left Main Column: 5-Step Vertical Procedural Roadmap -->
+<div class="lg:col-span-8 flex flex-col gap-6">
+<div class="flex items-center justify-between gap-4">
+<div>
+<span class="font-label-sm text-label-sm text-primary uppercase tracking-widest font-semibold">PROCEDURAL ROADMAP</span>
+<h2 class="font-headline-md text-headline-md text-on-surface mt-1">5-Step Birth Certificate Application &amp; Search</h2>
+</div>
+<span class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container text-on-surface-variant font-label-md text-label-md">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+            5 Official Stages
+          </span>
+</div>
+<!-- Vertical Timeline Container -->
+<div class="relative flex flex-col gap-6">
+<!-- Vertical Spine -->
+<div class="hidden sm:block absolute left-6 top-8 bottom-8 w-0.5 bg-surface-container-high"></div>
+<!-- Step 1 -->
+<div class="relative flex flex-col sm:flex-row gap-4 sm:gap-6 bg-surface-container-lowest rounded-xl p-6 shadow-sm hover:shadow-md transition-shadow">
+<div class="relative z-10 w-12 h-12 rounded-full bg-primary text-on-primary flex items-center justify-center font-title-md text-title-md font-bold shrink-0 shadow-sm">
+              01
+            </div>
+<div class="flex-1 min-w-0 flex flex-col gap-2">
+<div class="flex flex-wrap items-center justify-between gap-2">
+<h3 class="font-title-lg text-title-lg text-on-surface">Determine Application Type (New Registration vs. Certified Copy Search)</h3>
+<span class="px-2.5 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm font-semibold">Eligibility Check</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                Identify whether you are registering a <strong>new birth within 3 months</strong> of delivery (free of charge at the local Divisional Secretariat) or requesting a <strong>certified copy</strong> of an existing record via the Divisional Secretariat or e-BMD digital registry.
+              </p>
+<div class="flex flex-wrap gap-2 pt-2">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-sm text-primary">child_care</span> New Birth (&lt; 3 Months)
+                </span>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-sm text-primary">content_copy</span> Certified Copy Request
+                </span>
+</div>
+</div>
+</div>
+<!-- Step 2 -->
+<div class="relative flex flex-col sm:flex-row gap-4 sm:gap-6 bg-surface-container-lowest rounded-xl p-6 shadow-sm hover:shadow-md transition-shadow" id="step-2">
+<div class="relative z-10 w-12 h-12 rounded-full bg-primary text-on-primary flex items-center justify-center font-title-md text-title-md font-bold shrink-0 shadow-sm">
+              02
+            </div>
+<div class="flex-1 min-w-0 flex flex-col gap-2">
+<div class="flex flex-wrap items-center justify-between gap-2">
+<h3 class="font-title-lg text-title-lg text-on-surface">Record Search &amp; Registry Verification (e-BMD / District Secretariat)</h3>
+<span class="px-2.5 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm font-semibold">e-BMD Lookup</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                Search the <strong>e-BMD Digital Registry (1960–Present)</strong> using the Birth Registration Number, Date of Birth, District, and Divisional Secretariat Division. For births prior to 1960 or unindexed records, request a manual ledger search at the District Secretariat's Central Record Room.
+              </p>
+<div class="bg-surface-container-low rounded-lg p-3.5 mt-1 flex items-start gap-3">
+<span class="material-symbols-outlined text-primary text-xl shrink-0 mt-0.5">info</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+<strong>Missing Registration Number?</strong> A formal Registry Search Fee of LKR 200 applies when searching by name and approximate date of birth without a certificate number.
+                </p>
+</div>
+</div>
+</div>
+<!-- Step 3 -->
+<div class="relative flex flex-col sm:flex-row gap-4 sm:gap-6 bg-surface-container-lowest rounded-xl p-6 shadow-sm hover:shadow-md transition-shadow">
+<div class="relative z-10 w-12 h-12 rounded-full bg-primary text-on-primary flex items-center justify-center font-title-md text-title-md font-bold shrink-0 shadow-sm">
+              03
+            </div>
+<div class="flex-1 min-w-0 flex flex-col gap-2">
+<div class="flex flex-wrap items-center justify-between gap-2">
+<h3 class="font-title-lg text-title-lg text-on-surface">Application Submission &amp; Revenue Stamp Affixation</h3>
+<span class="px-2.5 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm font-semibold">Form B-4</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                Complete <strong>Form B-4</strong> accurately in block letters, affix <strong>LKR 100 in official Sri Lanka Revenue Stamps</strong> (per certified copy), and submit the form together with your original NIC at the Divisional Secretariat <strong>Additional District Registrar (ADR)</strong> counter.
+              </p>
+</div>
+</div>
+<!-- Step 4 -->
+<div class="relative flex flex-col sm:flex-row gap-4 sm:gap-6 bg-surface-container-lowest rounded-xl p-6 shadow-sm hover:shadow-md transition-shadow">
+<div class="relative z-10 w-12 h-12 rounded-full bg-primary text-on-primary flex items-center justify-center font-title-md text-title-md font-bold shrink-0 shadow-sm">
+              04
+            </div>
+<div class="flex-1 min-w-0 flex flex-col gap-2">
+<div class="flex flex-wrap items-center justify-between gap-2">
+<h3 class="font-title-lg text-title-lg text-on-surface">Verification, Translation &amp; Authentication</h3>
+<span class="px-2.5 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm font-semibold">Official Seal</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                The Registrar verifies the entry against the original birth register, signs the extract, and applies the official embossed RGD seal. If applying for a <strong>Passport, Visa, or Overseas Study</strong>, request an official Sinhala/Tamil-to-English translation certified by a Sworn Translator or the RGD Translation Unit.
+              </p>
+</div>
+</div>
+<!-- Step 5 -->
+<div class="relative flex flex-col sm:flex-row gap-4 sm:gap-6 bg-surface-container-lowest rounded-xl p-6 shadow-sm hover:shadow-md transition-shadow">
+<div class="relative z-10 w-12 h-12 rounded-full bg-primary text-on-primary flex items-center justify-center font-title-md text-title-md font-bold shrink-0 shadow-sm">
+              05
+            </div>
+<div class="flex-1 min-w-0 flex flex-col gap-2">
+<div class="flex flex-wrap items-center justify-between gap-2">
+<h3 class="font-title-lg text-title-lg text-on-surface">Collection &amp; Certified Dispatch</h3>
+<span class="px-2.5 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm font-semibold">Same-Day / Post</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                Collect your certified copy <strong>same-day</strong> at the Divisional Secretariat counter (for e-BMD digitized records) or opt for <strong>Registered Post delivery</strong> (2–5 working days). For international legal use, proceed to the <strong>Ministry of Foreign Affairs Consular Division</strong> for attestation.
+              </p>
+</div>
+</div>
+</div>
+<!-- Turnaround Time Distribution Bar -->
+<div class="bg-surface-container-lowest rounded-xl p-6 shadow-sm mt-2">
+<div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+<div>
+<h3 class="font-title-md text-title-md text-on-surface">Turnaround Time Distribution</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Estimated processing window by record availability</p>
+</div>
+<span class="font-label-md text-label-md text-primary font-semibold">Avg. 1–5 Working Days</span>
+</div>
+<div class="w-full h-4 rounded-full bg-surface-container-low overflow-hidden flex">
+<div class="h-full bg-primary transition-all duration-700" style="width: 55%;" title="e-BMD Same-Day Counter: 55%"></div>
+<div class="h-full bg-secondary transition-all duration-700" style="width: 30%;" title="Registered Post (2-5 Days): 30%"></div>
+<div class="h-full bg-tertiary-fixed-dim transition-all duration-700" style="width: 15%;" title="Pre-1960 Manual Ledger (5-10 Days): 15%"></div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-4">
+<div class="flex items-center gap-2.5">
+<span class="w-3 h-3 rounded-full bg-primary shrink-0"></span>
+<span class="font-body-sm text-body-sm text-on-surface-variant"><strong>55%</strong> e-BMD Same-Day Pickup</span>
+</div>
+<div class="flex items-center gap-2.5">
+<span class="w-3 h-3 rounded-full bg-secondary shrink-0"></span>
+<span class="font-body-sm text-body-sm text-on-surface-variant"><strong>30%</strong> Registered Post (2–5 Days)</span>
+</div>
+<div class="flex items-center gap-2.5">
+<span class="w-3 h-3 rounded-full bg-tertiary-fixed-dim shrink-0"></span>
+<span class="font-body-sm text-body-sm text-on-surface-variant"><strong>15%</strong> Pre-1960 Manual Search</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Sidebar Utilities -->
+<aside class="lg:col-span-4 flex flex-col gap-6">
+<!-- Document Checklist (Interactive) -->
+<div class="bg-surface-container-lowest rounded-xl p-6 shadow-sm flex flex-col gap-4">
+<div class="flex items-center justify-between gap-2">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-xl">fact_check</span>
+<h3 class="font-title-md text-title-md text-on-surface">Document Checklist</h3>
+</div>
+<span class="px-2.5 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm font-semibold" id="checklist-counter">0 / 6 Ready</span>
+</div>
+<div class="w-full h-1.5 rounded-full bg-surface-container-low overflow-hidden">
+<div class="h-full bg-primary transition-all duration-300" id="checklist-progress" style="width: 0%;"></div>
+</div>
+<div class="flex flex-col gap-2.5" id="checklist-items">
+<label class="flex items-start gap-3 p-2.5 rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors cursor-pointer">
+<input class="checklist-cb mt-0.5 w-4 h-4 accent-primary rounded cursor-pointer" type="checkbox"/>
+<span class="font-body-sm text-body-sm text-on-surface">Completed Form B-4</span>
+</label>
+<label class="flex items-start gap-3 p-2.5 rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors cursor-pointer">
+<input class="checklist-cb mt-0.5 w-4 h-4 accent-primary rounded cursor-pointer" type="checkbox"/>
+<span class="font-body-sm text-body-sm text-on-surface">Applicant's Original NIC &amp; Copy</span>
+</label>
+<label class="flex items-start gap-3 p-2.5 rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors cursor-pointer">
+<input class="checklist-cb mt-0.5 w-4 h-4 accent-primary rounded cursor-pointer" type="checkbox"/>
+<span class="font-body-sm text-body-sm text-on-surface">Parents' NICs &amp; Marriage Certificate (for new registrations)</span>
+</label>
+<label class="flex items-start gap-3 p-2.5 rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors cursor-pointer">
+<input class="checklist-cb mt-0.5 w-4 h-4 accent-primary rounded cursor-pointer" type="checkbox"/>
+<span class="font-body-sm text-body-sm text-on-surface">Hospital Birth Report</span>
+</label>
+<label class="flex items-start gap-3 p-2.5 rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors cursor-pointer">
+<input class="checklist-cb mt-0.5 w-4 h-4 accent-primary rounded cursor-pointer" type="checkbox"/>
+<span class="font-body-sm text-body-sm text-on-surface">Old Birth Certificate / Reg No. (if available)</span>
+</label>
+<label class="flex items-start gap-3 p-2.5 rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors cursor-pointer">
+<input class="checklist-cb mt-0.5 w-4 h-4 accent-primary rounded cursor-pointer" type="checkbox"/>
+<span class="font-body-sm text-body-sm text-on-surface">Revenue Stamps (LKR 100)</span>
+</label>
+</div>
+</div>
+<!-- Official Fee Schedule -->
+<div class="bg-surface-container-lowest rounded-xl p-6 shadow-sm flex flex-col gap-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-xl">payments</span>
+<h3 class="font-title-md text-title-md text-on-surface">Official Fee Schedule</h3>
+</div>
+<div class="flex flex-col gap-2.5">
+<div class="flex items-center justify-between gap-2 p-2.5 rounded-lg bg-surface-container-low">
+<span class="font-body-sm text-body-sm text-on-surface">Certified Copy (DS Office)</span>
+<span class="font-label-lg text-label-lg text-primary font-bold">LKR 100</span>
+</div>
+<div class="flex items-center justify-between gap-2 p-2.5 rounded-lg bg-surface-container-low">
+<span class="font-body-sm text-body-sm text-on-surface">Registry Search Fee (No Reg No.)</span>
+<span class="font-label-lg text-label-lg text-primary font-bold">LKR 200</span>
+</div>
+<div class="flex items-center justify-between gap-2 p-2.5 rounded-lg bg-surface-container-low">
+<span class="font-body-sm text-body-sm text-on-surface">New Registration (Within 3 Mo.)</span>
+<span class="font-label-lg text-label-lg text-primary font-bold">Free</span>
+</div>
+<div class="flex items-center justify-between gap-2 p-2.5 rounded-lg bg-surface-container-low">
+<span class="font-body-sm text-body-sm text-on-surface">Late Registration (After 3 Mo.)</span>
+<span class="font-label-lg text-label-lg text-primary font-bold">LKR 500+</span>
+</div>
+<div class="flex items-center justify-between gap-2 p-2.5 rounded-lg bg-surface-container-low">
+<span class="font-body-sm text-body-sm text-on-surface">Official English Translation</span>
+<span class="font-label-lg text-label-lg text-primary font-bold">LKR 250</span>
+</div>
+</div>
+</div>
+<!-- Divisional Secretariat Finder -->
+<div class="bg-surface-container-lowest rounded-xl p-6 shadow-sm flex flex-col gap-4" id="ds-finder">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-xl">location_city</span>
+<h3 class="font-title-md text-title-md text-on-surface">Divisional Secretariat Finder</h3>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface-variant" for="district-select">Select District</label>
+<select class="h-12 px-3 rounded-lg bg-surface-container-low text-on-surface font-body-sm text-body-sm focus:outline-none cursor-pointer" id="district-select">
+<option value="colombo">Colombo District</option>
+<option value="kandy">Kandy District</option>
+<option value="gampaha">Gampaha District</option>
+</select>
+</div>
+<div class="flex flex-col gap-2.5" id="ds-office-list">
+<div class="p-3 rounded-lg bg-surface-container-low">
+<p class="font-label-lg text-label-lg text-on-surface font-semibold">Colombo Divisional Secretariat</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Dam Street, Colombo 12 • Mon–Fri 8:30 AM – 4:15 PM</p>
+</div>
+<div class="p-3 rounded-lg bg-surface-container-low">
+<p class="font-label-lg text-label-lg text-on-surface font-semibold">Thimbirigasyaya Divisional Secretariat</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Narahenpita, Colombo 05 • Mon–Fri 8:30 AM – 4:15 PM</p>
+</div>
+</div>
+</div>
+<!-- Official Public Advisory -->
+<div class="bg-error-container rounded-xl p-5 shadow-sm flex items-start gap-3">
+<span class="material-symbols-outlined text-on-error-container text-2xl shrink-0 mt-0.5">warning</span>
+<div class="flex flex-col gap-1">
+<h3 class="font-title-md text-title-md text-on-error-container font-bold">Official Public Advisory</h3>
+<p class="font-body-sm text-body-sm text-on-error-container">
+              Beware of unauthorized brokers outside Divisional Secretariats. Always purchase official <strong>LKR 100 Revenue Stamps</strong> directly from Sri Lanka Post Offices or authorized stamp vendors and submit Form B-4 in person at the ADR counter.
+            </p>
+</div>
+</div>
+</aside>
+</div>
+</section>
+<!-- Bottom Section: Extended Procedures & හරිMaga AI -->
+<section class="w-full bg-surface-container-low py-12">
+<div class="max-w-7xl mx-auto px-6 lg:px-12 flex flex-col gap-8">
+<div>
+<span class="font-label-sm text-label-sm text-primary uppercase tracking-widest font-semibold">SPECIALIZED CASES</span>
+<h2 class="font-headline-md text-headline-md text-on-surface mt-1">Extended Procedures &amp; Amendments</h2>
+</div>
+<!-- 4 Extended Procedure Cards -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+<div class="bg-surface-container-lowest rounded-xl p-6 shadow-sm hover:shadow-md transition-shadow flex flex-col gap-3">
+<div class="w-10 h-10 rounded-lg bg-primary-fixed text-primary flex items-center justify-center">
+<span class="material-symbols-outlined">event_busy</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface">Late Birth Registration (After 3 Months / 1 Year)</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            Requires Grama Niladhari certification, hospital/clinic records, and an affidavit submitted to the District Registrar under Section 24.
+          </p>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-6 shadow-sm hover:shadow-md transition-shadow flex flex-col gap-3">
+<div class="w-10 h-10 rounded-lg bg-tertiary-fixed text-on-tertiary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined">translate</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface">English Translation &amp; Consular Attestation</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            Obtain an official English translation (LKR 250) and authenticate it at the Ministry of Foreign Affairs Consular Division for visas.
+          </p>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-6 shadow-sm hover:shadow-md transition-shadow flex flex-col gap-3">
+<div class="w-10 h-10 rounded-lg bg-primary-fixed text-primary flex items-center justify-center">
+<span class="material-symbols-outlined">edit_document</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface">Name Amendments &amp; Corrections</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            Correct spelling errors or insert a child's name (Section 27/27A) using Form B-6 with supporting school or NIC evidence.
+          </p>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-6 shadow-sm hover:shadow-md transition-shadow flex flex-col gap-3">
+<div class="w-10 h-10 rounded-lg bg-tertiary-fixed text-on-tertiary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined">flight_takeoff</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface">Births Occurring Abroad</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            Sri Lankan parents abroad must register the birth at the nearest Sri Lankan Embassy or High Commission within 3 months.
+          </p>
+</div>
+</div>
+<!-- හරිMaga AI Assistance Banner -->
+<div class="bg-primary rounded-2xl p-6 lg:p-8 text-on-primary shadow-md flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+<div class="flex items-start gap-4 max-w-2xl">
+<div class="w-12 h-12 rounded-xl bg-primary-container text-tertiary-fixed-dim flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-2xl">auto_awesome</span>
+</div>
+<div class="flex flex-col gap-1">
+<h3 class="font-title-lg text-title-lg text-on-primary font-bold">Need help with your Birth Certificate? Ask හරිMaga AI</h3>
+<p class="font-body-sm text-body-sm text-primary-fixed">
+              Get instant answers on missing registration numbers, pre-1960 record searches, or Form B-4 requirements in Sinhala, Tamil, or English.
+            </p>
+</div>
+</div>
+<div class="flex flex-wrap items-center gap-3">
+<button class="px-4 py-2.5 rounded-lg bg-primary-container text-on-primary font-label-md text-label-md hover:bg-surface-tint transition-colors" type="button">
+            “How to find lost registration number?”
+          </button>
+<button class="px-4 py-2.5 rounded-lg bg-primary-container text-on-primary font-label-md text-label-md hover:bg-surface-tint transition-colors" type="button">
+            “English translation for passport?”
+          </button>
+</div>
+</div>
+</div>
+</section>
+<script>
+    (function () {
+      // Interactive Document Checklist
+      const checkboxes = document.querySelectorAll('.checklist-cb');
+      const counter = document.getElementById('checklist-counter');
+      const progress = document.getElementById('checklist-progress');
+
+      function updateChecklist() {
+        const total = checkboxes.length;
+        const checked = Array.from(checkboxes).filter(cb => cb.checked).length;
+        if (counter) counter.textContent = checked + ' / ' + total + ' Ready';
+        if (progress) progress.style.width = Math.round((checked / total) * 100) + '%';
+      }
+
+      checkboxes.forEach(cb => cb.addEventListener('change', updateChecklist));
+
+      // Divisional Secretariat Finder
+      const districtSelect = document.getElementById('district-select');
+      const dsList = document.getElementById('ds-office-list');
+      const dsData = {
+        colombo: [
+          { name: 'Colombo Divisional Secretariat', info: 'Dam Street, Colombo 12 • Mon–Fri 8:30 AM – 4:15 PM' },
+          { name: 'Thimbirigasyaya Divisional Secretariat', info: 'Narahenpita, Colombo 05 • Mon–Fri 8:30 AM – 4:15 PM' }
+        ],
+        kandy: [
+          { name: 'Kandy Four Gravets & Gangawata Korale DS', info: 'Yatinuwara Veediya, Kandy • Mon–Fri 8:30 AM – 4:15 PM' },
+          { name: 'Kundasale Divisional Secretariat', info: 'Menikhinna, Kandy • Mon–Fri 8:30 AM – 4:15 PM' }
+        ],
+        gampaha: [
+          { name: 'Gampaha Divisional Secretariat', info: 'kachcheri Complex, Gampaha • Mon–Fri 8:30 AM – 4:15 PM' },
+          { name: 'Negombo Divisional Secretariat', info: 'Main Street, Negombo • Mon–Fri 8:30 AM – 4:15 PM' }
+        ]
+      };
+
+      if (districtSelect && dsList) {
+        districtSelect.addEventListener('change', function () {
+          const items = dsData[this.value] || dsData.colombo;
+          dsList.innerHTML = items.map(item =>
+            '<div class="p-3 rounded-lg bg-surface-container-low">' +
+              '<p class="font-label-lg text-label-lg text-on-surface font-semibold">' + item.name + '</p>' +
+              '<p class="font-body-sm text-body-sm text-on-surface-variant">' + item.info + '</p>' +
+            '</div>'
+          ).join('');
+        });
+      }
+    })();
+  </script>
+</div></main><div class="fixed bottom-6 right-6 z-40"><button class="flex items-center gap-2.5 h-12 pl-4 pr-5 rounded-full bg-primary text-on-primary shadow-lg hover:bg-primary-container hover:text-on-primary transition-all group focus:outline-none focus:ring-2 focus:ring-tertiary-fixed-dim" type="button"><div class="relative flex items-center justify-center"><span class="material-symbols-outlined text-xl text-tertiary-fixed-dim group-hover:rotate-12 transition-transform">auto_awesome</span><span class="absolute -top-1 -right-1 flex h-2.5 w-2.5"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-on-tertiary-container opacity-75"></span><span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-secondary-fixed-dim"></span></span></div><span class="font-label-lg text-label-lg font-semibold tracking-wide">හරිMaga AI</span></button></div><footer class="w-full bg-surface-container-low border-t border-outline-variant/40 mt-auto"><div class="max-w-7xl mx-auto px-6 lg:px-12 py-12 flex flex-col gap-8"><div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6 pb-8 border-b border-outline-variant/30"><div class="space-y-1.5"><div class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-2xl">verified_user</span><h3 class="font-title-md text-title-md text-on-surface font-bold">Democratic Socialist Republic of Sri Lanka</h3></div><p class="font-body-sm text-body-sm text-on-surface-variant max-w-xl">Official Citizen Services &amp; Administrative Procedural Gateway administered under the Presidential Secretariat and Ministry of Public Administration.</p></div><div class="flex flex-wrap items-center gap-4 text-on-surface"><div class="flex items-center gap-2 bg-surface-container-lowest px-4 py-2 rounded-lg border border-outline-variant/40 shadow-sm"><span class="material-symbols-outlined text-primary text-xl">phone_in_talk</span><div><span class="font-label-sm text-label-sm text-on-surface-variant block">Citizen Helpdesk</span><span class="font-title-md text-title-md font-bold text-primary">1919 GIC</span></div></div></div></div><div class="flex flex-col md:flex-row justify-between items-center gap-4 text-center md:text-left"><div class="flex flex-wrap items-center justify-center md:justify-start gap-x-6 gap-y-2"><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" data-path="guidelines" href="#">Privacy Policy</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" data-path="guidelines" href="#">Accessibility Statement</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" data-path="guidelines" href="#">Terms of Public Use</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" data-path="contact-helpdesk" href="#">Citizen Feedback</a></div><p class="font-body-sm text-body-sm text-on-surface-variant">© 2025 Government Information Centre (GIC) Sri Lanka. All Rights Reserved.</p></div></div></footer>
+</body></html>
