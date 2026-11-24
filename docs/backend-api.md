@@ -128,17 +128,22 @@ Run the test suites sequentially.
 Use only a disposable local emulator database.
 The Firestore rules test suite clears emulator data.
 
+
 ## 8. Test Coverage
 
 - Firestore security tests: 6
 - Core API integration tests: 13
 - Rate-limiting security tests: 6
-- Total automated tests: 25
+- Binary document validation tests: 8
+- Document request validation tests: 16
+- Image sanitization tests: 10
+- Total automated tests: 59
 
-All tests have passed locally using an isolated
-Firebase demo project.
+All 59 tests have passed locally through the combined
+CI pipeline using an isolated Firebase demo project.
 
 GitHub-hosted CI verification remains pending.
+
 
 ## 9. Pending Integration
 
@@ -202,3 +207,57 @@ Gemini API usage controls.
 
 The current implementation is restricted to
 local emulator testing.
+
+
+## 11. Secure Document Processing
+
+### Supported document categories
+
+- National identity card
+- Birth certificate
+
+### Preliminary validation
+
+- Strict request field validation
+- Canonical Base64 encoding
+- JPEG and PNG formats only
+- Binary signature verification
+- Maximum input size: 5 MiB
+
+### Image sanitization
+
+Sharp is used to decode and re-encode document images.
+
+Security controls:
+
+- Maximum decoded pixels: 16,000,000
+- Maximum width or height: 6,000 pixels
+- Corrupted image rejection
+- EXIF orientation correction
+- Metadata removal
+- Transparent background flattening
+- JPEG output with quality 90
+- Maximum output size: 5 MiB
+
+### Privacy
+
+Document processing currently occurs in memory.
+
+Raw images are not persisted in Firestore or
+Cloud Storage.
+
+No external AI requests are currently performed.
+
+Only synthetic documents may be used during
+prototype testing.
+
+### Limitations
+
+Image validation does not establish document
+authenticity or official government approval.
+
+Document processing modules are not yet exposed
+through a public callable function.
+
+Gemini integration and structured extraction
+validation remain pending.

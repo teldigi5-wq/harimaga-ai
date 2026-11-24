@@ -11,7 +11,10 @@
     "logs": "firebase functions:log",
     "test:rules": "node --test tests/firestore.rules.test.cjs",
     "test:api": "node --test tests/assessment.api.test.cjs",
-    "test:ci": "npm run test:rules && npm run test:api"
+    "test:ci": "npm run test:documents && npm run test:document-requests && npm run test:images && npm run test:rules && npm run test:api",
+    "test:documents": "node --test tests/document.validation.test.cjs",
+    "test:document-requests": "node --test tests/document.request.test.cjs",
+    "test:images": "node --test tests/image.sanitization.test.cjs"
   },
   "engines": {
     "node": "24"
@@ -19,7 +22,8 @@
   "main": "lib/index.js",
   "dependencies": {
     "firebase-admin": "^14.5.1",
-    "firebase-functions": "^7.0.0"
+    "firebase-functions": "^7.0.0",
+    "sharp": "0.35.5"
   },
   "devDependencies": {
     "@firebase/rules-unit-testing": "^6.0.0",
