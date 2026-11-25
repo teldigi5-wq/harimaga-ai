@@ -11,7 +11,7 @@
     "logs": "firebase functions:log",
     "test:rules": "node --test tests/firestore.rules.test.cjs",
     "test:api": "node --test tests/assessment.api.test.cjs",
-    "test:ci": "npm run test:documents && npm run test:document-requests && npm run test:images && npm run test:extraction && npm run test:gemini && npm run test:rules && npm run test:api && npm run test:rbac && npm run test:registry",
+    "test:ci": "npm run test:documents && npm run test:document-requests && npm run test:images && npm run test:extraction && npm run test:gemini && npm run test:rules && npm run test:api && npm run test:rbac && npm run test:registry && npm run test:storage",
     "test:documents": "node --test tests/document.validation.test.cjs",
     "test:document-requests": "node --test tests/document.request.test.cjs",
     "test:images": "node --test tests/image.sanitization.test.cjs",
@@ -23,7 +23,10 @@
     "test:rbac": "npm run test:rbac:unit && npm run test:rbac:integration",
     "test:registry:unit": "node --test --test-isolation=process tests/registry.foundation.test.cjs tests/registry.configuration.test.cjs tests/registry.requirements.test.cjs tests/registry.routing.test.cjs tests/registry.api.test.cjs tests/registry.security.test.cjs",
     "test:registry:integration": "node --test --test-isolation=process --test-concurrency=1 tests/registry.integration.test.cjs",
-    "test:registry": "npm run test:registry:unit && npm run test:registry:integration"
+    "test:registry": "npm run test:registry:unit && npm run test:registry:integration",
+    "test:storage:sqlite": "node --test --test-reporter=tap --test-concurrency=1 tests/storage.sqlite.test.cjs",
+    "test:storage:integration": "node --test --test-reporter=tap --test-isolation=process --test-concurrency=1 tests/storage.rules.test.cjs tests/storage.recovery.test.cjs tests/storage.authorization.test.cjs tests/storage.api.test.cjs",
+    "test:storage": "npm run test:storage:sqlite && npm run test:storage:integration"
   },
   "engines": {
     "node": "24"
