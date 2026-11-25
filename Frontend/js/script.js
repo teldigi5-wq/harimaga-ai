@@ -1,0 +1,718 @@
+
+        /* =================================
+           MOBILE NAVIGATION
+        ================================= */
+
+        const menuToggle = document.getElementById("menuToggle");
+
+        const navMenu = document.getElementById("navMenu");
+
+        menuToggle.addEventListener("click", function () {
+
+            navMenu.classList.toggle("show");
+
+            const icon = menuToggle.querySelector("i");
+
+            icon.classList.toggle("fa-bars");
+
+            icon.classList.toggle("fa-xmark");
+
+        });
+
+
+        // Close mobile menu after clicking navigation links
+
+        document.querySelectorAll(".nav-menu a").forEach(link => {
+
+            link.addEventListener("click", () => {
+
+                navMenu.classList.remove("show");
+
+                const icon = menuToggle.querySelector("i");
+
+                icon.classList.add("fa-bars");
+
+                icon.classList.remove("fa-xmark");
+
+            });
+
+        });
+
+
+        /* =================================
+           SEARCH SYSTEM
+        ================================= */
+
+        const searchForm = document.getElementById("searchForm");
+
+        const searchInput = document.getElementById("serviceSearch");
+
+        const searchResults = document.getElementById("searchResults");
+
+        const resultsContainer = document.getElementById("resultsContainer");
+
+
+        searchForm.addEventListener("submit", function (event) {
+
+            event.preventDefault();
+
+            const query = searchInput.value.trim().toLowerCase();
+
+            if (!query) return;
+
+            const items = document.querySelectorAll(".search-item");
+
+            resultsContainer.innerHTML = "";
+
+            let count = 0;
+
+            items.forEach(item => {
+
+                const title = item.innerText.toLowerCase();
+
+                const keywords = (
+                    item.dataset.search || ""
+                ).toLowerCase();
+
+                if (
+                    title.includes(query) ||
+                    keywords.includes(query)
+                ) {
+
+                    const result = document.createElement("a");
+
+                    result.href = item.getAttribute("href");
+
+                    result.className = "search-result-item";
+
+                    result.style.display = "block";
+
+                    result.textContent = item.innerText.trim();
+
+                    resultsContainer.appendChild(result);
+
+                    count++;
+
+                }
+
+            });
+
+
+            if (count === 0) {
+
+                resultsContainer.textContent =
+                    "No matching services or institutions found. Please try another search.";
+
+            }
+
+
+            searchResults.classList.add("show");
+
+            searchResults.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+
+        });
+
+
+        /* =================================
+           LANGUAGE SWITCHER
+        ================================= */
+
+        const translations = {
+
+            en: {
+
+                home: "Home",
+
+                services: "Services",
+
+                institutions: "Institutions",
+
+                applications: "Applications",
+
+                information: "Information",
+
+                news: "News & Updates",
+
+                support: "Help & Support",
+
+                login: "Sign In",
+
+                heroTitle: 'Discover Government Services. Find Your Right Path.',
+
+                heroDescription: "Access Sri Lankan government services, official information, institutions and digital resources through one convenient platform.",
+
+                searchPlaceholder: "Search government services, institutions or information...",
+
+                search: "Search",
+
+                popular: "Popular:",
+
+                quickServices: "Government Services",
+
+                quickInstitutions: "Government Institutions",
+
+                quickApplications: "Applications & Forms",
+
+                quickSupport: "Citizen Support",
+
+                popularServices: "Popular Government Services",
+
+                browseCategories: "Browse Services by Category",
+
+                institutionsTitle: "Government Institutions",
+
+                applicationTitle: "Government Applications & Forms",
+
+                informationTitle: "Government Information",
+
+                newsTitle: "News & Announcements",
+
+                aiTitle: "Need Help Finding the Right Government Service?"
+
+            },
+
+
+            si: {
+
+                home: "මුල් පිටුව",
+
+                services: "සේවා",
+
+                institutions: "ආයතන",
+
+                applications: "අයදුම්පත්",
+
+                information: "තොරතුරු",
+
+                news: "පුවත් සහ නිවේදන",
+
+                support: "සහාය",
+
+                login: "පිවිසෙන්න",
+
+                heroTitle: "රාජ්‍ය සේවා සොයන්න. ඔබේ නිවැරදි මඟ සොයාගන්න.",
+
+                heroDescription: "ශ්‍රී ලංකාවේ රාජ්‍ය සේවා, නිල තොරතුරු, ආයතන සහ ඩිජිටල් සම්පත් එකම ස්ථානයකින් පහසුවෙන් ලබාගන්න.",
+
+                searchPlaceholder: "රාජ්‍ය සේවා, ආයතන හෝ තොරතුරු සොයන්න...",
+
+                search: "සොයන්න",
+
+                popular: "ජනප්‍රිය:",
+
+                quickServices: "රාජ්‍ය සේවා",
+
+                quickInstitutions: "රාජ්‍ය ආයතන",
+
+                quickApplications: "අයදුම්පත් සහ පෝරම",
+
+                quickSupport: "පුරවැසි සහාය",
+
+                popularServices: "ජනප්‍රිය රාජ්‍ය සේවා",
+
+                browseCategories: "කාණ්ඩ අනුව සේවා සොයන්න",
+
+                institutionsTitle: "රාජ්‍ය ආයතන",
+
+                applicationTitle: "රාජ්‍ය අයදුම්පත් සහ පෝරම",
+
+                informationTitle: "රාජ්‍ය තොරතුරු",
+
+                newsTitle: "පුවත් සහ නිවේදන",
+
+                aiTitle: "ඔබට නිවැරදි රාජ්‍ය සේවාව සොයාගැනීමට සහාය අවශ්‍යද?"
+
+            },
+
+
+            ta: {
+
+                home: "முகப்பு",
+
+                services: "சேவைகள்",
+
+                institutions: "நிறுவனங்கள்",
+
+                applications: "விண்ணப்பங்கள்",
+
+                information: "தகவல்கள்",
+
+                news: "செய்திகள் மற்றும் அறிவிப்புகள்",
+
+                support: "உதவி மற்றும் ஆதரவு",
+
+                login: "உள்நுழைக",
+
+                heroTitle: "அரசாங்க சேவைகளைக் கண்டறியுங்கள். சரியான வழியைக் கண்டறியுங்கள்.",
+
+                heroDescription: "இலங்கை அரசாங்க சேவைகள், அதிகாரப்பூர்வ தகவல்கள் மற்றும் நிறுவனங்களை ஒரே தளத்தில் அணுகுங்கள்.",
+
+                searchPlaceholder: "அரசாங்க சேவைகள் அல்லது நிறுவனங்களைத் தேடுங்கள்...",
+
+                search: "தேடு",
+
+                popular: "பிரபலமானவை:",
+
+                quickServices: "அரசாங்க சேவைகள்",
+
+                quickInstitutions: "அரசாங்க நிறுவனங்கள்",
+
+                quickApplications: "விண்ணப்பங்கள் மற்றும் படிவங்கள்",
+
+                quickSupport: "குடிமக்கள் ஆதரவு",
+
+                popularServices: "பிரபலமான அரசாங்க சேவைகள்",
+
+                browseCategories: "வகைகளின்படி சேவைகளைத் தேடுங்கள்",
+
+                institutionsTitle: "அரசாங்க நிறுவனங்கள்",
+
+                applicationTitle: "அரசாங்க விண்ணப்பங்கள் மற்றும் படிவங்கள்",
+
+                informationTitle: "அரசாங்க தகவல்கள்",
+
+                newsTitle: "செய்திகள் மற்றும் அறிவிப்புகள்",
+
+                aiTitle: "சரியான அரசாங்க சேவையைக் கண்டறிய உதவி தேவையா?"
+
+            }
+
+        };
+
+
+        const languageSelect = document.getElementById("languageSelect");
+
+
+        languageSelect.addEventListener("change", function () {
+
+            const language = this.value;
+
+            const selectedTranslations = translations[language];
+
+
+            // Update HTML language
+
+            document.documentElement.lang = language;
+
+
+            // Update text direction
+
+            document.documentElement.dir = "ltr";
+
+
+            // Update translated elements
+
+            document.querySelectorAll("[data-i18n]").forEach(element => {
+
+                const key = element.dataset.i18n;
+
+                if (selectedTranslations[key]) {
+
+                    element.textContent = selectedTranslations[key];
+
+                }
+
+            });
+
+
+            // Update placeholders
+
+            document.querySelectorAll("[data-i18n-placeholder]").forEach(element => {
+
+                const key = element.dataset.i18nPlaceholder;
+
+                if (selectedTranslations[key]) {
+
+                    element.placeholder = selectedTranslations[key];
+
+                }
+
+            });
+
+        });
+
+
+        /* =================================
+           NOTIFICATION
+        ================================= */
+
+        function showMessage(message) {
+
+            alert(message);
+
+        }
+
+
+        /* =================================
+           ACTIVE NAVIGATION
+        ================================= */
+
+        const navigationLinks = document.querySelectorAll(".nav-menu a");
+
+        navigationLinks.forEach(link => {
+
+            link.addEventListener("click", function () {
+
+                navigationLinks.forEach(nav => {
+
+                    nav.classList.remove("active");
+
+                });
+
+                this.classList.add("active");
+
+            });
+
+        });
+
+        /* =================================
+           DARK / LIGHT MODE TOGGLE
+        ================================= */
+
+        const themeToggle = document.getElementById("themeToggle");
+        const themeIcon = themeToggle.querySelector("i");
+
+        // Load Saved Theme
+
+        const savedTheme = localStorage.getItem("hariMagaTheme");
+
+        if (savedTheme === "dark") {
+
+            document.body.classList.add("dark-mode");
+            themeIcon.classList.replace("fa-sun", "fa-moon");
+        }
+
+        // Toggle Theme
+
+        themeToggle.addEventListener("click", function () {
+
+            document.body.classList.toggle("dark-mode");
+
+            const isDark = document.body.classList.contains("dark-mode");
+
+            if (isDark) {
+
+                themeIcon.classList.replace("fa-sun", "fa-moon");
+                localStorage.setItem("hariMagaTheme", "dark");
+
+            } else {
+
+                themeIcon.classList.replace("fa-moon", "fa-sun");
+                localStorage.setItem("hariMagaTheme", "light");
+
+            }
+
+        });
+
+// ========================================
+// HARI MAGA - AI VOICE ASSISTANT
+// ========================================
+
+const micButton = document.getElementById("micButton");
+
+const voiceStatus = document.getElementById("voiceStatus");
+
+const aiResponse = document.getElementById("aiResponse");
+
+const voiceLanguage = document.getElementById("voiceLanguage");
+
+const SpeechRecognition =
+    window.SpeechRecognition ||
+    window.webkitSpeechRecognition;
+
+let recognition;
+let isListening = false;
+
+
+// ========================================
+// LANGUAGE SETTINGS
+// ========================================
+
+function getLanguage() {
+    return voiceLanguage.value;
+}
+
+
+// ========================================
+// AI RESPONSE
+// ========================================
+
+function showResponse(message) {
+
+    aiResponse.innerHTML = `
+        <i class="fa-solid fa-sparkles"></i>
+        <span>${message}</span>
+    `;
+
+}
+
+
+// ========================================
+// TEXT TO SPEECH
+// ========================================
+
+function speakResponse(message) {
+
+    if (!("speechSynthesis" in window)) {
+        voiceStatus.textContent =
+            "Voice output is not supported in this browser.";
+        return;
+    }
+
+    window.speechSynthesis.cancel();
+
+    const speech = new SpeechSynthesisUtterance(message);
+
+    speech.lang = getLanguage();
+
+    speech.rate = 0.95;
+
+    speech.pitch = 1;
+
+    speech.onstart = () => {
+
+        voiceStatus.textContent = "Hari AI is speaking...";
+
+    };
+
+    speech.onend = () => {
+
+        voiceStatus.textContent = "Tap to speak with Hari AI";
+
+    };
+
+    window.speechSynthesis.speak(speech);
+
+}
+
+
+// ========================================
+// DEMO AI LOGIC
+// ========================================
+
+function getAIResponse(question) {
+
+    const text = question.toLowerCase();
+
+    if (
+        text.includes("passport") ||
+        text.includes("ගමන් බලපත්‍ර") ||
+        text.includes("பாஸ்போர்ட்")
+    ) {
+
+        return {
+            en: "I can guide you through the Sri Lankan passport application process. You can explore passport services to check requirements, application steps and payments.",
+            si: "ඔබට ශ්‍රී ලංකා ගමන් බලපත්‍රයක් ලබාගැනීමට අවශ්‍ය නම්, මම ඒ සඳහා අවශ්‍ය ලේඛන, අයදුම් කිරීමේ පියවර සහ ගෙවීම් පිළිබඳව මඟ පෙන්වන්නම්.",
+            ta: "இலங்கை கடவுச்சீட்டிற்கு விண்ணப்பிக்கும் முறையில் நான் உங்களுக்கு வழிகாட்ட முடியும்."
+        };
+
+    }
+
+    if (
+        text.includes("birth certificate") ||
+        text.includes("උප්පැන්න") ||
+        text.includes("பிறப்புச் சான்றிதழ்")
+    ) {
+
+        return {
+            en: "I can help you understand how to obtain a birth certificate. Let me guide you through the required documents and application process.",
+            si: "උප්පැන්න සහතිකයක් ලබාගන්නා ආකාරය පිළිබඳව මට ඔබට මඟ පෙන්විය හැකියි.",
+            ta: "பிறப்புச் சான்றிதழைப் பெறுவதற்கான நடைமுறையில் நான் உதவ முடியும்."
+        };
+
+    }
+
+    if (
+        text.includes("driving licence") ||
+        text.includes("driving license") ||
+        text.includes("රියදුරු බලපත්‍ර") ||
+        text.includes("ஓட்டுநர் உரிமம்")
+    ) {
+
+        return {
+            en: "I can help you find information about driving licence services, required documents and application procedures.",
+            si: "රියදුරු බලපත්‍රය ලබාගැනීම සහ අලුත් කිරීම පිළිබඳ තොරතුරු සොයාගැනීමට මට ඔබට උදව් කළ හැකියි.",
+            ta: "ஓட்டுநர் உரிமம் தொடர்பான சேவைகள் மற்றும் விண்ணப்ப நடைமுறைகள் பற்றி உதவ முடியும்."
+        };
+
+    }
+
+    return {
+        en: "Thank you for contacting Hari Maga. I can help you explore Sri Lankan government services and guide you through their application processes.",
+        si: "හරි මඟ වෙත පැමිණීම ගැන ස්තුතියි. ශ්‍රී ලංකාවේ රජයේ සේවාවන් සහ ඒවා සඳහා අයදුම් කරන ආකාරය පිළිබඳව මට ඔබට උදව් කළ හැකියි.",
+        ta: "ஹரி மாகாவை தொடர்புகொண்டதற்கு நன்றி. இலங்கை அரசாங்க சேவைகள் தொடர்பாக நான் உங்களுக்கு வழிகாட்ட முடியும்."
+    };
+
+}
+
+
+// ========================================
+// PROCESS USER QUESTION
+// ========================================
+
+function processQuestion(question) {
+
+    showResponse("Let me help you with that...");
+
+    voiceStatus.textContent = "Processing your question...";
+
+    const response = getAIResponse(question);
+
+    let answer;
+
+    if (getLanguage() === "si-LK") {
+
+        answer = response.si;
+
+    } else if (getLanguage() === "ta-IN") {
+
+        answer = response.ta;
+
+    } else {
+
+        answer = response.en;
+
+    }
+
+    showResponse(answer);
+
+    speakResponse(answer);
+
+}
+
+
+// ========================================
+// VOICE RECOGNITION
+// ========================================
+
+if (SpeechRecognition) {
+
+    recognition = new SpeechRecognition();
+
+    recognition.continuous = false;
+
+    recognition.interimResults = false;
+
+    recognition.maxAlternatives = 1;
+
+    recognition.onstart = () => {
+
+        isListening = true;
+
+        micButton.classList.add("listening");
+
+        micButton.innerHTML =
+            '<i class="fa-solid fa-microphone-lines"></i>';
+
+        voiceStatus.textContent = "Listening... Speak now";
+
+    };
+
+
+    recognition.onresult = (event) => {
+
+        const transcript =
+            event.results[0][0].transcript;
+
+        voiceStatus.textContent =
+            "You said: " + transcript;
+
+        processQuestion(transcript);
+
+    };
+
+
+    recognition.onerror = (event) => {
+
+        voiceStatus.textContent =
+            "Voice recognition error: " + event.error;
+
+    };
+
+
+    recognition.onend = () => {
+
+        isListening = false;
+
+        micButton.classList.remove("listening");
+
+        micButton.innerHTML =
+            '<i class="fa-solid fa-microphone"></i>';
+
+    };
+
+
+    micButton.addEventListener("click", () => {
+
+        if (isListening) {
+
+            recognition.stop();
+
+        } else {
+
+            recognition.lang = getLanguage();
+
+            window.speechSynthesis.cancel();
+
+            recognition.start();
+
+        }
+
+    });
+
+} else {
+
+    micButton.disabled = true;
+
+    voiceStatus.textContent =
+        "Please use a supported browser for voice assistance.";
+
+}
+
+
+// ========================================
+// SUGGESTION BUTTONS
+// ========================================
+
+document.querySelectorAll(".suggestion-btn")
+.forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        const question = button.dataset.question;
+
+        processQuestion(question);
+
+    });
+
+});
+
+
+// ========================================
+// SEARCH BUTTON
+// ========================================
+
+const searchButton = document.getElementById("searchButton");
+
+const heroSearch = document.getElementById("heroSearch");
+
+if (searchButton && heroSearch) {
+
+    searchButton.addEventListener("click", () => {
+
+        const query = heroSearch.value.trim();
+
+        if (query) {
+
+            window.location.href =
+                "services.html?search=" +
+                encodeURIComponent(query);
+
+        }
+
+    });
+
+}

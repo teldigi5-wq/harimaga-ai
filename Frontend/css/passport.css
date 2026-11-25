@@ -1,0 +1,1105 @@
+/* =====================================
+   PASSPORT PAGE - GLOBAL SETTINGS
+===================================== */
+
+body {
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    background: #f7f9fc;
+    color: #18304f;
+}
+
+.passport-header,
+.passport-hero,
+.quick-actions,
+.service-options,
+.application-guide,
+.documents-section,
+.online-application,
+.payment-section,
+.tracking-section,
+.faq-section,
+.official-information,
+.passport-footer {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.passport-header a,
+.passport-footer a {
+    text-decoration: none;
+}
+
+
+/* =====================================
+   HEADER
+===================================== */
+
+.passport-header {
+    background: #ffffff;
+    border-bottom: 1px solid #e8edf4;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.passport-header-container {
+    max-width: 1250px;
+    margin: auto;
+    min-height: 82px;
+    padding: 0 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+}
+
+.passport-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #092b55;
+}
+
+.logo-icon {
+    width: 43px;
+    height: 43px;
+    background: #092b55;
+    color: white;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    font-size: 20px;
+}
+
+.passport-logo strong {
+    display: block;
+    font-size: 20px;
+}
+
+.passport-logo small {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.passport-navigation {
+    display: flex;
+    gap: 25px;
+}
+
+.passport-navigation a {
+    color: #344b67;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.passport-navigation a:hover {
+    color: #1685df;
+}
+
+.appointment-btn {
+    background: #0b3970;
+    color: white;
+    padding: 12px 17px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+
+/* =====================================
+   BREADCRUMB
+===================================== */
+
+.breadcrumb {
+    max-width: 1200px;
+    margin: auto;
+    padding: 20px 25px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 12px;
+    color: #71839a;
+}
+
+.breadcrumb a {
+    text-decoration: none;
+    color: #4276ad;
+}
+
+.breadcrumb i {
+    font-size: 9px;
+}
+
+
+/* =====================================
+   HERO SECTION
+===================================== */
+
+.passport-hero {
+    min-height: 440px;
+    background: linear-gradient(120deg, #08264c, #104a82);
+    padding: 75px max(calc((100% - 1200px) / 2), 35px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 50px;
+    color: white;
+}
+
+.passport-hero-content {
+    max-width: 650px;
+}
+
+.hero-label {
+    color: #8fd1ff;
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+.passport-hero h1 {
+    font-size: clamp(35px, 5vw, 55px);
+    line-height: 1.2;
+    margin: 22px 0;
+}
+
+.passport-hero h1 span {
+    display: block;
+    color: #72c5ff;
+}
+
+.passport-hero p {
+    color: #d2e2f2;
+    line-height: 1.9;
+    font-size: 14px;
+    max-width: 580px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+}
+
+.primary-btn,
+.secondary-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 15px 22px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.primary-btn {
+    background: #1689e5;
+    color: white;
+}
+
+.primary-btn:hover {
+    background: #0873c8;
+    transform: translateY(-3px);
+}
+
+.secondary-btn {
+    border: 1px solid #ffffff80;
+    color: white;
+}
+
+.secondary-btn:hover {
+    background: #ffffff20;
+}
+
+.official-notice {
+    margin-top: 30px;
+    color: #c8e5ff;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.official-notice i {
+    margin-right: 7px;
+}
+
+.passport-hero-image {
+    text-align: center;
+    min-width: 300px;
+}
+
+.passport-image-circle {
+    width: 250px;
+    height: 250px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #1b72b7, #0c315b);
+    border: 1px solid #ffffff40;
+    display: grid;
+    place-items: center;
+    margin: auto;
+    box-shadow: 0 15px 50px #001b3b70;
+}
+
+.passport-image-circle i {
+    font-size: 115px;
+    color: #ffffff;
+}
+
+.image-caption {
+    margin-top: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.image-caption strong {
+    font-size: 17px;
+}
+
+.image-caption span {
+    font-size: 11px;
+    color: #b6d6f2;
+}
+
+
+/* =====================================
+   SECTION COMMON
+===================================== */
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-heading span {
+    color: #1685df;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.section-heading h2 {
+    color: #0c2f59;
+    font-size: 30px;
+    margin: 13px 0;
+}
+
+.section-heading p {
+    color: #71839a;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.section-heading.left {
+    text-align: left;
+}
+
+
+/* =====================================
+   QUICK ACTIONS
+===================================== */
+
+.quick-actions,
+.service-options,
+.application-guide,
+.payment-section,
+.faq-section {
+    padding: 85px 25px;
+    max-width: 1250px;
+    margin: auto;
+}
+
+.quick-action-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.quick-card {
+    padding: 27px 22px;
+    background: white;
+    border: 1px solid #e8edf4;
+    border-radius: 12px;
+    text-decoration: none;
+    color: #193653;
+    transition: 0.3s;
+}
+
+.quick-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 30px #092b5512;
+    border-color: #9ccbf2;
+}
+
+.quick-icon {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    font-size: 20px;
+}
+
+.quick-icon.blue {
+    background: #e8f3ff;
+    color: #1685df;
+}
+
+.quick-icon.green {
+    background: #e7f8f0;
+    color: #18a36b;
+}
+
+.quick-icon.purple {
+    background: #f0eaff;
+    color: #8258d5;
+}
+
+.quick-icon.orange {
+    background: #fff1e4;
+    color: #ed923e;
+}
+
+.quick-card h3 {
+    font-size: 15px;
+    margin: 22px 0 10px;
+}
+
+.quick-card p {
+    font-size: 12px;
+    color: #71839a;
+    line-height: 1.8;
+    min-height: 65px;
+}
+
+.quick-card > span {
+    display: inline-block;
+    color: #1685df;
+    font-size: 12px;
+    font-weight: 700;
+    margin-top: 12px;
+}
+
+
+/* =====================================
+   SERVICE OPTIONS
+===================================== */
+
+.service-options {
+    background: #ffffff;
+    max-width: 100%;
+    padding-left: max(calc((100% - 1200px) / 2), 25px);
+    padding-right: max(calc((100% - 1200px) / 2), 25px);
+}
+
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.service-card {
+    padding: 30px 25px;
+    border: 1px solid #e8edf4;
+    border-radius: 12px;
+    background: #ffffff;
+    transition: 0.3s;
+}
+
+.service-card:hover {
+    box-shadow: 0 15px 35px #092b5512;
+    transform: translateY(-5px);
+}
+
+.service-icon {
+    width: 55px;
+    height: 55px;
+    border-radius: 12px;
+    background: #e9f4ff;
+    display: grid;
+    place-items: center;
+    color: #1685df;
+    font-size: 24px;
+    margin-bottom: 23px;
+}
+
+.service-tag {
+    color: #1685df;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.service-card h3 {
+    color: #153758;
+    font-size: 17px;
+}
+
+.service-card p {
+    font-size: 12px;
+    color: #71839a;
+    line-height: 1.9;
+    min-height: 70px;
+}
+
+.service-card a {
+    color: #1685df;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+
+/* =====================================
+   APPLICATION GUIDE
+===================================== */
+
+.steps-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.step-card {
+    background: white;
+    border: 1px solid #e7edf5;
+    border-radius: 12px;
+    padding: 30px;
+    position: relative;
+}
+
+.step-number {
+    position: absolute;
+    right: 25px;
+    top: 20px;
+    color: #dceafa;
+    font-size: 35px;
+    font-weight: 800;
+}
+
+.step-card > i {
+    color: #1685df;
+    font-size: 27px;
+    margin-bottom: 18px;
+}
+
+.step-card h3 {
+    font-size: 16px;
+    color: #16395e;
+}
+
+.step-card p {
+    color: #71839a;
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+.guide-button {
+    text-align: center;
+    margin-top: 40px;
+}
+
+
+/* =====================================
+   REQUIRED DOCUMENTS
+===================================== */
+
+.documents-section {
+    background: #edf5fc;
+    padding: 85px 25px;
+}
+
+.documents-content {
+    max-width: 950px;
+    margin: auto;
+}
+
+.document-list {
+    background: white;
+    padding: 10px 25px;
+    border-radius: 12px;
+}
+
+.document-item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 22px 5px;
+    border-bottom: 1px solid #edf0f4;
+}
+
+.document-item:last-child {
+    border-bottom: none;
+}
+
+.document-item > i:first-child {
+    color: #1685df;
+    font-size: 23px;
+    width: 35px;
+    text-align: center;
+}
+
+.document-item h3 {
+    font-size: 14px;
+    margin: 0 0 7px;
+}
+
+.document-item p {
+    font-size: 11px;
+    color: #71839a;
+    margin: 0;
+}
+
+.document-item .check {
+    margin-left: auto;
+    color: #20a477;
+}
+
+.document-note {
+    color: #71839a;
+    font-size: 11px;
+    line-height: 1.8;
+    margin-top: 20px;
+}
+
+
+/* =====================================
+   ONLINE APPLICATION
+===================================== */
+
+.online-application {
+    padding: 85px 25px;
+    max-width: 1250px;
+    margin: auto;
+}
+
+.application-box {
+    background: #092e5a;
+    color: white;
+    border-radius: 15px;
+    padding: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+.application-text {
+    max-width: 650px;
+}
+
+.application-text > span {
+    color: #81c8ff;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.application-text h2 {
+    font-size: 32px;
+    margin: 17px 0;
+}
+
+.application-text p {
+    font-size: 13px;
+    color: #c4d8ed;
+    line-height: 1.9;
+}
+
+.application-features {
+    display: grid;
+    gap: 15px;
+    margin: 27px 0;
+    font-size: 12px;
+}
+
+.application-features i {
+    color: #59d6a0;
+    margin-right: 10px;
+}
+
+.application-illustration {
+    min-width: 220px;
+    height: 220px;
+    background: #ffffff12;
+    border: 1px solid #ffffff30;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.application-illustration i {
+    font-size: 70px;
+    color: #8bcaff;
+}
+
+.application-illustration span {
+    font-size: 12px;
+    letter-spacing: 3px;
+}
+
+.application-illustration strong {
+    font-size: 17px;
+}
+
+.eligibility-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    background: #fff8e9;
+    border: 1px solid #f3dfae;
+    padding: 20px;
+    border-radius: 9px;
+    margin-top: 22px;
+    color: #785a1c;
+}
+
+.eligibility-notice > i {
+    margin-top: 3px;
+}
+
+.eligibility-notice p {
+    font-size: 12px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+
+/* =====================================
+   PAYMENT
+===================================== */
+
+.payment-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.payment-card {
+    background: white;
+    border: 1px solid #e8edf4;
+    border-radius: 12px;
+    padding: 32px;
+    text-align: center;
+}
+
+.payment-icon {
+    width: 65px;
+    height: 65px;
+    margin: auto;
+    border-radius: 50%;
+    background: #e9f4ff;
+    color: #1685df;
+    display: grid;
+    place-items: center;
+    font-size: 25px;
+}
+
+.payment-card h3 {
+    font-size: 17px;
+    margin: 22px 0 12px;
+}
+
+.payment-card p {
+    color: #71839a;
+    font-size: 12px;
+    line-height: 1.9;
+    min-height: 70px;
+}
+
+.payment-card span {
+    color: #1685df;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.payment-warning {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    background: #eaf6ff;
+    border-radius: 10px;
+    padding: 22px;
+    margin-top: 30px;
+    color: #15568c;
+}
+
+.payment-warning > i {
+    font-size: 24px;
+}
+
+.payment-warning p {
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+
+/* =====================================
+   TRACKING
+===================================== */
+
+.tracking-section {
+    padding: 30px 25px 85px;
+    max-width: 1250px;
+    margin: auto;
+}
+
+.tracking-box {
+    background: linear-gradient(110deg, #e9f4ff, #f3f8ff);
+    padding: 45px;
+    border-radius: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.tracking-content > span {
+    font-size: 10px;
+    color: #1685df;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.tracking-content h2 {
+    font-size: 27px;
+    color: #12375e;
+}
+
+.tracking-content p {
+    font-size: 12px;
+    color: #71839a;
+    line-height: 1.9;
+    max-width: 600px;
+}
+
+.tracking-content .primary-btn {
+    margin-top: 15px;
+}
+
+.tracking-icon {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    background: #ffffff;
+    display: grid;
+    place-items: center;
+    color: #1685df;
+    font-size: 65px;
+}
+
+
+/* =====================================
+   FAQ
+===================================== */
+
+.faq-container {
+    max-width: 850px;
+    margin: auto;
+}
+
+.faq-item {
+    background: white;
+    border: 1px solid #e8edf4;
+    border-radius: 8px;
+    margin-bottom: 13px;
+    overflow: hidden;
+}
+
+.faq-question {
+    width: 100%;
+    padding: 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: white;
+    border: none;
+    color: #17395d;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+}
+
+.faq-question i {
+    color: #1685df;
+}
+
+.faq-answer {
+    display: none;
+    padding: 0 22px 20px;
+}
+
+.faq-answer p {
+    font-size: 12px;
+    color: #71839a;
+    line-height: 1.9;
+}
+
+.faq-item.active .faq-answer {
+    display: block;
+}
+
+
+/* =====================================
+   OFFICIAL INFORMATION
+===================================== */
+
+.official-information {
+    background: #eaf2fa;
+    padding: 45px 25px;
+}
+
+.official-info-content {
+    max-width: 1150px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.official-info-content > i {
+    font-size: 45px;
+    color: #0c477e;
+}
+
+.official-info-content > div {
+    flex: 1;
+}
+
+.official-info-content span {
+    color: #1685df;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.official-info-content h2 {
+    font-size: 17px;
+    color: #17395d;
+}
+
+.official-info-content p {
+    font-size: 11px;
+    color: #71839a;
+}
+
+.official-info-content a {
+    background: #0c3970;
+    color: white;
+    text-decoration: none;
+    padding: 13px 18px;
+    border-radius: 6px;
+    font-size: 11px;
+}
+
+
+/* =====================================
+   FOOTER
+===================================== */
+
+.passport-footer {
+    background: #071e3b;
+    color: white;
+    padding: 45px 25px 20px;
+}
+
+.footer-content,
+.footer-bottom {
+    max-width: 1200px;
+    margin: auto;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+    padding-bottom: 35px;
+}
+
+.footer-content h3 {
+    font-size: 19px;
+}
+
+.footer-content p {
+    color: #a9bfd7;
+    font-size: 11px;
+}
+
+.footer-links {
+    display: flex;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+
+.footer-links a {
+    color: #d1e1f1;
+    font-size: 11px;
+}
+
+.footer-bottom {
+    border-top: 1px solid #ffffff20;
+    padding-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.footer-bottom p {
+    color: #91a9c2;
+    font-size: 10px;
+}
+
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 1000px) {
+
+    .quick-action-grid,
+    .service-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .passport-navigation {
+        gap: 12px;
+    }
+
+    .passport-navigation a {
+        font-size: 11px;
+    }
+
+    .passport-hero {
+        padding-top: 60px;
+        padding-bottom: 60px;
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .passport-header-container {
+        flex-wrap: wrap;
+        padding: 15px 20px;
+    }
+
+    .passport-navigation {
+        width: 100%;
+        overflow-x: auto;
+        padding: 10px 0;
+    }
+
+    .header-actions {
+        display: none;
+    }
+
+    .passport-hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 55px 25px;
+    }
+
+    .passport-hero-content {
+        width: 100%;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .passport-hero-image {
+        min-width: auto;
+    }
+
+    .passport-image-circle {
+        width: 190px;
+        height: 190px;
+    }
+
+    .passport-image-circle i {
+        font-size: 85px;
+    }
+
+    .steps-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .application-box {
+        flex-direction: column;
+        text-align: center;
+        padding: 35px 25px;
+    }
+
+    .application-features {
+        text-align: left;
+    }
+
+    .payment-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .official-info-content {
+        flex-wrap: wrap;
+    }
+
+    .official-info-content a {
+        margin-left: 0;
+    }
+
+}
+
+@media (max-width: 500px) {
+
+    .quick-action-grid,
+    .service-grid,
+    .steps-container {
+        grid-template-columns: 1fr;
+    }
+
+    .section-heading h2 {
+        font-size: 24px;
+    }
+
+    .passport-hero h1 {
+        font-size: 35px;
+    }
+
+    .tracking-box {
+        flex-direction: column;
+        text-align: center;
+        padding: 30px 20px;
+    }
+
+    .tracking-content h2 {
+        font-size: 22px;
+    }
+
+    .tracking-icon {
+        margin-top: 25px;
+    }
+
+    .footer-content {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+    }
+
+    .document-list {
+        padding: 10px 15px;
+    }
+
+}

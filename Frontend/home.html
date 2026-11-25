@@ -12,24 +12,32 @@
 
     <title>හරි මඟ | RIGHT PATH - Sri Lanka Government Portal</title>
 
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- JavaScript -->
+    <script src="js/script.js" defer></script>
+
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap"
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap"
         rel="stylesheet">
-
-    <!-- Font Awesome Icons -->
-    <link rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
 </head>
 
 <body>
 
-    <!-- ================================
+    <!-- ========================================
          TOP BAR
-    ================================= -->
+    ========================================= -->
 
     <div class="topbar">
 
@@ -51,16 +59,16 @@
                     Government Information Centre: 1919
                 </span>
 
-                <!-- Dark / Light Mode Toggle -->
-
-                <button id="themeToggle"
-                        class="top-icon-btn"
-                        aria-label="Toggle Dark Mode"
-                        title="Toggle Dark / Light Mode">
+                <button
+                    id="themeToggle"
+                    class="top-icon-btn"
+                    type="button"
+                    aria-label="Toggle Dark Mode"
+                    title="Toggle Dark / Light Mode">
 
                     <i class="fas fa-sun"></i>
 
-                 </button>
+                </button>
 
             </div>
 
@@ -69,77 +77,100 @@
     </div>
 
 
-    <!-- ================================
-         HEADER
-    ================================= -->
+    <!-- ========================================
+         HEADER & NAVIGATION
+    ========================================= -->
 
     <header class="header">
 
         <div class="container header-content">
 
-           <!-- LOGO IMAGE -->
+            <!-- LOGO -->
 
-            <a href="#home" class="logo">
+            <a href="#home" class="logo" aria-label="හරි මඟ Home">
 
-                <img src="assets/images/logo/header.jpeg"
-                   alt="හරි මඟ Logo"
-                   class="logo-image">
+                <img
+                    src="assets/images/logo/header.jpeg"
+                    alt="හරි මඟ Logo"
+                    class="logo-image">
 
             </a>
 
-        </div>
+
+            <!-- NAVIGATION -->
+
+            <nav class="nav-menu" id="navMenu" aria-label="Main Navigation">
+
+                <a href="#home" class="active" data-i18n="home">
+                    Home
+                </a>
+
+                <a href="#services" data-i18n="services">
+                    Services
+                </a>
+
+                <a href="#institutions" data-i18n="institutions">
+                    Institutions
+                </a>
+
+                <a href="#applications" data-i18n="applications">
+                    Applications
+                </a>
+
+                <a href="#information" data-i18n="information">
+                    Information
+                </a>
+
+                <a href="#news" data-i18n="news">
+                    News & Updates
+                </a>
+
+                <a href="#support" data-i18n="support">
+                    Help & Support
+                </a>
+
+            </nav>
 
 
-        <!-- NAVIGATION -->
+            <!-- HEADER ACTIONS -->
 
-        <nav class="nav-menu" id="navMenu">
+            <div class="header-actions">
 
-            <a href="#home" class="active" data-i18n="home">Home</a>
+                <select
+                    class="language-select"
+                    id="languageSelect"
+                    aria-label="Select Language">
 
-            <a href="#services" data-i18n="services">Services</a>
+                    <option value="en">English</option>
+                    <option value="si">සිංහල</option>
+                    <option value="ta">தமிழ்</option>
 
-            <a href="#institutions" data-i18n="institutions">Institutions</a>
-
-            <a href="#applications" data-i18n="applications">Applications</a>
-
-            <a href="#information" data-i18n="information">Information</a>
-
-            <a href="#news" data-i18n="news">News & Updates</a>
-
-            <a href="#support" data-i18n="support">Help & Support</a>
-        
-        </nav>
+                </select>
 
 
-        <!-- HEADER ACTIONS -->
+                <button
+                    class="login-btn"
+                    type="button"
+                    onclick="showMessage('User authentication will be available in a future release.')">
 
-        <div class="header-actions">
+                    <i class="fa-regular fa-user"></i>
 
-            <select class="language-select"
-              id="languageSelect"
-              aria-label="Select language">
+                    <span data-i18n="login">
+                        Sign In
+                    </span>
 
-                <option value="en">English</option>
+                </button>
 
-                <option value="si">සිංහල</option>
 
-                <option value="ta">தமிழ்</option>
+                <button
+                    class="menu-toggle"
+                    id="menuToggle"
+                    type="button"
+                    aria-label="Toggle Navigation"
+                    aria-expanded="false"
+                    aria-controls="navMenu">
 
-            </select>
-
-            <button class="login-btn" onclick="showMessage('User authentication will be available in a future release.')">
-
-                <i class="fa-regular fa-user"></i>
-
-                <span data-i18n="login">Sign In</span>
-
-            </button>
-
-            <button class="menu-toggle"
-                id="menuToggle"
-                aria-label="Toggle navigation">
-
-                <i class="fa-solid fa-bars"></i>
+                    <i class="fa-solid fa-bars"></i>
 
                 </button>
 
@@ -150,1089 +181,1441 @@
     </header>
 
 
-    <!-- ================================
-         HERO SECTION
-    ================================= -->
+    <!-- ========================================
+         MAIN CONTENT
+    ========================================= -->
 
-    <section class="hero" id="home">
+    <main>
 
-        <div class="container">
+        <!-- ====================================
+             HERO SECTION WITH AI VOICE ASSISTANT
+        ===================================== -->
 
-            <div class="hero-content">
+        <section class="hero" id="home">
 
-                <div class="hero-badge">
+            <div class="container hero-container">
 
-                    <i class="fa-solid fa-shield-halved"></i>
+                <!-- LEFT SIDE: HERO CONTENT -->
 
-                    AI Guidance For Sri Lankan Public Services
+                <div class="hero-content">
 
-                </div>
+                    <div class="hero-badge">
 
-                <h2 data-i18n="heroTitle">
-
-                    Discover Government Services.
-                    <span>Find Your Right Path.</span>
-
-                </h2>
-
-                <p class="hero-description" data-i18n="heroDescription">
-
-                    Access Sri Lankan government services, official
-                    information, institutions and digital resources
-                    through one convenient platform.
-
-                </p>
-
-
-                <!-- SEARCH BAR -->
-
-                <form class="search-box" id="searchForm">
-
-                    <input
-                        type="search"
-                        id="serviceSearch"
-                        placeholder="Search government services, institutions or information..."
-                        data-i18n-placeholder="searchPlaceholder"
-                        required>
-
-                    <button type="submit">
-
-                        <i class="fa-solid fa-magnifying-glass"></i>
-
-                        <span data-i18n="search">Search</span>
-
-                    </button>
-
-                </form>
-
-
-                <!-- POPULAR SEARCHES -->
-
-                <div class="popular-searches">
-
-                    <span data-i18n="popular">Popular:</span>
-
-                    <a href="#services" class="service-link">NIC</a>
-
-                    <a href="#services" class="service-link">Passport</a>
-
-                    <a href="#services" class="service-link">Driving Licence</a>
-
-                    <a href="#services" class="service-link">Birth Certificate</a>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- SEARCH RESULTS -->
-
-    <div class="search-results" id="searchResults">
-
-        <div class="container">
-
-            <h3>Search Results</h3>
-
-            <div id="resultsContainer"></div>
-
-        </div>
-
-    </div>
-
-
-    <!-- ================================
-         QUICK ACCESS
-    ================================= -->
-
-    <div class="container quick-access">
-
-        <div class="quick-grid">
-
-            <a href="#services" class="quick-item">
-
-                <div class="quick-icon">
-                    <i class="fa-solid fa-file-circle-check"></i>
-                </div>
-
-                <div>
-                    <h3 data-i18n="quickServices">Government Services</h3>
-                    <p>Explore available services</p>
-                </div>
-
-            </a>
-
-
-            <a href="#institutions" class="quick-item">
-
-                <div class="quick-icon">
-                    <i class="fa-solid fa-building-columns"></i>
-                </div>
-
-                <div>
-                    <h3 data-i18n="quickInstitutions">Government Institutions</h3>
-                    <p>Find government organizations</p>
-                </div>
-
-            </a>
-
-
-            <a href="#applications" class="quick-item">
-
-                <div class="quick-icon">
-                    <i class="fa-solid fa-file-arrow-down"></i>
-                </div>
-
-                <div>
-                    <h3 data-i18n="quickApplications">Applications & Forms</h3>
-                    <p>Access application resources</p>
-                </div>
-
-            </a>
-
-
-            <a href="#support" class="quick-item">
-
-                <div class="quick-icon">
-                    <i class="fa-solid fa-headset"></i>
-                </div>
-
-                <div>
-                    <h3 data-i18n="quickSupport">Citizen Support</h3>
-                    <p>Get help and assistance</p>
-                </div>
-
-            </a>
-
-        </div>
-
-    </div>
-
-
-    <!-- ================================
-         POPULAR SERVICES
-    ================================= -->
-
-    <section class="section" id="popular-services">
-
-        <div class="container">
-
-            <div class="section-top">
-
-                <div class="section-heading">
-
-                    <h2 data-i18n="popularServices">
-                        Popular Government Services
-                    </h2>
-
-                    <p>
-                        Access frequently requested government services.
-                    </p>
-
-                </div>
-
-                <a href="#services" class="view-all">
-                    View All Services →
-                </a>
-
-            </div>
-
-
-            <div class="service-grid">
-
-                <a href="#services" class="service-card search-item"
-                    data-search="national identity card nic identity personal documents">
-
-                    <div class="service-icon">
-                        <i class="fa-solid fa-id-card"></i>
-                    </div>
-
-                    <h3>National Identity Card</h3>
-
-                    <p>Information about obtaining or replacing a National Identity Card.</p>
-
-                    <span class="service-link">Explore Service →</span>
-
-                </a>
-
-
-                <a href="#services" class="service-card search-item"
-                    data-search="passport immigration travel">
-
-                    <div class="service-icon">
-                        <i class="fa-solid fa-passport"></i>
-                    </div>
-
-                    <h3>Passport Services</h3>
-
-                    <p>Passport application information and official procedures.</p>
-
-                    <span class="service-link">Explore Service →</span>
-
-                </a>
-
-
-                <a href="#services" class="service-card search-item"
-                    data-search="birth certificate personal documents">
-
-                    <div class="service-icon">
-                        <i class="fa-solid fa-file-lines"></i>
-                    </div>
-
-                    <h3>Birth Certificate</h3>
-
-                    <p>Information about birth certificate applications and copies.</p>
-
-                    <span class="service-link">Explore Service →</span>
-
-                </a>
-
-
-                <a href="#services" class="service-card search-item"
-                    data-search="driving licence transport motor traffic">
-
-                    <div class="service-icon">
-                        <i class="fa-solid fa-car"></i>
-                    </div>
-
-                    <h3>Driving Licence</h3>
-
-                    <p>Driving licence application and renewal information.</p>
-
-                    <span class="service-link">Explore Service →</span>
-
-                </a>
-
-
-                <a href="#services" class="service-card search-item"
-                    data-search="police clearance security police">
-
-                    <div class="service-icon">
                         <i class="fa-solid fa-shield-halved"></i>
+
+                        AI Guidance For Sri Lankan Public Services
+
                     </div>
 
-                    <h3>Police Clearance</h3>
 
-                    <p>Information about police clearance certificate services.</p>
+                    <h2 data-i18n="heroTitle">
 
-                    <span class="service-link">Explore Service →</span>
+                        Discover Government Services.
 
-                </a>
+                        <span>Find Your Right Path.</span>
 
-
-                <a href="#services" class="service-card search-item"
-                    data-search="tin tax revenue registration">
-
-                    <div class="service-icon">
-                        <i class="fa-solid fa-receipt"></i>
-                    </div>
-
-                    <h3>TIN Registration</h3>
-
-                    <p>Information about taxpayer identification registration.</p>
-
-                    <span class="service-link">Explore Service →</span>
-
-                </a>
-
-
-                <a href="#services" class="service-card search-item"
-                    data-search="marriage certificate personal documents">
-
-                    <div class="service-icon">
-                        <i class="fa-solid fa-file-signature"></i>
-                    </div>
-
-                    <h3>Marriage Certificate</h3>
-
-                    <p>Information about marriage registration and certificates.</p>
-
-                    <span class="service-link">Explore Service →</span>
-
-                </a>
-
-
-                <a href="#services" class="service-card search-item"
-                    data-search="vehicle registration transportation">
-
-                    <div class="service-icon">
-                        <i class="fa-solid fa-car-side"></i>
-                    </div>
-
-                    <h3>Vehicle Registration</h3>
-
-                    <p>Vehicle registration and related government information.</p>
-
-                    <span class="service-link">Explore Service →</span>
-
-                </a>
-
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- ================================
-         SERVICES BY CATEGORY
-    ================================= -->
-
-    <section class="section section-light" id="services">
-
-        <div class="container">
-
-            <div class="section-top">
-
-                <div class="section-heading">
-
-                    <h2 data-i18n="browseCategories">
-                        Browse Services by Category
                     </h2>
 
-                    <p>
-                        Find government services according to your needs.
+
+                    <p class="hero-description" data-i18n="heroDescription">
+
+                        Access Sri Lankan government services, official
+                        information, institutions and digital resources
+                        through one convenient platform.
+
                     </p>
+
+
+                    <!-- SEARCH BAR -->
+
+                    <form class="search-box" id="searchForm">
+
+                        <input
+                            type="search"
+                            id="serviceSearch"
+                            placeholder="Search government services, institutions or information..."
+                            data-i18n-placeholder="searchPlaceholder"
+                            aria-label="Search Government Services"
+                            required>
+
+                        <button type="submit">
+
+                            <i class="fa-solid fa-magnifying-glass"></i>
+
+                            <span data-i18n="search">
+                                Search
+                            </span>
+
+                        </button>
+
+                    </form>
+
+
+                    <!-- POPULAR SEARCHES -->
+
+                    <div class="popular-searches">
+
+                        <span data-i18n="popular">
+                            Popular:
+                        </span>
+
+                        <a href="#services" class="service-link">
+                            NIC
+                        </a>
+
+                        <a href="#services" class="service-link">
+                            Passport
+                        </a>
+
+                        <a href="#services" class="service-link">
+                            Driving Licence
+                        </a>
+
+                        <a href="#services" class="service-link">
+                            Birth Certificate
+                        </a>
+
+                    </div>
+
+
+                    <!-- HERO ACTIONS -->
+
+                    <div class="hero-buttons">
+
+                        <a href="#services" class="primary-btn">
+
+                            Explore Services
+
+                            <i class="fa-solid fa-arrow-right"></i>
+
+                        </a>
+
+                        <a href="#applications" class="secondary-btn">
+
+                            Government Applications
+
+                        </a>
+
+                    </div>
+
+
+                    <!-- TRUST INFORMATION -->
+
+                    <div class="hero-trust">
+
+                        <div class="trust-item">
+
+                            <i class="fa-solid fa-shield-halved"></i>
+
+                            <span>Secure Access</span>
+
+                        </div>
+
+                        <div class="trust-item">
+
+                            <i class="fa-solid fa-language"></i>
+
+                            <span>Multilingual Support</span>
+
+                        </div>
+
+                        <div class="trust-item">
+
+                            <i class="fa-solid fa-clock"></i>
+
+                            <span>24/7 AI Assistance</span>
+
+                        </div>
+
+                    </div>
 
                 </div>
 
-                <a href="#services" class="view-all">
-                    All Categories →
-                </a>
 
-            </div>
+                <!-- RIGHT SIDE: AI VOICE ASSISTANT -->
+
+                <div class="hero-ai-area">
+
+                    <div class="ai-background-circle"></div>
 
 
-            <div class="category-grid">
+                    <div class="ai-card">
 
-                <a href="#popular-services" class="category-card search-item"
-                    data-search="personal documents nic birth marriage death certificates">
+                        <!-- AI HEADER -->
 
-                    <div class="category-icon">
-                        <i class="fa-solid fa-address-card"></i>
+                        <div class="ai-card-header">
+
+                            <div class="ai-status">
+
+                                <span class="ai-online-dot"></span>
+
+                                <span>Hari Maga AI</span>
+
+                            </div>
+
+                            <span class="ai-version">
+                                VIRTUAL ASSISTANT
+                            </span>
+
+                        </div>
+
+
+                        <!-- AI AVATAR -->
+
+                        <div class="ai-avatar-area">
+
+                            <div class="avatar-glow"></div>
+
+                            <div class="ai-avatar">
+
+                                <div class="avatar-head">
+
+                                    <div class="avatar-hair"></div>
+
+                                    <div class="avatar-face">
+
+                                        <div class="avatar-eyes">
+
+                                            <span></span>
+                                            <span></span>
+
+                                        </div>
+
+                                        <div class="avatar-nose"></div>
+
+                                        <div class="avatar-mouth"></div>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- SOUND WAVES -->
+
+                            <div class="sound-wave wave-one"></div>
+
+                            <div class="sound-wave wave-two"></div>
+
+                        </div>
+
+
+                        <!-- AI INTRODUCTION -->
+
+                        <div class="ai-introduction">
+
+                            <h2>Hello! I'm Hari AI.</h2>
+
+                            <p>
+                                Your personal guide to Sri Lankan
+                                government services.
+                            </p>
+
+                        </div>
+
+
+                        <!-- LANGUAGE SELECTION -->
+
+                        <div class="voice-language">
+
+                            <label for="voiceLanguage">
+                                Voice Language
+                            </label>
+
+                            <select id="voiceLanguage">
+
+                                <option value="en-US">
+                                    English
+                                </option>
+
+                                <option value="si-LK">
+                                    සිංහල
+                                </option>
+
+                                <option value="ta-IN">
+                                    தமிழ்
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <!-- MICROPHONE CONTROL -->
+
+                        <div class="voice-control">
+
+                            <button
+                                id="micButton"
+                                class="mic-button"
+                                type="button"
+                                aria-label="Start voice assistant">
+
+                                <i class="fa-solid fa-microphone"></i>
+
+                            </button>
+
+                            <p id="voiceStatus" aria-live="polite">
+                                Tap to speak with Hari AI
+                            </p>
+
+                        </div>
+
+
+                        <!-- AI RESPONSE -->
+
+                        <div class="ai-response" id="aiResponse" aria-live="polite">
+
+                            <i class="fa-solid fa-sparkles"></i>
+
+                            <span>
+                                How can I help you today?
+                            </span>
+
+                        </div>
+
+
+                        <!-- QUICK QUESTIONS -->
+
+                        <div class="ai-suggestions">
+
+                            <button
+                                class="suggestion-btn"
+                                type="button"
+                                data-question="How can I apply for a passport?">
+
+                                Passport Application
+
+                            </button>
+
+                            <button
+                                class="suggestion-btn"
+                                type="button"
+                                data-question="How can I get a birth certificate?">
+
+                                Birth Certificate
+
+                            </button>
+
+                        </div>
+
                     </div>
 
-                    <div>
-                        <h3>Personal Documents</h3>
-                        <p>NIC, Birth, Marriage & Death Certificates</p>
+
+                    <!-- FLOATING LABELS -->
+
+                    <div class="floating-label label-top">
+
+                        <i class="fa-solid fa-shield-halved"></i>
+
+                        <span>Smart & Secure</span>
+
                     </div>
 
-                </a>
 
+                    <div class="floating-label label-bottom">
 
-                <a href="#popular-services" class="category-card search-item"
-                    data-search="immigration travel passport visa citizenship">
+                        <i class="fa-solid fa-language"></i>
 
-                    <div class="category-icon">
-                        <i class="fa-solid fa-plane"></i>
+                        <span>Multilingual AI</span>
+
                     </div>
-
-                    <div>
-                        <h3>Immigration & Travel</h3>
-                        <p>Passports, Visas & Citizenship</p>
-                    </div>
-
-                </a>
-
-
-                <a href="#popular-services" class="category-card search-item"
-                    data-search="education university scholarship examination">
-
-                    <div class="category-icon">
-                        <i class="fa-solid fa-graduation-cap"></i>
-                    </div>
-
-                    <div>
-                        <h3>Education</h3>
-                        <p>Universities, Scholarships & Examinations</p>
-                    </div>
-
-                </a>
-
-
-                <a href="#popular-services" class="category-card search-item"
-                    data-search="health hospitals medical public health">
-
-                    <div class="category-icon">
-                        <i class="fa-solid fa-heart-pulse"></i>
-                    </div>
-
-                    <div>
-                        <h3>Health</h3>
-                        <p>Healthcare & Public Health Services</p>
-                    </div>
-
-                </a>
-
-
-                <a href="#popular-services" class="category-card search-item"
-                    data-search="transportation driving licence vehicle registration">
-
-                    <div class="category-icon">
-                        <i class="fa-solid fa-bus"></i>
-                    </div>
-
-                    <div>
-                        <h3>Transportation</h3>
-                        <p>Driving Licences & Vehicle Services</p>
-                    </div>
-
-                </a>
-
-
-                <a href="#popular-services" class="category-card search-item"
-                    data-search="business industry company registration permits">
-
-                    <div class="category-icon">
-                        <i class="fa-solid fa-briefcase"></i>
-                    </div>
-
-                    <div>
-                        <h3>Business & Industry</h3>
-                        <p>Business Registration & Permits</p>
-                    </div>
-
-                </a>
-
-
-                <a href="#popular-services" class="category-card search-item"
-                    data-search="tax revenue tin income customs">
-
-                    <div class="category-icon">
-                        <i class="fa-solid fa-coins"></i>
-                    </div>
-
-                    <div>
-                        <h3>Tax & Revenue</h3>
-                        <p>Tax Registration & Payments</p>
-                    </div>
-
-                </a>
-
-
-                <a href="#popular-services" class="category-card search-item"
-                    data-search="land property registration ownership">
-
-                    <div class="category-icon">
-                        <i class="fa-solid fa-house"></i>
-                    </div>
-
-                    <div>
-                        <h3>Land & Property</h3>
-                        <p>Land Registration & Property Services</p>
-                    </div>
-
-                </a>
-
-
-                <a href="#popular-services" class="category-card search-item"
-                    data-search="social welfare pension aswesuma assistance">
-
-                    <div class="category-icon">
-                        <i class="fa-solid fa-hand-holding-heart"></i>
-                    </div>
-
-                    <div>
-                        <h3>Social Welfare</h3>
-                        <p>Pensions & Social Assistance</p>
-                    </div>
-
-                </a>
-
-
-                <a href="#popular-services" class="category-card search-item"
-                    data-search="police security clearance reports">
-
-                    <div class="category-icon">
-                        <i class="fa-solid fa-shield"></i>
-                    </div>
-
-                    <div>
-                        <h3>Police & Security</h3>
-                        <p>Police Reports & Security Services</p>
-                    </div>
-
-                </a>
-
-
-                <a href="#popular-services" class="category-card search-item"
-                    data-search="employment jobs recruitment foreign employment">
-
-                    <div class="category-icon">
-                        <i class="fa-solid fa-users"></i>
-                    </div>
-
-                    <div>
-                        <h3>Employment</h3>
-                        <p>Government Jobs & Employment Services</p>
-                    </div>
-
-                </a>
-
-
-                <a href="#popular-services" class="category-card search-item"
-                    data-search="agriculture fisheries farmers">
-
-                    <div class="category-icon">
-                        <i class="fa-solid fa-seedling"></i>
-                    </div>
-
-                    <div>
-                        <h3>Agriculture & Fisheries</h3>
-                        <p>Farmer & Fisheries Services</p>
-                    </div>
-
-                </a>
-
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- ================================
-         GOVERNMENT INSTITUTIONS
-    ================================= -->
-
-    <section class="section" id="institutions">
-
-        <div class="container">
-
-            <div class="section-top">
-
-                <div class="section-heading">
-
-                    <h2 data-i18n="institutionsTitle">
-                        Government Institutions
-                    </h2>
-
-                    <p>
-                        Discover Sri Lankan government organizations.
-                    </p>
 
                 </div>
 
-                <a href="#institutions" class="view-all">
-                    View All Institutions →
-                </a>
+            </div>
+
+        </section>
+
+
+        <!-- ====================================
+             SEARCH RESULTS
+        ===================================== -->
+
+        <section class="search-results" id="searchResults" aria-live="polite">
+
+            <div class="container">
+
+                <h3>Search Results</h3>
+
+                <div id="resultsContainer"></div>
 
             </div>
 
+        </section>
 
-            <div class="institution-grid">
 
-                <a href="#institutions" class="institution-card search-item"
-                    data-search="ministries ministry government">
+        <!-- ====================================
+             QUICK ACCESS
+        ===================================== -->
 
-                    <div class="institution-icon">
-                        <i class="fa-solid fa-landmark"></i>
+        <section class="container quick-access" aria-label="Quick Access">
+
+            <div class="quick-grid">
+
+                <a href="#services" class="quick-item">
+
+                    <div class="quick-icon">
+                        <i class="fa-solid fa-file-circle-check"></i>
                     </div>
 
-                    <h3>Ministries</h3>
+                    <div>
+                        <h3 data-i18n="quickServices">
+                            Government Services
+                        </h3>
 
-                    <p>Government Ministries of Sri Lanka</p>
+                        <p>Explore available services</p>
+                    </div>
 
                 </a>
 
 
-                <a href="#institutions" class="institution-card search-item"
-                    data-search="government departments">
+                <a href="#institutions" class="quick-item">
 
-                    <div class="institution-icon">
+                    <div class="quick-icon">
                         <i class="fa-solid fa-building-columns"></i>
                     </div>
 
-                    <h3>Government Departments</h3>
+                    <div>
+                        <h3 data-i18n="quickInstitutions">
+                            Government Institutions
+                        </h3>
 
-                    <p>National Government Departments</p>
+                        <p>Find government organizations</p>
+                    </div>
 
                 </a>
 
 
-                <a href="#institutions" class="institution-card search-item"
-                    data-search="government authorities">
+                <a href="#applications" class="quick-item">
 
-                    <div class="institution-icon">
-                        <i class="fa-solid fa-building"></i>
+                    <div class="quick-icon">
+                        <i class="fa-solid fa-file-arrow-down"></i>
                     </div>
 
-                    <h3>Government Authorities</h3>
+                    <div>
+                        <h3 data-i18n="quickApplications">
+                            Applications & Forms
+                        </h3>
 
-                    <p>Public Authorities & Agencies</p>
+                        <p>Access application resources</p>
+                    </div>
 
                 </a>
 
 
-                <a href="#institutions" class="institution-card search-item"
-                    data-search="provincial councils">
+                <a href="#support" class="quick-item">
 
-                    <div class="institution-icon">
-                        <i class="fa-solid fa-map-location-dot"></i>
+                    <div class="quick-icon">
+                        <i class="fa-solid fa-headset"></i>
                     </div>
 
-                    <h3>Provincial Councils</h3>
+                    <div>
+                        <h3 data-i18n="quickSupport">
+                            Citizen Support
+                        </h3>
 
-                    <p>Provincial Administration</p>
-
-                </a>
-
-
-                <a href="#institutions" class="institution-card search-item"
-                    data-search="district secretariats">
-
-                    <div class="institution-icon">
-                        <i class="fa-solid fa-map"></i>
+                        <p>Get help and assistance</p>
                     </div>
-
-                    <h3>District Secretariats</h3>
-
-                    <p>District Administration</p>
-
-                </a>
-
-
-                <a href="#institutions" class="institution-card search-item"
-                    data-search="divisional secretariats">
-
-                    <div class="institution-icon">
-                        <i class="fa-solid fa-city"></i>
-                    </div>
-
-                    <h3>Divisional Secretariats</h3>
-
-                    <p>Divisional Administration</p>
-
-                </a>
-
-
-                <a href="#institutions" class="institution-card search-item"
-                    data-search="municipal urban councils">
-
-                    <div class="institution-icon">
-                        <i class="fa-solid fa-city"></i>
-                    </div>
-
-                    <h3>Local Authorities</h3>
-
-                    <p>Municipal & Urban Councils</p>
-
-                </a>
-
-
-                <a href="#institutions" class="institution-card search-item"
-                    data-search="pradeshiya sabhas">
-
-                    <div class="institution-icon">
-                        <i class="fa-solid fa-house-flag"></i>
-                    </div>
-
-                    <h3>Pradeshiya Sabhas</h3>
-
-                    <p>Local Government Administration</p>
 
                 </a>
 
             </div>
 
-        </div>
-
-    </section>
+        </section>
 
 
-    <!-- ================================
-         ONLINE APPLICATIONS
-    ================================= -->
+        <!-- ====================================
+             POPULAR GOVERNMENT SERVICES
+        ===================================== -->
 
-    <section class="section section-light" id="applications">
+        <section class="section" id="popular-services">
 
-        <div class="container">
+            <div class="container">
 
-            <div class="application-wrapper">
+                <div class="section-top">
 
-                <div class="application-content">
+                    <div class="section-heading">
 
-                    <h2 data-i18n="applicationTitle">
-                        Government Applications & Forms
-                    </h2>
+                        <h2 data-i18n="popularServices">
+                            Popular Government Services
+                        </h2>
 
-                    <p>
-                        Find official application forms, guidelines
-                        and online government application resources
-                        in one convenient place.
-                    </p>
-
-
-                    <div class="application-list">
-
-                        <div class="application-item">
-
-                            <i class="fa-solid fa-file-circle-check"></i>
-
-                            <div>
-                                <h4>Online Applications</h4>
-                                <p>Access available online government services.</p>
-                            </div>
-
-                        </div>
-
-
-                        <div class="application-item">
-
-                            <i class="fa-solid fa-file-pdf"></i>
-
-                            <div>
-                                <h4>Download Application Forms</h4>
-                                <p>Find official downloadable forms.</p>
-                            </div>
-
-                        </div>
-
-
-                        <div class="application-item">
-
-                            <i class="fa-solid fa-book-open"></i>
-
-                            <div>
-                                <h4>Application Guidelines</h4>
-                                <p>Understand application requirements and procedures.</p>
-                            </div>
-
-                        </div>
-
-
-                        <div class="application-item">
-
-                            <i class="fa-solid fa-magnifying-glass-chart"></i>
-
-                            <div>
-                                <h4>Application Tracking</h4>
-                                <p>Access tracking through supported official systems.</p>
-                            </div>
-
-                        </div>
+                        <p>
+                            Access frequently requested government services.
+                        </p>
 
                     </div>
+
+                    <a href="#services" class="view-all">
+                        View All Services →
+                    </a>
 
                 </div>
 
 
-                <div class="application-visual">
+                <div class="service-grid">
 
-                    <i class="fa-solid fa-folder-open"></i>
+                    <a href="pages/service-details/national-id.html"
+                        class="service-card search-item"
+                        data-search="national identity card nic identity personal documents">
 
-                    <h3>Everything in One Place</h3>
+                        <div class="service-icon">
+                            <i class="fa-solid fa-id-card"></i>
+                        </div>
 
-                    <p>
-                        Find government forms and application resources
-                        without searching multiple websites.
-                    </p>
+                        <h3>National Identity Card</h3>
 
-                    <a href="#services" class="gold-btn">
-                        Explore Applications
+                        <p>
+                            Information about obtaining or replacing a National Identity Card.
+                        </p>
+
+                        <span class="service-link">
+                            Explore Service →
+                        </span>
+
+                    </a>
+
+
+                    <a href="pages/service-details/passport.html"
+                        class="service-card search-item"
+                        data-search="passport immigration travel">
+
+                        <div class="service-icon">
+                            <i class="fa-solid fa-passport"></i>
+                        </div>
+
+                        <h3>Passport Services</h3>
+
+                        <p>
+                            Passport application information and official procedures.
+                        </p>
+
+                        <span class="service-link">
+                            Explore Service →
+                        </span>
+
+                    </a>
+
+
+                    <a href="#services"
+                        class="service-card search-item"
+                        data-search="birth certificate personal documents">
+
+                        <div class="service-icon">
+                            <i class="fa-solid fa-file-lines"></i>
+                        </div>
+
+                        <h3>Birth Certificate</h3>
+
+                        <p>
+                            Information about birth certificate applications and copies.
+                        </p>
+
+                        <span class="service-link">
+                            Explore Service →
+                        </span>
+
+                    </a>
+
+
+                    <a href="#services"
+                        class="service-card search-item"
+                        data-search="driving licence transport motor traffic">
+
+                        <div class="service-icon">
+                            <i class="fa-solid fa-car"></i>
+                        </div>
+
+                        <h3>Driving Licence</h3>
+
+                        <p>
+                            Driving licence application and renewal information.
+                        </p>
+
+                        <span class="service-link">
+                            Explore Service →
+                        </span>
+
+                    </a>
+
+
+                    <a href="#services"
+                        class="service-card search-item"
+                        data-search="police clearance security police">
+
+                        <div class="service-icon">
+                            <i class="fa-solid fa-shield-halved"></i>
+                        </div>
+
+                        <h3>Police Clearance</h3>
+
+                        <p>
+                            Information about police clearance certificate services.
+                        </p>
+
+                        <span class="service-link">
+                            Explore Service →
+                        </span>
+
+                    </a>
+
+
+                    <a href="#services"
+                        class="service-card search-item"
+                        data-search="tin tax revenue registration">
+
+                        <div class="service-icon">
+                            <i class="fa-solid fa-receipt"></i>
+                        </div>
+
+                        <h3>TIN Registration</h3>
+
+                        <p>
+                            Information about taxpayer identification registration.
+                        </p>
+
+                        <span class="service-link">
+                            Explore Service →
+                        </span>
+
+                    </a>
+
+
+                    <a href="#services"
+                        class="service-card search-item"
+                        data-search="marriage certificate personal documents">
+
+                        <div class="service-icon">
+                            <i class="fa-solid fa-file-signature"></i>
+                        </div>
+
+                        <h3>Marriage Certificate</h3>
+
+                        <p>
+                            Information about marriage registration and certificates.
+                        </p>
+
+                        <span class="service-link">
+                            Explore Service →
+                        </span>
+
+                    </a>
+
+
+                    <a href="#services"
+                        class="service-card search-item"
+                        data-search="vehicle registration transportation">
+
+                        <div class="service-icon">
+                            <i class="fa-solid fa-car-side"></i>
+                        </div>
+
+                        <h3>Vehicle Registration</h3>
+
+                        <p>
+                            Vehicle registration and related government information.
+                        </p>
+
+                        <span class="service-link">
+                            Explore Service →
+                        </span>
+
                     </a>
 
                 </div>
 
             </div>
 
-        </div>
-
-    </section>
+        </section>
 
 
-    <!-- ================================
-         GOVERNMENT INFORMATION
-    ================================= -->
+        <!-- ====================================
+             SERVICES BY CATEGORY
+        ===================================== -->
 
-    <section class="section" id="information">
+        <section class="section section-light" id="services">
 
-        <div class="container">
+            <div class="container">
 
-            <div class="section-heading">
+                <div class="section-top">
 
-                <h2 data-i18n="informationTitle">
-                    Government Information
-                </h2>
+                    <div class="section-heading">
 
-                <p>
-                    Access important public information and official resources.
-                </p>
+                        <h2 data-i18n="browseCategories">
+                            Browse Services by Category
+                        </h2>
+
+                        <p>
+                            Find government services according to your needs.
+                        </p>
+
+                    </div>
+
+                    <a href="#services" class="view-all">
+                        All Categories →
+                    </a>
+
+                </div>
+
+
+                <div class="category-grid">
+
+                    <a href="#popular-services"
+                        class="category-card search-item"
+                        data-search="personal documents nic birth marriage death certificates">
+
+                        <div class="category-icon">
+                            <i class="fa-solid fa-address-card"></i>
+                        </div>
+
+                        <div>
+                            <h3>Personal Documents</h3>
+                            <p>NIC, Birth, Marriage & Death Certificates</p>
+                        </div>
+
+                    </a>
+
+
+                    <a href="#popular-services"
+                        class="category-card search-item"
+                        data-search="immigration travel passport visa citizenship">
+
+                        <div class="category-icon">
+                            <i class="fa-solid fa-plane"></i>
+                        </div>
+
+                        <div>
+                            <h3>Immigration & Travel</h3>
+                            <p>Passports, Visas & Citizenship</p>
+                        </div>
+
+                    </a>
+
+
+                    <a href="#popular-services"
+                        class="category-card search-item"
+                        data-search="education university scholarship examination">
+
+                        <div class="category-icon">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                        </div>
+
+                        <div>
+                            <h3>Education</h3>
+                            <p>Universities, Scholarships & Examinations</p>
+                        </div>
+
+                    </a>
+
+
+                    <a href="#popular-services"
+                        class="category-card search-item"
+                        data-search="health hospitals medical public health">
+
+                        <div class="category-icon">
+                            <i class="fa-solid fa-heart-pulse"></i>
+                        </div>
+
+                        <div>
+                            <h3>Health</h3>
+                            <p>Healthcare & Public Health Services</p>
+                        </div>
+
+                    </a>
+
+
+                    <a href="#popular-services"
+                        class="category-card search-item"
+                        data-search="transportation driving licence vehicle registration">
+
+                        <div class="category-icon">
+                            <i class="fa-solid fa-bus"></i>
+                        </div>
+
+                        <div>
+                            <h3>Transportation</h3>
+                            <p>Driving Licences & Vehicle Services</p>
+                        </div>
+
+                    </a>
+
+
+                    <a href="#popular-services"
+                        class="category-card search-item"
+                        data-search="business industry company registration permits">
+
+                        <div class="category-icon">
+                            <i class="fa-solid fa-briefcase"></i>
+                        </div>
+
+                        <div>
+                            <h3>Business & Industry</h3>
+                            <p>Business Registration & Permits</p>
+                        </div>
+
+                    </a>
+
+
+                    <a href="#popular-services"
+                        class="category-card search-item"
+                        data-search="tax revenue tin income customs">
+
+                        <div class="category-icon">
+                            <i class="fa-solid fa-coins"></i>
+                        </div>
+
+                        <div>
+                            <h3>Tax & Revenue</h3>
+                            <p>Tax Registration & Payments</p>
+                        </div>
+
+                    </a>
+
+
+                    <a href="#popular-services"
+                        class="category-card search-item"
+                        data-search="land property registration ownership">
+
+                        <div class="category-icon">
+                            <i class="fa-solid fa-house"></i>
+                        </div>
+
+                        <div>
+                            <h3>Land & Property</h3>
+                            <p>Land Registration & Property Services</p>
+                        </div>
+
+                    </a>
+
+
+                    <a href="#popular-services"
+                        class="category-card search-item"
+                        data-search="social welfare pension aswesuma assistance">
+
+                        <div class="category-icon">
+                            <i class="fa-solid fa-hand-holding-heart"></i>
+                        </div>
+
+                        <div>
+                            <h3>Social Welfare</h3>
+                            <p>Pensions & Social Assistance</p>
+                        </div>
+
+                    </a>
+
+
+                    <a href="#popular-services"
+                        class="category-card search-item"
+                        data-search="police security clearance reports">
+
+                        <div class="category-icon">
+                            <i class="fa-solid fa-shield"></i>
+                        </div>
+
+                        <div>
+                            <h3>Police & Security</h3>
+                            <p>Police Reports & Security Services</p>
+                        </div>
+
+                    </a>
+
+
+                    <a href="#popular-services"
+                        class="category-card search-item"
+                        data-search="employment jobs recruitment foreign employment">
+
+                        <div class="category-icon">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+
+                        <div>
+                            <h3>Employment</h3>
+                            <p>Government Jobs & Employment Services</p>
+                        </div>
+
+                    </a>
+
+
+                    <a href="#popular-services"
+                        class="category-card search-item"
+                        data-search="agriculture fisheries farmers">
+
+                        <div class="category-icon">
+                            <i class="fa-solid fa-seedling"></i>
+                        </div>
+
+                        <div>
+                            <h3>Agriculture & Fisheries</h3>
+                            <p>Farmer & Fisheries Services</p>
+                        </div>
+
+                    </a>
+
+                </div>
 
             </div>
 
-
-            <div class="information-grid">
-
-                <a href="#information" class="information-card">
-
-                    <i class="fa-solid fa-scale-balanced"></i>
-
-                    <h3>Laws & Regulations</h3>
-
-                    <p>
-                        Explore legislation, regulations and
-                        legal information from official sources.
-                    </p>
-
-                    <span class="service-link">Explore Information →</span>
-
-                </a>
+        </section>
 
 
-                <a href="#information" class="information-card">
+        <!-- ====================================
+             GOVERNMENT INSTITUTIONS
+        ===================================== -->
 
-                    <i class="fa-solid fa-book"></i>
+        <section class="section" id="institutions">
 
-                    <h3>Government Policies</h3>
+            <div class="container">
 
-                    <p>
-                        Access government policies, national plans
-                        and public policy information.
-                    </p>
+                <div class="section-top">
 
-                    <span class="service-link">Explore Information →</span>
+                    <div class="section-heading">
 
-                </a>
+                        <h2 data-i18n="institutionsTitle">
+                            Government Institutions
+                        </h2>
 
+                        <p>
+                            Discover Sri Lankan government organizations.
+                        </p>
 
-                <a href="#information" class="information-card">
+                    </div>
 
-                    <i class="fa-solid fa-person-circle-check"></i>
+                    <a href="#institutions" class="view-all">
+                        View All Institutions →
+                    </a>
 
-                    <h3>Citizen Rights & Responsibilities</h3>
-
-                    <p>
-                        Learn about public rights, responsibilities
-                        and citizen-related information.
-                    </p>
-
-                    <span class="service-link">Explore Information →</span>
-
-                </a>
+                </div>
 
 
-                <a href="#information" class="information-card">
+                <div class="institution-grid">
 
-                    <i class="fa-solid fa-triangle-exclamation"></i>
+                    <a href="#institutions"
+                        class="institution-card search-item"
+                        data-search="ministries ministry government">
 
-                    <h3>Emergency Information</h3>
+                        <div class="institution-icon">
+                            <i class="fa-solid fa-landmark"></i>
+                        </div>
 
-                    <p>
-                        Find important emergency contacts and
-                        public safety information.
-                    </p>
+                        <h3>Ministries</h3>
+                        <p>Government Ministries of Sri Lanka</p>
 
-                    <span class="service-link">Explore Information →</span>
-
-                </a>
-
-
-                <a href="#information" class="information-card">
-
-                    <i class="fa-solid fa-file-circle-info"></i>
-
-                    <h3>Public Notices</h3>
-
-                    <p>
-                        Find official public notices and
-                        government announcements.
-                    </p>
-
-                    <span class="service-link">Explore Information →</span>
-
-                </a>
+                    </a>
 
 
-                <a href="#information" class="information-card">
+                    <a href="#institutions"
+                        class="institution-card search-item"
+                        data-search="government departments">
 
-                    <i class="fa-solid fa-database"></i>
+                        <div class="institution-icon">
+                            <i class="fa-solid fa-building-columns"></i>
+                        </div>
 
-                    <h3>Public Resources</h3>
+                        <h3>Government Departments</h3>
+                        <p>National Government Departments</p>
 
-                    <p>
-                        Discover government publications,
-                        reports and public resources.
-                    </p>
+                    </a>
 
-                    <span class="service-link">Explore Information →</span>
 
-                </a>
+                    <a href="#institutions"
+                        class="institution-card search-item"
+                        data-search="government authorities">
+
+                        <div class="institution-icon">
+                            <i class="fa-solid fa-building"></i>
+                        </div>
+
+                        <h3>Government Authorities</h3>
+                        <p>Public Authorities & Agencies</p>
+
+                    </a>
+
+
+                    <a href="#institutions"
+                        class="institution-card search-item"
+                        data-search="provincial councils">
+
+                        <div class="institution-icon">
+                            <i class="fa-solid fa-map-location-dot"></i>
+                        </div>
+
+                        <h3>Provincial Councils</h3>
+                        <p>Provincial Administration</p>
+
+                    </a>
+
+
+                    <a href="#institutions"
+                        class="institution-card search-item"
+                        data-search="district secretariats">
+
+                        <div class="institution-icon">
+                            <i class="fa-solid fa-map"></i>
+                        </div>
+
+                        <h3>District Secretariats</h3>
+                        <p>District Administration</p>
+
+                    </a>
+
+
+                    <a href="#institutions"
+                        class="institution-card search-item"
+                        data-search="divisional secretariats">
+
+                        <div class="institution-icon">
+                            <i class="fa-solid fa-city"></i>
+                        </div>
+
+                        <h3>Divisional Secretariats</h3>
+                        <p>Divisional Administration</p>
+
+                    </a>
+
+
+                    <a href="#institutions"
+                        class="institution-card search-item"
+                        data-search="municipal urban councils">
+
+                        <div class="institution-icon">
+                            <i class="fa-solid fa-city"></i>
+                        </div>
+
+                        <h3>Local Authorities</h3>
+                        <p>Municipal & Urban Councils</p>
+
+                    </a>
+
+
+                    <a href="#institutions"
+                        class="institution-card search-item"
+                        data-search="pradeshiya sabhas">
+
+                        <div class="institution-icon">
+                            <i class="fa-solid fa-house-flag"></i>
+                        </div>
+
+                        <h3>Pradeshiya Sabhas</h3>
+                        <p>Local Government Administration</p>
+
+                    </a>
+
+                </div>
 
             </div>
 
-        </div>
-
-    </section>
+        </section>
 
 
-    <!-- ================================
-         NEWS & ANNOUNCEMENTS
-    ================================= -->
+        <!-- ====================================
+             GOVERNMENT APPLICATIONS & FORMS
+        ===================================== -->
 
-    <section class="section section-light" id="news">
+        <section class="section section-light" id="applications">
 
-        <div class="container">
+            <div class="container">
 
-            <div class="section-top">
+                <div class="application-wrapper">
+
+                    <div class="application-content">
+
+                        <h2 data-i18n="applicationTitle">
+                            Government Applications & Forms
+                        </h2>
+
+                        <p>
+                            Find official application forms, guidelines
+                            and online government application resources
+                            in one convenient place.
+                        </p>
+
+
+                        <div class="application-list">
+
+                            <div class="application-item">
+
+                                <i class="fa-solid fa-file-circle-check"></i>
+
+                                <div>
+                                    <h4>Online Applications</h4>
+                                    <p>Access available online government services.</p>
+                                </div>
+
+                            </div>
+
+
+                            <div class="application-item">
+
+                                <i class="fa-solid fa-file-pdf"></i>
+
+                                <div>
+                                    <h4>Download Application Forms</h4>
+                                    <p>Find official downloadable forms.</p>
+                                </div>
+
+                            </div>
+
+
+                            <div class="application-item">
+
+                                <i class="fa-solid fa-book-open"></i>
+
+                                <div>
+                                    <h4>Application Guidelines</h4>
+                                    <p>Understand application requirements and procedures.</p>
+                                </div>
+
+                            </div>
+
+
+                            <div class="application-item">
+
+                                <i class="fa-solid fa-magnifying-glass-chart"></i>
+
+                                <div>
+                                    <h4>Application Tracking</h4>
+                                    <p>Access tracking through supported official systems.</p>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="application-visual">
+
+                        <i class="fa-solid fa-folder-open"></i>
+
+                        <h3>Everything in One Place</h3>
+
+                        <p>
+                            Find government forms and application resources
+                            without searching multiple websites.
+                        </p>
+
+                        <a href="#services" class="gold-btn">
+                            Explore Applications
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ====================================
+             GOVERNMENT INFORMATION
+        ===================================== -->
+
+        <section class="section" id="information">
+
+            <div class="container">
 
                 <div class="section-heading">
 
-                    <h2 data-i18n="newsTitle">
-                        News & Announcements
+                    <h2 data-i18n="informationTitle">
+                        Government Information
                     </h2>
 
                     <p>
-                        Stay informed about government updates and public notices.
+                        Access important public information and official resources.
                     </p>
 
                 </div>
 
-                <a href="#news" class="view-all">
-                    View All News →
-                </a>
 
-            </div>
+                <div class="information-grid">
 
+                    <a href="#information" class="information-card">
 
-            <div class="news-grid">
+                        <i class="fa-solid fa-scale-balanced"></i>
 
-                <article class="news-card">
-
-                    <div class="news-image">
-                        <i class="fa-solid fa-bullhorn"></i>
-                    </div>
-
-                    <div class="news-content">
-
-                        <span class="news-date">
-                            OFFICIAL ANNOUNCEMENT
-                        </span>
-
-                        <h3>Government Announcements</h3>
+                        <h3>Laws & Regulations</h3>
 
                         <p>
-                            Access official government announcements
-                            from verified government sources.
+                            Explore legislation, regulations and
+                            legal information from official sources.
                         </p>
 
-                    </div>
-
-                </article>
-
-
-                <article class="news-card">
-
-                    <div class="news-image">
-                        <i class="fa-solid fa-calendar-days"></i>
-                    </div>
-
-                    <div class="news-content">
-
-                        <span class="news-date">
-                            PUBLIC NOTICES
+                        <span class="service-link">
+                            Explore Information →
                         </span>
 
-                        <h3>Public Notices & Updates</h3>
+                    </a>
+
+
+                    <a href="#information" class="information-card">
+
+                        <i class="fa-solid fa-book"></i>
+
+                        <h3>Government Policies</h3>
 
                         <p>
-                            Find public notices and important
-                            service-related updates.
+                            Access government policies, national plans
+                            and public policy information.
                         </p>
 
-                    </div>
-
-                </article>
-
-
-                <article class="news-card">
-
-                    <div class="news-image">
-                        <i class="fa-solid fa-newspaper"></i>
-                    </div>
-
-                    <div class="news-content">
-
-                        <span class="news-date">
-                            GOVERNMENT NEWS
+                        <span class="service-link">
+                            Explore Information →
                         </span>
 
-                        <h3>Latest Government News</h3>
+                    </a>
+
+
+                    <a href="#information" class="information-card">
+
+                        <i class="fa-solid fa-person-circle-check"></i>
+
+                        <h3>Citizen Rights & Responsibilities</h3>
 
                         <p>
-                            Read government-related news and
-                            updates from official sources.
+                            Learn about public rights, responsibilities
+                            and citizen-related information.
                         </p>
 
-                    </div>
+                        <span class="service-link">
+                            Explore Information →
+                        </span>
 
-                </article>
-
-            </div>
-
-        </div>
-
-    </section>
+                    </a>
 
 
-    <!-- ================================
-         AI ASSISTANT
-    ================================= -->
+                    <a href="#information" class="information-card">
 
-    <section class="ai-section" id="support">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
 
-        <div class="container ai-wrapper">
+                        <h3>Emergency Information</h3>
 
-            <div class="ai-content">
+                        <p>
+                            Find important emergency contacts and
+                            public safety information.
+                        </p>
 
-                <div class="hero-badge">
+                        <span class="service-link">
+                            Explore Information →
+                        </span>
 
-                    <i class="fa-solid fa-robot"></i>
+                    </a>
 
-                    RIGHT PATH INTELLIGENCE
+
+                    <a href="#information" class="information-card">
+
+                        <i class="fa-solid fa-file-circle-info"></i>
+
+                        <h3>Public Notices</h3>
+
+                        <p>
+                            Find official public notices and
+                            government announcements.
+                        </p>
+
+                        <span class="service-link">
+                            Explore Information →
+                        </span>
+
+                    </a>
+
+
+                    <a href="#information" class="information-card">
+
+                        <i class="fa-solid fa-database"></i>
+
+                        <h3>Public Resources</h3>
+
+                        <p>
+                            Discover government publications,
+                            reports and public resources.
+                        </p>
+
+                        <span class="service-link">
+                            Explore Information →
+                        </span>
+
+                    </a>
 
                 </div>
 
-                <h2 data-i18n="aiTitle">
-                    Need Help Finding the Right Government Service?
-                </h2>
+            </div>
 
-                <p>
-                    Meet Right Path AI Assistant. Get guidance on
-                    government services, required documents,
-                    application procedures and relevant institutions.
+        </section>
 
-                </p>
 
-                <a href="#support" class="gold-btn"
-                    onclick="showMessage('Right Path AI Assistant integration will be available in a future release.'); return false;">
+        <!-- ====================================
+             NEWS & ANNOUNCEMENTS
+        ===================================== -->
 
-                    <i class="fa-solid fa-comments"></i>
+        <section class="section section-light" id="news">
 
-                    Ask Right Path AI
+            <div class="container">
 
-                </a>
+                <div class="section-top">
+
+                    <div class="section-heading">
+
+                        <h2 data-i18n="newsTitle">
+                            News & Announcements
+                        </h2>
+
+                        <p>
+                            Stay informed about government updates and public notices.
+                        </p>
+
+                    </div>
+
+                    <a href="#news" class="view-all">
+                        View All News →
+                    </a>
+
+                </div>
+
+
+                <div class="news-grid">
+
+                    <article class="news-card">
+
+                        <div class="news-image">
+                            <i class="fa-solid fa-bullhorn"></i>
+                        </div>
+
+                        <div class="news-content">
+
+                            <span class="news-date">
+                                OFFICIAL ANNOUNCEMENT
+                            </span>
+
+                            <h3>Government Announcements</h3>
+
+                            <p>
+                                Access official government announcements
+                                from verified government sources.
+                            </p>
+
+                        </div>
+
+                    </article>
+
+
+                    <article class="news-card">
+
+                        <div class="news-image">
+                            <i class="fa-solid fa-calendar-days"></i>
+                        </div>
+
+                        <div class="news-content">
+
+                            <span class="news-date">
+                                PUBLIC NOTICES
+                            </span>
+
+                            <h3>Public Notices & Updates</h3>
+
+                            <p>
+                                Find public notices and important
+                                service-related updates.
+                            </p>
+
+                        </div>
+
+                    </article>
+
+
+                    <article class="news-card">
+
+                        <div class="news-image">
+                            <i class="fa-solid fa-newspaper"></i>
+                        </div>
+
+                        <div class="news-content">
+
+                            <span class="news-date">
+                                GOVERNMENT NEWS
+                            </span>
+
+                            <h3>Latest Government News</h3>
+
+                            <p>
+                                Read government-related news and
+                                updates from official sources.
+                            </p>
+
+                        </div>
+
+                    </article>
+
+                </div>
 
             </div>
 
+        </section>
 
-            <div class="ai-icon">
 
-                <i class="fa-solid fa-robot"></i>
+        <!-- ====================================
+             AI SUPPORT SECTION
+        ===================================== -->
+
+        <section class="ai-section" id="support">
+
+            <div class="container ai-wrapper">
+
+                <div class="ai-content">
+
+                    <div class="hero-badge">
+
+                        <i class="fa-solid fa-robot"></i>
+
+                        RIGHT PATH INTELLIGENCE
+
+                    </div>
+
+
+                    <h2 data-i18n="aiTitle">
+                        Need Help Finding the Right Government Service?
+                    </h2>
+
+
+                    <p>
+                        Meet Right Path AI Assistant. Get guidance on
+                        government services, required documents,
+                        application procedures and relevant institutions.
+                    </p>
+
+
+                    <a
+                        href="#home"
+                        class="gold-btn">
+
+                        <i class="fa-solid fa-microphone"></i>
+
+                        Talk to Hari AI
+
+                    </a>
+
+                </div>
+
+
+                <div class="ai-icon">
+
+                    <i class="fa-solid fa-robot"></i>
+
+                </div>
 
             </div>
 
-        </div>
+        </section>
 
-    </section>
+    </main>
 
 
-    <!-- ================================
+    <!-- ========================================
          FOOTER
-    ================================= -->
+    ========================================= -->
 
     <footer class="footer">
 
@@ -1245,23 +1628,26 @@
 
                 <div class="footer-about">
 
-                    <a href="#" class="logo">
+                    <a href="#home" class="logo">
 
                         <div class="logo-icon">
-
                             <i class="fa-solid fa-landmark"></i>
-
                         </div>
 
                         <div class="logo-text">
 
-                            <h1 style="color:white;">හරි මඟ</h1>
+                            <h2 style="color:white;">
+                                හරි මඟ
+                            </h2>
 
-                            <span style="color:#aebed0;">RIGHT PATH</span>
+                            <span style="color:#aebed0;">
+                                RIGHT PATH
+                            </span>
 
                         </div>
 
                     </a>
+
 
                     <p>
                         Making Sri Lankan Government Services
@@ -1329,6 +1715,8 @@
             </div>
 
 
+            <!-- FOOTER BOTTOM -->
+
             <div class="footer-bottom">
 
                 <p>
@@ -1345,424 +1733,6 @@
         </div>
 
     </footer>
-
-
-    <!-- =========================================================================================
-         JAVASCRIPT
-    ============================================================================================== -->
-
-    <script>
-
-        /* =================================
-           MOBILE NAVIGATION
-        ================================= */
-
-        const menuToggle = document.getElementById("menuToggle");
-
-        const navMenu = document.getElementById("navMenu");
-
-        menuToggle.addEventListener("click", function () {
-
-            navMenu.classList.toggle("show");
-
-            const icon = menuToggle.querySelector("i");
-
-            icon.classList.toggle("fa-bars");
-
-            icon.classList.toggle("fa-xmark");
-
-        });
-
-
-        // Close mobile menu after clicking navigation links
-
-        document.querySelectorAll(".nav-menu a").forEach(link => {
-
-            link.addEventListener("click", () => {
-
-                navMenu.classList.remove("show");
-
-                const icon = menuToggle.querySelector("i");
-
-                icon.classList.add("fa-bars");
-
-                icon.classList.remove("fa-xmark");
-
-            });
-
-        });
-
-
-        /* =================================
-           SEARCH SYSTEM
-        ================================= */
-
-        const searchForm = document.getElementById("searchForm");
-
-        const searchInput = document.getElementById("serviceSearch");
-
-        const searchResults = document.getElementById("searchResults");
-
-        const resultsContainer = document.getElementById("resultsContainer");
-
-
-        searchForm.addEventListener("submit", function (event) {
-
-            event.preventDefault();
-
-            const query = searchInput.value.trim().toLowerCase();
-
-            if (!query) return;
-
-            const items = document.querySelectorAll(".search-item");
-
-            resultsContainer.innerHTML = "";
-
-            let count = 0;
-
-            items.forEach(item => {
-
-                const title = item.innerText.toLowerCase();
-
-                const keywords = (
-                    item.dataset.search || ""
-                ).toLowerCase();
-
-                if (
-                    title.includes(query) ||
-                    keywords.includes(query)
-                ) {
-
-                    const result = document.createElement("a");
-
-                    result.href = item.getAttribute("href");
-
-                    result.className = "search-result-item";
-
-                    result.style.display = "block";
-
-                    result.textContent = item.innerText.trim();
-
-                    resultsContainer.appendChild(result);
-
-                    count++;
-
-                }
-
-            });
-
-
-            if (count === 0) {
-
-                resultsContainer.textContent =
-                    "No matching services or institutions found. Please try another search.";
-
-            }
-
-
-            searchResults.classList.add("show");
-
-            searchResults.scrollIntoView({
-                behavior: "smooth",
-                block: "start"
-            });
-
-        });
-
-
-        /* =================================
-           LANGUAGE SWITCHER
-        ================================= */
-
-        const translations = {
-
-            en: {
-
-                home: "Home",
-
-                services: "Services",
-
-                institutions: "Institutions",
-
-                applications: "Applications",
-
-                information: "Information",
-
-                news: "News & Updates",
-
-                support: "Help & Support",
-
-                login: "Sign In",
-
-                heroTitle: 'Discover Government Services. Find Your Right Path.',
-
-                heroDescription: "Access Sri Lankan government services, official information, institutions and digital resources through one convenient platform.",
-
-                searchPlaceholder: "Search government services, institutions or information...",
-
-                search: "Search",
-
-                popular: "Popular:",
-
-                quickServices: "Government Services",
-
-                quickInstitutions: "Government Institutions",
-
-                quickApplications: "Applications & Forms",
-
-                quickSupport: "Citizen Support",
-
-                popularServices: "Popular Government Services",
-
-                browseCategories: "Browse Services by Category",
-
-                institutionsTitle: "Government Institutions",
-
-                applicationTitle: "Government Applications & Forms",
-
-                informationTitle: "Government Information",
-
-                newsTitle: "News & Announcements",
-
-                aiTitle: "Need Help Finding the Right Government Service?"
-
-            },
-
-
-            si: {
-
-                home: "මුල් පිටුව",
-
-                services: "සේවා",
-
-                institutions: "ආයතන",
-
-                applications: "අයදුම්පත්",
-
-                information: "තොරතුරු",
-
-                news: "පුවත් සහ නිවේදන",
-
-                support: "සහාය",
-
-                login: "පිවිසෙන්න",
-
-                heroTitle: "රාජ්‍ය සේවා සොයන්න. ඔබේ නිවැරදි මඟ සොයාගන්න.",
-
-                heroDescription: "ශ්‍රී ලංකාවේ රාජ්‍ය සේවා, නිල තොරතුරු, ආයතන සහ ඩිජිටල් සම්පත් එකම ස්ථානයකින් පහසුවෙන් ලබාගන්න.",
-
-                searchPlaceholder: "රාජ්‍ය සේවා, ආයතන හෝ තොරතුරු සොයන්න...",
-
-                search: "සොයන්න",
-
-                popular: "ජනප්‍රිය:",
-
-                quickServices: "රාජ්‍ය සේවා",
-
-                quickInstitutions: "රාජ්‍ය ආයතන",
-
-                quickApplications: "අයදුම්පත් සහ පෝරම",
-
-                quickSupport: "පුරවැසි සහාය",
-
-                popularServices: "ජනප්‍රිය රාජ්‍ය සේවා",
-
-                browseCategories: "කාණ්ඩ අනුව සේවා සොයන්න",
-
-                institutionsTitle: "රාජ්‍ය ආයතන",
-
-                applicationTitle: "රාජ්‍ය අයදුම්පත් සහ පෝරම",
-
-                informationTitle: "රාජ්‍ය තොරතුරු",
-
-                newsTitle: "පුවත් සහ නිවේදන",
-
-                aiTitle: "ඔබට නිවැරදි රාජ්‍ය සේවාව සොයාගැනීමට සහාය අවශ්‍යද?"
-
-            },
-
-
-            ta: {
-
-                home: "முகப்பு",
-
-                services: "சேவைகள்",
-
-                institutions: "நிறுவனங்கள்",
-
-                applications: "விண்ணப்பங்கள்",
-
-                information: "தகவல்கள்",
-
-                news: "செய்திகள் மற்றும் அறிவிப்புகள்",
-
-                support: "உதவி மற்றும் ஆதரவு",
-
-                login: "உள்நுழைக",
-
-                heroTitle: "அரசாங்க சேவைகளைக் கண்டறியுங்கள். சரியான வழியைக் கண்டறியுங்கள்.",
-
-                heroDescription: "இலங்கை அரசாங்க சேவைகள், அதிகாரப்பூர்வ தகவல்கள் மற்றும் நிறுவனங்களை ஒரே தளத்தில் அணுகுங்கள்.",
-
-                searchPlaceholder: "அரசாங்க சேவைகள் அல்லது நிறுவனங்களைத் தேடுங்கள்...",
-
-                search: "தேடு",
-
-                popular: "பிரபலமானவை:",
-
-                quickServices: "அரசாங்க சேவைகள்",
-
-                quickInstitutions: "அரசாங்க நிறுவனங்கள்",
-
-                quickApplications: "விண்ணப்பங்கள் மற்றும் படிவங்கள்",
-
-                quickSupport: "குடிமக்கள் ஆதரவு",
-
-                popularServices: "பிரபலமான அரசாங்க சேவைகள்",
-
-                browseCategories: "வகைகளின்படி சேவைகளைத் தேடுங்கள்",
-
-                institutionsTitle: "அரசாங்க நிறுவனங்கள்",
-
-                applicationTitle: "அரசாங்க விண்ணப்பங்கள் மற்றும் படிவங்கள்",
-
-                informationTitle: "அரசாங்க தகவல்கள்",
-
-                newsTitle: "செய்திகள் மற்றும் அறிவிப்புகள்",
-
-                aiTitle: "சரியான அரசாங்க சேவையைக் கண்டறிய உதவி தேவையா?"
-
-            }
-
-        };
-
-
-        const languageSelect = document.getElementById("languageSelect");
-
-
-        languageSelect.addEventListener("change", function () {
-
-            const language = this.value;
-
-            const selectedTranslations = translations[language];
-
-
-            // Update HTML language
-
-            document.documentElement.lang = language;
-
-
-            // Update text direction
-
-            document.documentElement.dir = "ltr";
-
-
-            // Update translated elements
-
-            document.querySelectorAll("[data-i18n]").forEach(element => {
-
-                const key = element.dataset.i18n;
-
-                if (selectedTranslations[key]) {
-
-                    element.textContent = selectedTranslations[key];
-
-                }
-
-            });
-
-
-            // Update placeholders
-
-            document.querySelectorAll("[data-i18n-placeholder]").forEach(element => {
-
-                const key = element.dataset.i18nPlaceholder;
-
-                if (selectedTranslations[key]) {
-
-                    element.placeholder = selectedTranslations[key];
-
-                }
-
-            });
-
-        });
-
-
-        /* =================================
-           NOTIFICATION
-        ================================= */
-
-        function showMessage(message) {
-
-            alert(message);
-
-        }
-
-
-        /* =================================
-           ACTIVE NAVIGATION
-        ================================= */
-
-        const navigationLinks = document.querySelectorAll(".nav-menu a");
-
-        navigationLinks.forEach(link => {
-
-            link.addEventListener("click", function () {
-
-                navigationLinks.forEach(nav => {
-
-                    nav.classList.remove("active");
-
-                });
-
-                this.classList.add("active");
-
-            });
-
-        });
-
-        /* =================================
-           DARK / LIGHT MODE TOGGLE
-        ================================= */
-
-        const themeToggle = document.getElementById("themeToggle");
-        const themeIcon = themeToggle.querySelector("i");
-
-        // Load Saved Theme
-
-        const savedTheme = localStorage.getItem("hariMagaTheme");
-
-        if (savedTheme === "dark") {
-
-            document.body.classList.add("dark-mode");
-            themeIcon.classList.replace("fa-sun", "fa-moon");
-        }
-
-        // Toggle Theme
-
-        themeToggle.addEventListener("click", function () {
-
-            document.body.classList.toggle("dark-mode");
-
-            const isDark = document.body.classList.contains("dark-mode");
-
-            if (isDark) {
-
-                themeIcon.classList.replace("fa-sun", "fa-moon");
-                localStorage.setItem("hariMagaTheme", "dark");
-
-            } else {
-
-                themeIcon.classList.replace("fa-moon", "fa-sun");
-                localStorage.setItem("hariMagaTheme", "light");
-
-            }
-
-        });
-
-
-    </script>
 
 </body>
 
