@@ -30,3 +30,10 @@ export const verifyBackendAccess = onCall(
 
 export {createAssessment} from "./assessments/createAssessment";
 export {getAccessContext} from "./security/getAccessContext";
+
+export {listServices} from "./registry/listServices";
+export {getServiceCategories} from "./registry/getServiceCategories";
+export {getServiceRequirements} from "./registry/getServiceRequirements";
+export {
+  evaluateServiceRequirements,
+} from "./registry/evaluateServiceRequirements";
