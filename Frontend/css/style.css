@@ -1810,3 +1810,65 @@ button {
     }
 
 }
+
+/* =====================================
+   POPULAR GOVERNMENT SERVICE IMAGES
+===================================== */
+
+.service-card {
+    overflow: hidden;
+    padding: 0;
+    border-radius: 16px;
+    background: var(--card-bg, #ffffff);
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.service-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 30px rgba(0, 40, 90, 0.12);
+}
+
+/* Service Image */
+
+.service-image {
+    width: 100%;
+    height: 175px;
+    overflow: hidden;
+    background: #eaf1f8;
+}
+
+.service-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+.service-card:hover .service-image img {
+    transform: scale(1.06);
+}
+
+/* Card Content */
+
+.service-card h3,
+.service-card p,
+.service-card .service-link {
+    margin-left: 20px;
+    margin-right: 20px;
+}
+
+.service-card h3 {
+    margin-top: 18px;
+}
+
+.service-card p {
+    line-height: 1.7;
+    margin-bottom: 16px;
+}
+
+.service-card .service-link {
+    display: inline-block;
+    margin-bottom: 20px;
+}
