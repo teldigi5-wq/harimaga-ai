@@ -43,3 +43,7 @@ export {
   replaceDocument,
   getDocument,
 } from "./storage/documentApi";
+
+export {
+  verifyDocumentConsistency,
+} from "./consistency/consistencyApi";
