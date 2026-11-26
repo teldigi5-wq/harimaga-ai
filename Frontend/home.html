@@ -30,11 +30,9 @@
     <link
         href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap"
         rel="stylesheet">
-
 </head>
 
 <body>
-
 
     <!-- ========================================
          HEADER & NAVIGATION
@@ -45,7 +43,6 @@
         <div class="container header-content">
 
             <!-- LOGO -->
-
             <a href="#home" class="logo" aria-label="හරි මඟ Home">
 
                 <img
@@ -55,9 +52,7 @@
 
             </a>
 
-
             <!-- NAVIGATION -->
-
             <nav class="nav-menu" id="navMenu" aria-label="Main Navigation">
 
                 <a href="#home" class="active" data-i18n="home">
@@ -79,14 +74,12 @@
 
                 <a href="pages/digital-wallet.html" class="nav-link">
                     <i class="fa-solid fa-user"></i>
-                     Digital Profile
+                    Digital Profile
                 </a>
 
             </nav>
 
-
             <!-- HEADER ACTIONS -->
-
             <div class="header-actions">
 
                 <select
@@ -99,7 +92,6 @@
                     <option value="ta">தமிழ்</option>
 
                 </select>
-
 
                 <button
                     class="login-btn"
@@ -114,7 +106,6 @@
 
                 </button>
 
-
                 <button
                     class="menu-toggle"
                     id="menuToggle"
@@ -128,212 +119,174 @@
                 </button>
 
                 <!-- THREE DOTS MENU -->
+                <div class="more-menu-wrapper">
+
+                    <button
+                        class="more-menu-toggle"
+                        id="moreMenuToggle"
+                        type="button"
+                        aria-label="More options"
+                        aria-haspopup="true"
+                        aria-expanded="false"
+                        aria-controls="moreMenu">
+
+                        <i class="fa-solid fa-ellipsis-vertical"></i>
+
+                    </button>
+
+                    <!-- DROPDOWN MENU -->
+                    <div
+                        class="more-menu-panel"
+                        id="moreMenu"
+                        role="menu"
+                        aria-label="Additional options"
+                        hidden>
+
+                        <!-- QUICK SETTINGS -->
+                        <div class="menu-section-title">
+                            QUICK SETTINGS
+                        </div>
+
+                        <!-- LANGUAGE -->
+                        <button
+                            class="more-menu-item"
+                            type="button"
+                            role="menuitem"
+                            data-menu-action="language">
+
+                            <span class="menu-item-icon">
+                                <i class="fa-solid fa-globe"></i>
+                            </span>
+
+                            <span class="menu-item-content">
+                                <strong>Language & Region</strong>
+                                <small>Change your preferred language</small>
+                            </span>
+
+                            <i class="fa-solid fa-chevron-right menu-arrow"></i>
+
+                        </button>
+
+                        <!-- APPEARANCE -->
+                        <button
+                            class="more-menu-item"
+                            type="button"
+                            role="menuitem"
+                            data-menu-action="appearance">
+
+                            <span class="menu-item-icon">
+                                <i class="fa-solid fa-circle-half-stroke"></i>
+                            </span>
+
+                            <span class="menu-item-content">
+                                <strong>Appearance</strong>
+                                <small>Light or dark mode</small>
+                            </span>
 
-    <div class="more-menu-wrapper">
+                            <i class="fa-solid fa-chevron-right menu-arrow"></i>
 
-        <button
-            class="more-menu-toggle"
-            id="moreMenuToggle"
-            type="button"
-            aria-label="More options"
-            aria-haspopup="true"
-            aria-expanded="false"
-            aria-controls="moreMenu">
+                        </button>
 
-            <i class="fa-solid fa-ellipsis-vertical"></i>
+                        <!-- ACCESSIBILITY -->
+                        <button
+                            class="more-menu-item"
+                            type="button"
+                            role="menuitem"
+                            data-menu-action="accessibility"
+                            aria-pressed="false">
 
-        </button>
+                            <span class="menu-item-icon">
+                                <i class="fa-solid fa-universal-access"></i>
+                            </span>
 
+                            <span class="menu-item-content">
+                                <strong>Accessibility</strong>
+                                <small>Improve text readability</small>
+                            </span>
 
-        <!-- DROPDOWN MENU -->
+                            <i class="fa-solid fa-chevron-right menu-arrow"></i>
 
-        <div
-            class="more-menu-panel"
-            id="moreMenu"
-            role="menu"
-            aria-label="Additional options"
-            hidden>
+                        </button>
 
+                        <!-- DIVIDER -->
+                        <div class="menu-divider"></div>
 
-            <!-- QUICK SETTINGS -->
+                        <!-- INFORMATION -->
+                        <div class="menu-section-title">
+                            INFORMATION
+                        </div>
 
-            <div class="menu-section-title">
-                QUICK SETTINGS
-            </div>
+                        <!-- HELP -->
+                        <a
+                            href="#footer"
+                            class="more-menu-item"
+                            role="menuitem">
 
+                            <span class="menu-item-icon">
+                                <i class="fa-solid fa-circle-question"></i>
+                            </span>
 
-            <!-- LANGUAGE -->
+                            <span class="menu-item-content">
+                                <strong>Help & Support</strong>
+                                <small>Get assistance and guidance</small>
+                            </span>
 
-            <button
-                class="more-menu-item"
-                type="button"
-                role="menuitem"
-                data-menu-action="language">
+                            <i class="fa-solid fa-arrow-up-right-from-square menu-arrow"></i>
 
-                <span class="menu-item-icon">
-                    <i class="fa-solid fa-globe"></i>
-                </span>
+                        </a>
 
-                <span class="menu-item-content">
-                    <strong>Language & Region</strong>
-                    <small>Change your preferred language</small>
-                </span>
+                        <!-- ABOUT -->
+                        <a
+                            href="#footer"
+                            class="more-menu-item"
+                            role="menuitem">
 
-                <i class="fa-solid fa-chevron-right menu-arrow"></i>
+                            <span class="menu-item-icon">
+                                <i class="fa-solid fa-circle-info"></i>
+                            </span>
 
-            </button>
+                            <span class="menu-item-content">
+                                <strong>About Hari Maga</strong>
+                                <small>Learn more about our platform</small>
+                            </span>
 
+                            <i class="fa-solid fa-arrow-up-right-from-square menu-arrow"></i>
 
-            <!-- APPEARANCE -->
+                        </a>
 
-            <button
-                class="more-menu-item"
-                type="button"
-                role="menuitem"
-                data-menu-action="appearance">
+                        <!-- PRIVACY -->
+                        <a
+                            href="#footer"
+                            class="more-menu-item"
+                            role="menuitem">
 
-                <span class="menu-item-icon">
-                    <i class="fa-solid fa-circle-half-stroke"></i>
-                </span>
+                            <span class="menu-item-icon">
+                                <i class="fa-solid fa-shield-halved"></i>
+                            </span>
 
-                <span class="menu-item-content">
-                    <strong>Appearance</strong>
-                    <small>Light or dark mode</small>
-                </span>
+                            <span class="menu-item-content">
+                                <strong>Privacy & Security</strong>
+                                <small>Your privacy matters to us</small>
+                            </span>
 
-                <i class="fa-solid fa-chevron-right menu-arrow"></i>
+                            <i class="fa-solid fa-arrow-up-right-from-square menu-arrow"></i>
 
-            </button>
+                        </a>
 
+                        <!-- MENU FOOTER -->
+                        <div class="menu-footer">
 
-            <!-- ACCESSIBILITY -->
+                            <i class="fa-solid fa-landmark"></i>
 
-            <button
-                class="more-menu-item"
-                type="button"
-                role="menuitem"
-                data-menu-action="accessibility"
-                aria-pressed="false">
+                            <span>
+                                Designed for Sri Lanka
+                            </span>
 
-                <span class="menu-item-icon">
-                    <i class="fa-solid fa-universal-access"></i>
-                </span>
+                        </div>
 
-                <span class="menu-item-content">
-                    <strong>Accessibility</strong>
-                    <small>Improve text readability</small>
-                </span>
+                    </div>
 
-                <i class="fa-solid fa-chevron-right menu-arrow"></i>
-
-            </button>
-
-
-            <!-- DIVIDER -->
-
-            <div class="menu-divider"></div>
-
-
-            <!-- INFORMATION -->
-
-            <div class="menu-section-title">
-                INFORMATION
-            </div>
-
-
-            <!-- HELP -->
-
-            <a
-                href="#footer"
-                class="more-menu-item"
-                role="menuitem">
-
-                <span class="menu-item-icon">
-                    <i class="fa-solid fa-circle-question"></i>
-                </span>
-
-                <span class="menu-item-content">
-                    <strong>Help & Support</strong>
-                    <small>Get assistance and guidance</small>
-                </span>
-
-                <i class="fa-solid fa-arrow-up-right-from-square menu-arrow"></i>
-
-            </a>
-
-
-            <!-- ABOUT -->
-
-            <a
-                href="#footer"
-                class="more-menu-item"
-                role="menuitem">
-
-                <span class="menu-item-icon">
-                    <i class="fa-solid fa-circle-info"></i>
-                </span>
-
-                <span class="menu-item-content">
-                    <strong>About Hari Maga</strong>
-                    <small>Learn more about our platform</small>
-                </span>
-
-                <i class="fa-solid fa-arrow-up-right-from-square menu-arrow"></i>
-
-            </a>
-
-
-            <!-- PRIVACY -->
-
-            <a
-                href="#footer"
-                class="more-menu-item"
-                role="menuitem">
-
-                <span class="menu-item-icon">
-                    <i class="fa-solid fa-shield-halved"></i>
-                </span>
-
-                <span class="menu-item-content">
-                    <strong>Privacy & Security</strong>
-                    <small>Your privacy matters to us</small>
-                </span>
-
-                <i class="fa-solid fa-arrow-up-right-from-square menu-arrow"></i>
-
-            </a>
-
-
-            <!-- MENU FOOTER -->
-
-            <div class="menu-footer">
-
-                <i class="fa-solid fa-landmark"></i>
-
-                <span>
-                    Designed for Sri Lanka
-                </span>
-
-            </div>
-
-        </div>
-
-    </div>
-
-
-    <!-- MOBILE NAVIGATION -->
-
-    <button
-        class="menu-toggle"
-        id="menuToggle"
-        type="button"
-        aria-label="Toggle Navigation"
-        aria-expanded="false"
-        aria-controls="navMenu">
-
-        <i class="fa-solid fa-bars"></i>
-
-    </button>
+                </div>
 
             </div>
 
@@ -348,130 +301,123 @@
 
     <main>
 
-   <!-- ====================================
-            HERO SECTION
+        <!-- ====================================
+             HERO SECTION
         ===================================== -->
 
-       <section class="hero" id="home">
+        <section class="hero" id="home">
 
-    <div class="container hero-container">
+            <div class="container hero-container">
 
-        <div class="hero-content">
+                <div class="hero-content">
 
-            <!-- AI BADGE -->
-            <div class="hero-badge">
+                    <!-- AI BADGE -->
+                    <div class="hero-badge">
 
-                <i class="fa-solid fa-shield-halved"></i>
+                        <i class="fa-solid fa-shield-halved"></i>
 
-                <span data-i18n="heroBadge">
-                    AI Guidance For Sri Lankan Public Services
-                </span>
+                        <span data-i18n="heroBadge">
+                            AI Guidance For Sri Lankan Public Services
+                        </span>
 
-            </div>
+                    </div>
 
+                    <!-- MAIN HEADING -->
+                    <h2 data-i18n="heroTitle">
 
-            <!-- MAIN HEADING -->
-            <h2 data-i18n="heroTitle">
+                        Discover Government Services.
 
-                Discover Government Services.
+                        <span>Find Your Right Path.</span>
 
-                <span>Find Your Right Path.</span>
+                    </h2>
 
-            </h2>
+                    <!-- DESCRIPTION -->
+                    <p class="hero-description" data-i18n="heroDescription">
 
+                        Access Sri Lankan government services, official
+                        information, institutions and digital resources
+                        through one convenient platform.
 
-            <!-- DESCRIPTION -->
-            <p class="hero-description" data-i18n="heroDescription">
+                    </p>
 
-                Access Sri Lankan government services, official
-                information, institutions and digital resources
-                through one convenient platform.
+                    <!-- SEARCH BAR -->
+                    <form class="search-box" id="searchForm">
 
-            </p>
+                        <div class="search-icon">
 
+                            <i class="fa-solid fa-magnifying-glass"></i>
 
-            <!-- SEARCH BAR -->
-            <form class="search-box" id="searchForm">
+                        </div>
 
-                <div class="search-icon">
+                        <input
+                            type="search"
+                            id="serviceSearch"
+                            placeholder="Search government services, institutions or information..."
+                            data-i18n-placeholder="searchPlaceholder"
+                            aria-label="Search Government Services"
+                            required>
 
-                    <i class="fa-solid fa-magnifying-glass"></i>
+                        <button type="submit">
+
+                            <span data-i18n="search">Search</span>
+
+                            <i class="fa-solid fa-arrow-right"></i>
+
+                        </button>
+
+                    </form>
+
+                    <!-- POPULAR SEARCHES -->
+                    <div class="popular-searches">
+
+                        <span class="popular-label" data-i18n="popular">
+                            Popular:
+                        </span>
+
+                        <a href="#services" class="service-link">
+                            NIC
+                        </a>
+
+                        <a href="#services" class="service-link">
+                            Passport
+                        </a>
+
+                        <a href="#services" class="service-link">
+                            Driving Licence
+                        </a>
+
+                        <a href="#services" class="service-link">
+                            Birth Certificate
+                        </a>
+
+                    </div>
+
+                    <!-- HERO ACTIONS -->
+                    <div class="hero-buttons">
+
+                        <a href="#services" class="primary-btn">
+
+                            <span>Explore Services</span>
+
+                            <i class="fa-solid fa-arrow-right"></i>
+
+                        </a>
+
+                        <a href="#applications" class="secondary-btn">
+
+                            <i class="fa-solid fa-file-lines"></i>
+
+                            <span>Government Applications</span>
+
+                        </a>
+
+                    </div>
 
                 </div>
 
-                <input
-                    type="search"
-                    id="serviceSearch"
-                    placeholder="Search government services, institutions or information..."
-                    data-i18n-placeholder="searchPlaceholder"
-                    aria-label="Search Government Services"
-                    required
-                >
-
-                <button type="submit">
-
-                    <span data-i18n="search">Search</span>
-
-                    <i class="fa-solid fa-arrow-right"></i>
-
-                </button>
-
-            </form>
-
-
-            <!-- POPULAR SEARCHES -->
-            <div class="popular-searches">
-
-                <span class="popular-label" data-i18n="popular">
-                    Popular:
-                </span>
-
-                <a href="#services" class="service-link">
-                    NIC
-                </a>
-
-                <a href="#services" class="service-link">
-                    Passport
-                </a>
-
-                <a href="#services" class="service-link">
-                    Driving Licence
-                </a>
-
-                <a href="#services" class="service-link">
-                    Birth Certificate
-                </a>
-
             </div>
 
-
-            <!-- HERO ACTIONS -->
-            <div class="hero-buttons">
-
-                <a href="#services" class="primary-btn">
-
-                    <span>Explore Services</span>
-
-                    <i class="fa-solid fa-arrow-right"></i>
-
-                </a>
-
-
-                <a href="#applications" class="secondary-btn">
-
-                    <i class="fa-solid fa-file-lines"></i>
-
-                    <span>Government Applications</span>
-
-                </a>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
+        </section>
 
 
         <!-- ====================================
@@ -498,7 +444,6 @@
 
                 </a>
 
-
                 <a href="#institutions" class="quick-item">
 
                     <div class="quick-icon">
@@ -515,7 +460,6 @@
 
                 </a>
 
-
                 <a href="#applications" class="quick-item">
 
                     <div class="quick-icon">
@@ -531,7 +475,6 @@
                     </div>
 
                 </a>
-
 
                 <a href="#support" class="quick-item">
 
@@ -582,18 +525,20 @@
 
                 </div>
 
-
                 <div class="service-grid">
 
-                    <a href="pages/service-details/national-id.html"
+                    <a
+                        href="pages/service-details/national-id.html"
                         class="service-card search-item"
                         data-search="national identity card nic identity personal documents">
 
                         <div class="service-image">
+
                             <img
                                 src="assets/images/services/national-id.jpeg"
                                 alt="National Identity Card Service in Sri Lanka"
                                 loading="lazy">
+
                         </div>
 
                         <h3>National Identity Card</h3>
@@ -608,16 +553,18 @@
 
                     </a>
 
-
-                    <a href="pages/service-details/passport.html"
+                    <a
+                        href="pages/service-details/passport.html"
                         class="service-card search-item"
                         data-search="passport immigration travel">
 
                         <div class="service-image">
+
                             <img
                                 src="assets/images/services/passport.png"
                                 alt="Passport Services in Sri Lanka"
                                 loading="lazy">
+
                         </div>
 
                         <h3>Passport Services</h3>
@@ -632,16 +579,18 @@
 
                     </a>
 
-
-                    <a href="#services"
+                    <a
+                        href="#services"
                         class="service-card search-item"
                         data-search="birth certificate personal documents">
 
                         <div class="service-image">
+
                             <img
                                 src="assets/images/services/birth-certificate.jpeg"
                                 alt="Birth Certificate Services in Sri Lanka"
                                 loading="lazy">
+
                         </div>
 
                         <h3>Birth Certificate</h3>
@@ -656,16 +605,18 @@
 
                     </a>
 
-
-                    <a href="#services"
+                    <a
+                        href="#services"
                         class="service-card search-item"
                         data-search="driving licence transport motor traffic">
 
                         <div class="service-image">
+
                             <img
                                 src="assets/images/services/driving-licence.png"
                                 alt="Driving Licence Services in Sri Lanka"
                                 loading="lazy">
+
                         </div>
 
                         <h3>Driving Licence</h3>
@@ -680,16 +631,18 @@
 
                     </a>
 
-
-                    <a href="#services"
+                    <a
+                        href="#services"
                         class="service-card search-item"
                         data-search="police clearance security police">
 
                         <div class="service-image">
+
                             <img
                                 src="assets/images/services/police-clearance.png"
                                 alt="Police Clearance Services in Sri Lanka"
                                 loading="lazy">
+
                         </div>
 
                         <h3>Police Clearance</h3>
@@ -704,16 +657,18 @@
 
                     </a>
 
-
-                    <a href="#services"
+                    <a
+                        href="#services"
                         class="service-card search-item"
                         data-search="tin tax revenue registration">
 
                         <div class="service-image">
+
                             <img
                                 src="assets/images/services/tin-registration.jpg"
                                 alt="TIN Registration Services in Sri Lanka"
                                 loading="lazy">
+
                         </div>
 
                         <h3>Tax Registration (TIN)</h3>
@@ -728,16 +683,18 @@
 
                     </a>
 
-
-                    <a href="#services"
+                    <a
+                        href="#services"
                         class="service-card search-item"
                         data-search="marriage certificate personal documents">
 
                         <div class="service-image">
+
                             <img
                                 src="assets/images/services/marriage-certificate.png"
                                 alt="Marriage Certificate Services in Sri Lanka"
                                 loading="lazy">
+
                         </div>
 
                         <h3>Marriage Certificate</h3>
@@ -752,16 +709,18 @@
 
                     </a>
 
-
-                    <a href="#services"
+                    <a
+                        href="#services"
                         class="service-card search-item"
                         data-search="vehicle registration transportation">
 
                         <div class="service-image">
+
                             <img
                                 src="assets/images/services/vehicle-registration.jpeg"
                                 alt="Vehicle Registration Services in Sri Lanka"
                                 loading="lazy">
+
                         </div>
 
                         <h3>Vehicle Revenue Licence</h3>
@@ -811,10 +770,10 @@
 
                 </div>
 
-
                 <div class="category-grid">
 
-                    <a href="#popular-services"
+                    <a
+                        href="#popular-services"
                         class="category-card search-item"
                         data-search="personal documents nic birth marriage death certificates">
 
@@ -829,8 +788,8 @@
 
                     </a>
 
-
-                    <a href="#popular-services"
+                    <a
+                        href="#popular-services"
                         class="category-card search-item"
                         data-search="immigration travel passport visa citizenship">
 
@@ -845,8 +804,8 @@
 
                     </a>
 
-
-                    <a href="#popular-services"
+                    <a
+                        href="#popular-services"
                         class="category-card search-item"
                         data-search="education university scholarship examination">
 
@@ -861,8 +820,8 @@
 
                     </a>
 
-
-                    <a href="#popular-services"
+                    <a
+                        href="#popular-services"
                         class="category-card search-item"
                         data-search="health hospitals medical public health">
 
@@ -877,8 +836,8 @@
 
                     </a>
 
-
-                    <a href="#popular-services"
+                    <a
+                        href="#popular-services"
                         class="category-card search-item"
                         data-search="transportation driving licence vehicle registration">
 
@@ -893,8 +852,8 @@
 
                     </a>
 
-
-                    <a href="#popular-services"
+                    <a
+                        href="#popular-services"
                         class="category-card search-item"
                         data-search="business industry company registration permits">
 
@@ -909,8 +868,8 @@
 
                     </a>
 
-
-                    <a href="#popular-services"
+                    <a
+                        href="#popular-services"
                         class="category-card search-item"
                         data-search="tax revenue tin income customs">
 
@@ -925,8 +884,8 @@
 
                     </a>
 
-
-                    <a href="#popular-services"
+                    <a
+                        href="#popular-services"
                         class="category-card search-item"
                         data-search="land property registration ownership">
 
@@ -941,8 +900,8 @@
 
                     </a>
 
-
-                    <a href="#popular-services"
+                    <a
+                        href="#popular-services"
                         class="category-card search-item"
                         data-search="social welfare pension aswesuma assistance">
 
@@ -957,8 +916,8 @@
 
                     </a>
 
-
-                    <a href="#popular-services"
+                    <a
+                        href="#popular-services"
                         class="category-card search-item"
                         data-search="police security clearance reports">
 
@@ -973,8 +932,8 @@
 
                     </a>
 
-
-                    <a href="#popular-services"
+                    <a
+                        href="#popular-services"
                         class="category-card search-item"
                         data-search="employment jobs recruitment foreign employment">
 
@@ -989,8 +948,8 @@
 
                     </a>
 
-
-                    <a href="#popular-services"
+                    <a
+                        href="#popular-services"
                         class="category-card search-item"
                         data-search="agriculture fisheries farmers">
 
@@ -1010,6 +969,7 @@
             </div>
 
         </section>
+
 
         <!-- ====================================
              GOVERNMENT APPLICATIONS & FORMS
@@ -1033,7 +993,6 @@
                             in one convenient place.
                         </p>
 
-
                         <div class="application-list">
 
                             <div class="application-item">
@@ -1047,7 +1006,6 @@
 
                             </div>
 
-
                             <div class="application-item">
 
                                 <i class="fa-solid fa-file-pdf"></i>
@@ -1059,7 +1017,6 @@
 
                             </div>
 
-
                             <div class="application-item">
 
                                 <i class="fa-solid fa-book-open"></i>
@@ -1070,7 +1027,6 @@
                                 </div>
 
                             </div>
-
 
                             <div class="application-item">
 
@@ -1086,7 +1042,6 @@
                         </div>
 
                     </div>
-
 
                     <div class="application-visual">
 
@@ -1111,6 +1066,9 @@
 
         </section>
 
+    </main>
+
+
     <!-- ========================================
          FOOTER
     ========================================= -->
@@ -1121,9 +1079,7 @@
 
             <div class="footer-grid">
 
-
                 <!-- ABOUT -->
-
                 <div class="footer-about">
 
                     <a href="#home" class="logo">
@@ -1133,9 +1089,7 @@
                             alt="හරි මඟ Logo"
                             class="logo-image">
 
-
                     </a>
-
 
                     <p>
                         Making Sri Lankan Government Services
@@ -1145,9 +1099,7 @@
 
                 </div>
 
-
                 <!-- QUICK LINKS -->
-
                 <div class="footer-column">
 
                     <h3>Quick Links</h3>
@@ -1164,9 +1116,7 @@
 
                 </div>
 
-
                 <!-- RESOURCES -->
-
                 <div class="footer-column">
 
                     <h3>Resources</h3>
@@ -1183,9 +1133,7 @@
 
                 </div>
 
-
                 <!-- LEGAL -->
-
                 <div class="footer-column">
 
                     <h3>Legal & Policies</h3>
@@ -1202,9 +1150,7 @@
 
             </div>
 
-
             <!-- FOOTER BOTTOM -->
-
             <div class="footer-bottom">
 
                 <p>
