@@ -11,7 +11,7 @@
     "logs": "firebase functions:log",
     "test:rules": "node --test tests/firestore.rules.test.cjs",
     "test:api": "node --test tests/assessment.api.test.cjs",
-    "test:ci": "npm run test:documents && npm run test:document-requests && npm run test:images && npm run test:extraction && npm run test:gemini && npm run test:rules && npm run test:api && npm run test:rbac && npm run test:registry && npm run test:storage && npm run test:consistency",
+    "test:ci": "npm run test:documents && npm run test:document-requests && npm run test:images && npm run test:extraction && npm run test:gemini && npm run test:rules && npm run test:api && npm run test:rbac && npm run test:registry && npm run test:storage && npm run test:consistency && npm run test:readiness",
     "test:documents": "node --test tests/document.validation.test.cjs",
     "test:document-requests": "node --test tests/document.request.test.cjs",
     "test:images": "node --test tests/image.sanitization.test.cjs",
@@ -29,7 +29,10 @@
     "test:storage": "npm run test:storage:sqlite && npm run test:storage:integration",
     "test:consistency:unit": "node --test --test-reporter=tap --test-isolation=process --test-concurrency=1 tests/consistency.engine.test.cjs tests/consistency.extraction.test.cjs",
     "test:consistency:integration": "node --test --test-reporter=tap --test-concurrency=1 tests/consistency.api.test.cjs",
-    "test:consistency": "npm run test:consistency:unit && npm run test:consistency:integration"
+    "test:consistency": "npm run test:consistency:unit && npm run test:consistency:integration",
+    "test:readiness:unit": "node --test --test-reporter=tap --test-concurrency=1 tests/readiness.engine.test.cjs",
+    "test:readiness:integration": "node --test --test-reporter=tap --test-concurrency=1 tests/readiness.api.test.cjs",
+    "test:readiness": "npm run test:readiness:unit && npm run test:readiness:integration"
   },
   "engines": {
     "node": "24"

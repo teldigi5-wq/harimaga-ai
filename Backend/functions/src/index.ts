@@ -47,3 +47,7 @@ export {
 export {
   verifyDocumentConsistency,
 } from "./consistency/consistencyApi";
+
+export {
+  assessApplicationReadiness,
+} from "./readiness/readinessApi";
