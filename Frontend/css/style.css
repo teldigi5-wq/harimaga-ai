@@ -223,131 +223,1095 @@ button {
             font-size: 24px;
         }
 
-        /* ================================
-           HERO SECTION
-        ================================= */
+/* =====================================================
+   HARI MAGA - PREMIUM CENTERED HERO SECTION
+   Modern Government Service Portal
+===================================================== */
 
-        .hero {
-            background:
-                linear-gradient(110deg,
-                    rgba(5, 29, 59, 0.97),
-                    rgba(9, 43, 85, 0.88)),
-                url('assets/images/hero-background.jpg');
 
-            background-size: cover;
-            background-position: center;
+/* ==========================================
+   1. HERO MAIN SECTION
+========================================== */
 
-            color: white;
-            padding: 85px 0 75px;
-            position: relative;
-            overflow: hidden;
-        }
+.hero {
 
-        .hero::after {
-            content: "";
-            position: absolute;
-            width: 450px;
-            height: 450px;
-            border: 1px solid rgba(255,255,255,0.08);
-            border-radius: 50%;
-            right: -100px;
-            top: -150px;
-        }
+    position: relative;
 
-        .hero-content {
-            max-width: 790px;
-            position: relative;
-            z-index: 2;
-        }
+    width: 100%;
+    min-height: 680px;
 
-        .hero-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 8px 14px;
-            border-radius: 30px;
-            background: rgba(255,255,255,0.1);
-            border: 1px solid rgba(255,255,255,0.2);
-            color: #f7d88c;
-            font-size: 12px;
-            font-weight: 700;
-            margin-bottom: 25px;
-        }
+    display: flex;
+    align-items: center;
+    justify-content: center;
 
-        .hero h2 {
-            font-size: clamp(32px, 5vw, 52px);
-            line-height: 1.2;
-            font-weight: 800;
-            margin-bottom: 20px;
-        }
+    padding: 85px 20px 75px;
 
-        .hero h2 span {
-            color: var(--gold);
-        }
+    overflow: hidden;
 
-        .hero-description {
-            color: #d5dfeb;
-            font-size: 16px;
-            max-width: 650px;
-            margin-bottom: 32px;
-            line-height: 1.8;
-        }
+    isolation: isolate;
 
-        /* SEARCH */
+    background:
+        radial-gradient(
+            ellipse at 50% 35%,
+            rgba(23, 105, 170, 0.11),
+            transparent 55%
+        ),
+        radial-gradient(
+            circle at 10% 90%,
+            rgba(18, 166, 181, 0.055),
+            transparent 35%
+        ),
+        linear-gradient(
+            180deg,
+            #ffffff 0%,
+            #f5f9ff 100%
+        );
 
-        .search-box {
-            background: white;
-            padding: 8px;
-            display: flex;
-            max-width: 700px;
-            border-radius: 10px;
-            box-shadow: 0 10px 35px rgba(0,0,0,0.15);
-        }
+}
 
-        .search-box input {
-            flex: 1;
-            min-width: 0;
-            padding: 15px;
-            border: none;
-            outline: none;
-            font-size: 14px;
-            color: var(--text);
-        }
 
-        .search-box button {
-            background: var(--gold);
-            color: var(--primary-dark);
-            border: none;
-            padding: 0 25px;
-            border-radius: 7px;
-            font-weight: 800;
-            font-size: 13px;
-        }
+/* Background Decorative Effects */
 
-        .search-box button:hover {
-            background: #f2ca70;
-        }
+.hero::before {
 
-        .popular-searches {
-            margin-top: 20px;
-            display: flex;
-            gap: 10px;
-            align-items: center;
-            flex-wrap: wrap;
-            font-size: 12px;
-            color: #c6d2df;
-        }
+    content: "";
 
-        .popular-searches a {
-            color: white;
-            padding: 5px 11px;
-            border: 1px solid rgba(255,255,255,0.25);
-            border-radius: 20px;
-        }
+    position: absolute;
 
-        .popular-searches a:hover {
-            background: rgba(255,255,255,0.15);
-        }
+    width: 480px;
+    height: 480px;
+
+    top: -250px;
+    right: -120px;
+
+    border-radius: 50%;
+
+    background: rgba(23, 105, 170, 0.035);
+
+    filter: blur(5px);
+
+    z-index: -1;
+
+    pointer-events: none;
+
+}
+
+
+.hero::after {
+
+    content: "";
+
+    position: absolute;
+
+    width: 380px;
+    height: 380px;
+
+    bottom: -230px;
+    left: -120px;
+
+    border-radius: 50%;
+
+    background: rgba(18, 166, 181, 0.045);
+
+    filter: blur(10px);
+
+    z-index: -1;
+
+    pointer-events: none;
+
+}
+
+
+/* ==========================================
+   2. HERO CONTAINER
+========================================== */
+
+.hero .hero-container {
+
+    position: relative;
+
+    width: 100%;
+    max-width: 1200px;
+
+    margin: 0 auto;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+}
+
+
+/* ==========================================
+   3. HERO CONTENT - MAIN CENTER ALIGNMENT
+========================================== */
+
+.hero .hero-content {
+
+    position: relative;
+
+    width: 100%;
+    max-width: 920px;
+
+    margin: 0 auto;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    animation: heroFadeUp 0.9s ease both;
+
+}
+
+
+/* ==========================================
+   4. AI BADGE
+========================================== */
+
+.hero .hero-badge {
+
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+
+    padding: 11px 20px;
+
+    margin: 0 auto 28px;
+
+    border-radius: 50px;
+
+    background: rgba(234, 244, 255, 0.85);
+
+    border: 1px solid #cfe5fb;
+
+    color: #1769aa;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    letter-spacing: 0.3px;
+
+    box-shadow:
+        0 4px 15px rgba(23, 105, 170, 0.055);
+
+    transition: all 0.3s ease;
+
+}
+
+
+.hero .hero-badge:hover {
+
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 8px 22px rgba(23, 105, 170, 0.12);
+
+}
+
+
+.hero .hero-badge i {
+
+    font-size: 15px;
+
+}
+
+
+/* ==========================================
+   5. MAIN HEADING
+========================================== */
+
+.hero .hero-content h2 {
+
+    display: block;
+
+    width: 100%;
+    max-width: 900px;
+
+    margin: 0 auto;
+
+    color: #092b55;
+
+    font-size: clamp(40px, 5.2vw, 64px);
+
+    font-weight: 800;
+
+    line-height: 1.18;
+
+    letter-spacing: -1.9px;
+
+    text-align: center;
+
+}
+
+
+.hero .hero-content h2 span {
+
+    display: block;
+
+    margin-top: 9px;
+
+    background: linear-gradient(
+        100deg,
+        #1769aa 10%,
+        #168fce 50%,
+        #12a6b5 90%
+    );
+
+    background-size: 200% auto;
+
+    -webkit-background-clip: text;
+    background-clip: text;
+
+    -webkit-text-fill-color: transparent;
+
+    animation: gradientFlow 6s ease infinite;
+
+}
+
+
+/* ==========================================
+   6. HERO DESCRIPTION
+========================================== */
+
+.hero .hero-description {
+
+    display: block;
+
+    width: 100%;
+    max-width: 720px;
+
+    margin: 25px auto 32px;
+
+    color: #64748b;
+
+    font-size: 16px;
+
+    font-weight: 400;
+
+    line-height: 1.85;
+
+    text-align: center;
+
+}
+
+
+/* ==========================================
+   7. SEARCH BAR
+========================================== */
+
+.hero .search-box {
+
+    position: relative;
+
+    width: 100%;
+    max-width: 760px;
+
+    min-height: 72px;
+
+    margin: 0 auto;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 14px;
+
+    padding: 8px 9px 8px 23px;
+
+    background: rgba(255, 255, 255, 0.92);
+
+    border: 1px solid #dce7f2;
+
+    border-radius: 15px;
+
+    box-shadow:
+        0 8px 25px rgba(9, 43, 85, 0.055),
+        0 20px 50px rgba(9, 43, 85, 0.035);
+
+    transition:
+        border-color 0.3s ease,
+        box-shadow 0.3s ease,
+        transform 0.3s ease;
+
+}
+
+
+.hero .search-box:hover {
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 12px 30px rgba(9, 43, 85, 0.09);
+
+}
+
+
+.hero .search-box:focus-within {
+
+    border-color: #2585c7;
+
+    box-shadow:
+        0 0 0 4px rgba(37, 133, 199, 0.10),
+        0 15px 40px rgba(9, 43, 85, 0.10);
+
+}
+
+
+.hero .search-icon {
+
+    flex-shrink: 0;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    color: #1769aa;
+
+    font-size: 19px;
+
+}
+
+
+.hero .search-box input {
+
+    flex: 1;
+
+    min-width: 0;
+
+    height: 50px;
+
+    padding: 0;
+
+    border: none;
+    outline: none;
+
+    background: transparent;
+
+    color: #092b55;
+
+    font-family: inherit;
+
+    font-size: 14px;
+
+}
+
+
+.hero .search-box input::placeholder {
+
+    color: #94a3b8;
+
+}
+
+
+.hero .search-box button {
+
+    flex-shrink: 0;
+
+    min-height: 52px;
+
+    padding: 0 26px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+
+    border: none;
+
+    border-radius: 10px;
+
+    background: linear-gradient(
+        135deg,
+        #1769aa,
+        #117fb9
+    );
+
+    color: #ffffff;
+
+    font-family: inherit;
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+
+}
+
+
+.hero .search-box button:hover {
+
+    background: linear-gradient(
+        135deg,
+        #092b55,
+        #1769aa
+    );
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 6px 16px rgba(23, 105, 170, 0.22);
+
+}
+
+
+/* ==========================================
+   8. POPULAR SEARCHES
+========================================== */
+
+.hero .popular-searches {
+
+    width: 100%;
+
+    margin: 23px auto 0;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    text-align: center;
+
+}
+
+
+.hero .popular-label {
+
+    color: #64748b;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    margin-right: 3px;
+
+}
+
+
+.hero .service-link {
+
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 8px 15px;
+
+    border-radius: 30px;
+
+    background: rgba(255, 255, 255, 0.85);
+
+    border: 1px solid #e1eaf3;
+
+    color: #34516e;
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+    text-decoration: none;
+
+    transition: all 0.25s ease;
+
+}
+
+
+.hero .service-link:hover {
+
+    background: #eaf4ff;
+
+    border-color: #1769aa;
+
+    color: #1769aa;
+
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 5px 12px rgba(23, 105, 170, 0.08);
+
+}
+
+
+/* ==========================================
+   9. HERO ACTION BUTTONS
+========================================== */
+
+.hero .hero-buttons {
+
+    width: 100%;
+
+    margin: 35px auto 0;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    flex-wrap: wrap;
+
+    gap: 15px;
+
+}
+
+
+.hero .primary-btn,
+.hero .secondary-btn {
+
+    min-height: 55px;
+
+    padding: 0 27px;
+
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 11px;
+
+    border-radius: 10px;
+
+    font-family: inherit;
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+    text-decoration: none;
+
+    transition: all 0.3s ease;
+
+}
+
+
+/* Primary Button */
+
+.hero .primary-btn {
+
+    background: linear-gradient(
+        135deg,
+        #1769aa,
+        #117fb9
+    );
+
+    color: #ffffff;
+
+    border: 1px solid #1769aa;
+
+    box-shadow:
+        0 5px 16px rgba(23, 105, 170, 0.16);
+
+}
+
+
+.hero .primary-btn:hover {
+
+    background: #092b55;
+
+    border-color: #092b55;
+
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 10px 22px rgba(9, 43, 85, 0.20);
+
+}
+
+
+.hero .primary-btn i {
+
+    transition: transform 0.3s ease;
+
+}
+
+
+.hero .primary-btn:hover i {
+
+    transform: translateX(5px);
+
+}
+
+
+/* Secondary Button */
+
+.hero .secondary-btn {
+
+    background: rgba(255, 255, 255, 0.9);
+
+    color: #092b55;
+
+    border: 1px solid #d7e3ef;
+
+}
+
+
+.hero .secondary-btn:hover {
+
+    background: #eaf4ff;
+
+    border-color: #1769aa;
+
+    color: #1769aa;
+
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 8px 18px rgba(23, 105, 170, 0.08);
+
+}
+
+
+/* ==========================================
+   10. TRUST INFORMATION
+========================================== */
+
+.hero .hero-trust {
+
+    width: 100%;
+
+    max-width: 760px;
+
+    margin: 48px auto 0;
+
+    padding-top: 25px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    flex-wrap: wrap;
+
+    gap: 40px;
+
+    border-top: 1px solid rgba(203, 218, 233, 0.75);
+
+}
+
+
+.hero .trust-item {
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+
+    color: #64748b;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    transition: color 0.25s ease;
+
+}
+
+
+.hero .trust-item:hover {
+
+    color: #1769aa;
+
+}
+
+
+.hero .trust-item i {
+
+    color: #1682bd;
+
+    font-size: 16px;
+
+}
+
+
+/* ==========================================
+   11. ANIMATIONS
+========================================== */
+
+@keyframes heroFadeUp {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(25px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+
+    }
+
+}
+
+
+@keyframes gradientFlow {
+
+    0%, 100% {
+
+        background-position: 0% center;
+
+    }
+
+    50% {
+
+        background-position: 100% center;
+
+    }
+
+}
+
+
+/* ==========================================
+   12. TABLET RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 768px) {
+
+    .hero {
+
+        min-height: auto;
+
+        padding: 75px 22px 65px;
+
+    }
+
+
+    .hero .hero-container {
+
+        max-width: 650px;
+
+    }
+
+
+    .hero .hero-content {
+
+        max-width: 100%;
+
+    }
+
+
+    .hero .hero-content h2 {
+
+        font-size: clamp(36px, 6vw, 48px);
+
+        letter-spacing: -1.2px;
+
+    }
+
+
+    .hero .hero-description {
+
+        max-width: 600px;
+
+        font-size: 15px;
+
+        margin: 21px auto 28px;
+
+    }
+
+
+    .hero .search-box {
+
+        max-width: 620px;
+
+    }
+
+
+    .hero .hero-trust {
+
+        gap: 25px;
+
+        margin-top: 40px;
+
+    }
+
+}
+
+
+/* ==========================================
+   13. MOBILE RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 480px) {
+
+    .hero {
+
+        min-height: auto;
+
+        padding: 65px 16px 50px;
+
+    }
+
+
+    .hero .hero-content {
+
+        width: 100%;
+
+        align-items: center;
+
+        text-align: center;
+
+    }
+
+
+    .hero .hero-badge {
+
+        max-width: 100%;
+
+        padding: 9px 13px;
+
+        font-size: 11px;
+
+        margin-bottom: 23px;
+
+    }
+
+
+    .hero .hero-content h2 {
+
+        font-size: clamp(31px, 8vw, 37px);
+
+        line-height: 1.22;
+
+        letter-spacing: -1px;
+
+    }
+
+
+    .hero .hero-content h2 span {
+
+        margin-top: 7px;
+
+    }
+
+
+    .hero .hero-description {
+
+        font-size: 14px;
+
+        line-height: 1.75;
+
+        margin: 19px auto 25px;
+
+    }
+
+
+    /* Mobile Search */
+
+    .hero .search-box {
+
+        min-height: 60px;
+
+        padding: 6px 7px 6px 12px;
+
+        gap: 8px;
+
+        border-radius: 11px;
+
+    }
+
+
+    .hero .search-icon {
+
+        font-size: 15px;
+
+    }
+
+
+    .hero .search-box input {
+
+        height: 44px;
+
+        font-size: 11px;
+
+    }
+
+
+    .hero .search-box button {
+
+        min-height: 44px;
+
+        padding: 0 12px;
+
+        font-size: 11px;
+
+        gap: 6px;
+
+    }
+
+
+    /* Popular Searches */
+
+    .hero .popular-searches {
+
+        gap: 8px;
+
+        margin-top: 20px;
+
+        justify-content: center;
+
+    }
+
+
+    .hero .popular-label {
+
+        width: 100%;
+
+        margin: 0 0 3px;
+
+    }
+
+
+    .hero .service-link {
+
+        padding: 7px 11px;
+
+        font-size: 11px;
+
+    }
+
+
+    /* Mobile Buttons */
+
+    .hero .hero-buttons {
+
+        flex-direction: column;
+
+        gap: 11px;
+
+        margin-top: 28px;
+
+        align-items: center;
+
+    }
+
+
+    .hero .primary-btn,
+    .hero .secondary-btn {
+
+        width: 100%;
+
+        min-height: 51px;
+
+    }
+
+
+    /* Mobile Trust Information */
+
+    .hero .hero-trust {
+
+        flex-direction: column;
+
+        align-items: center;
+
+        gap: 17px;
+
+        margin-top: 36px;
+
+        padding-top: 23px;
+
+    }
+
+
+    .hero .trust-item {
+
+        font-size: 12px;
+
+    }
+
+}
+
+
+/* ==========================================
+   14. SMALL MOBILE DEVICES
+========================================== */
+
+@media (max-width: 360px) {
+
+    .hero {
+
+        padding-left: 13px;
+        padding-right: 13px;
+
+    }
+
+
+    .hero .hero-content h2 {
+
+        font-size: 30px;
+
+    }
+
+
+    .hero .search-box {
+
+        gap: 6px;
+
+        padding-left: 9px;
+
+    }
+
+
+    .hero .search-box input {
+
+        font-size: 10px;
+
+    }
+
+
+    .hero .search-box button {
+
+        padding: 0 9px;
+
+    }
+
+}
+
+
+/* ==========================================
+   15. ACCESSIBILITY - REDUCED MOTION
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .hero *,
+    .hero *::before,
+    .hero *::after {
+
+        animation: none !important;
+
+        transition: none !important;
+
+        scroll-behavior: auto !important;
+
+    }
+
+}
 
         /* ================================
            QUICK ACCESS
@@ -513,53 +1477,6 @@ button {
             margin-top: 4px;
         }
 
-        /* ================================
-           INSTITUTIONS
-        ================================= */
-
-        .institution-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 20px;
-        }
-
-        .institution-card {
-            background: white;
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 25px;
-            text-align: center;
-            transition: 0.25s;
-        }
-
-        .institution-card:hover {
-            box-shadow: var(--shadow);
-            transform: translateY(-4px);
-        }
-
-        .institution-icon {
-            width: 60px;
-            height: 60px;
-            margin: 0 auto 15px;
-            background: #edf4fc;
-            border-radius: 50%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-size: 23px;
-            color: var(--primary);
-        }
-
-        .institution-card h3 {
-            font-size: 14px;
-            color: var(--primary);
-            margin-bottom: 7px;
-        }
-
-        .institution-card p {
-            color: var(--muted);
-            font-size: 11px;
-        }
 
         /* ================================
            APPLICATIONS
@@ -652,143 +1569,11 @@ button {
         }
 
         /* ================================
-           INFORMATION SECTION
-        ================================= */
-
-        .information-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 20px;
-        }
-
-        .information-card {
-            padding: 27px;
-            background: white;
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            transition: 0.2s;
-        }
-
-        .information-card:hover {
-            box-shadow: var(--shadow);
-        }
-
-        .information-card i {
-            color: var(--secondary);
-            font-size: 27px;
-            margin-bottom: 17px;
-        }
-
-        .information-card h3 {
-            color: var(--primary);
-            font-size: 16px;
-            margin-bottom: 9px;
-        }
-
-        .information-card p {
-            color: var(--muted);
-            font-size: 12px;
-            margin-bottom: 15px;
-        }
-
-        /* ================================
-           NEWS
-        ================================= */
-
-        .news-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 22px;
-        }
-
-        .news-card {
-            background: white;
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            overflow: hidden;
-            transition: 0.2s;
-        }
-
-        .news-card:hover {
-            box-shadow: var(--shadow);
-            transform: translateY(-4px);
-        }
-
-        .news-image {
-            height: 175px;
-            background: #eaf0f6;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--secondary);
-            font-size: 40px;
-        }
-
-        .news-content {
-            padding: 22px;
-        }
-
-        .news-date {
-            color: var(--secondary);
-            font-size: 11px;
-            font-weight: 700;
-        }
-
-        .news-content h3 {
-            font-size: 15px;
-            color: var(--primary);
-            margin: 10px 0;
-        }
-
-        .news-content p {
-            font-size: 12px;
-            color: var(--muted);
-        }
-
-        /* ================================
-           AI ASSISTANT
-        ================================= */
-
-        .ai-section {
-            background: linear-gradient(110deg, #061e3c, #104b88);
-            padding: 65px 0;
-            color: white;
-        }
-
-        .ai-wrapper {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 35px;
-        }
-
-        .ai-content {
-            max-width: 650px;
-        }
-
-        .ai-content h2 {
-            font-size: 30px;
-            margin-bottom: 15px;
-        }
-
-        .ai-content p {
-            color: #d3dfed;
-            font-size: 14px;
-            margin-bottom: 22px;
-        }
-
-        .ai-icon {
-            font-size: 95px;
-            color: var(--gold);
-            padding: 25px;
-        }
-
-        /* ================================
            FOOTER
         ================================= */
 
         .footer {
-            background: #061a32;
+            background: #111958;
             color: white;
             padding: 60px 0 0;
         }
@@ -1310,356 +2095,6 @@ button {
     font-size: 15px;
 }
 
-
-/* =========================================
-   AI ASSISTANT AREA
-========================================= */
-
-.hero-ai-area {
-    position: relative;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 550px;
-}
-
-.ai-background-circle {
-    position: absolute;
-    width: 440px;
-    height: 440px;
-    border-radius: 50%;
-    background: radial-gradient(
-        circle,
-        #cceeff 0%,
-        #e1f4ff 55%,
-        transparent 75%
-    );
-}
-
-
-/* AI CARD */
-
-.ai-card {
-    width: 370px;
-    position: relative;
-    z-index: 2;
-    padding: 24px;
-    border-radius: 22px;
-    background: rgba(255, 255, 255, 0.95);
-    border: 1px solid #e1edf6;
-    box-shadow: 0 20px 60px rgba(24, 80, 125, 0.13);
-}
-
-
-/* CARD HEADER */
-
-.ai-card-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-.ai-status {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 13px;
-    font-weight: 700;
-    color: #183b5c;
-}
-
-.ai-version {
-    font-size: 9px;
-    font-weight: 700;
-    letter-spacing: 1px;
-    color: #087fc1;
-}
-
-
-/* AVATAR */
-
-.ai-avatar-area {
-    height: 180px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    position: relative;
-}
-
-.avatar-glow {
-    position: absolute;
-    width: 150px;
-    height: 150px;
-    background: #d9f2ff;
-    border-radius: 50%;
-    filter: blur(15px);
-    animation: avatarGlow 3s infinite alternate;
-}
-
-.ai-avatar {
-    width: 115px;
-    height: 140px;
-    position: relative;
-    z-index: 2;
-    display: flex;
-    justify-content: center;
-}
-
-.avatar-head {
-    position: relative;
-    width: 100px;
-    height: 125px;
-    margin-top: 5px;
-    background: linear-gradient(
-        145deg,
-        #d5f2ff,
-        #77c7ef
-    );
-    border-radius: 48% 48% 44% 44%;
-    box-shadow: 0 10px 30px rgba(0, 130, 200, 0.2);
-}
-
-.avatar-hair {
-    position: absolute;
-    top: -7px;
-    left: -5px;
-    width: 110px;
-    height: 53px;
-    background: #163d65;
-    border-radius: 55% 55% 35% 35%;
-}
-
-.avatar-face {
-    position: absolute;
-    top: 32px;
-    left: 10px;
-    width: 80px;
-    height: 85px;
-    background: linear-gradient(
-        140deg,
-        #eaf9ff,
-        #b8e5f8
-    );
-    border-radius: 45% 45% 48% 48%;
-}
-
-.avatar-eyes {
-    display: flex;
-    justify-content: space-between;
-    padding: 27px 17px 0;
-}
-
-.avatar-eyes span {
-    width: 7px;
-    height: 9px;
-    background: #173e63;
-    border-radius: 50%;
-}
-
-.avatar-nose {
-    width: 7px;
-    height: 10px;
-    margin: 4px auto;
-    border-radius: 50%;
-    background: #80b8d7;
-}
-
-.avatar-mouth {
-    width: 18px;
-    height: 7px;
-    border-bottom: 2px solid #267ba5;
-    border-radius: 50%;
-    margin: 0 auto;
-}
-
-
-/* SOUND WAVES */
-
-.sound-wave {
-    position: absolute;
-    border: 1px solid rgba(0, 143, 215, 0.35);
-    border-radius: 50%;
-    animation: soundWave 3s infinite;
-}
-
-.wave-one {
-    width: 165px;
-    height: 165px;
-}
-
-.wave-two {
-    width: 200px;
-    height: 200px;
-    animation-delay: 1s;
-}
-
-
-/* AI INTRODUCTION */
-
-.ai-introduction {
-    text-align: center;
-    margin-top: 5px;
-}
-
-.ai-introduction h2 {
-    font-size: 21px;
-    color: #153b5c;
-    margin-bottom: 8px;
-}
-
-.ai-introduction p {
-    color: #74869a;
-    font-size: 12px;
-    line-height: 1.6;
-}
-
-
-/* LANGUAGE */
-
-.voice-language {
-    margin-top: 20px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-}
-
-.voice-language label {
-    color: #657b91;
-    font-size: 12px;
-    font-weight: 600;
-}
-
-.voice-language select {
-    border: 1px solid #dce8f1;
-    background: #f8fbfe;
-    padding: 8px 12px;
-    border-radius: 7px;
-    color: #183b5c;
-    outline: none;
-    font-size: 12px;
-}
-
-
-/* MICROPHONE */
-
-.voice-control {
-    text-align: center;
-    margin-top: 22px;
-}
-
-.mic-button {
-    width: 58px;
-    height: 58px;
-    border: none;
-    border-radius: 50%;
-    background: linear-gradient(
-        135deg,
-        #0a91d1,
-        #0869aa
-    );
-    color: white;
-    font-size: 21px;
-    cursor: pointer;
-    box-shadow: 0 7px 20px rgba(0, 120, 190, 0.25);
-    transition: 0.3s;
-}
-
-.mic-button:hover {
-    transform: scale(1.08);
-}
-
-.mic-button.listening {
-    background: #e34e64;
-    animation: micPulse 1.2s infinite;
-}
-
-.voice-control p {
-    font-size: 11px;
-    color: #71869a;
-    margin-top: 10px;
-}
-
-
-/* RESPONSE */
-
-.ai-response {
-    display: flex;
-    align-items: flex-start;
-    gap: 9px;
-    background: #edf7fd;
-    border: 1px solid #e0f0fa;
-    border-radius: 9px;
-    padding: 12px;
-    margin-top: 20px;
-    font-size: 12px;
-    line-height: 1.6;
-    color: #365a78;
-}
-
-.ai-response i {
-    color: #087fc1;
-    margin-top: 2px;
-}
-
-
-/* SUGGESTIONS */
-
-.ai-suggestions {
-    display: flex;
-    gap: 8px;
-    margin-top: 14px;
-    flex-wrap: wrap;
-}
-
-.suggestion-btn {
-    flex: 1;
-    padding: 9px 7px;
-    border: 1px solid #dce9f3;
-    border-radius: 7px;
-    background: white;
-    color: #34719c;
-    font-size: 10px;
-    cursor: pointer;
-}
-
-.suggestion-btn:hover {
-    background: #eaf6fd;
-}
-
-
-/* FLOATING LABELS */
-
-.floating-label {
-    position: absolute;
-    z-index: 3;
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    background: white;
-    padding: 13px 17px;
-    border-radius: 10px;
-    box-shadow: 0 8px 30px rgba(30, 80, 120, 0.12);
-    color: #31516e;
-    font-size: 11px;
-    font-weight: 700;
-}
-
-.floating-label i {
-    color: #087fc1;
-    font-size: 17px;
-}
-
-.label-top {
-    top: 65px;
-    right: -5px;
-}
-
-.label-bottom {
-    bottom: 65px;
-    left: -5px;
-}
-
-
 /* =========================================
    ANIMATIONS
 ========================================= */
@@ -1871,4 +2306,374 @@ button {
 .service-card .service-link {
     display: inline-block;
     margin-bottom: 20px;
+}
+
+/* =====================================================
+   HARI MAGA - THREE DOTS DROPDOWN MENU
+   Premium Government Portal Design
+===================================================== */
+
+
+/* MAIN WRAPPER */
+
+.more-menu-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    z-index: 1000;
+}
+
+
+/* THREE DOTS BUTTON */
+
+.more-menu-toggle {
+
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: transparent;
+
+    border: 1px solid #dce5ef;
+    border-radius: 10px;
+
+    color: #092b55;
+
+    font-size: 20px;
+
+    cursor: pointer;
+
+    transition: all 0.25s ease;
+
+}
+
+
+.more-menu-toggle:hover {
+
+    background: #eaf4ff;
+
+    border-color: #1769aa;
+
+    color: #1769aa;
+
+    transform: translateY(-1px);
+
+}
+
+
+/* DROPDOWN PANEL */
+
+.more-menu-panel {
+
+    position: absolute;
+
+    top: calc(100% + 14px);
+
+    right: 0;
+
+    width: 310px;
+
+    background: #ffffff;
+
+    border: 1px solid #e5ebf2;
+
+    border-radius: 14px;
+
+    padding: 10px;
+
+    box-shadow:
+        0 12px 35px rgba(9, 43, 85, 0.12),
+        0 3px 10px rgba(0, 0, 0, 0.04);
+
+    z-index: 9999;
+
+    transform-origin: top right;
+
+}
+
+
+/* HIDDEN STATE */
+
+.more-menu-panel[hidden] {
+
+    display: none !important;
+
+}
+
+
+/* OPEN ANIMATION */
+
+.more-menu-panel.is-open {
+
+    animation: menuOpen 0.22s ease forwards;
+
+}
+
+
+@keyframes menuOpen {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(-8px) scale(0.97);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0) scale(1);
+
+    }
+
+}
+
+
+/* SECTION TITLES */
+
+.menu-section-title {
+
+    padding: 12px 12px 8px;
+
+    color: #8292a6;
+
+    font-size: 10px;
+
+    font-weight: 800;
+
+    letter-spacing: 1.2px;
+
+}
+
+
+/* MENU ITEMS */
+
+.more-menu-item {
+
+    width: 100%;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 11px 10px;
+
+    border: none;
+
+    border-radius: 9px;
+
+    background: transparent;
+
+    text-align: left;
+
+    text-decoration: none;
+
+    cursor: pointer;
+
+    transition: all 0.2s ease;
+
+    color: #092b55;
+
+    font-family: inherit;
+
+}
+
+
+.more-menu-item:hover {
+
+    background: #f0f6fc;
+
+}
+
+
+/* ICON CONTAINER */
+
+.menu-item-icon {
+
+    width: 38px;
+
+    height: 38px;
+
+    min-width: 38px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background: #eaf4ff;
+
+    color: #1769aa;
+
+    border-radius: 9px;
+
+    font-size: 16px;
+
+}
+
+
+/* TEXT CONTENT */
+
+.menu-item-content {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 4px;
+
+    flex: 1;
+
+}
+
+
+.menu-item-content strong {
+
+    color: #092b55;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+}
+
+
+.menu-item-content small {
+
+    color: #8492a6;
+
+    font-size: 11px;
+
+    font-weight: 400;
+
+    line-height: 1.4;
+
+}
+
+
+/* RIGHT ARROW */
+
+.menu-arrow {
+
+    font-size: 10px;
+
+    color: #a6b3c2;
+
+    transition: transform 0.2s ease;
+
+}
+
+
+.more-menu-item:hover .menu-arrow {
+
+    color: #1769aa;
+
+    transform: translateX(3px);
+
+}
+
+
+/* DIVIDER */
+
+.menu-divider {
+
+    height: 1px;
+
+    background: #e9eef4;
+
+    margin: 8px 5px;
+
+}
+
+
+/* MENU FOOTER */
+
+.menu-footer {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 8px;
+
+    margin-top: 8px;
+
+    padding: 13px 8px 7px;
+
+    border-top: 1px solid #edf1f5;
+
+    color: #8292a6;
+
+    font-size: 10px;
+
+    font-weight: 600;
+
+}
+
+
+.menu-footer i {
+
+    color: #1769aa;
+
+}
+
+
+/* ACCESSIBILITY - LARGER TEXT */
+
+body.large-text {
+
+    font-size: 110%;
+
+}
+
+
+body.large-text p,
+body.large-text a,
+body.large-text button,
+body.large-text span {
+
+    line-height: 1.7;
+
+}
+
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    .more-menu-panel {
+
+        position: fixed;
+
+        top: 85px;
+
+        right: 12px;
+
+        width: min(310px, calc(100vw - 24px));
+
+        max-height: calc(100vh - 110px);
+
+        overflow-y: auto;
+
+    }
+
+
+    .more-menu-toggle {
+
+        width: 38px;
+
+        height: 38px;
+
+    }
+
 }
