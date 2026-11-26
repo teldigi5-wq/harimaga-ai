@@ -716,3 +716,178 @@ if (searchButton && heroSearch) {
     });
 
 }
+
+/* =====================================================
+   HARI MAGA - THREE DOTS DROPDOWN FUNCTIONALITY
+===================================================== */
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const menuToggle = document.getElementById("moreMenuToggle");
+
+    const menuPanel = document.getElementById("moreMenu");
+
+    const menuWrapper = document.querySelector(".more-menu-wrapper");
+
+
+    if (!menuToggle || !menuPanel || !menuWrapper) {
+        return;
+    }
+
+
+    // OPEN MENU
+
+    function openMenu() {
+
+        menuPanel.hidden = false;
+
+        menuPanel.classList.remove("is-open");
+
+        // Restart animation
+        void menuPanel.offsetWidth;
+
+        menuPanel.classList.add("is-open");
+
+        menuToggle.setAttribute("aria-expanded", "true");
+
+    }
+
+
+    // CLOSE MENU
+
+    function closeMenu() {
+
+        menuPanel.classList.remove("is-open");
+
+        menuPanel.hidden = true;
+
+        menuToggle.setAttribute("aria-expanded", "false");
+
+    }
+
+
+    // TOGGLE MENU
+
+    menuToggle.addEventListener("click", function (event) {
+
+        event.stopPropagation();
+
+        if (menuPanel.hidden) {
+
+            openMenu();
+
+        } else {
+
+            closeMenu();
+
+        }
+
+    });
+
+
+    // CLOSE WHEN CLICKING OUTSIDE
+
+    document.addEventListener("click", function (event) {
+
+        if (!menuWrapper.contains(event.target)) {
+
+            closeMenu();
+
+        }
+
+    });
+
+
+    // CLOSE WITH ESCAPE KEY
+
+    document.addEventListener("keydown", function (event) {
+
+        if (event.key === "Escape") {
+
+            closeMenu();
+
+            menuToggle.focus();
+
+        }
+
+    });
+
+
+    // MENU ITEM ACTIONS
+
+    menuPanel.addEventListener("click", function (event) {
+
+        const actionButton = event.target.closest("[data-menu-action]");
+
+        if (!actionButton) {
+            return;
+        }
+
+
+        const action = actionButton.dataset.menuAction;
+
+
+        // LANGUAGE SETTINGS
+
+        if (action === "language") {
+
+            const languageSelect = document.getElementById("languageSelect");
+
+            closeMenu();
+
+            if (languageSelect) {
+
+                languageSelect.focus();
+
+                languageSelect.click();
+
+            }
+
+        }
+
+
+        // APPEARANCE SETTINGS
+
+        else if (action === "appearance") {
+
+            const themeToggle = document.getElementById("themeToggle");
+
+            closeMenu();
+
+            if (themeToggle) {
+
+                themeToggle.click();
+
+            }
+
+        }
+
+
+        // ACCESSIBILITY SETTINGS
+
+        else if (action === "accessibility") {
+
+            const enabled = document.body.classList.toggle("large-text");
+
+            actionButton.setAttribute("aria-pressed", String(enabled));
+
+            closeMenu();
+
+        }
+
+    });
+
+
+    // CLOSE AFTER CLICKING LINKS
+
+    menuPanel.querySelectorAll("a").forEach(function (link) {
+
+        link.addEventListener("click", function () {
+
+            closeMenu();
+
+        });
+
+    });
+
+});

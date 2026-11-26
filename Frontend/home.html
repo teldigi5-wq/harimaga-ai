@@ -35,47 +35,6 @@
 
 <body>
 
-    <!-- ========================================
-         TOP BAR
-    ========================================= -->
-
-    <div class="topbar">
-
-        <div class="container topbar-content">
-
-            <div class="topbar-left">
-
-                <span>
-                    <i class="fa-solid fa-landmark"></i>
-                    Democratic Socialist Republic of Sri Lanka
-                </span>
-
-            </div>
-
-            <div class="topbar-right">
-
-                <span>
-                    <i class="fa-solid fa-phone"></i>
-                    Government Information Centre: 1919
-                </span>
-
-                <button
-                    id="themeToggle"
-                    class="top-icon-btn"
-                    type="button"
-                    aria-label="Toggle Dark Mode"
-                    title="Toggle Dark / Light Mode">
-
-                    <i class="fas fa-sun"></i>
-
-                </button>
-
-            </div>
-
-        </div>
-
-    </div>
-
 
     <!-- ========================================
          HEADER & NAVIGATION
@@ -113,12 +72,8 @@
                     Applications
                 </a>
 
-                <a href="#information" data-i18n="information">
-                    Information
-                </a>
-
-                <a href="#support" data-i18n="support">
-                    Help & Support
+                <a href="pages/AI-Assistance.html" class="nav-link">
+                    AI Assistance
                 </a>
 
                 <a href="pages/digital-wallet.html" class="nav-link">
@@ -171,6 +126,214 @@
 
                 </button>
 
+                <!-- THREE DOTS MENU -->
+
+    <div class="more-menu-wrapper">
+
+        <button
+            class="more-menu-toggle"
+            id="moreMenuToggle"
+            type="button"
+            aria-label="More options"
+            aria-haspopup="true"
+            aria-expanded="false"
+            aria-controls="moreMenu">
+
+            <i class="fa-solid fa-ellipsis-vertical"></i>
+
+        </button>
+
+
+        <!-- DROPDOWN MENU -->
+
+        <div
+            class="more-menu-panel"
+            id="moreMenu"
+            role="menu"
+            aria-label="Additional options"
+            hidden>
+
+
+            <!-- QUICK SETTINGS -->
+
+            <div class="menu-section-title">
+                QUICK SETTINGS
+            </div>
+
+
+            <!-- LANGUAGE -->
+
+            <button
+                class="more-menu-item"
+                type="button"
+                role="menuitem"
+                data-menu-action="language">
+
+                <span class="menu-item-icon">
+                    <i class="fa-solid fa-globe"></i>
+                </span>
+
+                <span class="menu-item-content">
+                    <strong>Language & Region</strong>
+                    <small>Change your preferred language</small>
+                </span>
+
+                <i class="fa-solid fa-chevron-right menu-arrow"></i>
+
+            </button>
+
+
+            <!-- APPEARANCE -->
+
+            <button
+                class="more-menu-item"
+                type="button"
+                role="menuitem"
+                data-menu-action="appearance">
+
+                <span class="menu-item-icon">
+                    <i class="fa-solid fa-circle-half-stroke"></i>
+                </span>
+
+                <span class="menu-item-content">
+                    <strong>Appearance</strong>
+                    <small>Light or dark mode</small>
+                </span>
+
+                <i class="fa-solid fa-chevron-right menu-arrow"></i>
+
+            </button>
+
+
+            <!-- ACCESSIBILITY -->
+
+            <button
+                class="more-menu-item"
+                type="button"
+                role="menuitem"
+                data-menu-action="accessibility"
+                aria-pressed="false">
+
+                <span class="menu-item-icon">
+                    <i class="fa-solid fa-universal-access"></i>
+                </span>
+
+                <span class="menu-item-content">
+                    <strong>Accessibility</strong>
+                    <small>Improve text readability</small>
+                </span>
+
+                <i class="fa-solid fa-chevron-right menu-arrow"></i>
+
+            </button>
+
+
+            <!-- DIVIDER -->
+
+            <div class="menu-divider"></div>
+
+
+            <!-- INFORMATION -->
+
+            <div class="menu-section-title">
+                INFORMATION
+            </div>
+
+
+            <!-- HELP -->
+
+            <a
+                href="#footer"
+                class="more-menu-item"
+                role="menuitem">
+
+                <span class="menu-item-icon">
+                    <i class="fa-solid fa-circle-question"></i>
+                </span>
+
+                <span class="menu-item-content">
+                    <strong>Help & Support</strong>
+                    <small>Get assistance and guidance</small>
+                </span>
+
+                <i class="fa-solid fa-arrow-up-right-from-square menu-arrow"></i>
+
+            </a>
+
+
+            <!-- ABOUT -->
+
+            <a
+                href="#footer"
+                class="more-menu-item"
+                role="menuitem">
+
+                <span class="menu-item-icon">
+                    <i class="fa-solid fa-circle-info"></i>
+                </span>
+
+                <span class="menu-item-content">
+                    <strong>About Hari Maga</strong>
+                    <small>Learn more about our platform</small>
+                </span>
+
+                <i class="fa-solid fa-arrow-up-right-from-square menu-arrow"></i>
+
+            </a>
+
+
+            <!-- PRIVACY -->
+
+            <a
+                href="#footer"
+                class="more-menu-item"
+                role="menuitem">
+
+                <span class="menu-item-icon">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </span>
+
+                <span class="menu-item-content">
+                    <strong>Privacy & Security</strong>
+                    <small>Your privacy matters to us</small>
+                </span>
+
+                <i class="fa-solid fa-arrow-up-right-from-square menu-arrow"></i>
+
+            </a>
+
+
+            <!-- MENU FOOTER -->
+
+            <div class="menu-footer">
+
+                <i class="fa-solid fa-landmark"></i>
+
+                <span>
+                    Designed for Sri Lanka
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- MOBILE NAVIGATION -->
+
+    <button
+        class="menu-toggle"
+        id="menuToggle"
+        type="button"
+        aria-label="Toggle Navigation"
+        aria-expanded="false"
+        aria-controls="navMenu">
+
+        <i class="fa-solid fa-bars"></i>
+
+    </button>
+
             </div>
 
         </div>
@@ -184,363 +347,162 @@
 
     <main>
 
-        <!-- ====================================
-             HERO SECTION WITH AI VOICE ASSISTANT
+   <!-- ====================================
+            HERO SECTION
         ===================================== -->
 
-        <section class="hero" id="home">
+       <section class="hero" id="home">
 
-            <div class="container hero-container">
+    <div class="container hero-container">
 
-                <!-- LEFT SIDE: HERO CONTENT -->
+        <div class="hero-content">
 
-                <div class="hero-content">
+            <!-- AI BADGE -->
+            <div class="hero-badge">
 
-                    <div class="hero-badge">
+                <i class="fa-solid fa-shield-halved"></i>
 
-                        <i class="fa-solid fa-shield-halved"></i>
+                <span data-i18n="heroBadge">
+                    AI Guidance For Sri Lankan Public Services
+                </span>
 
-                        AI Guidance For Sri Lankan Public Services
-
-                    </div>
-
-
-                    <h2 data-i18n="heroTitle">
-
-                        Discover Government Services.
-
-                        <span>Find Your Right Path.</span>
-
-                    </h2>
+            </div>
 
 
-                    <p class="hero-description" data-i18n="heroDescription">
+            <!-- MAIN HEADING -->
+            <h2 data-i18n="heroTitle">
 
-                        Access Sri Lankan government services, official
-                        information, institutions and digital resources
-                        through one convenient platform.
+                Discover Government Services.
 
-                    </p>
+                <span>Find Your Right Path.</span>
 
-
-                    <!-- SEARCH BAR -->
-
-                    <form class="search-box" id="searchForm">
-
-                        <input
-                            type="search"
-                            id="serviceSearch"
-                            placeholder="Search government services, institutions or information..."
-                            data-i18n-placeholder="searchPlaceholder"
-                            aria-label="Search Government Services"
-                            required>
-
-                        <button type="submit">
-
-                            <i class="fa-solid fa-magnifying-glass"></i>
-
-                            <span data-i18n="search">
-                                Search
-                            </span>
-
-                        </button>
-
-                    </form>
+            </h2>
 
 
-                    <!-- POPULAR SEARCHES -->
+            <!-- DESCRIPTION -->
+            <p class="hero-description" data-i18n="heroDescription">
 
-                    <div class="popular-searches">
+                Access Sri Lankan government services, official
+                information, institutions and digital resources
+                through one convenient platform.
 
-                        <span data-i18n="popular">
-                            Popular:
-                        </span>
-
-                        <a href="#services" class="service-link">
-                            NIC
-                        </a>
-
-                        <a href="#services" class="service-link">
-                            Passport
-                        </a>
-
-                        <a href="#services" class="service-link">
-                            Driving Licence
-                        </a>
-
-                        <a href="#services" class="service-link">
-                            Birth Certificate
-                        </a>
-
-                    </div>
+            </p>
 
 
-                    <!-- HERO ACTIONS -->
+            <!-- SEARCH BAR -->
+            <form class="search-box" id="searchForm">
 
-                    <div class="hero-buttons">
+                <div class="search-icon">
 
-                        <a href="#services" class="primary-btn">
+                    <i class="fa-solid fa-magnifying-glass"></i>
 
-                            Explore Services
+                </div>
 
-                            <i class="fa-solid fa-arrow-right"></i>
+                <input
+                    type="search"
+                    id="serviceSearch"
+                    placeholder="Search government services, institutions or information..."
+                    data-i18n-placeholder="searchPlaceholder"
+                    aria-label="Search Government Services"
+                    required
+                >
 
-                        </a>
+                <button type="submit">
 
-                        <a href="#applications" class="secondary-btn">
+                    <span data-i18n="search">Search</span>
 
-                            Government Applications
+                    <i class="fa-solid fa-arrow-right"></i>
 
-                        </a>
+                </button>
 
-                    </div>
+            </form>
 
 
-                    <!-- TRUST INFORMATION -->
+            <!-- POPULAR SEARCHES -->
+            <div class="popular-searches">
 
-                    <div class="hero-trust">
+                <span class="popular-label" data-i18n="popular">
+                    Popular:
+                </span>
 
-                        <div class="trust-item">
+                <a href="#services" class="service-link">
+                    NIC
+                </a>
 
-                            <i class="fa-solid fa-shield-halved"></i>
+                <a href="#services" class="service-link">
+                    Passport
+                </a>
 
-                            <span>Secure Access</span>
+                <a href="#services" class="service-link">
+                    Driving Licence
+                </a>
 
-                        </div>
+                <a href="#services" class="service-link">
+                    Birth Certificate
+                </a>
 
-                        <div class="trust-item">
+            </div>
 
-                            <i class="fa-solid fa-language"></i>
 
-                            <span>Multilingual Support</span>
+            <!-- HERO ACTIONS -->
+            <div class="hero-buttons">
 
-                        </div>
+                <a href="#services" class="primary-btn">
 
-                        <div class="trust-item">
+                    <span>Explore Services</span>
 
-                            <i class="fa-solid fa-clock"></i>
+                    <i class="fa-solid fa-arrow-right"></i>
 
-                            <span>AI Assistance</span>
+                </a>
 
-                        </div>
 
-                    </div>
+                <a href="#applications" class="secondary-btn">
+
+                    <i class="fa-solid fa-file-lines"></i>
+
+                    <span>Government Applications</span>
+
+                </a>
+
+            </div>
+
+
+            <!-- TRUST INFORMATION -->
+            <div class="hero-trust">
+
+                <div class="trust-item">
+
+                    <i class="fa-solid fa-shield-halved"></i>
+
+                    <span>Secure Access</span>
 
                 </div>
 
 
-                <!-- RIGHT SIDE: AI VOICE ASSISTANT -->
+                <div class="trust-item">
 
-                <div class="hero-ai-area">
+                    <i class="fa-solid fa-language"></i>
 
-                    <div class="ai-background-circle"></div>
+                    <span>Multilingual Support</span>
 
+                </div>
 
-                    <div class="ai-card">
 
-                        <!-- AI HEADER -->
+                <div class="trust-item">
 
-                        <div class="ai-card-header">
+                    <i class="fa-solid fa-robot"></i>
 
-                            <div class="ai-status">
-
-                                <span class="ai-online-dot"></span>
-
-                                <span>Hari Maga AI</span>
-
-                            </div>
-
-                            <span class="ai-version">
-                                VIRTUAL ASSISTANT
-                            </span>
-
-                        </div>
-
-
-                        <!-- AI AVATAR -->
-
-                        <div class="ai-avatar-area">
-
-                            <div class="avatar-glow"></div>
-
-                            <div class="ai-avatar">
-
-                                <div class="avatar-head">
-
-                                    <div class="avatar-hair"></div>
-
-                                    <div class="avatar-face">
-
-                                        <div class="avatar-eyes">
-
-                                            <span></span>
-                                            <span></span>
-
-                                        </div>
-
-                                        <div class="avatar-nose"></div>
-
-                                        <div class="avatar-mouth"></div>
-
-                                    </div>
-
-                                </div>
-
-                            </div>
-
-
-                            <!-- SOUND WAVES -->
-
-                            <div class="sound-wave wave-one"></div>
-
-                            <div class="sound-wave wave-two"></div>
-
-                        </div>
-
-
-                        <!-- AI INTRODUCTION -->
-
-                        <div class="ai-introduction">
-
-                            <h2>Hello! I'm Hari AI.</h2>
-
-                            <p>
-                                Your personal guide to Sri Lankan
-                                government services.
-                            </p>
-
-                        </div>
-
-
-                        <!-- LANGUAGE SELECTION -->
-
-                        <div class="voice-language">
-
-                            <label for="voiceLanguage">
-                                Voice Language
-                            </label>
-
-                            <select id="voiceLanguage">
-
-                                <option value="en-US">
-                                    English
-                                </option>
-
-                                <option value="si-LK">
-                                    සිංහල
-                                </option>
-
-                                <option value="ta-IN">
-                                    தமிழ்
-                                </option>
-
-                            </select>
-
-                        </div>
-
-
-                        <!-- MICROPHONE CONTROL -->
-
-                        <div class="voice-control">
-
-                            <button
-                                id="micButton"
-                                class="mic-button"
-                                type="button"
-                                aria-label="Start voice assistant">
-
-                                <i class="fa-solid fa-microphone"></i>
-
-                            </button>
-
-                            <p id="voiceStatus" aria-live="polite">
-                                Tap to speak with Hari AI
-                            </p>
-
-                        </div>
-
-
-                        <!-- AI RESPONSE -->
-
-                        <div class="ai-response" id="aiResponse" aria-live="polite">
-
-                            <i class="fa-solid fa-sparkles"></i>
-
-                            <span>
-                                How can I help you today?
-                            </span>
-
-                        </div>
-
-
-                        <!-- QUICK QUESTIONS -->
-
-                        <div class="ai-suggestions">
-
-                            <button
-                                class="suggestion-btn"
-                                type="button"
-                                data-question="How can I apply for a passport?">
-
-                                Passport Application
-
-                            </button>
-
-                            <button
-                                class="suggestion-btn"
-                                type="button"
-                                data-question="How can I get a birth certificate?">
-
-                                Birth Certificate
-
-                            </button>
-
-                        </div>
-
-                    </div>
-
-
-                    <!-- FLOATING LABELS -->
-
-                    <div class="floating-label label-top">
-
-                        <i class="fa-solid fa-shield-halved"></i>
-
-                        <span>Smart & Secure</span>
-
-                    </div>
-
-
-                    <div class="floating-label label-bottom">
-
-                        <i class="fa-solid fa-language"></i>
-
-                        <span>Multilingual AI</span>
-
-                    </div>
+                    <span>AI Assistance</span>
 
                 </div>
 
             </div>
 
-        </section>
+        </div>
 
+    </div>
 
-        <!-- ====================================
-             SEARCH RESULTS
-        ===================================== -->
-
-        <section class="search-results" id="searchResults" aria-live="polite">
-
-            <div class="container">
-
-                <h3>Search Results</h3>
-
-                <div id="resultsContainer"></div>
-
-            </div>
-
-        </section>
+</section>
 
 
         <!-- ====================================
@@ -1180,200 +1142,6 @@
 
         </section>
 
-
-        <!-- ====================================
-             GOVERNMENT INFORMATION
-        ===================================== -->
-
-        <section class="section" id="information">
-
-            <div class="container">
-
-                <div class="section-heading">
-
-                    <h2 data-i18n="informationTitle">
-                        Government Information
-                    </h2>
-
-                    <p>
-                        Access important public information and official resources.
-                    </p>
-
-                </div>
-
-
-                <div class="information-grid">
-
-                    <a href="#information" class="information-card">
-
-                        <i class="fa-solid fa-scale-balanced"></i>
-
-                        <h3>Laws & Regulations</h3>
-
-                        <p>
-                            Explore legislation, regulations and
-                            legal information from official sources.
-                        </p>
-
-                        <span class="service-link">
-                            Explore Information →
-                        </span>
-
-                    </a>
-
-
-                    <a href="#information" class="information-card">
-
-                        <i class="fa-solid fa-book"></i>
-
-                        <h3>Government Policies</h3>
-
-                        <p>
-                            Access government policies, national plans
-                            and public policy information.
-                        </p>
-
-                        <span class="service-link">
-                            Explore Information →
-                        </span>
-
-                    </a>
-
-
-                    <a href="#information" class="information-card">
-
-                        <i class="fa-solid fa-person-circle-check"></i>
-
-                        <h3>Citizen Rights & Responsibilities</h3>
-
-                        <p>
-                            Learn about public rights, responsibilities
-                            and citizen-related information.
-                        </p>
-
-                        <span class="service-link">
-                            Explore Information →
-                        </span>
-
-                    </a>
-
-
-                    <a href="#information" class="information-card">
-
-                        <i class="fa-solid fa-triangle-exclamation"></i>
-
-                        <h3>Emergency Information</h3>
-
-                        <p>
-                            Find important emergency contacts and
-                            public safety information.
-                        </p>
-
-                        <span class="service-link">
-                            Explore Information →
-                        </span>
-
-                    </a>
-
-
-                    <a href="#information" class="information-card">
-
-                        <i class="fa-solid fa-file-circle-info"></i>
-
-                        <h3>Public Notices</h3>
-
-                        <p>
-                            Find official public notices and
-                            government announcements.
-                        </p>
-
-                        <span class="service-link">
-                            Explore Information →
-                        </span>
-
-                    </a>
-
-
-                    <a href="#information" class="information-card">
-
-                        <i class="fa-solid fa-database"></i>
-
-                        <h3>Public Resources</h3>
-
-                        <p>
-                            Discover government publications,
-                            reports and public resources.
-                        </p>
-
-                        <span class="service-link">
-                            Explore Information →
-                        </span>
-
-                    </a>
-
-                </div>
-
-            </div>
-
-        </section>
-
-        <!-- ====================================
-             AI SUPPORT SECTION
-        ===================================== -->
-
-        <section class="ai-section" id="support">
-
-            <div class="container ai-wrapper">
-
-                <div class="ai-content">
-
-                    <div class="hero-badge">
-
-                        <i class="fa-solid fa-robot"></i>
-
-                        RIGHT PATH INTELLIGENCE
-
-                    </div>
-
-
-                    <h2 data-i18n="aiTitle">
-                        Need Help Finding the Right Government Service?
-                    </h2>
-
-
-                    <p>
-                        Meet Right Path AI Assistant. Get guidance on
-                        government services, required documents,
-                        application procedures and relevant institutions.
-                    </p>
-
-
-                    <a
-                        href="#home"
-                        class="gold-btn">
-
-                        <i class="fa-solid fa-microphone"></i>
-
-                        Talk to Hari AI
-
-                    </a>
-
-                </div>
-
-
-                <div class="ai-icon">
-
-                    <i class="fa-solid fa-robot"></i>
-
-                </div>
-
-            </div>
-
-        </section>
-
-    </main>
-
-
     <!-- ========================================
          FOOTER
     ========================================= -->
@@ -1391,21 +1159,11 @@
 
                     <a href="#home" class="logo">
 
-                        <div class="logo-icon">
-                            <i class="fa-solid fa-landmark"></i>
-                        </div>
+                        <img
+                            src="assets/images/logo/header.jpeg"
+                            alt="හරි මඟ Logo"
+                            class="logo-image">
 
-                        <div class="logo-text">
-
-                            <h2 style="color:white;">
-                                හරි මඟ
-                            </h2>
-
-                            <span style="color:#aebed0;">
-                                RIGHT PATH
-                            </span>
-
-                        </div>
 
                     </a>
 
