@@ -211,11 +211,13 @@ body {
 
 .secondary-btn {
     border: 1px solid #ffffff80;
-    color: white;
+    color: rgb(0, 0, 0);
 }
 
 .secondary-btn:hover {
+    border: 0px;
     background: #ffffff20;
+    color: rgb(255, 255, 255);
 }
 
 .official-notice {
