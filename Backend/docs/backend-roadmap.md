@@ -424,3 +424,126 @@ Prior to tagging any release or conducting demonstration presentations, the foll
 3. **Synthetic Data Audit:** Inspect all document fixtures and test databases to guarantee that zero real citizen documents or identifiable PII exist in the workspace.
 4. **Secret Storage Check:** Confirm that no API keys (especially `GEMINI_API_KEY`) are committed to version control, embedded in client builds, or logged to console outputs.
 5. **Responsible AI Boundary Check:** Verify through automated tests that AI extraction results can never transition an application to `ACCEPTED_FOR_PROCESSING` or `OFFICER_COMPLETED` without assigned officer credentials.
+
+## Phase 11 delivery checkpoint
+
+Updated: 2026-11-25
+
+### Delivery status
+
+| Work item | Status |
+| --- | --- |
+| Registry domain models | Complete locally |
+| Immutable service registry | Complete locally |
+| Versioned trilingual configurations | Complete locally |
+| Requirements evaluation | Complete locally |
+| Internal department routing | Complete locally |
+| Protected callable APIs | Complete locally |
+| Permanent registry tests | Passed locally |
+| Firebase integration tests | Passed locally |
+| Full backend regression | Passed locally |
+| Dependency security audit | Passed locally |
+| API and architecture documentation | Prepared |
+| Feature branch commit and push | Pending |
+| Pull request and hosted CI | Pending |
+
+### Implementation inventory
+
+- 24 new TypeScript registry modules.
+- Seven permanent registry test files.
+- Four additional callable endpoints.
+- Seven total backend callable endpoints.
+- Three configured service identities.
+- Two available prototype service domains.
+- Four available prototype categories.
+- One pending transport service.
+
+### Regression evidence
+
+| Test group | Passed |
+| --- | ---: |
+| Historical backend tests | 262 |
+| Registry foundation | 14 |
+| Registry configuration | 16 |
+| Requirements evaluation | 34 |
+| Department routing | 26 |
+| Registry API | 27 |
+| Registry adversarial security | 49 |
+| Registry Firebase integration | 52 |
+| Total | 480 |
+
+The complete local CI regression executed all 480 tests.
+Failures, cancellations, skipped tests and todo results
+were all zero.
+
+Both runtime and complete npm dependency audits reported
+zero known vulnerabilities on 2026-11-25.
+
+ESLint, TypeScript compilation, no-emit verification,
+callable metadata verification and repository integrity
+checks passed locally.
+
+The existing dependency lockfile, Firestore rules,
+Firebase configuration and security implementation
+remain unchanged by the Phase 11 implementation.
+
+The existing GitHub Actions workflow is reused through
+the extended `test:ci` npm script.
+
+Live Gemini requests remain excluded from CI.
+
+### Local evidence fingerprints
+
+Full regression log SHA-256:
+
+`B2C11591F36ABFA9E4B449F61C51B0B05159132A8833B10F33B88A00361DC9BA`
+
+Registry source and test manifest SHA-256:
+
+`4565f311a3daaa45a407c596822af960d18f92d431bc07c759fa0161b307363f`
+
+These fingerprints identify local evidence snapshots.
+They do not independently establish security or correctness.
+
+### Phase 11 closure requirements
+
+Phase 11 remains open until the intended source and
+documentation changes are reviewed, selectively staged,
+committed, pushed and submitted for pull request review.
+
+Hosted CI results must be checked separately.
+
+### Phase 12 transition
+
+The next implementation phase is private secure
+document storage and document hash tracking.
+
+Planned responsibilities include:
+
+- Private document access boundaries.
+- Server-controlled document ownership.
+- Sanitized document storage.
+- SHA-256 content integrity tracking.
+- Safe document metadata persistence.
+- Authorization and isolation testing.
+
+Storage architecture and billing constraints must be
+reviewed before selecting or provisioning a storage provider.
+
+No production storage or deployment is authorized
+by this documentation update.
+
+### Outstanding limitations
+
+- Statutory service requirements remain unverified.
+- Transport service scope remains unresolved.
+- Cross-document consistency execution remains pending.
+- Application submission and officer review remain pending.
+- Frontend integration remains pending verification.
+- Production security and App Check remain unverified.
+
+Local emulator results are not a production security
+certification.
+
+See [Service Registry API](service-registry-api.md)
+for the completed API reference.
