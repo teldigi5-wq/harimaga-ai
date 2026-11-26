@@ -51,3 +51,7 @@ export {
 export {
   assessApplicationReadiness,
 } from "./readiness/readinessApi";
+
+export {
+  submitApplication,
+} from "./applications/applicationApi";
