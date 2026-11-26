@@ -109,10 +109,6 @@
                     Services
                 </a>
 
-                <a href="#institutions" data-i18n="institutions">
-                    Institutions
-                </a>
-
                 <a href="#applications" data-i18n="applications">
                     Applications
                 </a>
@@ -121,12 +117,13 @@
                     Information
                 </a>
 
-                <a href="#news" data-i18n="news">
-                    News & Updates
-                </a>
-
                 <a href="#support" data-i18n="support">
                     Help & Support
+                </a>
+
+                <a href="pages/digital-wallet.html" class="nav-link">
+                    <i class="fa-solid fa-user"></i>
+                    <span> Digital Profile</span>
                 </a>
 
             </nav>
@@ -151,7 +148,7 @@
                 <button
                     class="login-btn"
                     type="button"
-                    onclick="showMessage('User authentication will be available in a future release.')">
+                    onclick="window.location.href='pages/authentication/signin.html'">
 
                     <i class="fa-regular fa-user"></i>
 
@@ -323,7 +320,7 @@
 
                             <i class="fa-solid fa-clock"></i>
 
-                            <span>24/7 AI Assistance</span>
+                            <span>AI Assistance</span>
 
                         </div>
 
@@ -735,7 +732,7 @@
 
                         <div class="service-image">
                             <img
-                                src="assets/images/services/driving-licence.jpg"
+                                src="assets/images/services/driving-licence.png"
                                 alt="Driving Licence Services in Sri Lanka"
                                 loading="lazy">
                         </div>
@@ -759,7 +756,7 @@
 
                         <div class="service-image">
                             <img
-                                src="assets/images/services/police-clearance.jpg"
+                                src="assets/images/services/police-clearance.png"
                                 alt="Police Clearance Services in Sri Lanka"
                                 loading="lazy">
                         </div>
@@ -781,11 +778,14 @@
                         class="service-card search-item"
                         data-search="tin tax revenue registration">
 
-                        <div class="service-icon">
-                            <i class="fa-solid fa-receipt"></i>
+                        <div class="service-image">
+                            <img
+                                src="assets/images/services/tin-registration.jpg"
+                                alt="TIN Registration Services in Sri Lanka"
+                                loading="lazy">
                         </div>
 
-                        <h3>TIN Registration</h3>
+                        <h3>Tax Registration (TIN)</h3>
 
                         <p>
                             Information about taxpayer identification registration.
@@ -802,8 +802,11 @@
                         class="service-card search-item"
                         data-search="marriage certificate personal documents">
 
-                        <div class="service-icon">
-                            <i class="fa-solid fa-file-signature"></i>
+                        <div class="service-image">
+                            <img
+                                src="assets/images/services/marriage-certificate.png"
+                                alt="Marriage Certificate Services in Sri Lanka"
+                                loading="lazy">
                         </div>
 
                         <h3>Marriage Certificate</h3>
@@ -823,11 +826,14 @@
                         class="service-card search-item"
                         data-search="vehicle registration transportation">
 
-                        <div class="service-icon">
-                            <i class="fa-solid fa-car-side"></i>
+                        <div class="service-image">
+                            <img
+                                src="assets/images/services/vehicle-registration.jpeg"
+                                alt="Vehicle Registration Services in Sri Lanka"
+                                loading="lazy">
                         </div>
 
-                        <h3>Vehicle Registration</h3>
+                        <h3>Vehicle Revenue Licence</h3>
 
                         <p>
                             Vehicle registration and related government information.
@@ -1074,156 +1080,6 @@
 
         </section>
 
-
-        <!-- ====================================
-             GOVERNMENT INSTITUTIONS
-        ===================================== -->
-
-        <section class="section" id="institutions">
-
-            <div class="container">
-
-                <div class="section-top">
-
-                    <div class="section-heading">
-
-                        <h2 data-i18n="institutionsTitle">
-                            Government Institutions
-                        </h2>
-
-                        <p>
-                            Discover Sri Lankan government organizations.
-                        </p>
-
-                    </div>
-
-                    <a href="#institutions" class="view-all">
-                        View All Institutions →
-                    </a>
-
-                </div>
-
-
-                <div class="institution-grid">
-
-                    <a href="#institutions"
-                        class="institution-card search-item"
-                        data-search="ministries ministry government">
-
-                        <div class="institution-icon">
-                            <i class="fa-solid fa-landmark"></i>
-                        </div>
-
-                        <h3>Ministries</h3>
-                        <p>Government Ministries of Sri Lanka</p>
-
-                    </a>
-
-
-                    <a href="#institutions"
-                        class="institution-card search-item"
-                        data-search="government departments">
-
-                        <div class="institution-icon">
-                            <i class="fa-solid fa-building-columns"></i>
-                        </div>
-
-                        <h3>Government Departments</h3>
-                        <p>National Government Departments</p>
-
-                    </a>
-
-
-                    <a href="#institutions"
-                        class="institution-card search-item"
-                        data-search="government authorities">
-
-                        <div class="institution-icon">
-                            <i class="fa-solid fa-building"></i>
-                        </div>
-
-                        <h3>Government Authorities</h3>
-                        <p>Public Authorities & Agencies</p>
-
-                    </a>
-
-
-                    <a href="#institutions"
-                        class="institution-card search-item"
-                        data-search="provincial councils">
-
-                        <div class="institution-icon">
-                            <i class="fa-solid fa-map-location-dot"></i>
-                        </div>
-
-                        <h3>Provincial Councils</h3>
-                        <p>Provincial Administration</p>
-
-                    </a>
-
-
-                    <a href="#institutions"
-                        class="institution-card search-item"
-                        data-search="district secretariats">
-
-                        <div class="institution-icon">
-                            <i class="fa-solid fa-map"></i>
-                        </div>
-
-                        <h3>District Secretariats</h3>
-                        <p>District Administration</p>
-
-                    </a>
-
-
-                    <a href="#institutions"
-                        class="institution-card search-item"
-                        data-search="divisional secretariats">
-
-                        <div class="institution-icon">
-                            <i class="fa-solid fa-city"></i>
-                        </div>
-
-                        <h3>Divisional Secretariats</h3>
-                        <p>Divisional Administration</p>
-
-                    </a>
-
-
-                    <a href="#institutions"
-                        class="institution-card search-item"
-                        data-search="municipal urban councils">
-
-                        <div class="institution-icon">
-                            <i class="fa-solid fa-city"></i>
-                        </div>
-
-                        <h3>Local Authorities</h3>
-                        <p>Municipal & Urban Councils</p>
-
-                    </a>
-
-
-                    <a href="#institutions"
-                        class="institution-card search-item"
-                        data-search="pradeshiya sabhas">
-
-                        <div class="institution-icon">
-                            <i class="fa-solid fa-house-flag"></i>
-                        </div>
-
-                        <h3>Pradeshiya Sabhas</h3>
-                        <p>Local Government Administration</p>
-
-                    </a>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
         <!-- ====================================
              GOVERNMENT APPLICATIONS & FORMS
         ===================================== -->
@@ -1460,116 +1316,6 @@
             </div>
 
         </section>
-
-
-        <!-- ====================================
-             NEWS & ANNOUNCEMENTS
-        ===================================== -->
-
-        <section class="section section-light" id="news">
-
-            <div class="container">
-
-                <div class="section-top">
-
-                    <div class="section-heading">
-
-                        <h2 data-i18n="newsTitle">
-                            News & Announcements
-                        </h2>
-
-                        <p>
-                            Stay informed about government updates and public notices.
-                        </p>
-
-                    </div>
-
-                    <a href="#news" class="view-all">
-                        View All News →
-                    </a>
-
-                </div>
-
-
-                <div class="news-grid">
-
-                    <article class="news-card">
-
-                        <div class="news-image">
-                            <i class="fa-solid fa-bullhorn"></i>
-                        </div>
-
-                        <div class="news-content">
-
-                            <span class="news-date">
-                                OFFICIAL ANNOUNCEMENT
-                            </span>
-
-                            <h3>Government Announcements</h3>
-
-                            <p>
-                                Access official government announcements
-                                from verified government sources.
-                            </p>
-
-                        </div>
-
-                    </article>
-
-
-                    <article class="news-card">
-
-                        <div class="news-image">
-                            <i class="fa-solid fa-calendar-days"></i>
-                        </div>
-
-                        <div class="news-content">
-
-                            <span class="news-date">
-                                PUBLIC NOTICES
-                            </span>
-
-                            <h3>Public Notices & Updates</h3>
-
-                            <p>
-                                Find public notices and important
-                                service-related updates.
-                            </p>
-
-                        </div>
-
-                    </article>
-
-
-                    <article class="news-card">
-
-                        <div class="news-image">
-                            <i class="fa-solid fa-newspaper"></i>
-                        </div>
-
-                        <div class="news-content">
-
-                            <span class="news-date">
-                                GOVERNMENT NEWS
-                            </span>
-
-                            <h3>Latest Government News</h3>
-
-                            <p>
-                                Read government-related news and
-                                updates from official sources.
-                            </p>
-
-                        </div>
-
-                    </article>
-
-                </div>
-
-            </div>
-
-        </section>
-
 
         <!-- ====================================
              AI SUPPORT SECTION
