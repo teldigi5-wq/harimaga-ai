@@ -104,7 +104,7 @@ const isReceipt = (
     isDocumentSha256(record.fingerprint);
 };
 
-const validateStoredApplication = (
+export const validateStoredApplication = (
   input: unknown,
   ownerUid: string,
   applicationId: string,

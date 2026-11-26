@@ -55,3 +55,9 @@ export {
 export {
   submitApplication,
 } from "./applications/applicationApi";
+
+export {
+  claimApplicationReview,
+  getApplicationReviewEvidence,
+  completeApplicationReview,
+} from "./reviews/reviewApi";
