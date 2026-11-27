@@ -22,6 +22,7 @@
 
     <!-- JavaScript -->
     <script src="js/script.js" defer></script>
+    <script src="js/hero-slideshow.js" defer></script>
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -307,6 +308,39 @@
 
         <section class="hero" id="home">
 
+            <!-- HERO BACKGROUND SLIDESHOW -->
+            <div class="hero-background" aria-hidden="true">
+
+                <img
+                    src="assets/images/hero/hero-1.jpg"
+                    class="hero-slide active"
+                    alt="Sri Lankan Government Services"
+                    fetchpriority="high">
+
+                <img 
+                    src="assets/images/hero/hero-2.jpg"
+                    class="hero-slide"
+                    alt="Sri Lankan Government Services"
+                    loading="lazy">
+
+                <img 
+                    src="assets/images/hero/hero-3.jpg"
+                    class="hero-slide"
+                    alt="Sri Lankan Government Services"
+                    loading="lazy">
+
+                <img 
+                    src="assets/images/hero/hero-4.jpg"
+                    class="hero-slide"
+                    alt="Sri Lankan Government Services"
+                    loading="lazy">
+
+            </div>
+
+            <!-- TRANSPARENT BLACK OVERLAY -->
+            <div class="hero-overlay" aria-hidden="true"></div>
+
+            <!-- EXISTING HERO CONTENT -->
             <div class="container hero-container">
 
                 <div class="hero-content">
@@ -433,7 +467,7 @@
                     <div class="quick-icon">
                         <i class="fa-solid fa-file-circle-check"></i>
                     </div>
-
+                    
                     <div>
                         <h3 data-i18n="quickServices">
                             Government Services

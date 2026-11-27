@@ -232,11 +232,6 @@ button {
   font-size: 24px;
 }
 
-/* =====================================================
-   HARI MAGA - PREMIUM CENTERED HERO SECTION
-   Modern Government Service Portal
-===================================================== */
-
 /* =========================================================
    HARI MAGA - PREMIUM HERO SECTION
    Modern Sri Lankan Government Service Portal
@@ -2107,4 +2102,136 @@ body.large-text span {
 
     height: 38px;
   }
+}
+/* =========================================================
+   HARI MAGA - HERO BACKGROUND SLIDESHOW
+   4 Images | 10 Seconds | Smooth Crossfade
+========================================================= */
+
+/* HERO BACKGROUND */
+
+.hero .hero-background {
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    overflow: hidden;
+
+    z-index: 0;
+
+    pointer-events: none;
+}
+
+/* BACKGROUND IMAGES */
+
+.hero .hero-slide {
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    transition:
+        opacity 1.5s ease-in-out,
+        visibility 1.5s ease-in-out;
+}
+
+/* ACTIVE IMAGE */
+
+.hero .hero-slide.active {
+    opacity: 1;
+
+    visibility: visible;
+}
+
+/* TRANSPARENT BLACK OVERLAY */
+
+.hero .hero-overlay {
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background: rgba(0, 0, 0, 0.45);
+
+    z-index: 1;
+
+    pointer-events: none;
+}
+
+/* EXISTING CONTENT ABOVE BACKGROUND */
+
+.hero .hero-container {
+    position: relative;
+
+    z-index: 2;
+}
+
+/* =========================================================
+   HERO CONTENT COLOR ADJUSTMENTS
+========================================================= */
+
+.hero .hero-content h2 {
+    color: #ffffff;
+}
+
+.hero .hero-description {
+    color: rgba(255, 255, 255, 0.90);
+}
+
+.hero .popular-label {
+    color: #ffffff;
+}
+
+.hero .trust-item {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.hero .hero-trust {
+    border-top-color: rgba(255, 255, 255, 0.25);
+}
+
+/* =========================================================
+   RESPONSIVE BACKGROUND
+========================================================= */
+
+@media (max-width: 768px) {
+
+    .hero .hero-slide {
+        object-position: center center;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .hero .hero-overlay {
+        background: rgba(0, 0, 0, 0.50);
+    }
+
+}
+
+/* =========================================================
+   ACCESSIBILITY
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .hero .hero-slide {
+        transition: none;
+    }
+
 }
