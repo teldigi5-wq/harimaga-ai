@@ -37,3 +37,27 @@ export {getServiceRequirements} from "./registry/getServiceRequirements";
 export {
   evaluateServiceRequirements,
 } from "./registry/evaluateServiceRequirements";
+
+export {
+  uploadDocument,
+  replaceDocument,
+  getDocument,
+} from "./storage/documentApi";
+
+export {
+  verifyDocumentConsistency,
+} from "./consistency/consistencyApi";
+
+export {
+  assessApplicationReadiness,
+} from "./readiness/readinessApi";
+
+export {
+  submitApplication,
+} from "./applications/applicationApi";
+
+export {
+  claimApplicationReview,
+  getApplicationReviewEvidence,
+  completeApplicationReview,
+} from "./reviews/reviewApi";
