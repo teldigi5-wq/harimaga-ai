@@ -124,6 +124,11 @@ a {
     min-height: inherit;
     align-items: center;
     padding: 52px clamp(38px, 6vw, 78px);
+    transition: transform 760ms cubic-bezier(0.72, 0, 0.28, 1);
+}
+
+.auth-shell.is-register .auth-form-panel {
+    transform: translateX(78.57%);
 }
 
 .auth-form-view {
@@ -577,6 +582,10 @@ a {
         padding: 42px clamp(28px, 5vw, 46px);
     }
 
+    .auth-shell.is-register .auth-form-panel {
+        transform: translateX(75.44%);
+    }
+
     .auth-promo-panel {
         width: 43%;
         padding: 44px 30px;
@@ -620,6 +629,11 @@ a {
         min-height: 0;
         align-items: flex-start;
         padding: 29px clamp(21px, 7vw, 34px) 26px;
+    }
+
+    .auth-shell.is-register .auth-form-panel {
+        transform: none;
+        transition: none;
     }
 
     .auth-form-view h1 {
