@@ -125,9 +125,27 @@ export function createHarimagaClient({
     appSdk,
     authSdk,
     functionsSdk,
+    sessionPersistence = "memory",
+    tabStorage,
     origin = globalThis.location?.origin
 }) {
     assertLocalOrigin(origin);
+
+    if (!["memory", "tab"].includes(sessionPersistence)) {
+        throw failure(
+            "client/invalid-persistence",
+            "Unsupported session persistence."
+        );
+    }
+
+    const tabSession = sessionPersistence === "tab";
+
+    if (tabSession && !authSdk.browserSessionPersistence) {
+        throw failure(
+            "client/invalid-persistence",
+            "Browser session persistence is unavailable."
+        );
+    }
 
     if (
         appSdk.getApps().some(
@@ -138,6 +156,34 @@ export function createHarimagaClient({
             "client/already-initialized",
             "The integration client is already initialized."
         );
+    }
+
+    const restorationKey =
+        "harimaga:restore-permitted:v1";
+
+    let storage = null;
+
+    if (tabSession) {
+        try {
+            storage = tabStorage ??
+                globalThis.sessionStorage;
+
+            if (
+                !storage ||
+                typeof storage.getItem !== "function" ||
+                typeof storage.setItem !== "function" ||
+                typeof storage.removeItem !== "function"
+            ) {
+                throw new Error("Storage unavailable.");
+            }
+
+            storage.getItem(restorationKey);
+        } catch {
+            throw failure(
+                "client/session-storage-unavailable",
+                "Secure page session storage is unavailable."
+            );
+        }
     }
 
     const app = appSdk.initializeApp(
@@ -151,7 +197,9 @@ export function createHarimagaClient({
     );
 
     const auth = authSdk.initializeAuth(app, {
-        persistence: authSdk.inMemoryPersistence
+        persistence: tabSession
+            ? authSdk.browserSessionPersistence
+            : authSdk.inMemoryPersistence
     });
 
     authSdk.connectAuthEmulator(
@@ -173,9 +221,12 @@ export function createHarimagaClient({
     let context = null;
     let generation = 0;
     let authBusy = false;
+    let sessionReady = !tabSession;
+    let restoreAttempted = false;
 
     function getSession() {
         if (
+            sessionReady &&
             !authBusy &&
             context &&
             auth.currentUser?.uid === context.uid
@@ -207,8 +258,135 @@ export function createHarimagaClient({
         return response.data;
     }
 
+    function permitRestoration() {
+        if (!tabSession) return;
+
+        storage.setItem(restorationKey, "1");
+
+        if (storage.getItem(restorationKey) !== "1") {
+            throw new Error(
+                "Session persistence could not be established."
+            );
+        }
+    }
+
+    async function clearAuth() {
+        let cleanupError = null;
+
+        if (tabSession) {
+            try {
+                storage.removeItem(restorationKey);
+
+                if (
+                    storage.getItem(restorationKey) !== null
+                ) {
+                    throw new Error(
+                        "Session marker cleanup failed."
+                    );
+                }
+            } catch (error) {
+                cleanupError = error;
+            }
+        }
+
+        // SDK logout must still be attempted if
+        // browser storage cleanup fails.
+
+        try {
+            await authSdk.signOut(auth);
+        } catch (error) {
+            cleanupError ??= error;
+        }
+
+        if (cleanupError) {
+            throw cleanupError;
+        }
+    }
+
+    async function restoreSession() {
+        requireIdleAuth();
+
+        if (!tabSession) {
+            return getSession();
+        }
+
+        if (restoreAttempted) {
+            throw failure(
+                "client/restore-already-attempted",
+                "Session initialization already attempted."
+            );
+        }
+
+        restoreAttempted = true;
+        authBusy = true;
+        sessionReady = false;
+        context = null;
+        generation++;
+
+        try {
+            await auth.authStateReady();
+
+            const user = auth.currentUser;
+
+            if (
+                !user ||
+                storage.getItem(restorationKey) !== "1"
+            ) {
+                await clearAuth();
+                sessionReady = true;
+                return null;
+            }
+
+            const result = await invoke(
+                "getAccessContext",
+                {}
+            );
+
+            if (auth.currentUser !== user) {
+                throw failure(
+                    "client/session-changed",
+                    "The authenticated session changed."
+                );
+            }
+
+            context = validateContext(result, user.uid);
+            sessionReady = true;
+
+            return context;
+        } catch (error) {
+            context = null;
+            generation++;
+
+            try {
+                await clearAuth();
+                sessionReady = true;
+            } catch {
+                // Failed cleanup must leave the client locked.
+                sessionReady = false;
+            }
+
+            if (
+                error?.code === "client/invalid-context" ||
+                error?.code === "client/session-changed"
+            ) {
+                throw error;
+            }
+
+            throw sanitizeError(error);
+        } finally {
+            authBusy = false;
+        }
+    }
+
     async function signIn(email, password) {
         requireIdleAuth();
+
+        if (!sessionReady) {
+            throw failure(
+                "client/session-not-ready",
+                "Initialize the page session before signing in."
+            );
+        }
 
         if (
             typeof email !== "string" ||
@@ -254,10 +432,14 @@ export function createHarimagaClient({
                 );
             }
 
-            context = validateContext(
+            const verified = validateContext(
                 result,
                 credential.user.uid
             );
+
+            permitRestoration();
+
+            context = verified;
 
             return context;
         } catch (error) {
@@ -265,7 +447,7 @@ export function createHarimagaClient({
             generation++;
 
             try {
-                await authSdk.signOut(auth);
+                await clearAuth();
             } catch {
                 // Keep the client locked even if SDK logout fails.
             }
@@ -291,8 +473,12 @@ export function createHarimagaClient({
         generation++;
 
         try {
-            await authSdk.signOut(auth);
+            await clearAuth();
         } catch (error) {
+            if (tabSession) {
+                sessionReady = false;
+            }
+
             throw sanitizeError(error);
         } finally {
             authBusy = false;
@@ -348,6 +534,7 @@ export function createHarimagaClient({
     }
 
     return Object.freeze({
+        restoreSession,
         signIn,
         signOut,
         getSession,
