@@ -72,7 +72,7 @@
                 input.removeAttribute("aria-invalid");
                 clearFeedback(form);
 
-                if (input.id === "registerPassword" || input.id === "confirmPassword") {
+                if (form.id === "registerForm") {
                     updatePasswordMatch();
                 }
             });
@@ -122,11 +122,24 @@
         const confirmation = document.getElementById("confirmPassword");
         if (!password || !confirmation) return;
 
+        const feedback = document.getElementById("registerFeedback");
+        const mismatchMessage = "Passwords do not match.";
         const mismatch = confirmation.value.length > 0 && password.value !== confirmation.value;
-        confirmation.setCustomValidity(mismatch ? "Passwords do not match." : "");
+        confirmation.setCustomValidity(mismatch ? mismatchMessage : "");
 
-        if (!mismatch) {
+        if (mismatch) {
+            confirmation.setAttribute("aria-invalid", "true");
+            if (feedback) {
+                feedback.textContent = mismatchMessage;
+                feedback.classList.remove("is-success");
+                feedback.classList.add("is-error");
+            }
+        } else {
             confirmation.removeAttribute("aria-invalid");
+            if (feedback?.textContent === mismatchMessage) {
+                feedback.textContent = "";
+                feedback.classList.remove("is-error");
+            }
         }
     }
 
