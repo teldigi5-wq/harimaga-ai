@@ -1,43 +1,81 @@
 
-        /* =================================
-           MOBILE NAVIGATION
-        ================================= */
+/* ==========================================
+   MOBILE NAVIGATION - SAFE VERSION
+========================================== */
 
-        const menuToggle = document.getElementById("menuToggle");
+document.addEventListener("DOMContentLoaded", () => {
 
-        const navMenu = document.getElementById("navMenu");
+    const menuToggle = document.getElementById("menuToggle");
+    const navMenu = document.getElementById("navMenu");
 
-        menuToggle.addEventListener("click", function () {
+    if (!menuToggle || !navMenu) {
+        return;
+    }
 
-            navMenu.classList.toggle("show");
+    const menuIcon = menuToggle.querySelector("i");
 
-            const icon = menuToggle.querySelector("i");
+    function closeMobileMenu() {
 
-            icon.classList.toggle("fa-bars");
+        navMenu.classList.remove("show");
 
-            icon.classList.toggle("fa-xmark");
+        menuToggle.setAttribute("aria-expanded", "false");
 
-        });
+        if (menuIcon) {
+            menuIcon.classList.remove("fa-xmark");
+            menuIcon.classList.add("fa-bars");
+        }
 
+    }
 
-        // Close mobile menu after clicking navigation links
+    function toggleMobileMenu() {
 
-        document.querySelectorAll(".nav-menu a").forEach(link => {
+        const isOpen = navMenu.classList.toggle("show");
 
-            link.addEventListener("click", () => {
+        menuToggle.setAttribute(
+            "aria-expanded",
+            String(isOpen)
+        );
 
-                navMenu.classList.remove("show");
+        if (menuIcon) {
 
-                const icon = menuToggle.querySelector("i");
+            menuIcon.classList.toggle("fa-bars", !isOpen);
 
-                icon.classList.add("fa-bars");
+            menuIcon.classList.toggle("fa-xmark", isOpen);
 
-                icon.classList.remove("fa-xmark");
+        }
 
-            });
+    }
 
-        });
+    menuToggle.addEventListener("click", toggleMobileMenu);
 
+    navMenu.querySelectorAll("a").forEach(link => {
+
+        link.addEventListener("click", closeMobileMenu);
+
+    });
+
+    // Close menu when clicking outside
+
+    document.addEventListener("click", event => {
+
+        if (
+            !navMenu.contains(event.target) &&
+            !menuToggle.contains(event.target)
+        ) {
+            closeMobileMenu();
+        }
+
+    });
+
+    // Close menu when switching to desktop width
+
+    window.addEventListener("resize", () => {
+
+        if (window.innerWidth > 850) {
+            closeMobileMenu();
+        }
+
+    });
 
         /* =================================
            SEARCH SYSTEM
@@ -373,39 +411,45 @@
         ================================= */
 
         const themeToggle = document.getElementById("themeToggle");
-        const themeIcon = themeToggle.querySelector("i");
 
-        // Load Saved Theme
+if (themeToggle) {
 
-        const savedTheme = localStorage.getItem("hariMagaTheme");
+    const themeIcon = themeToggle.querySelector("i");
 
-        if (savedTheme === "dark") {
+    const savedTheme = localStorage.getItem("hariMagaTheme");
 
-            document.body.classList.add("dark-mode");
+    if (savedTheme === "dark") {
+
+        document.body.classList.add("dark-mode");
+
+        if (themeIcon) {
             themeIcon.classList.replace("fa-sun", "fa-moon");
         }
 
-        // Toggle Theme
+    }
 
-        themeToggle.addEventListener("click", function () {
+    themeToggle.addEventListener("click", () => {
 
-            document.body.classList.toggle("dark-mode");
+        document.body.classList.toggle("dark-mode");
 
-            const isDark = document.body.classList.contains("dark-mode");
+        const isDark = document.body.classList.contains("dark-mode");
 
-            if (isDark) {
+        if (themeIcon) {
 
-                themeIcon.classList.replace("fa-sun", "fa-moon");
-                localStorage.setItem("hariMagaTheme", "dark");
+            themeIcon.classList.toggle("fa-moon", isDark);
 
-            } else {
+            themeIcon.classList.toggle("fa-sun", !isDark);
 
-                themeIcon.classList.replace("fa-moon", "fa-sun");
-                localStorage.setItem("hariMagaTheme", "light");
+        }
 
-            }
+        localStorage.setItem(
+            "hariMagaTheme",
+            isDark ? "dark" : "light"
+        );
 
-        });
+    });
+
+}
 
 // ========================================
 // HARI MAGA - AI VOICE ASSISTANT
@@ -889,5 +933,7 @@ document.addEventListener("DOMContentLoaded", function () {
         });
 
     });
+
+});
 
 });
