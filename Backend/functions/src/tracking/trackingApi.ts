@@ -42,6 +42,11 @@ import type {
   TrackingActor,
 } from "./trackingService";
 
+import {
+  parseNotificationRequest,
+  buildApplicationNotifications,
+} from "../notifications/notificationContracts";
+
 export const TRACKING_WINDOW_MS = 60000;
 export const TRACKING_REQUEST_LIMIT = 30;
 
@@ -271,5 +276,28 @@ export const listDepartmentApplications = onCall(
         parseTrackingPage(request.data),
         transaction
       )
+  )
+);
+
+export const getMyApplicationNotifications = onCall(
+  options,
+  (request) => runTracking(
+    request,
+    "citizen",
+    async (actor, transaction) => {
+      const input = parseNotificationRequest(request.data);
+
+      const status = await readCitizenApplicationStatus(
+        actor,
+        input.applicationId,
+        transaction
+      );
+
+      return buildApplicationNotifications(
+        status.applicationId,
+        input.language,
+        status.milestones
+      );
+    }
   )
 );

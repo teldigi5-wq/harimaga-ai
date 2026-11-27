@@ -66,4 +66,5 @@ export {
   listMyApplications,
   getMyApplicationStatus,
   listDepartmentApplications,
+  getMyApplicationNotifications,
 } from "./tracking/trackingApi";
