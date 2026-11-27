@@ -37,3 +37,9 @@ export {getServiceRequirements} from "./registry/getServiceRequirements";
 export {
   evaluateServiceRequirements,
 } from "./registry/evaluateServiceRequirements";
+
+export {
+  uploadDocument,
+  replaceDocument,
+  getDocument,
+} from "./storage/documentApi";
