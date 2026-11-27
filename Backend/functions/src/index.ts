@@ -61,3 +61,9 @@ export {
   getApplicationReviewEvidence,
   completeApplicationReview,
 } from "./reviews/reviewApi";
+
+export {
+  listMyApplications,
+  getMyApplicationStatus,
+  listDepartmentApplications,
+} from "./tracking/trackingApi";
