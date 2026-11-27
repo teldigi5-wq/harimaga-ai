@@ -11,7 +11,7 @@
     "logs": "firebase functions:log",
     "test:rules": "node --test tests/firestore.rules.test.cjs",
     "test:api": "node --test tests/assessment.api.test.cjs",
-    "test:ci": "npm run test:documents && npm run test:document-requests && npm run test:images && npm run test:extraction && npm run test:gemini && npm run test:rules && npm run test:api && npm run test:rbac && npm run test:registry && npm run test:storage && npm run test:consistency && npm run test:readiness && npm run test:applications && npm run test:reviews && npm run test:tracking && npm run test:notifications",
+    "test:ci": "npm run test:documents && npm run test:document-requests && npm run test:images && npm run test:extraction && npm run test:gemini && npm run test:rules && npm run test:api && npm run test:rbac && npm run test:registry && npm run test:storage && npm run test:consistency && npm run test:readiness && npm run test:applications && npm run test:reviews && npm run test:tracking && npm run test:notifications && npm run test:frontend-client && npm run test:frontend-sdk",
     "test:documents": "node --test tests/document.validation.test.cjs",
     "test:document-requests": "node --test tests/document.request.test.cjs",
     "test:images": "node --test tests/image.sanitization.test.cjs",
@@ -44,7 +44,9 @@
     "test:tracking": "npm run test:tracking:unit && npm run test:tracking:integration",
     "test:notifications:unit": "node --test --test-reporter=tap --test-concurrency=1 tests/notification.contracts.test.cjs",
     "test:notifications:integration": "node --test --test-reporter=tap --test-concurrency=1 tests/notification.api.test.cjs",
-    "test:notifications": "npm run test:notifications:unit && npm run test:notifications:integration"
+    "test:notifications": "npm run test:notifications:unit && npm run test:notifications:integration",
+    "test:frontend-client": "node --test --test-reporter=tap tests/frontend-client.test.cjs",
+    "test:frontend-sdk": "node --test --test-reporter=tap --test-concurrency=1 tests/frontend-sdk.api.test.cjs"
   },
   "engines": {
     "node": "24"
