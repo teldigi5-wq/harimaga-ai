@@ -10,7 +10,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     let currentSlide = 0;
 
-    const slideInterval = 10000;
+    const slideInterval = 7000;
 
     function showNextSlide() {
 

@@ -39,7 +39,7 @@
          HEADER & NAVIGATION
     ========================================= -->
 
-    <header class="header">
+    <header class="header" id="mainHeader">
 
         <div class="container header-content">
 
@@ -553,13 +553,35 @@
 
                     </div>
 
-                    <a href="#services" class="view-all">
-                        View All Services →
-                    </a>
-
                 </div>
 
                 <div class="service-grid">
+
+                    <a
+                        href="#services"
+                        class="service-card search-item"
+                        data-search="birth certificate personal documents">
+
+                        <div class="service-image">
+
+                            <img
+                                src="assets/images/services/birth-certificate.jpeg"
+                                alt="Birth Certificate Services in Sri Lanka"
+                                loading="lazy">
+
+                        </div>
+
+                        <h3>Birth Certificate</h3>
+
+                        <p>
+                            Information about birth certificate applications and copies.
+                        </p>
+
+                        <span class="service-link">
+                            Explore Service →
+                        </span>
+
+                    </a>
 
                     <a
                         href="pages/service-details/national-id.html"
@@ -616,32 +638,6 @@
                     <a
                         href="#services"
                         class="service-card search-item"
-                        data-search="birth certificate personal documents">
-
-                        <div class="service-image">
-
-                            <img
-                                src="assets/images/services/birth-certificate.jpeg"
-                                alt="Birth Certificate Services in Sri Lanka"
-                                loading="lazy">
-
-                        </div>
-
-                        <h3>Birth Certificate</h3>
-
-                        <p>
-                            Information about birth certificate applications and copies.
-                        </p>
-
-                        <span class="service-link">
-                            Explore Service →
-                        </span>
-
-                    </a>
-
-                    <a
-                        href="#services"
-                        class="service-card search-item"
                         data-search="driving licence transport motor traffic">
 
                         <div class="service-image">
@@ -657,6 +653,32 @@
 
                         <p>
                             Driving licence application and renewal information.
+                        </p>
+
+                        <span class="service-link">
+                            Explore Service →
+                        </span>
+
+                    </a>
+
+                    <a
+                        href="#services"
+                        class="service-card search-item"
+                        data-search="vehicle registration transportation">
+
+                        <div class="service-image">
+
+                            <img
+                                src="assets/images/services/vehicle-registration.jpeg"
+                                alt="Vehicle Registration Services in Sri Lanka"
+                                loading="lazy">
+
+                        </div>
+
+                        <h3>Vehicle Revenue Licence</h3>
+
+                        <p>
+                            Vehicle registration and related government information.
                         </p>
 
                         <span class="service-link">
@@ -694,32 +716,6 @@
                     <a
                         href="#services"
                         class="service-card search-item"
-                        data-search="tin tax revenue registration">
-
-                        <div class="service-image">
-
-                            <img
-                                src="assets/images/services/tin-registration.jpg"
-                                alt="TIN Registration Services in Sri Lanka"
-                                loading="lazy">
-
-                        </div>
-
-                        <h3>Tax Registration (TIN)</h3>
-
-                        <p>
-                            Information about taxpayer identification registration.
-                        </p>
-
-                        <span class="service-link">
-                            Explore Service →
-                        </span>
-
-                    </a>
-
-                    <a
-                        href="#services"
-                        class="service-card search-item"
                         data-search="marriage certificate personal documents">
 
                         <div class="service-image">
@@ -746,21 +742,21 @@
                     <a
                         href="#services"
                         class="service-card search-item"
-                        data-search="vehicle registration transportation">
+                        data-search="tin tax revenue registration">
 
                         <div class="service-image">
 
                             <img
-                                src="assets/images/services/vehicle-registration.jpeg"
-                                alt="Vehicle Registration Services in Sri Lanka"
+                                src="assets/images/services/tin-registration.jpg"
+                                alt="TIN Registration Services in Sri Lanka"
                                 loading="lazy">
 
                         </div>
 
-                        <h3>Vehicle Revenue Licence</h3>
+                        <h3>Tax Registration (TIN)</h3>
 
                         <p>
-                            Vehicle registration and related government information.
+                            Information about taxpayer identification registration.
                         </p>
 
                         <span class="service-link">
@@ -776,234 +772,536 @@
         </section>
 
 
-        <!-- ====================================
-             SERVICES BY CATEGORY
-        ===================================== -->
+        <!-- ========================================
+                BROWSE SERVICES BY CATEGORY
+             ========================================= -->
 
-        <section class="section section-light" id="services">
+<section class="category-section" id="categories">
 
-            <div class="container">
+    <div class="container">
 
-                <div class="section-top">
+        <!-- SECTION HEADER -->
+        <div class="category-header">
 
-                    <div class="section-heading">
+            <div class="category-heading">
 
-                        <h2 data-i18n="browseCategories">
-                            Browse Services by Category
-                        </h2>
+                <span class="section-label">
+                    EXPLORE GOVERNMENT SERVICES
+                </span>
 
-                        <p>
-                            Find government services according to your needs.
-                        </p>
+                <h2>Browse Services by Category</h2>
 
-                    </div>
+                <p>
+                    Find government services according to your needs.
+                </p>
 
-                    <a href="#services" class="view-all">
-                        All Categories →
-                    </a>
+            </div>
 
-                </div>
+            <a href="services.html" class="all-categories-btn">
+                All Categories
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
 
-                <div class="category-grid">
+        </div>
 
-                    <a
-                        href="#popular-services"
-                        class="category-card search-item"
-                        data-search="personal documents nic birth marriage death certificates">
 
-                        <div class="category-icon">
-                            <i class="fa-solid fa-address-card"></i>
-                        </div>
+        <!-- CATEGORY CAROUSEL -->
+        <div class="category-carousel">
 
-                        <div>
+            <div class="category-track" id="categoryTrack">
+
+                <!-- CATEGORY GROUP -->
+                <div class="category-group">
+
+
+                    <!-- 01 PERSONAL DOCUMENTS -->
+                    <article class="category-card">
+
+                        <img
+                            src="assets/images/categories/personal-documents.jpg"
+                            alt="Personal Documents"
+                            class="category-image">
+
+                        <div class="category-card-content">
+
                             <h3>Personal Documents</h3>
-                            <p>NIC, Birth, Marriage & Death Certificates</p>
+
+                            <ul class="category-services">
+                                <li>National Identity Card (NIC)</li>
+                                <li>Birth Certificates</li>
+                                <li>Marriage Certificates</li>
+                                <li>Death Certificates</li>
+                            </ul>
+
+                            <div class="category-actions">
+
+                                <a href="services.html?category=personal-documents&mode=physical"
+                                   class="physical-btn">
+                                    <i class="fa-solid fa-building"></i>
+                                    Physical
+                                </a>
+
+                                <a href="services.html?category=personal-documents&mode=online"
+                                   class="online-btn">
+                                    <i class="fa-solid fa-globe"></i>
+                                    Fully Online
+                                </a>
+
+                            </div>
+
                         </div>
 
-                    </a>
+                    </article>
 
-                    <a
-                        href="#popular-services"
-                        class="category-card search-item"
-                        data-search="immigration travel passport visa citizenship">
 
-                        <div class="category-icon">
-                            <i class="fa-solid fa-plane"></i>
-                        </div>
+                    <!-- 02 IMMIGRATION & TRAVEL -->
+                    <article class="category-card">
 
-                        <div>
+                        <img
+                            src="assets/images/categories/immigration.jpg"
+                            alt="Immigration and Travel"
+                            class="category-image">
+
+                        <div class="category-card-content">
+
                             <h3>Immigration & Travel</h3>
-                            <p>Passports, Visas & Citizenship</p>
+
+                            <ul class="category-services">
+                                <li>Passport Applications</li>
+                                <li>Visa Services</li>
+                                <li>Citizenship Applications</li>
+                                <li>Travel Documents</li>
+                            </ul>
+
+                            <div class="category-actions">
+
+                                <a href="services.html?category=immigration&mode=physical"
+                                   class="physical-btn">
+                                    <i class="fa-solid fa-building"></i>
+                                    Physical
+                                </a>
+
+                                <a href="services.html?category=immigration&mode=online"
+                                   class="online-btn">
+                                    <i class="fa-solid fa-globe"></i>
+                                    Fully Online
+                                </a>
+
+                            </div>
+
                         </div>
 
-                    </a>
+                    </article>
 
-                    <a
-                        href="#popular-services"
-                        class="category-card search-item"
-                        data-search="education university scholarship examination">
 
-                        <div class="category-icon">
-                            <i class="fa-solid fa-graduation-cap"></i>
-                        </div>
+                    <!-- 03 EDUCATION -->
+                    <article class="category-card">
 
-                        <div>
+                        <img
+                            src="assets/images/categories/education.jpg"
+                            alt="Education"
+                            class="category-image">
+
+                        <div class="category-card-content">
+
                             <h3>Education</h3>
-                            <p>Universities, Scholarships & Examinations</p>
+
+                            <ul class="category-services">
+                                <li>University Admissions</li>
+                                <li>Scholarship Applications</li>
+                                <li>Examination Services</li>
+                                <li>Educational Certificates</li>
+                            </ul>
+
+                            <div class="category-actions">
+
+                                <a href="services.html?category=education&mode=physical"
+                                   class="physical-btn">
+                                    <i class="fa-solid fa-building"></i>
+                                    Physical
+                                </a>
+
+                                <a href="services.html?category=education&mode=online"
+                                   class="online-btn">
+                                    <i class="fa-solid fa-globe"></i>
+                                    Fully Online
+                                </a>
+
+                            </div>
+
                         </div>
 
-                    </a>
+                    </article>
 
-                    <a
-                        href="#popular-services"
-                        class="category-card search-item"
-                        data-search="health hospitals medical public health">
 
-                        <div class="category-icon">
-                            <i class="fa-solid fa-heart-pulse"></i>
-                        </div>
+                    <!-- 04 HEALTH -->
+                    <article class="category-card">
 
-                        <div>
+                        <img
+                            src="assets/images/categories/health.jpg"
+                            alt="Health Services"
+                            class="category-image">
+
+                        <div class="category-card-content">
+
                             <h3>Health</h3>
-                            <p>Healthcare & Public Health Services</p>
+
+                            <ul class="category-services">
+                                <li>Hospital Services</li>
+                                <li>Medical Certificates</li>
+                                <li>Public Health Services</li>
+                                <li>Health Programmes</li>
+                            </ul>
+
+                            <div class="category-actions">
+
+                                <a href="services.html?category=health&mode=physical"
+                                   class="physical-btn">
+                                    <i class="fa-solid fa-building"></i>
+                                    Physical
+                                </a>
+
+                                <a href="services.html?category=health&mode=online"
+                                   class="online-btn">
+                                    <i class="fa-solid fa-globe"></i>
+                                    Fully Online
+                                </a>
+
+                            </div>
+
                         </div>
 
-                    </a>
+                    </article>
 
-                    <a
-                        href="#popular-services"
-                        class="category-card search-item"
-                        data-search="transportation driving licence vehicle registration">
 
-                        <div class="category-icon">
-                            <i class="fa-solid fa-bus"></i>
-                        </div>
+                    <!-- 05 TRANSPORTATION -->
+                    <article class="category-card">
 
-                        <div>
+                        <img
+                            src="assets/images/categories/transportation.jpg"
+                            alt="Transportation"
+                            class="category-image">
+
+                        <div class="category-card-content">
+
                             <h3>Transportation</h3>
-                            <p>Driving Licences & Vehicle Services</p>
+
+                            <ul class="category-services">
+                                <li>Driving Licence Services</li>
+                                <li>Vehicle Registration</li>
+                                <li>Vehicle Revenue Licence</li>
+                                <li>Vehicle Ownership Transfer</li>
+                            </ul>
+
+                            <div class="category-actions">
+
+                                <a href="services.html?category=transportation&mode=physical"
+                                   class="physical-btn">
+                                    <i class="fa-solid fa-building"></i>
+                                    Physical
+                                </a>
+
+                                <a href="services.html?category=transportation&mode=online"
+                                   class="online-btn">
+                                    <i class="fa-solid fa-globe"></i>
+                                    Fully Online
+                                </a>
+
+                            </div>
+
                         </div>
 
-                    </a>
+                    </article>
 
-                    <a
-                        href="#popular-services"
-                        class="category-card search-item"
-                        data-search="business industry company registration permits">
 
-                        <div class="category-icon">
-                            <i class="fa-solid fa-briefcase"></i>
-                        </div>
+                    <!-- 06 BUSINESS & INDUSTRY -->
+                    <article class="category-card">
 
-                        <div>
+                        <img
+                            src="assets/images/categories/business.jpg"
+                            alt="Business and Industry"
+                            class="category-image">
+
+                        <div class="category-card-content">
+
                             <h3>Business & Industry</h3>
-                            <p>Business Registration & Permits</p>
+
+                            <ul class="category-services">
+                                <li>Business Registration</li>
+                                <li>Trade Licences</li>
+                                <li>Industry Permits</li>
+                                <li>Business Development</li>
+                            </ul>
+
+                            <div class="category-actions">
+
+                                <a href="services.html?category=business&mode=physical"
+                                   class="physical-btn">
+                                    <i class="fa-solid fa-building"></i>
+                                    Physical
+                                </a>
+
+                                <a href="services.html?category=business&mode=online"
+                                   class="online-btn">
+                                    <i class="fa-solid fa-globe"></i>
+                                    Fully Online
+                                </a>
+
+                            </div>
+
                         </div>
 
-                    </a>
+                    </article>
 
-                    <a
-                        href="#popular-services"
-                        class="category-card search-item"
-                        data-search="tax revenue tin income customs">
 
-                        <div class="category-icon">
-                            <i class="fa-solid fa-coins"></i>
-                        </div>
+                    <!-- 07 TAX & REVENUE -->
+                    <article class="category-card">
 
-                        <div>
+                        <img
+                            src="assets/images/categories/tax.jpg"
+                            alt="Tax and Revenue"
+                            class="category-image">
+
+                        <div class="category-card-content">
+
                             <h3>Tax & Revenue</h3>
-                            <p>Tax Registration & Payments</p>
+
+                            <ul class="category-services">
+                                <li>Tax Registration</li>
+                                <li>Income Tax Services</li>
+                                <li>Tax Payments</li>
+                                <li>Tax Clearance</li>
+                            </ul>
+
+                            <div class="category-actions">
+
+                                <a href="services.html?category=tax&mode=physical"
+                                   class="physical-btn">
+                                    <i class="fa-solid fa-building"></i>
+                                    Physical
+                                </a>
+
+                                <a href="services.html?category=tax&mode=online"
+                                   class="online-btn">
+                                    <i class="fa-solid fa-globe"></i>
+                                    Fully Online
+                                </a>
+
+                            </div>
+
                         </div>
 
-                    </a>
+                    </article>
 
-                    <a
-                        href="#popular-services"
-                        class="category-card search-item"
-                        data-search="land property registration ownership">
 
-                        <div class="category-icon">
-                            <i class="fa-solid fa-house"></i>
-                        </div>
+                    <!-- 08 LAND & PROPERTY -->
+                    <article class="category-card">
 
-                        <div>
+                        <img
+                            src="assets/images/categories/land.jpg"
+                            alt="Land and Property"
+                            class="category-image">
+
+                        <div class="category-card-content">
+
                             <h3>Land & Property</h3>
-                            <p>Land Registration & Property Services</p>
+
+                            <ul class="category-services">
+                                <li>Land Registration</li>
+                                <li>Land Title Services</li>
+                                <li>Property Registration</li>
+                                <li>Land Information</li>
+                            </ul>
+
+                            <div class="category-actions">
+
+                                <a href="services.html?category=land&mode=physical"
+                                   class="physical-btn">
+                                    <i class="fa-solid fa-building"></i>
+                                    Physical
+                                </a>
+
+                                <a href="services.html?category=land&mode=online"
+                                   class="online-btn">
+                                    <i class="fa-solid fa-globe"></i>
+                                    Fully Online
+                                </a>
+
+                            </div>
+
                         </div>
 
-                    </a>
+                    </article>
 
-                    <a
-                        href="#popular-services"
-                        class="category-card search-item"
-                        data-search="social welfare pension aswesuma assistance">
 
-                        <div class="category-icon">
-                            <i class="fa-solid fa-hand-holding-heart"></i>
-                        </div>
+                    <!-- 09 SOCIAL WELFARE -->
+                    <article class="category-card">
 
-                        <div>
+                        <img
+                            src="assets/images/categories/social-welfare.jpg"
+                            alt="Social Welfare"
+                            class="category-image">
+
+                        <div class="category-card-content">
+
                             <h3>Social Welfare</h3>
-                            <p>Pensions & Social Assistance</p>
+
+                            <ul class="category-services">
+                                <li>Social Assistance</li>
+                                <li>Pension Services</li>
+                                <li>Aswesuma Benefits</li>
+                                <li>Disability Assistance</li>
+                            </ul>
+
+                            <div class="category-actions">
+
+                                <a href="services.html?category=social-welfare&mode=physical"
+                                   class="physical-btn">
+                                    <i class="fa-solid fa-building"></i>
+                                    Physical
+                                </a>
+
+                                <a href="services.html?category=social-welfare&mode=online"
+                                   class="online-btn">
+                                    <i class="fa-solid fa-globe"></i>
+                                    Fully Online
+                                </a>
+
+                            </div>
+
                         </div>
 
-                    </a>
+                    </article>
 
-                    <a
-                        href="#popular-services"
-                        class="category-card search-item"
-                        data-search="police security clearance reports">
 
-                        <div class="category-icon">
-                            <i class="fa-solid fa-shield"></i>
-                        </div>
+                    <!-- 10 POLICE & SECURITY -->
+                    <article class="category-card">
 
-                        <div>
+                        <img
+                            src="assets/images/categories/police.jpg"
+                            alt="Police and Security"
+                            class="category-image">
+
+                        <div class="category-card-content">
+
                             <h3>Police & Security</h3>
-                            <p>Police Reports & Security Services</p>
+
+                            <ul class="category-services">
+                                <li>Police Clearance Reports</li>
+                                <li>Police Complaints</li>
+                                <li>Lost Property Reports</li>
+                                <li>Public Safety Services</li>
+                            </ul>
+
+                            <div class="category-actions">
+
+                                <a href="services.html?category=police&mode=physical"
+                                   class="physical-btn">
+                                    <i class="fa-solid fa-building"></i>
+                                    Physical
+                                </a>
+
+                                <a href="services.html?category=police&mode=online"
+                                   class="online-btn">
+                                    <i class="fa-solid fa-globe"></i>
+                                    Fully Online
+                                </a>
+
+                            </div>
+
                         </div>
 
-                    </a>
+                    </article>
 
-                    <a
-                        href="#popular-services"
-                        class="category-card search-item"
-                        data-search="employment jobs recruitment foreign employment">
 
-                        <div class="category-icon">
-                            <i class="fa-solid fa-users"></i>
-                        </div>
+                    <!-- 11 EMPLOYMENT -->
+                    <article class="category-card">
 
-                        <div>
+                        <img
+                            src="assets/images/categories/employment.jpg"
+                            alt="Employment"
+                            class="category-image">
+
+                        <div class="category-card-content">
+
                             <h3>Employment</h3>
-                            <p>Government Jobs & Employment Services</p>
+
+                            <ul class="category-services">
+                                <li>Government Job Vacancies</li>
+                                <li>Public Service Recruitment</li>
+                                <li>Employment Registration</li>
+                                <li>Career Guidance</li>
+                            </ul>
+
+                            <div class="category-actions">
+
+                                <a href="services.html?category=employment&mode=physical"
+                                   class="physical-btn">
+                                    <i class="fa-solid fa-building"></i>
+                                    Physical
+                                </a>
+
+                                <a href="services.html?category=employment&mode=online"
+                                   class="online-btn">
+                                    <i class="fa-solid fa-globe"></i>
+                                    Fully Online
+                                </a>
+
+                            </div>
+
                         </div>
 
-                    </a>
+                    </article>
 
-                    <a
-                        href="#popular-services"
-                        class="category-card search-item"
-                        data-search="agriculture fisheries farmers">
 
-                        <div class="category-icon">
-                            <i class="fa-solid fa-seedling"></i>
-                        </div>
+                    <!-- 12 AGRICULTURE & FISHERIES -->
+                    <article class="category-card">
 
-                        <div>
+                        <img
+                            src="assets/images/categories/agriculture.jpg"
+                            alt="Agriculture and Fisheries"
+                            class="category-image">
+
+                        <div class="category-card-content">
+
                             <h3>Agriculture & Fisheries</h3>
-                            <p>Farmer & Fisheries Services</p>
+
+                            <ul class="category-services">
+                                <li>Farmer Registration</li>
+                                <li>Agricultural Assistance</li>
+                                <li>Fisheries Registration</li>
+                                <li>Fisheries Development</li>
+                            </ul>
+
+                            <div class="category-actions">
+
+                                <a href="services.html?category=agriculture&mode=physical"
+                                   class="physical-btn">
+                                    <i class="fa-solid fa-building"></i>
+                                    Physical
+                                </a>
+
+                                <a href="services.html?category=agriculture&mode=online"
+                                   class="online-btn">
+                                    <i class="fa-solid fa-globe"></i>
+                                    Fully Online
+                                </a>
+
+                            </div>
+
                         </div>
 
-                    </a>
+                    </article>
 
                 </div>
 
             </div>
 
-        </section>
+        </div>
 
+    </div>
+
+</section>
 
         <!-- ====================================
              GOVERNMENT APPLICATIONS & FORMS
