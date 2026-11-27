@@ -4,6 +4,33 @@
     const registerView = document.getElementById("registerView");
     const loginPromo = document.getElementById("loginPromo");
     const registerPromo = document.getElementById("registerPromo");
+    const recoveryForm = document.getElementById("forgotPasswordForm");
+
+    if (recoveryForm) {
+        const recoveryEmail = document.getElementById("recoveryEmail");
+        const recoveryFeedback = document.getElementById("forgotFeedback");
+
+        recoveryEmail?.addEventListener("input", () => {
+            recoveryEmail.removeAttribute("aria-invalid");
+            if (recoveryFeedback) {
+                recoveryFeedback.textContent = "";
+                recoveryFeedback.classList.remove("is-info", "is-error", "is-success");
+            }
+        });
+
+        recoveryEmail?.addEventListener("invalid", () => {
+            recoveryEmail.setAttribute("aria-invalid", "true");
+        });
+
+        recoveryForm.addEventListener("submit", (event) => {
+            event.preventDefault();
+            if (!recoveryFeedback) return;
+
+            recoveryFeedback.textContent = "Password reset is not connected to an authentication service yet; no email has been sent.";
+            recoveryFeedback.classList.remove("is-error", "is-success");
+            recoveryFeedback.classList.add("is-info");
+        });
+    }
 
     if (!shell || !loginView || !registerView || !loginPromo || !registerPromo) {
         return;
