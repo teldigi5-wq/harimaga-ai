@@ -12,7 +12,7 @@ function element() {
         addEventListener(event, fn) {this.handlers[event] = fn;}};
 }
 function fixture() {
-    const nodes = Object.fromEntries(["catalogLoad", "catalogService", "catalogCategory", "catalogStatus", "catalogDetails", "catalogRequirements"].map(id => [id, element()]));
+    const nodes = Object.fromEntries(["catalogLoad", "catalogService", "catalogCategory", "catalogStatus", "catalogDetails", "catalogRequirements", "checklistFields", "checklistEvaluate", "checklistResult"].map(id => [id, element()]));
     const calls = []; let active = true;
     const responses = {listServices: {services: [service, pending]}, getServiceCategories: {service, categories: [category]}, getServiceRequirements: {service, category, documentRequirements: [requirement]}};
     const client = {async call(name, data) {calls.push([name, data]); return responses[name];}};
@@ -49,4 +49,63 @@ test("logout cleanup clears catalog and blocks late results", async () => {
 });
 test("duplicate request is suppressed and errors are generic", async () => {
     const f = fixture(); let reject; let count = 0; f.client.call = () => {count++; return new Promise((_,r) => {reject = r;});}; const first = f.load(); await f.load(); assert.equal(count, 1); reject(new Error("private details")); await first; assert.doesNotMatch(f.nodes.catalogStatus.textContent, /private details/); assert.equal(f.nodes.catalogLoad.disabled, false);
+});
+
+const conditional = {...requirement, documentTypeId: "conditional_doc", requirementLevel: "conditional", title: words("Conditional document")};
+const optional = {...requirement, documentTypeId: "optional_doc", requirementLevel: "optional", title: words("Optional document")};
+function result(declared = []) {
+    const missing = declared.includes(requirement.documentTypeId) ? [] : [requirement.documentTypeId];
+    return {ok: true, serviceId: service.serviceId, categoryId: category.categoryId, configurationVersion: service.configurationVersion,
+        verificationStatus: "unverified_prototype", status: missing.length ? "incomplete" : "needs_review",
+        declaredPresentDocumentTypeIds: declared, mandatoryDocumentsDeclaredPresent: !missing.length,
+        missingMandatoryDocumentTypeIds: missing, unresolvedConditionalDocumentTypeIds: [conditional.documentTypeId], manualVerificationRequired: true};
+}
+async function checklist() {
+    const f = fixture(); f.responses.getServiceRequirements.documentRequirements = [requirement, conditional, optional];
+    await f.load(); await f.select(service.serviceId); await f.category(category.categoryId);
+    f.evaluate = () => f.nodes.checklistEvaluate.handlers.click();
+    f.inputs = () => f.nodes.checklistFields.children.map(row => row.children[0].children[0]);
+    f.toggle = (i, checked = true) => { const input = f.inputs()[i]; input.checked = checked; input.handlers.change(); };
+    return f;
+}
+test("no declarations returns server incomplete and unresolved conditional", async () => {
+    const f = await checklist(); f.responses.evaluateServiceRequirements = result(); await f.evaluate();
+    assert.deepEqual(f.calls.at(-1), ["evaluateServiceRequirements", {serviceId: service.serviceId, categoryId: category.categoryId, declaredPresentDocumentTypeIds: []}]);
+    assert.match(f.nodes.checklistResult.textContent, /Incomplete.*Missing mandatory: Birth certificate.*Unresolved conditional: Conditional document.*Manual verification required/);
+});
+test("all mandatory declared needs review even with conditional declared", async () => {
+    const f = await checklist(); f.toggle(0); f.toggle(1); f.responses.evaluateServiceRequirements = result([requirement.documentTypeId, conditional.documentTypeId]); await f.evaluate();
+    assert.match(f.nodes.checklistResult.textContent, /Needs review.*Missing mandatory: None.*Unresolved conditional: Conditional document/);
+    assert.deepEqual(f.calls.at(-1)[1].declaredPresentDocumentTypeIds, [requirement.documentTypeId, conditional.documentTypeId]);
+    f.toggle(0, false); assert.equal(f.nodes.checklistResult.textContent, "");
+});
+test("unavailable or unknown selection cannot evaluate", async () => {
+    const f = await checklist(); await f.select(pending.serviceId); const count = f.calls.length; await f.evaluate(); assert.equal(f.calls.length, count);
+    assert.equal(f.nodes.checklistEvaluate.disabled, true); assert.equal(f.nodes.checklistFields.children.length, 0);
+});
+test("category change clears declarations and result", async () => {
+    const f = await checklist(); f.toggle(0); f.responses.evaluateServiceRequirements = result([requirement.documentTypeId]); await f.evaluate();
+    await f.category(category.categoryId); assert.equal(f.nodes.checklistResult.textContent, ""); assert.ok(f.inputs().every(input => !input.checked));
+});
+test("malformed evaluation cannot claim success", async () => {
+    for (const patch of [{manualVerificationRequired:false}, {configurationVersion:"2"}, {categoryId:"wrong"}, {status:"needs_review"}, {missingMandatoryDocumentTypeIds:[]}, {unresolvedConditionalDocumentTypeIds:[]}, {declaredPresentDocumentTypeIds:["invented"]}, {verificationStatus:"verified_statutory"}]) {
+        const f = await checklist(); f.responses.evaluateServiceRequirements = {...result(), ...patch}; await f.evaluate();
+        assert.equal(f.nodes.checklistResult.textContent, ""); assert.match(f.nodes.catalogStatus.textContent, /failed/);
+    }
+});
+test("logout clears declarations and suppresses in-flight evaluation", async () => {
+    const f = await checklist(); f.toggle(0); let resolve; f.client.call = () => new Promise(r => {resolve = r;});
+    const pending = f.evaluate(); f.stop(); resolve(result([requirement.documentTypeId])); await pending;
+    assert.equal(f.nodes.checklistFields.children.length, 0); assert.equal(f.nodes.checklistResult.textContent, ""); assert.equal(f.nodes.checklistEvaluate.disabled, true);
+});
+test("duplicate evaluation blocked and response with changed selection suppressed", async () => {
+    const f = await checklist(); let resolve; let count = 0; f.client.call = () => {count++; return new Promise(r => {resolve = r;});};
+    const work = f.evaluate(); await f.evaluate(); assert.equal(count, 1); f.nodes.catalogCategory.value = "other"; resolve(result()); await work;
+    assert.equal(f.nodes.checklistResult.textContent, ""); assert.equal(f.nodes.checklistEvaluate.disabled, true);
+});
+test("session loss and generic request failure leave no evaluation result", async () => {
+    const f = await checklist(); let resolve; f.client.call = () => new Promise(r => {resolve = r;}); const pending = f.evaluate(); f.end(); resolve(result()); await pending;
+    assert.equal(f.nodes.checklistResult.textContent, ""); assert.equal(f.nodes.checklistEvaluate.disabled, true);
+    const g = await checklist(); g.responses.evaluateServiceRequirements = result(); await g.evaluate(); g.client.call = async () => {throw Error("private details");}; await g.evaluate();
+    assert.equal(g.nodes.checklistResult.textContent, ""); assert.doesNotMatch(g.nodes.catalogStatus.textContent, /private details/);
 });
