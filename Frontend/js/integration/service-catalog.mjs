@@ -1,4 +1,16 @@
-// Read-only local prototype catalog and declared document checklist. No government transactions.
+// Local prototype catalog, declared checklist and synthetic document ingestion.
+import {syntheticPng} from "./synthetic-document.mjs";
+const uploadTypes = new Map([["national_identity_card", "national_identity_card"], ["applicant_identity_card", "national_identity_card"], ["birth_certificate", "birth_certificate"]]);
+const uuid = value => typeof value === "string" && /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(value);
+function validateUpload(raw, selection, entry) {
+    check(uuid(raw?.documentId) && raw.version === 1 && raw.serviceId === selection.serviceId &&
+        raw.categoryId === selection.categoryId && raw.documentTypeId === entry.id &&
+        raw.declaredDocumentType === uploadTypes.get(entry.id) && raw.configurationVersion === selection.version &&
+        raw.mimeType === "image/jpeg" && raw.manualVerificationRequired === true &&
+        [raw.sizeBytes, raw.width, raw.height, raw.readyAtMs, raw.expiresAtMs].every(n => Number.isSafeInteger(n) && n > 0) &&
+        raw.expiresAtMs > raw.readyAtMs && raw.expiresAtMs > Date.now());
+    return {documentId: raw.documentId, version: raw.version, title: entry.title};
+}
 const ids = value => typeof value === "string" && /^[a-z][a-z0-9_]{0,127}$/.test(value);
 const english = value => {
     if (typeof value?.en !== "string" || !value.en.trim()) throw new Error("Invalid localized text");
@@ -45,13 +57,19 @@ function verifyEvaluation(result, selection, declared) {
     return result;
 }
 export function mountCatalog({doc, client, isActive}) {
-    const nodes = Object.fromEntries(["catalogLoad", "catalogService", "catalogCategory", "catalogStatus", "catalogDetails", "catalogRequirements", "checklistFields", "checklistEvaluate", "checklistResult"].map(id => [id, doc.getElementById(id)]));
+    const nodes = Object.fromEntries(["catalogLoad", "catalogService", "catalogCategory", "catalogStatus", "catalogDetails", "catalogRequirements", "checklistFields", "checklistEvaluate", "checklistResult", "walletDocument", "walletUpload", "walletStatus", "walletRecords"].map(id => [id, doc.getElementById(id)]));
     if (!Object.values(nodes).every(Boolean)) return () => {};
     const {catalogLoad: load, catalogService: select, catalogCategory: categories,
         catalogStatus: status, catalogDetails: details, catalogRequirements: requirements,
-        checklistFields: fields, checklistEvaluate: evaluate, checklistResult: evaluation} = nodes;
+        checklistFields: fields, checklistEvaluate: evaluate, checklistResult: evaluation, walletDocument, walletUpload, walletStatus, walletRecords} = nodes;
     let services = [], types = [], busy = false, stopped = false;
     let selection = null, controls = [];
+    let stored = new Map(), keys = new Map();
+    function walletEntry() { return currentSelection() && selection.entries.find(e => e.id === walletDocument.value && uploadTypes.has(e.id)); }
+    function clearWallet() {
+        stored.clear(); keys.clear(); resetSelect(walletDocument, "Select document type");
+        walletRecords.replaceChildren(); walletStatus.textContent = "Select a service category first.";
+    }
     function currentSelection() {
         return selection && select.value === selection.serviceId && categories.value === selection.categoryId;
     }
@@ -61,7 +79,7 @@ export function mountCatalog({doc, client, isActive}) {
     function resetSelect(el, title) { el.replaceChildren(option("", title)); el.value = ""; }
     function clearRequirements() {
         for (const control of controls) { control.input.checked = false; control.input.disabled = true; }
-        selection = null; controls = []; requirements.replaceChildren(); fields.replaceChildren(); evaluation.textContent = "";
+        selection = null; controls = []; requirements.replaceChildren(); fields.replaceChildren(); evaluation.textContent = ""; clearWallet();
     }
     function clearCategories() { types = []; resetSelect(categories, "Select category"); clearRequirements(); }
     function render() {
@@ -71,10 +89,13 @@ export function mountCatalog({doc, client, isActive}) {
         categories.disabled = locked || !types.length;
         evaluate.disabled = locked || !currentSelection() || !controls.length;
         for (const control of controls) control.input.disabled = locked || !currentSelection();
+        walletDocument.disabled = locked || !currentSelection() || !selection.entries.some(e => uploadTypes.has(e.id));
+        const entry = walletEntry();
+        walletUpload.disabled = locked || !entry || stored.has(entry.id);
     }
     function stop() {
         stopped = true; services = []; types = []; resetSelect(select, "Select service");
-        clearCategories(); details.textContent = ""; status.textContent = "Session ended. Reload to continue."; render();
+        clearCategories(); details.textContent = ""; status.textContent = "Session ended. Reload to continue."; walletStatus.textContent = status.textContent; render();
     }
     async function perform(action) {
         if (stopped || busy) return;
@@ -123,6 +144,8 @@ export function mountCatalog({doc, client, isActive}) {
         const entries = unique(result?.documentRequirements, "documentTypeId").map(requirement);
         check(select.value === selected.id && categories.value === type.id);
         selection = {serviceId: selected.id, categoryId: type.id, version: selected.version, entries};
+        for (const entry of entries.filter(e => uploadTypes.has(e.id))) walletDocument.append(option(entry.id, entry.title));
+        walletStatus.textContent = entries.some(e => uploadTypes.has(e.id)) ? "Select a supported document type. Only a generated synthetic image can be uploaded." : "No supported upload types for this category.";
         for (const entry of entries) {
             const li = doc.createElement("li"); li.textContent = entry.title + " (" + entry.level + "): " + entry.description; requirements.append(li);
             const input = doc.createElement("input"); input.type = "checkbox"; input.checked = false; input.disabled = true;
@@ -152,6 +175,30 @@ export function mountCatalog({doc, client, isActive}) {
             ". Unresolved conditional: " + titles(result.unresolvedConditionalDocumentTypeIds) +
             ". Manual verification required. Unverified prototype guidance; no legal eligibility, authenticity or approval established.";
         status.textContent = "Server checklist evaluation returned. Confirm with the relevant government authority.";
+    }));
+    walletDocument.addEventListener("change", () => { if (!busy && !stopped) render(); });
+    walletUpload.addEventListener("click", () => perform(async () => {
+        const entry = walletEntry();
+        if (!entry || stored.has(entry.id)) return;
+        const snapshot = selection;
+        let key = keys.get(entry.id);
+        if (!key) { key = crypto.randomUUID(); keys.set(entry.id, key); }
+        walletStatus.textContent = "Uploading generated synthetic image...";
+        try {
+            const raw = await request("uploadDocument", {idempotencyKey: key, serviceId: snapshot.serviceId,
+                categoryId: snapshot.categoryId, documentTypeId: entry.id, mimeType: "image/png", contentBase64: syntheticPng});
+            check(selection === snapshot && currentSelection() && walletEntry() === entry);
+            const metadata = validateUpload(raw, snapshot, entry);
+            stored.set(entry.id, metadata);
+            const li = doc.createElement("li");
+            li.textContent = metadata.title + " — Stored synthetic document, version " + metadata.version + ". ID: " + metadata.documentId + ". Manual verification required.";
+            walletRecords.append(li);
+            walletStatus.textContent = "Synthetic document stored. Not authenticated as a genuine identity document. No approval established.";
+            status.textContent = "Prototype requirements available.";
+        } catch {
+            if (!stopped && isActive()) walletStatus.textContent = "Upload not confirmed. Retry the same document type using the same operation key. No automatic retry.";
+            throw new Error("Upload not confirmed");
+        }
     }));
     resetSelect(select, "Select service"); clearCategories(); render();
     return stop;

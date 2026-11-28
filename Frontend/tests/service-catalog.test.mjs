@@ -12,7 +12,7 @@ function element() {
         addEventListener(event, fn) {this.handlers[event] = fn;}};
 }
 function fixture() {
-    const nodes = Object.fromEntries(["catalogLoad", "catalogService", "catalogCategory", "catalogStatus", "catalogDetails", "catalogRequirements", "checklistFields", "checklistEvaluate", "checklistResult"].map(id => [id, element()]));
+    const nodes = Object.fromEntries(["catalogLoad", "catalogService", "catalogCategory", "catalogStatus", "catalogDetails", "catalogRequirements", "checklistFields", "checklistEvaluate", "checklistResult", "walletDocument", "walletUpload", "walletStatus", "walletRecords"].map(id => [id, element()]));
     const calls = []; let active = true;
     const responses = {listServices: {services: [service, pending]}, getServiceCategories: {service, categories: [category]}, getServiceRequirements: {service, category, documentRequirements: [requirement]}};
     const client = {async call(name, data) {calls.push([name, data]); return responses[name];}};
@@ -108,4 +108,63 @@ test("session loss and generic request failure leave no evaluation result", asyn
     assert.equal(f.nodes.checklistResult.textContent, ""); assert.equal(f.nodes.checklistEvaluate.disabled, true);
     const g = await checklist(); g.responses.evaluateServiceRequirements = result(); await g.evaluate(); g.client.call = async () => {throw Error("private details");}; await g.evaluate();
     assert.equal(g.nodes.checklistResult.textContent, ""); assert.doesNotMatch(g.nodes.catalogStatus.textContent, /private details/);
+});
+
+function uploadResponse(overrides = {}) {
+    const now = Date.now();
+    return {documentId: "12345678-1234-4234-9234-123456789abc", version: 1, serviceId: service.serviceId,
+        categoryId: category.categoryId, documentTypeId: requirement.documentTypeId, declaredDocumentType: "birth_certificate",
+        configurationVersion: service.configurationVersion, mimeType: "image/jpeg", sizeBytes: 1000, width: 640,
+        height: 400, readyAtMs: now, expiresAtMs: now + 60000, manualVerificationRequired: true, ...overrides};
+}
+async function wallet() {
+    const f = await checklist();
+    f.nodes.walletDocument.value = requirement.documentTypeId; f.nodes.walletDocument.handlers.change();
+    f.upload = () => f.nodes.walletUpload.handlers.click();
+    f.responses.uploadDocument = uploadResponse(); return f;
+}
+test("synthetic upload uses selected registry context and safe metadata", async () => {
+    const f = await wallet(); assert.equal(f.nodes.walletUpload.disabled, false);
+    assert.deepEqual(f.nodes.walletDocument.children.map(x => x.value), ["", requirement.documentTypeId]);
+    await f.upload(); const [name, body] = f.calls.at(-1);
+    assert.equal(name, "uploadDocument"); assert.deepEqual(Object.keys(body).sort(), ["categoryId", "contentBase64", "documentTypeId", "idempotencyKey", "mimeType", "serviceId"].sort());
+    assert.equal(body.documentTypeId, requirement.documentTypeId); assert.equal(body.serviceId, service.serviceId); assert.equal(body.categoryId, category.categoryId);
+    assert.equal(body.mimeType, "image/png"); assert.match(body.idempotencyKey, /^[0-9a-f-]{36}$/i);
+    assert.equal(Buffer.from(body.contentBase64, "base64").subarray(0,8).toString("hex"), "89504e470d0a1a0a");
+    assert.equal(f.nodes.walletRecords.children.length, 1); assert.match(f.nodes.walletRecords.children[0].textContent, /Manual verification required/);
+    assert.equal(f.nodes.walletUpload.disabled, true); const count = f.calls.length; await f.upload(); assert.equal(f.calls.length,count);
+});
+test("pending and unsupported document types cannot upload", async () => {
+    const f = await wallet(); f.nodes.walletDocument.value = conditional.documentTypeId; f.nodes.walletDocument.handlers.change();
+    let count = f.calls.length; await f.upload(); assert.equal(f.calls.length,count); assert.equal(f.nodes.walletUpload.disabled,true);
+    await f.select(pending.serviceId); count = f.calls.length; await f.upload(); assert.equal(f.calls.length,count); assert.equal(f.nodes.walletDocument.disabled,true);
+});
+test("unconfirmed upload retries the same idempotency key", async () => {
+    const f = await wallet(); f.responses.uploadDocument = undefined; await f.upload();
+    const key = f.calls.at(-1)[1].idempotencyKey; assert.match(f.nodes.walletStatus.textContent,/not confirmed/);
+    f.responses.uploadDocument = uploadResponse(); await f.upload(); assert.equal(f.calls.at(-1)[1].idempotencyKey,key);
+    assert.equal(f.nodes.walletRecords.children.length,1);
+});
+test("malformed or mismatched upload metadata is rejected", async () => {
+    for (const overrides of [{manualVerificationRequired:false},{documentTypeId:"invented"},{configurationVersion:"wrong"},{version:2},{documentId:"<script>"},{mimeType:"image/png"},{expiresAtMs:1}]) {
+        const f=await wallet(); f.responses.uploadDocument=uploadResponse(overrides); await f.upload();
+        assert.equal(f.nodes.walletRecords.children.length,0); assert.match(f.nodes.walletStatus.textContent,/not confirmed/);
+    }
+});
+test("category change clears uploaded metadata and selection", async () => {
+    const f=await wallet(); await f.upload(); await f.category(category.categoryId);
+    assert.equal(f.nodes.walletRecords.children.length,0); assert.equal(f.nodes.walletDocument.value,""); assert.equal(f.nodes.walletUpload.disabled,true);
+});
+test("logout suppresses late upload result", async () => {
+    const f=await wallet(); let resolve; f.client.call=()=>new Promise(r=>resolve=r); const pending=f.upload(); f.stop(); resolve(uploadResponse()); await pending;
+    assert.equal(f.nodes.walletRecords.children.length,0); assert.equal(f.nodes.walletUpload.disabled,true); assert.match(f.nodes.walletStatus.textContent,/Session ended/);
+});
+test("duplicate uploads and stale selections suppress results", async () => {
+    const f=await wallet(); let resolve,calls=0; f.client.call=()=>{calls++;return new Promise(r=>resolve=r);};
+    const pending=f.upload(); await f.upload(); assert.equal(calls,1); f.nodes.catalogCategory.value="wrong"; resolve(uploadResponse()); await pending;
+    assert.equal(f.nodes.walletRecords.children.length,0); assert.equal(f.nodes.walletUpload.disabled,true);
+});
+test("session loss during upload fails closed", async () => {
+    const f=await wallet(); let resolve; f.client.call=()=>new Promise(r=>resolve=r); const pending=f.upload(); f.end(); resolve(uploadResponse()); await pending;
+    assert.equal(f.nodes.walletRecords.children.length,0); assert.equal(f.nodes.walletUpload.disabled,true);
 });

@@ -41,7 +41,16 @@
                         <p id="checklistResult" role="status" aria-live="polite"></p>
                     </fieldset>
                 </article>
-                <article><h2>Document readiness and digital wallet</h2><p>Integration pending.</p></article>
+                <article>
+                    <h2>Document readiness and digital wallet</h2>
+                    <p>Synthetic upload test only. No real documents or personal information. Supported identity types only; stored image does not establish authenticity.</p>
+                    <label for="walletDocument">Document type</label>
+                    <select id="walletDocument" disabled></select>
+                    <button id="walletUpload" type="button" disabled>Upload synthetic test image</button>
+                    <p id="walletStatus" role="status" aria-live="polite">Select a service category first.</p>
+                    <ul id="walletRecords"></ul>
+                    <p>Current page and category only. Persistent wallet listing, replacement and retrieval are not connected yet.</p>
+                </article>
                 <article><h2>Application tracking</h2><p>Integration pending.</p></article>
                 <article><h2>LifePath AI and Smart Access</h2><p>Integration pending.</p></article>
             </div>
