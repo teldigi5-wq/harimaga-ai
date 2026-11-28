@@ -13,6 +13,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     <link rel="stylesheet" href="../../css/authentication.css">
     <script src="../../js/authentication.js" defer></script>
+    <script type="module" src="../../js/integration/signin-page.mjs"></script>
 </head>
 <body>
     <main class="auth-page">
@@ -27,26 +28,27 @@
                     <h1 id="loginHeading">Sign in to your account</h1>
                     <p class="auth-intro">Your guide to Sri Lankan public services is ready when you are.</p>
 
-                    <form class="auth-form" id="loginForm">
+                    <form class="auth-form" id="loginForm" method="post">
                         <div class="auth-field">
-                            <label for="loginIdentity">Email or username</label>
-                            <input id="loginIdentity" name="identity" type="text" autocomplete="username" placeholder="you@example.com" required>
+                            <label for="loginIdentity">Email address (synthetic account)</label>
+                            <input id="loginIdentity" type="email" disabled autocomplete="username" placeholder="you@example.com" required>
                         </div>
                         <div class="auth-field">
                             <label for="loginPassword">Password</label>
                             <div class="auth-password-field">
-                                <input id="loginPassword" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required>
+                                <input id="loginPassword" type="password" disabled autocomplete="current-password" placeholder="Enter your password" required>
                                 <button class="auth-password-toggle" type="button" data-password-toggle="loginPassword" aria-label="Show password" aria-pressed="false">
                                     <i class="fa-regular fa-eye" aria-hidden="true"></i>
                                 </button>
                             </div>
                         </div>
                         <div class="auth-form-options">
-                            <label class="auth-checkbox"><input type="checkbox" name="remember"><span>Remember me</span></label>
+                            <label class="auth-checkbox"><input type="checkbox" disabled><span>Session limited to this tab</span></label>
                             <a href="forgot-password.html">Forgot password?</a>
                         </div>
-                        <button class="auth-submit" type="submit">Sign in <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
-                        <p class="auth-feedback" id="loginFeedback" role="status" aria-live="polite"></p>
+                        <button class="auth-submit" id="loginSubmit" type="submit" disabled>Sign in <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+                        <p class="auth-feedback" id="loginFeedback" role="status" aria-live="polite">Local authentication is initializing. Use synthetic accounts only.</p>
+                        <button class="auth-submit" id="loginSignOut" type="button" hidden disabled style="display:none">Sign out</button>
                     </form>
 
                     <p class="auth-mobile-switch">New to Hari Maga? <button type="button" data-auth-mode="register">Create an account</button></p>
@@ -57,19 +59,19 @@
                     <h1 id="registerHeading">Create your account</h1>
                     <p class="auth-intro">One account to keep your public service journey together.</p>
 
-                    <form class="auth-form" id="registerForm">
+                    <form class="auth-form" id="registerForm" method="post">
                         <div class="auth-field">
                             <label for="registerName">Full name</label>
-                            <input id="registerName" name="name" type="text" autocomplete="name" placeholder="Your full name" required>
+                            <input disabled id="registerName" name="name" type="text" autocomplete="name" placeholder="Your full name" required>
                         </div>
                         <div class="auth-field">
                             <label for="registerEmail">Email address</label>
-                            <input id="registerEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+                            <input disabled id="registerEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
                         </div>
                         <div class="auth-field">
                             <label for="registerPassword">Password</label>
                             <div class="auth-password-field">
-                                <input id="registerPassword" name="password" type="password" autocomplete="new-password" minlength="8" placeholder="At least 8 characters" required>
+                                <input disabled id="registerPassword" name="password" type="password" autocomplete="new-password" minlength="8" placeholder="At least 8 characters" required>
                                 <button class="auth-password-toggle" type="button" data-password-toggle="registerPassword" aria-label="Show password" aria-pressed="false">
                                     <i class="fa-regular fa-eye" aria-hidden="true"></i>
                                 </button>
@@ -78,15 +80,15 @@
                         <div class="auth-field">
                             <label for="confirmPassword">Confirm password</label>
                             <div class="auth-password-field">
-                                <input id="confirmPassword" name="confirmPassword" type="password" autocomplete="new-password" minlength="8" placeholder="Enter your password again" required>
+                                <input disabled id="confirmPassword" name="confirmPassword" type="password" autocomplete="new-password" minlength="8" placeholder="Enter your password again" required>
                                 <button class="auth-password-toggle" type="button" data-password-toggle="confirmPassword" aria-label="Show password" aria-pressed="false">
                                     <i class="fa-regular fa-eye" aria-hidden="true"></i>
                                 </button>
                             </div>
                         </div>
-                        <label class="auth-checkbox auth-terms"><input type="checkbox" name="terms" required><span>I agree to the terms and conditions.</span></label>
-                        <button class="auth-submit" type="submit">Create account <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
-                        <p class="auth-feedback" id="registerFeedback" role="status" aria-live="polite"></p>
+                        <label class="auth-checkbox auth-terms"><input disabled type="checkbox" name="terms" required><span>I agree to the terms and conditions.</span></label>
+                        <button class="auth-submit" type="submit" disabled>Create account <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+                        <p class="auth-feedback" id="registerFeedback" role="status" aria-live="polite">Account creation is unavailable in this local prototype.</p>
                     </form>
 
                     <p class="auth-mobile-switch">Already have an account? <button type="button" data-auth-mode="login">Sign in</button></p>
