@@ -1,8 +1,11 @@
 // Local synthetic prototype only. The shared client owns authentication.
+import {portalPathFor, sameSession} from "./role-navigation.mjs";
 export async function mountSignIn({
     doc = document,
     origin = location.origin,
-    loadClient = async () => (await import("./page-bootstrap.mjs")).client
+    loadClient = async () => (await import("./page-bootstrap.mjs")).client,
+    events = globalThis,
+    reload = () => location.reload()
 } = {}) {
     const form = doc.getElementById("loginForm");
     if (!form) return;
@@ -11,6 +14,7 @@ export async function mountSignIn({
     const feedback = doc.getElementById("loginFeedback");
     const submit = doc.getElementById("loginSubmit");
     const logout = doc.getElementById("loginSignOut");
+    const continuation = doc.getElementById("loginContinue");
     if (![email, password, feedback, submit, logout].every(Boolean)) {
         form.addEventListener("submit", event => event.preventDefault());
         return;
@@ -20,6 +24,7 @@ export async function mountSignIn({
     let ready = false;
     let busy = true;
     let session = null;
+    let disposed = false;
 
     function message(value, kind = "") {
         feedback.textContent = value;
@@ -28,11 +33,20 @@ export async function mountSignIn({
     }
 
     function render() {
-        const locked = !ready || busy || Boolean(session);
+        const locked = disposed || !ready || busy || Boolean(session);
         email.disabled = password.disabled = submit.disabled = locked;
         logout.hidden = !session;
         logout.style.display = session ? "" : "none";
-        logout.disabled = !ready || busy || !session;
+        logout.disabled = disposed || !ready || busy || !session;
+        if (continuation) {
+            const current = client?.getSession();
+            const path = !disposed && ready && !busy && sameSession(session, current)
+                ? portalPathFor(current) : null;
+            continuation.hidden = !path;
+            continuation.style.display = path ? "" : "none";
+            if (path) continuation.setAttribute("href", path);
+            else continuation.removeAttribute("href");
+        }
         form.setAttribute("aria-busy", String(busy));
     }
 
@@ -50,12 +64,32 @@ export async function mountSignIn({
 
     function showSession() {
         message("Verified local " + session.role + " session. " +
-            "Protected dashboards are not connected yet.", "is-success");
+            (portalPathFor(session) ? "Continue to your local portal." :
+                "No portal is available for this account."), "is-success");
     }
+
+    events.addEventListener?.("pagehide", () => {
+        disposed = true;
+        session = null;
+        render();
+    });
+    events.addEventListener?.("pageshow", event => {
+        if (event.persisted) reload();
+    });
+    continuation?.addEventListener("click", event => {
+        if (disposed || !ready || busy || !sameSession(session, client?.getSession()) ||
+            !portalPathFor(session)) {
+            event.preventDefault();
+            ready = false;
+            session = null;
+            message("Session verification failed. Reload the page.", "is-error");
+            render();
+        }
+    });
 
     form.addEventListener("submit", async event => {
         event.preventDefault();
-        if (!ready || busy || session) return;
+        if (disposed || !ready || busy || session) return;
         if (!form.reportValidity()) return;
         const identity = email.value.trim();
         const secret = password.value;
@@ -65,7 +99,9 @@ export async function mountSignIn({
         render();
         message("Verifying local account...");
         try {
-            session = verifiedSession(await client.signIn(identity, secret));
+            const verified = verifiedSession(await client.signIn(identity, secret));
+            if (disposed) return;
+            session = verified;
             showSession();
         } catch (error) {
             session = null;
@@ -82,11 +118,12 @@ export async function mountSignIn({
     });
 
     logout.addEventListener("click", async () => {
-        if (!ready || busy || !session) return;
+        if (disposed || !ready || busy || !session) return;
         busy = true;
         render();
         try {
             await client.signOut();
+            if (disposed) return;
             if (client.getSession()) throw new Error("Session not cleared");
             session = null;
             email.value = password.value = "";
@@ -111,6 +148,7 @@ export async function mountSignIn({
         }
         client = await loadClient();
         const restored = await client.restoreSession();
+        if (disposed) return;
         if (restored) {
             session = verifiedSession(restored);
             showSession();

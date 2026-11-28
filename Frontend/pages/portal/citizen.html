@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Citizen portal | HARIMAGA AI</title>
+    <link rel="stylesheet" href="../../css/portal.css">
+    <script type="module" src="../../js/integration/role-navigation.mjs"></script>
+</head>
+<body>
+    <main>
+        <header>
+            <img src="../../assets/images/logo/header.jpeg" alt="HARIMAGA AI">
+            <button id="portalSignOut" type="button" disabled>Sign out</button>
+        </header>
+        <section class="panel" aria-label="Session status">
+            <p class="eyebrow">LOCAL SYNTHETIC PROTOTYPE</p>
+            <p id="portalStatus" role="status" aria-live="polite">Checking your local session...</p>
+            <a id="portalLogin" class="action" href="../authentication/signin.html">Return to sign in</a>
+        </section>
+        <section class="panel" id="portalContent" data-role="citizen" hidden>
+            <h1>Citizen portal</h1>
+            <p>Navigation checkpoint only. No official transactions or real personal data.</p>
+            <div class="cards">
+                <article><h2>Service selection</h2><p>Integration pending.</p></article>
+                <article><h2>Document readiness and digital wallet</h2><p>Integration pending.</p></article>
+                <article><h2>Application tracking</h2><p>Integration pending.</p></article>
+                <article><h2>LifePath AI and Smart Access</h2><p>Integration pending.</p></article>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

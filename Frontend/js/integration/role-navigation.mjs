@@ -1,0 +1,107 @@
+// Local prototype navigation only. Server-side authorization remains authoritative.
+export function portalPathFor(session) {
+    if (session?.authenticated !== true || typeof session.uid !== "string" ||
+        !session.uid.trim()) return null;
+    if (session.role === "citizen") return "../portal/citizen.html";
+    if (session.role === "officer" && typeof session.departmentId === "string" &&
+        session.departmentId.trim()) return "../portal/officer.html";
+    return null;
+}
+
+export function sameSession(candidate, current) {
+    return Boolean(candidate && current && candidate.authenticated === true &&
+        current.authenticated === true && typeof current.uid === "string" &&
+        current.uid.trim() && candidate.uid === current.uid &&
+        candidate.role === current.role &&
+        candidate.departmentId === current.departmentId);
+}
+
+export async function mountPortal({
+    doc = document,
+    origin = location.origin,
+    loadClient = async () => (await import("./page-bootstrap.mjs")).client,
+    navigate = url => location.replace(url),
+    reload = () => location.reload(),
+    events = globalThis
+} = {}) {
+    const content = doc.getElementById("portalContent");
+    const status = doc.getElementById("portalStatus");
+    const logout = doc.getElementById("portalSignOut");
+    const back = doc.getElementById("portalLogin");
+    if (!content || !status || !logout || !back) return;
+    const role = content.dataset.role;
+    let client;
+    let session = null;
+    let busy = true;
+    let disposed = false;
+
+    function lock(message) {
+        content.hidden = true;
+        logout.disabled = true;
+        back.hidden = false;
+        status.textContent = message;
+    }
+
+    lock("Checking your local session...");
+    events.addEventListener?.("pagehide", () => {
+        disposed = true;
+        session = null;
+        lock("Session must be verified again.");
+    });
+    events.addEventListener?.("pageshow", event => {
+        if (event.persisted) reload();
+    });
+    logout.addEventListener("click", async () => {
+        if (busy || disposed || !session) return;
+        busy = true;
+        session = null;
+        lock("Signing out...");
+        back.hidden = true;
+        try {
+            await client.signOut();
+            if (client.getSession()) throw new Error("Session remains");
+            if (!disposed) navigate("../authentication/signin.html");
+        } catch {
+            if (!disposed) {
+                lock("Sign-out could not be verified. Reload this page before continuing.");
+                back.hidden = true;
+            }
+        }
+    });
+
+    try {
+        const url = new URL(origin);
+        if (url.protocol !== "http:" || url.origin !== origin ||
+            !["localhost", "127.0.0.1"].includes(url.hostname) ||
+            !["citizen", "officer"].includes(role)) {
+            throw new Error("Local role route required");
+        }
+        client = await loadClient();
+        const restored = await client.restoreSession();
+        if (disposed) return;
+        const current = client.getSession();
+        if (!restored && !current) {
+            lock("Sign in to continue.");
+            navigate("../authentication/signin.html");
+            return;
+        }
+        if (!sameSession(restored, current)) throw new Error("Session mismatch");
+        if (current.role !== role || !portalPathFor(current)) {
+            lock("This account is not authorized for this portal.");
+            navigate("../authentication/signin.html");
+            return;
+        }
+        session = current;
+        busy = false;
+        status.textContent = "Verified local " + role + " session.";
+        back.hidden = true;
+        content.hidden = false;
+        logout.disabled = false;
+    } catch {
+        if (!disposed) lock("Local session verification failed. Reload or return to sign in.");
+    }
+}
+
+if (typeof document !== "undefined" && document.getElementById("portalContent")) {
+    void mountPortal();
+}
