@@ -1,9 +1,10 @@
 // Local prototype catalog, declared checklist and synthetic document ingestion.
-import {syntheticPng} from "./synthetic-document.mjs";
+import {syntheticPng, replacementPng} from "./synthetic-document.mjs";
 const uploadTypes = new Map([["national_identity_card", "national_identity_card"], ["applicant_identity_card", "national_identity_card"], ["birth_certificate", "birth_certificate"]]);
 const uuid = value => typeof value === "string" && /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(value);
-function validateUpload(raw, selection, entry) {
-    check(uuid(raw?.documentId) && raw.version === 1 && raw.serviceId === selection.serviceId &&
+function validateUpload(raw, selection, entry, previous = null) {
+    const versionValid = previous ? raw?.documentId === previous.documentId && Number.isSafeInteger(raw.version) && raw.version > previous.version : raw?.version === 1;
+    check(uuid(raw?.documentId) && versionValid && raw.serviceId === selection.serviceId &&
         raw.categoryId === selection.categoryId && raw.documentTypeId === entry.id &&
         raw.declaredDocumentType === uploadTypes.get(entry.id) && raw.configurationVersion === selection.version &&
         raw.mimeType === "image/jpeg" && raw.manualVerificationRequired === true &&
@@ -57,17 +58,17 @@ function verifyEvaluation(result, selection, declared) {
     return result;
 }
 export function mountCatalog({doc, client, isActive}) {
-    const nodes = Object.fromEntries(["catalogLoad", "catalogService", "catalogCategory", "catalogStatus", "catalogDetails", "catalogRequirements", "checklistFields", "checklistEvaluate", "checklistResult", "walletDocument", "walletUpload", "walletStatus", "walletRecords"].map(id => [id, doc.getElementById(id)]));
+    const nodes = Object.fromEntries(["catalogLoad", "catalogService", "catalogCategory", "catalogStatus", "catalogDetails", "catalogRequirements", "checklistFields", "checklistEvaluate", "checklistResult", "walletDocument", "walletUpload", "walletReplace", "walletStatus", "walletRecords"].map(id => [id, doc.getElementById(id)]));
     if (!Object.values(nodes).every(Boolean)) return () => {};
     const {catalogLoad: load, catalogService: select, catalogCategory: categories,
         catalogStatus: status, catalogDetails: details, catalogRequirements: requirements,
-        checklistFields: fields, checklistEvaluate: evaluate, checklistResult: evaluation, walletDocument, walletUpload, walletStatus, walletRecords} = nodes;
+        checklistFields: fields, checklistEvaluate: evaluate, checklistResult: evaluation, walletDocument, walletUpload, walletReplace, walletStatus, walletRecords} = nodes;
     let services = [], types = [], busy = false, stopped = false;
     let selection = null, controls = [];
-    let stored = new Map(), keys = new Map();
+    let stored = new Map(), keys = new Map(), replacementKeys = new Map();
     function walletEntry() { return currentSelection() && selection.entries.find(e => e.id === walletDocument.value && uploadTypes.has(e.id)); }
     function clearWallet() {
-        stored.clear(); keys.clear(); resetSelect(walletDocument, "Select document type");
+        stored.clear(); keys.clear(); replacementKeys.clear(); resetSelect(walletDocument, "Select document type");
         walletRecords.replaceChildren(); walletStatus.textContent = "Select a service category first.";
     }
     function currentSelection() {
@@ -92,6 +93,7 @@ export function mountCatalog({doc, client, isActive}) {
         walletDocument.disabled = locked || !currentSelection() || !selection.entries.some(e => uploadTypes.has(e.id));
         const entry = walletEntry();
         walletUpload.disabled = locked || !entry || stored.has(entry.id);
+        walletReplace.disabled = locked || !entry || !stored.has(entry.id);
     }
     function stop() {
         stopped = true; services = []; types = []; resetSelect(select, "Select service");
@@ -198,6 +200,35 @@ export function mountCatalog({doc, client, isActive}) {
         } catch {
             if (!stopped && isActive()) walletStatus.textContent = "Upload not confirmed. Retry the same document type using the same operation key. No automatic retry.";
             throw new Error("Upload not confirmed");
+        }
+    }));
+    walletReplace.addEventListener("click", () => perform(async () => {
+        const entry = walletEntry();
+        const previous = entry && stored.get(entry.id);
+        if (!previous) return;
+        const snapshot = selection;
+        let key = replacementKeys.get(entry.id);
+        if (!key) { key = crypto.randomUUID(); replacementKeys.set(entry.id, key); }
+        walletStatus.textContent = "Replacing with generated synthetic test image...";
+        try {
+            const raw = await request("replaceDocument", {idempotencyKey: key, documentId: previous.documentId,
+                serviceId: snapshot.serviceId, categoryId: snapshot.categoryId, documentTypeId: entry.id,
+                mimeType: "image/png", contentBase64: replacementPng});
+            check(selection === snapshot && currentSelection() && walletEntry() === entry && stored.get(entry.id) === previous);
+            const metadata = validateUpload(raw, snapshot, entry, previous);
+            stored.set(entry.id, metadata);
+            replacementKeys.delete(entry.id);
+            walletRecords.replaceChildren();
+            for (const record of stored.values()) {
+                const li = doc.createElement("li");
+                li.textContent = record.title + " — Stored synthetic document, version " + record.version + ". ID: " + record.documentId + ". Manual verification required.";
+                walletRecords.append(li);
+            }
+            walletStatus.textContent = "Synthetic replacement stored. Previous version retained by backend until expiry. Manual verification required.";
+            status.textContent = "Prototype requirements available.";
+        } catch {
+            if (!stopped && isActive()) walletStatus.textContent = "Replacement not confirmed. Last confirmed reference retained; retry the same type using the same operation key. No automatic retry.";
+            throw new Error("Replacement not confirmed");
         }
     }));
     resetSelect(select, "Select service"); clearCategories(); render();

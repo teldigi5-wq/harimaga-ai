@@ -12,7 +12,7 @@ function element() {
         addEventListener(event, fn) {this.handlers[event] = fn;}};
 }
 function fixture() {
-    const nodes = Object.fromEntries(["catalogLoad", "catalogService", "catalogCategory", "catalogStatus", "catalogDetails", "catalogRequirements", "checklistFields", "checklistEvaluate", "checklistResult", "walletDocument", "walletUpload", "walletStatus", "walletRecords"].map(id => [id, element()]));
+    const nodes = Object.fromEntries(["catalogLoad", "catalogService", "catalogCategory", "catalogStatus", "catalogDetails", "catalogRequirements", "checklistFields", "checklistEvaluate", "checklistResult", "walletDocument", "walletUpload", "walletReplace", "walletStatus", "walletRecords"].map(id => [id, element()]));
     const calls = []; let active = true;
     const responses = {listServices: {services: [service, pending]}, getServiceCategories: {service, categories: [category]}, getServiceRequirements: {service, category, documentRequirements: [requirement]}};
     const client = {async call(name, data) {calls.push([name, data]); return responses[name];}};
@@ -167,4 +167,59 @@ test("duplicate uploads and stale selections suppress results", async () => {
 test("session loss during upload fails closed", async () => {
     const f=await wallet(); let resolve; f.client.call=()=>new Promise(r=>resolve=r); const pending=f.upload(); f.end(); resolve(uploadResponse()); await pending;
     assert.equal(f.nodes.walletRecords.children.length,0); assert.equal(f.nodes.walletUpload.disabled,true);
+});
+
+async function replacement() {
+    const f = await wallet(); await f.upload();
+    f.replace = () => f.nodes.walletReplace.handlers.click();
+    f.responses.replaceDocument = uploadResponse({version: 2});
+    return f;
+}
+test("replacement disabled before confirmed upload and unavailable selection", async () => {
+    const f = await wallet(); const count = f.calls.length;
+    assert.equal(f.nodes.walletReplace.disabled,true); await f.nodes.walletReplace.handlers.click(); assert.equal(f.calls.length,count);
+    await f.upload(); assert.equal(f.nodes.walletReplace.disabled,false);
+    await f.select(pending.serviceId); assert.equal(f.nodes.walletReplace.disabled,true);
+});
+test("replacement uses same document ID, separate key and distinct synthetic image", async () => {
+    const f = await replacement(); const upload = f.calls.at(-1)[1]; await f.replace();
+    const [name, body] = f.calls.at(-1); assert.equal(name,"replaceDocument");
+    assert.deepEqual(Object.keys(body).sort(), [...Object.keys(upload),"documentId"].sort());
+    assert.equal(body.documentId,uploadResponse().documentId); assert.notEqual(body.idempotencyKey,upload.idempotencyKey);
+    assert.equal(body.serviceId,upload.serviceId); assert.equal(body.categoryId,upload.categoryId); assert.equal(body.documentTypeId,upload.documentTypeId);
+    assert.equal(body.mimeType,"image/png"); assert.notEqual(body.contentBase64,upload.contentBase64);
+    assert.equal(f.nodes.walletRecords.children.length,1); assert.match(f.nodes.walletRecords.children[0].textContent,/version 2/);
+});
+test("unconfirmed replacement retains reference and reuses operation key", async () => {
+    const f = await replacement(); f.responses.replaceDocument=undefined; await f.replace(); const key=f.calls.at(-1)[1].idempotencyKey;
+    assert.match(f.nodes.walletRecords.children[0].textContent,/version 1/); assert.match(f.nodes.walletStatus.textContent,/not confirmed/);
+    f.responses.replaceDocument=uploadResponse({version:2}); await f.replace(); assert.equal(f.calls.at(-1)[1].idempotencyKey,key);
+    f.responses.replaceDocument=uploadResponse({version:3}); await f.replace(); assert.notEqual(f.calls.at(-1)[1].idempotencyKey,key);
+});
+test("replacement accepts newer version with gaps but rejects non-increasing version", async () => {
+    const f=await replacement(); f.responses.replaceDocument=uploadResponse({version:4}); await f.replace();
+    assert.match(f.nodes.walletRecords.children[0].textContent,/version 4/);
+    f.responses.replaceDocument=uploadResponse({version:3}); await f.replace(); assert.match(f.nodes.walletRecords.children[0].textContent,/version 4/);
+});
+test("malformed replacement metadata cannot overwrite previous reference", async () => {
+    for(const patch of [{documentId:"22345678-1234-4234-9234-123456789abc"},{configurationVersion:"wrong"},{categoryId:"other"},{manualVerificationRequired:false},{version:1},{version:2.5}]) {
+        const f=await replacement(); f.responses.replaceDocument=uploadResponse({version:2,...patch}); await f.replace();
+        assert.match(f.nodes.walletRecords.children[0].textContent,/version 1/); assert.match(f.nodes.walletStatus.textContent,/not confirmed/);
+    }
+});
+test("duplicate replacement and stale context cannot overwrite reference", async () => {
+    const f=await replacement(); let resolve,count=0; f.client.call=()=>{count++;return new Promise(r=>resolve=r);};
+    const work=f.replace(); await f.replace(); assert.equal(count,1); f.nodes.catalogCategory.value="other"; resolve(uploadResponse({version:2})); await work;
+    assert.match(f.nodes.walletRecords.children[0].textContent,/version 1/); assert.equal(f.nodes.walletReplace.disabled,true);
+});
+test("logout or session loss suppresses late replacement result", async () => {
+    for(const action of ["stop","end"]) {
+        const f=await replacement(); let resolve; f.client.call=()=>new Promise(r=>resolve=r); const work=f.replace(); f[action](); resolve(uploadResponse({version:2})); await work;
+        assert.equal(f.nodes.walletRecords.children.length,0); assert.equal(f.nodes.walletReplace.disabled,true);
+    }
+});
+test("category reset clears replacement controls and previous document reference", async () => {
+    const f=await replacement(); await f.replace(); await f.category(category.categoryId);
+    assert.equal(f.nodes.walletRecords.children.length,0); assert.equal(f.nodes.walletReplace.disabled,true);
+    const count=f.calls.length; await f.replace(); assert.equal(f.calls.length,count);
 });
