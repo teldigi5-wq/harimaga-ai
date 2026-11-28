@@ -1,4 +1,6 @@
 // Local prototype navigation only. Server-side authorization remains authoritative.
+import {mountCatalog} from "./service-catalog.mjs";
+
 export function portalPathFor(session) {
     if (session?.authenticated !== true || typeof session.uid !== "string" ||
         !session.uid.trim()) return null;
@@ -34,8 +36,10 @@ export async function mountPortal({
     let session = null;
     let busy = true;
     let disposed = false;
+    let stopCatalog = () => {};
 
     function lock(message) {
+        stopCatalog();
         content.hidden = true;
         logout.disabled = true;
         back.hidden = false;
@@ -97,6 +101,10 @@ export async function mountPortal({
         back.hidden = true;
         content.hidden = false;
         logout.disabled = false;
+        if (role === "citizen") {
+            stopCatalog = mountCatalog({doc, client, isActive: () =>
+                !disposed && !busy && sameSession(session, client.getSession())});
+        }
     } catch {
         if (!disposed) lock("Local session verification failed. Reload or return to sign in.");
     }

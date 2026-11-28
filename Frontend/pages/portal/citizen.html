@@ -20,9 +20,20 @@
         </section>
         <section class="panel" id="portalContent" data-role="citizen" hidden>
             <h1>Citizen portal</h1>
-            <p>Navigation checkpoint only. No official transactions or real personal data.</p>
+            <p>Local prototype only. No official transactions or real personal data.</p>
             <div class="cards">
-                <article><h2>Service selection</h2><p>Integration pending.</p></article>
+                <article>
+                    <h2>Government service catalog</h2>
+                    <p>English prototype guidance. Official requirements are not verified.</p>
+                    <button id="catalogLoad" type="button" disabled>Load services</button>
+                    <p id="catalogStatus" role="status" aria-live="polite">Load the catalog after sign-in.</p>
+                    <label for="catalogService">Service</label>
+                    <select id="catalogService" disabled></select>
+                    <p id="catalogDetails"></p>
+                    <label for="catalogCategory">Category</label>
+                    <select id="catalogCategory" disabled></select>
+                    <ul id="catalogRequirements"></ul>
+                </article>
                 <article><h2>Document readiness and digital wallet</h2><p>Integration pending.</p></article>
                 <article><h2>Application tracking</h2><p>Integration pending.</p></article>
                 <article><h2>LifePath AI and Smart Access</h2><p>Integration pending.</p></article>
