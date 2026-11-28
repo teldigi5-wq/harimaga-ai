@@ -10,7 +10,25 @@ function validateUpload(raw, selection, entry, previous = null) {
         raw.mimeType === "image/jpeg" && raw.manualVerificationRequired === true &&
         [raw.sizeBytes, raw.width, raw.height, raw.readyAtMs, raw.expiresAtMs].every(n => Number.isSafeInteger(n) && n > 0) &&
         raw.expiresAtMs > raw.readyAtMs && raw.expiresAtMs > Date.now());
-    return {documentId: raw.documentId, version: raw.version, title: entry.title};
+    return {documentId: raw.documentId, version: raw.version, title: entry.title,
+        sizeBytes: raw.sizeBytes, width: raw.width, height: raw.height, readyAtMs: raw.readyAtMs, expiresAtMs: raw.expiresAtMs};
+}
+function validateRead(raw, selection, entry, previous) {
+    const m = raw?.metadata;
+    check(m?.documentId === previous.documentId && m.version === previous.version &&
+        m.serviceId === selection.serviceId && m.categoryId === selection.categoryId &&
+        m.documentTypeId === entry.id && m.declaredDocumentType === uploadTypes.get(entry.id) &&
+        m.configurationVersion === selection.version && m.mimeType === "image/jpeg" &&
+        m.manualVerificationRequired === true && m.expiresAtMs > Date.now() &&
+        ["sizeBytes", "width", "height", "readyAtMs", "expiresAtMs"].every(k => m[k] === previous[k]));
+    const encoded = raw.contentBase64;
+    const max = 5 * 1024 * 1024;
+    check(m.sizeBytes <= max && typeof encoded === "string" && encoded.length === Math.ceil(m.sizeBytes / 3) * 4);
+    const binary = atob(encoded);
+    check(binary.length === m.sizeBytes && btoa(binary) === encoded && binary.length >= 5);
+    const bytes = Uint8Array.from(binary, c => c.charCodeAt(0));
+    check(bytes[0] === 255 && bytes[1] === 216 && bytes[2] === 255 && bytes.at(-2) === 255 && bytes.at(-1) === 217);
+    return new Blob([bytes], {type: "image/jpeg"});
 }
 const ids = value => typeof value === "string" && /^[a-z][a-z0-9_]{0,127}$/.test(value);
 const english = value => {
@@ -58,16 +76,25 @@ function verifyEvaluation(result, selection, declared) {
     return result;
 }
 export function mountCatalog({doc, client, isActive}) {
-    const nodes = Object.fromEntries(["catalogLoad", "catalogService", "catalogCategory", "catalogStatus", "catalogDetails", "catalogRequirements", "checklistFields", "checklistEvaluate", "checklistResult", "walletDocument", "walletUpload", "walletReplace", "walletStatus", "walletRecords"].map(id => [id, doc.getElementById(id)]));
+    const nodes = Object.fromEntries(["catalogLoad", "catalogService", "catalogCategory", "catalogStatus", "catalogDetails", "catalogRequirements", "checklistFields", "checklistEvaluate", "checklistResult", "walletDocument", "walletUpload", "walletReplace", "walletStatus", "walletRecords", "walletRetrieve", "walletPreview", "walletHide"].map(id => [id, doc.getElementById(id)]));
     if (!Object.values(nodes).every(Boolean)) return () => {};
     const {catalogLoad: load, catalogService: select, catalogCategory: categories,
         catalogStatus: status, catalogDetails: details, catalogRequirements: requirements,
-        checklistFields: fields, checklistEvaluate: evaluate, checklistResult: evaluation, walletDocument, walletUpload, walletReplace, walletStatus, walletRecords} = nodes;
+        checklistFields: fields, checklistEvaluate: evaluate, checklistResult: evaluation, walletDocument, walletUpload, walletReplace, walletStatus, walletRecords, walletRetrieve, walletPreview, walletHide} = nodes;
     let services = [], types = [], busy = false, stopped = false;
     let selection = null, controls = [];
     let stored = new Map(), keys = new Map(), replacementKeys = new Map();
+    let previewUrl = null, previewImage = null;
+    function clearPreview() {
+        walletPreview.replaceChildren();
+        if (previewImage) previewImage.removeAttribute("src");
+        if (previewUrl) URL.revokeObjectURL(previewUrl);
+        previewUrl = null; previewImage = null;
+        walletHide.disabled = true;
+    }
     function walletEntry() { return currentSelection() && selection.entries.find(e => e.id === walletDocument.value && uploadTypes.has(e.id)); }
     function clearWallet() {
+        clearPreview();
         stored.clear(); keys.clear(); replacementKeys.clear(); resetSelect(walletDocument, "Select document type");
         walletRecords.replaceChildren(); walletStatus.textContent = "Select a service category first.";
     }
@@ -94,6 +121,10 @@ export function mountCatalog({doc, client, isActive}) {
         const entry = walletEntry();
         walletUpload.disabled = locked || !entry || stored.has(entry.id);
         walletReplace.disabled = locked || !entry || !stored.has(entry.id);
+        const record = entry && stored.get(entry.id);
+        walletRetrieve.disabled = locked || !record || record.expiresAtMs <= Date.now();
+        walletHide.disabled = locked || !previewUrl;
+        if (!isActive() || !currentSelection()) clearPreview();
     }
     function stop() {
         stopped = true; services = []; types = []; resetSelect(select, "Select service");
@@ -102,7 +133,7 @@ export function mountCatalog({doc, client, isActive}) {
     async function perform(action) {
         if (stopped || busy) return;
         if (!isActive()) { stop(); return; }
-        busy = true; render(); status.textContent = "Loading prototype registry...";
+        clearPreview(); busy = true; render(); status.textContent = "Loading prototype registry...";
         try { await action(); }
         catch { if (!stopped && isActive()) status.textContent = "Registry request failed. Reload the catalog to try again."; }
         finally { busy = false; if (!isActive()) stop(); else render(); }
@@ -178,7 +209,7 @@ export function mountCatalog({doc, client, isActive}) {
             ". Manual verification required. Unverified prototype guidance; no legal eligibility, authenticity or approval established.";
         status.textContent = "Server checklist evaluation returned. Confirm with the relevant government authority.";
     }));
-    walletDocument.addEventListener("change", () => { if (!busy && !stopped) render(); });
+    walletDocument.addEventListener("change", () => { clearPreview(); if (!isActive()) stop(); else if (!busy && !stopped) render(); });
     walletUpload.addEventListener("click", () => perform(async () => {
         const entry = walletEntry();
         if (!entry || stored.has(entry.id)) return;
@@ -231,6 +262,39 @@ export function mountCatalog({doc, client, isActive}) {
             throw new Error("Replacement not confirmed");
         }
     }));
+    walletRetrieve.addEventListener("click", () => perform(async () => {
+        const entry = walletEntry();
+        const previous = entry && stored.get(entry.id);
+        if (!previous || previous.expiresAtMs <= Date.now()) return;
+        const snapshot = selection;
+        const stillCurrent = () => !stopped && isActive() && selection === snapshot && currentSelection() &&
+            walletEntry() === entry && stored.get(entry.id) === previous && previous.expiresAtMs > Date.now();
+        walletStatus.textContent = "Retrieving confirmed synthetic document version...";
+        try {
+            const raw = await request("getDocument", {documentId: previous.documentId, version: previous.version});
+            check(stillCurrent());
+            const blob = validateRead(raw, snapshot, entry, previous);
+            const image = doc.createElement("img");
+            image.alt = "Synthetic test image, version " + previous.version;
+            image.style.maxWidth = "100%"; image.style.height = "auto";
+            const url = URL.createObjectURL(blob);
+            previewUrl = url; previewImage = image; image.src = url;
+            await image.decode();
+            check(stillCurrent() && previewUrl === url && image.naturalWidth === previous.width && image.naturalHeight === previous.height);
+            walletPreview.append(image);
+            walletStatus.textContent = "Synthetic document retrieved, version " + previous.version + ". Manual verification required.";
+            status.textContent = "Prototype requirements available.";
+        } catch {
+            clearPreview();
+            if (!stopped && isActive()) walletStatus.textContent = "Retrieval not confirmed. No image displayed.";
+            throw new Error("Retrieval not confirmed");
+        }
+    }));
+    walletHide.addEventListener("click", () => {
+        clearPreview();
+        if (!isActive()) stop();
+        else if (!stopped && !busy) walletStatus.textContent = "Synthetic preview cleared.";
+    });
     resetSelect(select, "Select service"); clearCategories(); render();
     return stop;
 }

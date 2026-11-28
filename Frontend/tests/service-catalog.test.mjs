@@ -7,12 +7,13 @@ const pending = {...service, serviceId: "vehicle_licence_service", title: words(
 const category = {categoryId: "first_passport", title: words("First passport"), description: words("Prototype")};
 const requirement = {documentTypeId: "birth_certificate", requirementLevel: "mandatory", title: words("Birth certificate"), description: words("<img src=x onerror=alert(1)>")};
 function element() {
-    return {disabled: true, value: "", textContent: "", children: [], handlers: {},
+    return {disabled: true, value: "", textContent: "", children: [], handlers: {}, style: {}, naturalWidth: 640, naturalHeight: 400,
+        async decode() {}, removeAttribute(name) {delete this[name];},
         replaceChildren(...nodes) {this.children = nodes;}, append(node) {this.children.push(node);},
         addEventListener(event, fn) {this.handlers[event] = fn;}};
 }
 function fixture() {
-    const nodes = Object.fromEntries(["catalogLoad", "catalogService", "catalogCategory", "catalogStatus", "catalogDetails", "catalogRequirements", "checklistFields", "checklistEvaluate", "checklistResult", "walletDocument", "walletUpload", "walletReplace", "walletStatus", "walletRecords"].map(id => [id, element()]));
+    const nodes = Object.fromEntries(["catalogLoad", "catalogService", "catalogCategory", "catalogStatus", "catalogDetails", "catalogRequirements", "checklistFields", "checklistEvaluate", "checklistResult", "walletDocument", "walletUpload", "walletReplace", "walletStatus", "walletRecords", "walletRetrieve", "walletPreview", "walletHide"].map(id => [id, element()]));
     const calls = []; let active = true;
     const responses = {listServices: {services: [service, pending]}, getServiceCategories: {service, categories: [category]}, getServiceRequirements: {service, category, documentRequirements: [requirement]}};
     const client = {async call(name, data) {calls.push([name, data]); return responses[name];}};
@@ -222,4 +223,60 @@ test("category reset clears replacement controls and previous document reference
     const f=await replacement(); await f.replace(); await f.category(category.categoryId);
     assert.equal(f.nodes.walletRecords.children.length,0); assert.equal(f.nodes.walletReplace.disabled,true);
     const count=f.calls.length; await f.replace(); assert.equal(f.calls.length,count);
+});
+
+// Mocked decode validates controller behavior, not JPEG decoding itself.
+function readResponse(metadata) {
+    const bytes = Buffer.alloc(metadata.sizeBytes); bytes.set([255,216,255]); bytes.set([255,217],bytes.length-2);
+    return {metadata, contentBase64: bytes.toString("base64")};
+}
+async function retrieval({replaced = false} = {}) {
+    const f = await wallet(); await f.upload();
+    let metadata = f.responses.uploadDocument;
+    if (replaced) {metadata = uploadResponse({version:2}); f.responses.replaceDocument = metadata; await f.nodes.walletReplace.handlers.click();}
+    f.responses.getDocument = readResponse(metadata);
+    f.retrieve = () => f.nodes.walletRetrieve.handlers.click();
+    return f;
+}
+test("retrieval requires confirmed reference and available category", async () => {
+    const f=await wallet(); const n=f.calls.length; await f.nodes.walletRetrieve.handlers.click(); assert.equal(f.calls.length,n);
+    await f.upload(); assert.equal(f.nodes.walletRetrieve.disabled,false); await f.select(pending.serviceId); assert.equal(f.nodes.walletRetrieve.disabled,true);
+});
+test("retrieval requests only confirmed ID and version and creates blob preview", async () => {
+    const f=await retrieval({replaced:true}); await f.retrieve();
+    assert.deepEqual(f.calls.at(-1),["getDocument",{documentId:f.responses.getDocument.metadata.documentId,version:2}]);
+    const image=f.nodes.walletPreview.children[0]; assert.match(image.src,/^blob:/); assert.match(image.alt,/version 2/);
+    assert.equal(f.nodes.walletHide.disabled,false); const url=image.src; const response=await fetch(url); assert.equal(response.headers.get("content-type"),"image/jpeg");
+    f.nodes.walletHide.handlers.click(); assert.equal(f.nodes.walletPreview.children.length,0); assert.equal(image.src,undefined); await assert.rejects(fetch(url));
+});
+test("retrieval rejects mismatched metadata and expired reference", async () => {
+    for(const patch of [{version:2},{documentId:"wrong"},{serviceId:"wrong"},{categoryId:"wrong"},{documentTypeId:"wrong"},{mimeType:"image/png"},{manualVerificationRequired:false},{expiresAtMs:1},{width:641},{sizeBytes:5}]) {
+        const f=await retrieval(); Object.assign(f.responses.getDocument.metadata = {...f.responses.getDocument.metadata},patch); await f.retrieve();
+        assert.equal(f.nodes.walletPreview.children.length,0); assert.match(f.nodes.walletStatus.textContent,/not confirmed/);
+    }
+});
+test("retrieval rejects malformed or mismatched JPEG payload", async () => {
+    for(const content of ["<script>","AAAA", "!".repeat(1336), Buffer.alloc(1000).toString("base64")]) {
+        const f=await retrieval(); f.responses.getDocument.contentBase64=content; await f.retrieve(); assert.equal(f.nodes.walletPreview.children.length,0);
+    }
+});
+test("retrieval failure clears prior preview and preserves confirmed reference", async () => {
+    const f=await retrieval(); await f.retrieve(); const url=f.nodes.walletPreview.children[0].src;
+    f.client.call=async()=>{throw new Error("private diagnostic")}; await f.retrieve(); assert.equal(f.nodes.walletPreview.children.length,0);
+    await assert.rejects(fetch(url)); assert.equal(f.nodes.walletRecords.children.length,1); assert.doesNotMatch(f.nodes.walletStatus.textContent,/private diagnostic/);
+});
+test("category and document selection changes clear preview and revoke URL", async () => {
+    const f=await retrieval(); await f.retrieve(); const url=f.nodes.walletPreview.children[0].src;
+    f.nodes.walletDocument.handlers.change(); await assert.rejects(fetch(url)); assert.equal(f.nodes.walletPreview.children.length,0);
+    await f.retrieve(); await f.category(category.categoryId); assert.equal(f.nodes.walletPreview.children.length,0); assert.equal(f.nodes.walletRetrieve.disabled,true);
+});
+test("duplicate retrieval and stale selection suppress response", async () => {
+    const f=await retrieval(); let resolve,count=0; f.client.call=()=>{count++;return new Promise(r=>resolve=r);};
+    const work=f.retrieve(); await f.retrieve(); assert.equal(count,1); f.nodes.catalogCategory.value="wrong"; resolve(f.responses.getDocument); await work;
+    assert.equal(f.nodes.walletPreview.children.length,0); assert.equal(f.nodes.walletRetrieve.disabled,true);
+});
+test("logout and detected session loss clear preview or suppress late response", async () => {
+    const f=await retrieval(); await f.retrieve(); const url=f.nodes.walletPreview.children[0].src; f.stop(); await assert.rejects(fetch(url)); assert.equal(f.nodes.walletPreview.children.length,0);
+    const g=await retrieval(); let resolve; g.client.call=()=>new Promise(r=>resolve=r); const work=g.retrieve(); g.end(); resolve(g.responses.getDocument); await work;
+    assert.equal(g.nodes.walletPreview.children.length,0); assert.equal(g.nodes.walletRetrieve.disabled,true);
 });
