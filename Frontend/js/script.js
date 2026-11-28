@@ -1,3 +1,35 @@
+// ========================================
+// HEADER SCROLL REVEAL
+// ========================================
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const header = document.getElementById("mainHeader");
+    const hero = document.querySelector(".hero");
+
+    if (!header || !hero) return;
+
+    function handleHeaderScroll() {
+
+        const heroBottom = hero.getBoundingClientRect().bottom;
+
+        if (heroBottom <= 100) {
+
+            header.classList.add("show-header");
+
+        } else {
+
+            header.classList.remove("show-header");
+
+        }
+
+    }
+
+    window.addEventListener("scroll", handleHeaderScroll);
+
+    handleHeaderScroll();
+
+});
 
 /* ==========================================
    MOBILE NAVIGATION - SAFE VERSION
@@ -627,96 +659,6 @@ function processQuestion(question) {
 
 }
 
-
-// ========================================
-// VOICE RECOGNITION
-// ========================================
-
-if (SpeechRecognition) {
-
-    recognition = new SpeechRecognition();
-
-    recognition.continuous = false;
-
-    recognition.interimResults = false;
-
-    recognition.maxAlternatives = 1;
-
-    recognition.onstart = () => {
-
-        isListening = true;
-
-        micButton.classList.add("listening");
-
-        micButton.innerHTML =
-            '<i class="fa-solid fa-microphone-lines"></i>';
-
-        voiceStatus.textContent = "Listening... Speak now";
-
-    };
-
-
-    recognition.onresult = (event) => {
-
-        const transcript =
-            event.results[0][0].transcript;
-
-        voiceStatus.textContent =
-            "You said: " + transcript;
-
-        processQuestion(transcript);
-
-    };
-
-
-    recognition.onerror = (event) => {
-
-        voiceStatus.textContent =
-            "Voice recognition error: " + event.error;
-
-    };
-
-
-    recognition.onend = () => {
-
-        isListening = false;
-
-        micButton.classList.remove("listening");
-
-        micButton.innerHTML =
-            '<i class="fa-solid fa-microphone"></i>';
-
-    };
-
-
-    micButton.addEventListener("click", () => {
-
-        if (isListening) {
-
-            recognition.stop();
-
-        } else {
-
-            recognition.lang = getLanguage();
-
-            window.speechSynthesis.cancel();
-
-            recognition.start();
-
-        }
-
-    });
-
-} else {
-
-    micButton.disabled = true;
-
-    voiceStatus.textContent =
-        "Please use a supported browser for voice assistance.";
-
-}
-
-
 // ========================================
 // SUGGESTION BUTTONS
 // ========================================
@@ -935,5 +877,414 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
 });
+
+});
+
+/* ============================================
+   HARI MAGA
+   INFINITE CATEGORY CAROUSEL
+
+   Features:
+   01. Seamless Infinite Scrolling
+   02. No Hover Pause
+   03. Mouse Drag Navigation
+   04. Mouse Wheel Navigation
+   05. Mobile Touch Swipe
+   06. Accurate Loop Position
+   07. Smooth Animation
+============================================ */
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const carousel = document.querySelector(".category-carousel");
+    const track = document.getElementById("categoryTrack");
+
+    if (!carousel || !track) return;
+
+    const originalGroup = track.querySelector(".category-group");
+
+    if (!originalGroup) return;
+
+
+    /* ========================================
+       CONFIGURATION
+    ======================================== */
+
+    const CONFIG = {
+        speed: 25,
+        enableDrag: true,
+        enableWheel: true,
+        resumeDelay: 1200
+    };
+
+
+    /* ========================================
+       DUPLICATE CATEGORY GROUP
+    ======================================== */
+
+    const clonedGroup = originalGroup.cloneNode(true);
+
+    clonedGroup.setAttribute("aria-hidden", "true");
+
+    clonedGroup.querySelectorAll("a").forEach(link => {
+        link.setAttribute("tabindex", "-1");
+    });
+
+    track.appendChild(clonedGroup);
+
+
+    /* ========================================
+       VARIABLES
+    ======================================== */
+
+    let position = 0;
+    let groupWidth = 0;
+
+    let isDragging = false;
+    let isPaused = false;
+
+    let startX = 0;
+    let startPosition = 0;
+
+    let previousTime = 0;
+
+    let animationFrame;
+    let resumeTimer;
+
+    let activePointerId = null;
+
+
+    /* ========================================
+       MEASURE EXACT GROUP DISTANCE
+    ======================================== */
+
+function measureGroupWidth() {
+
+    const originalRect =
+        originalGroup.getBoundingClientRect();
+
+    const clonedRect =
+        clonedGroup.getBoundingClientRect();
+
+    groupWidth = clonedRect.left - originalRect.left;
+
+    console.log("Original Group Width:", originalRect.width);
+    console.log("Clone Position Distance:", groupWidth);
+    console.log("Difference:", groupWidth - originalRect.width);
+
+    if (groupWidth <= 0) return;
+
+    position = normalizePosition(position);
+
+    updatePosition();
+
+}
+
+    /* ========================================
+       INFINITE POSITION NORMALIZATION
+    ======================================== */
+
+    function normalizePosition(value) {
+
+        if (groupWidth <= 0) return value;
+
+        value = value % groupWidth;
+
+        if (value > 0) {
+            value -= groupWidth;
+        }
+
+        return value;
+
+    }
+
+
+    /* ========================================
+       UPDATE POSITION
+    ======================================== */
+
+    function updatePosition() {
+
+        track.style.transform =
+            `translate3d(${position}px, 0, 0)`;
+
+    }
+
+
+    /* ========================================
+       AUTOMATIC INFINITE SCROLL
+    ======================================== */
+
+    function animate(timestamp) {
+
+        if (!previousTime) {
+            previousTime = timestamp;
+        }
+
+        const deltaTime = Math.min(
+            (timestamp - previousTime) / 1000,
+            0.05
+        );
+
+        previousTime = timestamp;
+
+        if (!isPaused && !isDragging && groupWidth > 0) {
+
+            position -= CONFIG.speed * deltaTime;
+
+            position = normalizePosition(position);
+
+            updatePosition();
+
+        }
+
+        animationFrame = requestAnimationFrame(animate);
+
+    }
+
+
+    /* ========================================
+       PAUSE
+    ======================================== */
+
+    function pauseCarousel() {
+
+        isPaused = true;
+        previousTime = 0;
+
+    }
+
+
+    /* ========================================
+       RESUME
+    ======================================== */
+
+    function resumeCarousel() {
+
+        clearTimeout(resumeTimer);
+
+        if (isDragging) return;
+
+        resumeTimer = setTimeout(() => {
+
+            isPaused = false;
+            previousTime = 0;
+
+        }, CONFIG.resumeDelay);
+
+    }
+
+
+    /* ========================================
+       MOUSE DRAG & TOUCH SWIPE
+    ======================================== */
+
+    if (CONFIG.enableDrag) {
+
+        carousel.addEventListener("pointerdown", function (event) {
+
+            if (event.target.closest("a, button")) return;
+
+            if (event.pointerType === "mouse" && event.button !== 0) {
+                return;
+            }
+
+            isDragging = true;
+
+            activePointerId = event.pointerId;
+
+            pauseCarousel();
+
+            clearTimeout(resumeTimer);
+
+            startX = event.clientX;
+
+            startPosition = position;
+
+            carousel.classList.add("dragging");
+
+            carousel.setPointerCapture(event.pointerId);
+
+        });
+
+
+        carousel.addEventListener("pointermove", function (event) {
+
+            if (!isDragging) return;
+
+            if (event.pointerId !== activePointerId) return;
+
+            const difference = event.clientX - startX;
+
+            position = normalizePosition(
+                startPosition + difference
+            );
+
+            updatePosition();
+
+        });
+
+
+        function stopDragging(event) {
+
+            if (!isDragging) return;
+
+            if (
+                event &&
+                event.pointerId !== activePointerId
+            ) return;
+
+            isDragging = false;
+
+            activePointerId = null;
+
+            carousel.classList.remove("dragging");
+
+            resumeCarousel();
+
+        }
+
+
+        carousel.addEventListener("pointerup", stopDragging);
+
+        carousel.addEventListener("pointercancel", stopDragging);
+
+        carousel.addEventListener("lostpointercapture", stopDragging);
+
+    }
+
+
+    /* ========================================
+       MOUSE WHEEL
+    ======================================== */
+
+    if (CONFIG.enableWheel) {
+
+        carousel.addEventListener("wheel", function (event) {
+
+            const movement =
+                Math.abs(event.deltaX) > Math.abs(event.deltaY)
+                    ? event.deltaX
+                    : event.deltaY;
+
+            if (movement === 0) return;
+
+            event.preventDefault();
+
+            pauseCarousel();
+
+            clearTimeout(resumeTimer);
+
+            position = normalizePosition(
+                position - movement
+            );
+
+            updatePosition();
+
+            resumeCarousel();
+
+        }, { passive: false });
+
+    }
+
+
+    /* ========================================
+       PREVENT IMAGE DRAGGING
+    ======================================== */
+
+    carousel.addEventListener("dragstart", function (event) {
+
+        event.preventDefault();
+
+    });
+
+
+    /* ========================================
+       KEYBOARD ACCESSIBILITY
+    ======================================== */
+
+    carousel.addEventListener("focusin", function () {
+
+        pauseCarousel();
+
+    });
+
+    carousel.addEventListener("focusout", function () {
+
+        setTimeout(() => {
+
+            if (!carousel.contains(document.activeElement)) {
+
+                resumeCarousel();
+
+            }
+
+        }, 0);
+
+    });
+
+
+    /* ========================================
+       RESPONSIVE RESIZE
+    ======================================== */
+
+    let resizeTimer;
+
+    window.addEventListener("resize", function () {
+
+        clearTimeout(resizeTimer);
+
+        resizeTimer = setTimeout(() => {
+
+            measureGroupWidth();
+
+        }, 150);
+
+    });
+
+
+    /* ========================================
+       OBSERVE CATEGORY GROUP SIZE
+    ======================================== */
+
+    if ("ResizeObserver" in window) {
+
+        const resizeObserver = new ResizeObserver(() => {
+
+            measureGroupWidth();
+
+        });
+
+        resizeObserver.observe(originalGroup);
+
+    }
+
+
+    /* ========================================
+       INITIALIZE
+    ======================================== */
+
+    requestAnimationFrame(() => {
+
+        measureGroupWidth();
+
+        animationFrame = requestAnimationFrame(animate);
+
+    });
+
+
+    /* ========================================
+       CLEANUP
+    ======================================== */
+
+    window.addEventListener("pagehide", function () {
+
+        cancelAnimationFrame(animationFrame);
+
+        clearTimeout(resumeTimer);
+
+        clearTimeout(resizeTimer);
+
+    });
 
 });

@@ -107,46 +107,41 @@ button {
   text-decoration: underline;
 }
 
-/* ================================
-    TOP BAR
-================================= */
+/* ===============================================================
+    .                     TOP BAR
+================================================================== */
 
-.topbar {
-  background: var(--primary-dark);
-  color: white;
-  font-size: 12px;
-  padding: 9px 0;
-}
-
-.topbar-content {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 15px;
-}
-
-.topbar-left,
-.topbar-right {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-}
-
-.topbar i {
-  color: var(--gold);
-  margin-right: 5px;
-}
-
-/* ================================
-    HEADER
-================================= */
+/* ===============================================================
+    .                      HEADER
+================================================================== */
 
 .header {
-  background: white;
-  position: sticky;
+  background: rgb(255, 255, 255);
+  position: fixed;
   top: 0;
+  left: 0;
+  width: 100%;
   z-index: 1000;
   box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+
+  transform: translateY(-100%);
+    opacity: 0;
+    visibility: hidden;
+
+    transition:
+        transform 0.65s ease,
+        opacity 0.65s ease,
+        visibility 0.65s ease;
+}
+
+/* HEADER VISIBLE */
+
+.header.show-header {
+    transform: translateY(0);
+    opacity: 1;
+    visibility: visible;
+
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
 }
 
 .header-content {
@@ -231,11 +226,6 @@ button {
   color: var(--primary);
   font-size: 24px;
 }
-
-/* =====================================================
-   HARI MAGA - PREMIUM CENTERED HERO SECTION
-   Modern Government Service Portal
-===================================================== */
 
 /* =========================================================
    HARI MAGA - PREMIUM HERO SECTION
@@ -377,7 +367,7 @@ button {
 
   border-radius: 50px;
 
-  background: rgba(234, 244, 255, 0.9);
+  background: rgba(255, 255, 255, 0.9);
 
   border: 1px solid #cfe5fb;
 
@@ -475,133 +465,68 @@ button {
    8. SEARCH BOX
 ========================================================= */
 
-.hero .search-box {
-  position: relative;
+.search-box {
+    display: flex;
+    align-items: center;
 
-  width: 100%;
-  max-width: 760px;
+    background: rgba(0, 0, 0, 0.55);
 
-  min-height: 72px;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
 
-  margin: 0 auto;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
 
-  display: flex;
+    padding: 8px 10px;
 
-  align-items: center;
-  justify-content: center;
-
-  gap: 14px;
-
-  padding: 8px 9px 8px 23px;
-
-  background: rgba(255, 255, 255, 0.96);
-
-  border: 1px solid #dce7f2;
-
-  border-radius: 15px;
-
-  box-shadow:
-    0 8px 25px rgba(9, 43, 85, 0.055),
-    0 20px 50px rgba(9, 43, 85, 0.035);
-
-  transition:
-    border-color 0.3s ease,
-    box-shadow 0.3s ease,
-    transform 0.3s ease;
+    transition: all 0.3s ease;
+    width: 85%;
+    max-width: 850px;
+    margin: 0 auto;
 }
 
-.hero .search-box:hover {
-  transform: translateY(-2px);
+.search-box input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
 
-  box-shadow: 0 12px 30px rgba(9, 43, 85, 0.09);
+    color: #ffffff;
+    font-size: 15px;
+    padding: 12px;
 }
 
-.hero .search-box:focus-within {
-  border-color: #2585c7;
-
-  box-shadow:
-    0 0 0 4px rgba(37, 133, 199, 0.1),
-    0 15px 40px rgba(9, 43, 85, 0.1);
+.search-box input::placeholder {
+    color: rgba(255, 255, 255, 0.65);
 }
 
-.hero .search-icon {
-  flex-shrink: 0;
-
-  display: flex;
-
-  align-items: center;
-  justify-content: center;
-
-  color: #1769aa;
-
-  font-size: 19px;
+.search-icon {
+    color: #ffffff;
+    padding: 0 12px;
 }
 
-.hero .search-box input {
-  flex: 1;
+.search-box button {
+    background: #ffffff;
+    color: #111111;
 
-  min-width: 0;
+    border: none;
+    border-radius: 8px;
 
-  height: 50px;
+    padding: 12px 20px;
+    cursor: pointer;
 
-  padding: 0;
-
-  border: none;
-  outline: none;
-
-  background: transparent;
-
-  color: #092b55;
-
-  font-family: inherit;
-
-  font-size: 14px;
+    transition: all 0.3s ease;
 }
 
-.hero .search-box input::placeholder {
-  color: #94a3b8;
+.search-box button:hover {
+    background: #e5e5e5;
+    transform: translateX(2px);
 }
 
-.hero .search-box button {
-  flex-shrink: 0;
-
-  min-height: 52px;
-
-  padding: 0 26px;
-
-  display: flex;
-
-  align-items: center;
-  justify-content: center;
-
-  gap: 10px;
-
-  border: none;
-
-  border-radius: 10px;
-
-  background: linear-gradient(135deg, #1769aa, #117fb9);
-
-  color: #ffffff;
-
-  font-family: inherit;
-
-  font-size: 14px;
-  font-weight: 700;
-
-  white-space: nowrap;
-
-  cursor: pointer;
-
-  transition: all 0.3s ease;
-}
-
-.hero .search-box button:hover {
-  background: linear-gradient(135deg, #092b55, #1769aa);
-
-  transform: translateY(-2px);
-
-  box-shadow: 0 6px 16px rgba(23, 105, 170, 0.22);
+.search-box:focus-within {
+    border-color: rgba(255, 255, 255, 0.5);
+    background: rgba(0, 0, 0, 0.7);
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.08);
 }
 
 /* =========================================================
@@ -628,8 +553,8 @@ button {
 .hero .popular-label {
   color: #64748b;
 
-  font-size: 13px;
-  font-weight: 700;
+  font-size: 20px;
+  font-weight: 600;
 
   margin-right: 3px;
 }
@@ -644,14 +569,14 @@ button {
 
   border-radius: 30px;
 
-  background: rgba(255, 255, 255, 0.9);
+  background: rgba(15, 7, 7, 0.196);
 
   border: 1px solid #e1eaf3;
 
-  color: #34516e;
+  color: #eef1f4;
 
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 700;
 
   white-space: nowrap;
 
@@ -789,7 +714,7 @@ button {
 
   gap: 40px;
 
-  border-top: 1px solid rgba(203, 218, 233, 0.75);
+  border-top: 1px solid rgba(246, 249, 245, 0.75);
 }
 
 .hero .trust-item {
@@ -1074,7 +999,7 @@ button {
 .quick-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  background: white;
+  background: rgb(255, 255, 255);
   border-radius: 12px;
   box-shadow: var(--shadow);
   overflow: hidden;
@@ -1599,7 +1524,7 @@ button {
 
 /* =====================================
           DARK MODE
-        ===================================== */
+  ===================================== */
 
 body.dark-mode {
   background: #101827;
@@ -2107,4 +2032,620 @@ body.large-text span {
 
     height: 38px;
   }
+}
+/* =========================================================
+   HARI MAGA - HERO BACKGROUND SLIDESHOW
+   4 Images | 10 Seconds | Smooth Crossfade
+========================================================= */
+
+/* HERO BACKGROUND */
+
+.hero .hero-background {
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    overflow: hidden;
+
+    z-index: 0;
+
+    pointer-events: none;
+}
+
+/* BACKGROUND IMAGES */
+
+.hero .hero-slide {
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    transition:
+        opacity 1.5s ease-in-out,
+        visibility 1.5s ease-in-out;
+}
+
+/* ACTIVE IMAGE */
+
+.hero .hero-slide.active {
+    opacity: 1;
+
+    visibility: visible;
+}
+
+/* TRANSPARENT BLACK OVERLAY */
+
+.hero .hero-overlay {
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background: rgba(0, 0, 0, 0.45);
+
+    z-index: 1;
+
+    pointer-events: none;
+}
+
+/* EXISTING CONTENT ABOVE BACKGROUND */
+
+.hero .hero-container {
+    position: relative;
+
+    z-index: 2;
+}
+
+/* =========================================================
+   HERO CONTENT COLOR ADJUSTMENTS
+========================================================= */
+
+.hero .hero-content h2 {
+    color: #ffffff;
+}
+
+.hero .hero-description {
+    color: rgba(255, 255, 255, 0.90);
+}
+
+.hero .popular-label {
+    color: #ffffff;
+}
+
+.hero .trust-item {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.hero .hero-trust {
+    border-top-color: rgba(255, 255, 255, 0.25);
+}
+
+/* =========================================================
+   RESPONSIVE BACKGROUND
+========================================================= */
+
+@media (max-width: 768px) {
+
+    .hero .hero-slide {
+        object-position: center center;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .hero .hero-overlay {
+        background: rgba(0, 0, 0, 0.50);
+    }
+
+}
+
+/* =========================================================
+   ACCESSIBILITY
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .hero .hero-slide {
+        transition: none;
+    }
+
+}
+
+/* ================================================================
+  .                        BROWSE SERVICES BY CATEGORY
+=================================================================== */
+
+.category-section {
+
+    padding: 80px 0;
+
+    background: #f7f9fc;
+
+    overflow: hidden;
+
+}
+
+
+/* SECTION HEADER */
+
+.category-header {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: flex-end;
+
+    margin-bottom: 35px;
+
+    gap: 20px;
+
+}
+
+
+.category-heading h2 {
+
+    font-size: 30px;
+
+    font-weight: 700;
+
+    color: var(--primary-dark);
+
+    margin: 10px 0;
+
+}
+
+
+.category-heading p {
+
+    font-size: 15px;
+
+    color: #64748b;
+
+    margin: 0;
+
+}
+
+
+.section-label {
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+    letter-spacing: 1.5px;
+
+    color: var(--primary-color);
+
+}
+
+
+/* ALL CATEGORIES BUTTON */
+
+.all-categories-btn {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    padding: 12px 20px;
+
+    border: 1px solid #dbe3ee;
+
+    border-radius: 8px;
+
+    color: var(--primary-dark);
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    text-decoration: none;
+
+    white-space: nowrap;
+
+    transition: 0.3s ease;
+
+}
+
+
+.all-categories-btn:hover {
+
+    background: var(--primary-dark);
+
+    color: #fff;
+
+}
+
+
+/* ========================================
+   CATEGORY CAROUSEL
+========================================= */
+
+.category-carousel {
+
+    width: 100%;
+
+    max-width: 1120px;
+
+    margin: 0 auto;
+
+    overflow: hidden;
+  
+    cursor: grab;
+
+    user-select: none;
+
+    touch-action: pan-y;
+
+}
+
+.category-carousel:active {
+    cursor: grabbing;
+}
+
+/* Prevent image dragging */
+.category-card img {
+    -webkit-user-drag: none;
+    pointer-events: none;
+}
+
+/* MOVING TRACK */
+
+.category-track {
+    display: flex;
+    width: max-content;
+    gap: 0;
+    will-change: transform;
+
+}
+
+
+/* CATEGORY GROUP */
+
+.category-group {
+
+    display: flex;
+
+    flex: 0 0 auto;
+
+    gap: 24px;
+
+    padding-right: 24px;
+
+    box-sizing: border-box;
+
+}
+
+
+/* ========================================
+   CATEGORY CARD
+========================================= */
+
+.category-card {
+
+    flex: 0 0 357px;
+
+    box-sizing: border-box;
+
+    min-height: 510px;
+
+    background: #ffffff;
+
+    border: 1px solid #e5eaf1;
+
+    border-radius: 14px;
+
+    overflow: hidden;
+
+    display: flex;
+
+    flex-direction: column;
+
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+
+    transition:
+
+        transform 0.3s ease,
+
+        box-shadow 0.3s ease;
+
+}
+
+
+.category-card:hover {
+
+    transform: translateY(-5px);
+
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.09);
+
+}
+
+
+/* CATEGORY IMAGE */
+
+.category-image {
+
+    width: 100%;
+
+    height: 155px;
+
+    object-fit: cover;
+
+    display: block;
+
+}
+
+
+/* CARD CONTENT */
+
+.category-card-content {
+
+    padding: 22px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    flex: 1;
+
+}
+
+
+/* CATEGORY TITLE */
+
+.category-card-content h3 {
+
+    font-size: 19px;
+
+    font-weight: 700;
+
+    color: var(--primary-dark);
+
+    margin: 0 0 16px;
+
+    min-height: 28px;
+
+}
+
+
+/* SERVICES LIST */
+
+.category-services {
+
+    list-style: none;
+
+    padding: 0;
+
+    margin: 0 0 20px;
+
+    flex: 1;
+
+}
+
+
+.category-services li {
+
+    position: relative;
+
+    padding-left: 22px;
+
+    margin-bottom: 12px;
+
+    font-size: 13px;
+
+    line-height: 1.5;
+
+    color: #64748b;
+
+}
+
+
+.category-services li::before {
+
+    content: "\f00c";
+
+    font-family: "Font Awesome 6 Free";
+
+    font-weight: 900;
+
+    position: absolute;
+
+    left: 0;
+
+    top: 2px;
+
+    font-size: 11px;
+
+    color: #16a34a;
+
+}
+
+
+/* ========================================
+   CATEGORY ACTION BUTTONS
+========================================= */
+
+.category-actions {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 10px;
+
+    margin-top: auto;
+
+}
+
+
+.category-actions a {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 7px;
+
+    padding: 12px 8px;
+
+    border-radius: 7px;
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+    text-decoration: none;
+
+    white-space: nowrap;
+
+    transition: all 0.3s ease;
+
+}
+
+
+/* PHYSICAL BUTTON */
+
+.physical-btn {
+
+    background: #f1f5f9;
+
+    color: #334155;
+
+    border: 1px solid #e2e8f0;
+
+}
+
+
+.physical-btn:hover {
+
+    background: #334155;
+
+    color: #ffffff;
+
+}
+
+
+/* FULLY ONLINE BUTTON */
+
+.online-btn {
+
+    background: var(--primary-dark);
+
+    color: #ffffff;
+
+    border: 1px solid var(--primary-dark);
+
+}
+
+
+.online-btn:hover {
+
+    background: var(--primary-color);
+
+    border-color: var(--primary-color);
+
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 768px) {
+
+    .category-section {
+
+        padding: 55px 0;
+
+    }
+
+    .category-header {
+
+        align-items: flex-start;
+
+        flex-direction: column;
+
+    }
+
+    .category-heading h2 {
+
+        font-size: 25px;
+
+    }
+
+    .category-card {
+
+        flex-basis: 320px;
+
+    }
+
+    .category-carousel {
+
+        max-width: 100%;
+
+    }
+
+}
+
+
+@media (max-width: 480px) {
+
+    .category-card {
+
+        flex-basis: 285px;
+
+        min-height: 500px;
+
+    }
+
+    .category-card-content {
+
+        padding: 18px;
+
+    }
+
+    .category-heading h2 {
+
+        font-size: 22px;
+
+    }
+
+    .category-actions a {
+
+        font-size: 11px;
+
+        padding: 11px 5px;
+
+    }
+
+}
+
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .category-track {
+        transform: none;
+    }
+
 }
