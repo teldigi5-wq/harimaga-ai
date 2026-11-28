@@ -1,0 +1,9 @@
+# LifePath API and shared client integration — checkpoint 22.03E2A
+
+Local synthetic prototype only. Use the existing page client after `await client.restoreSession()` and a verified citizen login. Invoke `client.call("planLifePath", {fixtureId: "en_nic_loss"})`. Six existing fixture IDs only; no arbitrary text, credentials, model IDs, roles or live mode flags in request data. No automatic retries or government transactions.
+
+Response schema remains version 1. `classificationMode` is `simulated` by default, or `live` for a separately opted-in designated synthetic account. `classificationStatus` is `classified` or `unavailable`; an unavailable result is not a successful classification, and must never be silently replaced by a simulated classification. A classified `unknown` requires clarification. Render localized plan text as text, not HTML. Display prototype, translation-review, confirmation and official verification flags, and the reference review status. Never claim statutory verification. Page integration and real browser acceptance are separate checkpoints.
+
+The new server-only live gate requires local demo emulator configuration, no CI, `HARIMAGA_LIFEPATH_API_LIVE=true`, `HARIMAGA_LIVE_LIFEPATH=true`, `HARIMAGA_LIFEPATH_API_CONSENT=six-synthetic-only`, `HARIMAGA_LIFEPATH_API_UID` matching the designated `lifepath-live-` synthetic citizen UID, and a server-held `GEMINI_API_KEY`. Ordinary citizens remain simulated. The global Firestore document `lifePathLiveBudget/demo` is server-only and reserves at most six attempts in its emulator lifetime; no refunds or client reset. Changing account cannot reset the budget. Recreating the emulator database loses this budget; this is not a production billing limit. No live API execution in this checkpoint. The prior standalone live smoke acceptance is distinct from callable acceptance.
+
+No deployment. App Check, reviewed translations and statutory source verification remain outstanding.

@@ -78,3 +78,5 @@ export {
   getDepartmentAppointmentQueue,
   advanceAppointmentQueue,
 } from "./appointments/appointmentApi";
+
+export {planLifePath} from "./lifepath/lifePathApi";

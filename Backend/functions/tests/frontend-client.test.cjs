@@ -784,3 +784,25 @@ test("Smart Access response is discarded after logout", async () => {
   resolve({data: {ticketNumber: 1}});
   await rejected;
 });
+
+test("LifePath requires a verified session and forwards the exact fixture", async () => {
+  const f = await makeClient();
+  const data = {fixtureId: "en_nic_loss"};
+  const before = f.events.length;
+  await assert.rejects(f.client.call("planLifePath", data), {code: "client/unauthenticated"});
+  assert.equal(f.events.length, before);
+  await login(f.client);
+  assert.deepEqual(await f.client.call("planLifePath", data), {prototype: true});
+  assert.deepEqual(f.events.at(-1), ["call", "planLifePath", data]);
+});
+test("LifePath response is discarded after logout", async () => {
+  const f = await makeClient();
+  await login(f.client);
+  let resolve;
+  f.control.pending = new Promise(done => { resolve = done; });
+  const pending = f.client.call("planLifePath", {fixtureId: "en_nic_loss"});
+  const rejected = assert.rejects(pending, {code: "client/session-changed"});
+  await f.client.signOut();
+  resolve({data: {classificationMode: "simulated"}});
+  await rejected;
+});
