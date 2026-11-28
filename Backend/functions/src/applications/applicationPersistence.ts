@@ -1,3 +1,4 @@
+import {isServiceOperationAllowed} from "../registry/serviceSafetyPolicy";
 import {randomUUID} from "node:crypto";
 import {HttpsError} from "firebase-functions/v2/https";
 import type {
@@ -141,6 +142,11 @@ export const validateStoredApplication = (
     record.applicationId !== applicationId ||
     record.ownerUid !== ownerUid ||
     record.requestFingerprint !== fingerprint ||
+    !isServiceOperationAllowed(
+      record.serviceId,
+      record.categoryId,
+      "submit_for_internal_review"
+    ) ||
     record.serviceId !== request.serviceId ||
     record.categoryId !== request.categoryId ||
     record.departmentId !==

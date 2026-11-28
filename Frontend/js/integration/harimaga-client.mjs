@@ -22,7 +22,14 @@ const ENDPOINTS = new Set([
     "listMyApplications",
     "getMyApplicationStatus",
     "listDepartmentApplications",
-    "getMyApplicationNotifications"
+    "getMyApplicationNotifications",
+    "listAppointmentSlots",
+    "reserveAppointment",
+    "getMyAppointment",
+    "cancelAppointment",
+    "getMyAppointmentQueue",
+    "getDepartmentAppointmentQueue",
+    "advanceAppointmentQueue"
 ]);
 
 const SAFE_CODES = new Set([

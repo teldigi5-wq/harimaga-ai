@@ -1,3 +1,4 @@
+import {isServiceOperationAllowed} from "../registry/serviceSafetyPolicy";
 import {randomUUID} from "node:crypto";
 import {isDeepStrictEqual} from "node:util";
 import {HttpsError} from "firebase-functions/v2/https";
@@ -173,6 +174,14 @@ export const readApplication = async (
       parsed
     );
   } catch {
+    return corrupted();
+  }
+
+  if (!isServiceOperationAllowed(
+    record.serviceId,
+    record.categoryId,
+    "internal_officer_review"
+  )) {
     return corrupted();
   }
 

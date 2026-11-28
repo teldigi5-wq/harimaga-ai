@@ -740,3 +740,47 @@ test("browser marker cleanup failure still attempts SDK logout",
     );
   }
 );
+
+const appointmentEndpoints = [
+  ["listAppointmentSlots", {}],
+  ["reserveAppointment", {applicationId: "synthetic", slotId: "demo", idempotencyKey: "synthetic"}],
+  ["getMyAppointment", {}],
+  ["cancelAppointment", {reservationId: "synthetic"}],
+  ["getMyAppointmentQueue", {}],
+  ["getDepartmentAppointmentQueue", {slotId: "demo"}],
+  ["advanceAppointmentQueue", {slotId: "demo", expectedRevision: 0}]
+];
+
+test("Smart Access endpoints require a verified session", async () => {
+  const f = await makeClient();
+  const count = f.events.length;
+  for (const [endpoint, data] of appointmentEndpoints) {
+    await assert.rejects(f.client.call(endpoint, data), {code: "client/unauthenticated"});
+  }
+  assert.equal(f.events.length, count);
+});
+
+test("Smart Access endpoints forward exact payloads without client authority", async () => {
+  const f = await makeClient();
+  await login(f.client);
+  for (const [endpoint, data] of appointmentEndpoints) {
+    assert.deepEqual(await f.client.call(endpoint, data), {prototype: true});
+    assert.deepEqual(f.events.at(-1), ["call", endpoint, data]);
+  }
+  f.control.callError = Object.assign(new Error("SYNTHETIC PRIVATE DETAIL"),
+    {code: "functions/permission-denied"});
+  await assert.rejects(f.client.call("advanceAppointmentQueue", {slotId: "demo", expectedRevision: 0}),
+    error => error.code === "functions/permission-denied" && !error.message.includes("PRIVATE DETAIL"));
+});
+
+test("Smart Access response is discarded after logout", async () => {
+  const f = await makeClient();
+  await login(f.client);
+  let resolve;
+  f.control.pending = new Promise(done => { resolve = done; });
+  const response = f.client.call("getMyAppointmentQueue");
+  const rejected = assert.rejects(response, {code: "client/session-changed"});
+  await f.client.signOut();
+  resolve({data: {ticketNumber: 1}});
+  await rejected;
+});

@@ -68,3 +68,13 @@ export {
   listDepartmentApplications,
   getMyApplicationNotifications,
 } from "./tracking/trackingApi";
+
+export {
+  listAppointmentSlots,
+  reserveAppointment,
+  getMyAppointment,
+  cancelAppointment,
+  getMyAppointmentQueue,
+  getDepartmentAppointmentQueue,
+  advanceAppointmentQueue,
+} from "./appointments/appointmentApi";
