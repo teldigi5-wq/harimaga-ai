@@ -5,6 +5,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+        <!-- THREE.JS IMPORT MAP -->
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"
+        }
+    }
+    </script>
+
     <meta name="description"
         content="හරි මඟ - Sri Lanka's Smart Digital Government Information and Services Portal.">
 
@@ -23,6 +33,7 @@
     <!-- JavaScript -->
     <script src="js/script.js" defer></script>
     <script src="js/hero-slideshow.js" defer></script>
+    <script type="module" src="js/robot-3d.js"></script>
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -31,6 +42,11 @@
     <link
         href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap"
         rel="stylesheet">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
 </head>
 
 <body>
@@ -530,246 +546,348 @@
 
         </section>
 
+<!-- ====================================
+     POPULAR GOVERNMENT SERVICES
+===================================== -->
 
-        <!-- ====================================
-             POPULAR GOVERNMENT SERVICES
-        ===================================== -->
+<section class="section" id="popular-services">
 
-        <section class="section" id="popular-services">
+    <div class="container">
 
-            <div class="container">
+        <div class="section-top">
 
-                <div class="section-top">
+            <div class="section-heading">
 
-                    <div class="section-heading">
+                <h2 data-i18n="popularServices">
+                    Popular Government Services
+                </h2>
 
-                        <h2 data-i18n="popularServices">
-                            Popular Government Services
-                        </h2>
+                <p>
+                    Access frequently requested government services.
+                </p>
 
-                        <p>
-                            Access frequently requested government services.
-                        </p>
+            </div>
 
-                    </div>
+        </div>
+
+        <div class="service-grid">
+
+            <!-- 01. BIRTH CERTIFICATE -->
+
+            <div class="service-card search-item"
+                 data-search="birth certificate personal documents">
+
+                <div class="service-image">
+
+                    <img
+                        src="assets/images/services/birth-certificate.jpeg"
+                        alt="Birth Certificate Service in Sri Lanka"
+                        loading="lazy">
 
                 </div>
 
-                <div class="service-grid">
+                <h3>Birth Certificate</h3>
 
-                    <a
-                        href="#services"
-                        class="service-card search-item"
-                        data-search="birth certificate personal documents">
+                <p>
+                    Information about Birth Certificate applications and copies.
+                </p>
 
-                        <div class="service-image">
+                <div class="service-options">
 
-                            <img
-                                src="assets/images/services/birth-certificate.jpeg"
-                                alt="Birth Certificate Services in Sri Lanka"
-                                loading="lazy">
-
-                        </div>
-
-                        <h3>Birth Certificate</h3>
-
-                        <p>
-                            Information about birth certificate applications and copies.
-                        </p>
-
-                        <span class="service-link">
-                            Explore Service →
-                        </span>
-
+                    <a href="pages/service-details/birth-certificate-physical.html"
+                       class="service-option">
+                        Physical
                     </a>
 
-                    <a
-                        href="pages/service-details/national-id.html"
-                        class="service-card search-item"
-                        data-search="national identity card nic identity personal documents">
+                    <span class="service-divider"></span>
 
-                        <div class="service-image">
-
-                            <img
-                                src="assets/images/services/national-id.jpeg"
-                                alt="National Identity Card Service in Sri Lanka"
-                                loading="lazy">
-
-                        </div>
-
-                        <h3>National Identity Card</h3>
-
-                        <p>
-                            Information about obtaining or replacing a National Identity Card.
-                        </p>
-
-                        <span class="service-link">
-                            Explore Service →
-                        </span>
-
-                    </a>
-
-                    <a
-                        href="pages/service-details/passport.html"
-                        class="service-card search-item"
-                        data-search="passport immigration travel">
-
-                        <div class="service-image">
-
-                            <img
-                                src="assets/images/services/passport.png"
-                                alt="Passport Services in Sri Lanka"
-                                loading="lazy">
-
-                        </div>
-
-                        <h3>Passport Services</h3>
-
-                        <p>
-                            Passport application information and official procedures.
-                        </p>
-
-                        <span class="service-link">
-                            Explore Service →
-                        </span>
-
-                    </a>
-
-                    <a
-                        href="#services"
-                        class="service-card search-item"
-                        data-search="driving licence transport motor traffic">
-
-                        <div class="service-image">
-
-                            <img
-                                src="assets/images/services/driving-licence.png"
-                                alt="Driving Licence Services in Sri Lanka"
-                                loading="lazy">
-
-                        </div>
-
-                        <h3>Driving Licence</h3>
-
-                        <p>
-                            Driving licence application and renewal information.
-                        </p>
-
-                        <span class="service-link">
-                            Explore Service →
-                        </span>
-
-                    </a>
-
-                    <a
-                        href="#services"
-                        class="service-card search-item"
-                        data-search="vehicle registration transportation">
-
-                        <div class="service-image">
-
-                            <img
-                                src="assets/images/services/vehicle-registration.jpeg"
-                                alt="Vehicle Registration Services in Sri Lanka"
-                                loading="lazy">
-
-                        </div>
-
-                        <h3>Vehicle Revenue Licence</h3>
-
-                        <p>
-                            Vehicle registration and related government information.
-                        </p>
-
-                        <span class="service-link">
-                            Explore Service →
-                        </span>
-
-                    </a>
-
-                    <a
-                        href="#services"
-                        class="service-card search-item"
-                        data-search="police clearance security police">
-
-                        <div class="service-image">
-
-                            <img
-                                src="assets/images/services/police-clearance.png"
-                                alt="Police Clearance Services in Sri Lanka"
-                                loading="lazy">
-
-                        </div>
-
-                        <h3>Police Clearance</h3>
-
-                        <p>
-                            Information about police clearance certificate services.
-                        </p>
-
-                        <span class="service-link">
-                            Explore Service →
-                        </span>
-
-                    </a>
-
-                    <a
-                        href="#services"
-                        class="service-card search-item"
-                        data-search="marriage certificate personal documents">
-
-                        <div class="service-image">
-
-                            <img
-                                src="assets/images/services/marriage-certificate.png"
-                                alt="Marriage Certificate Services in Sri Lanka"
-                                loading="lazy">
-
-                        </div>
-
-                        <h3>Marriage Certificate</h3>
-
-                        <p>
-                            Information about marriage registration and certificates.
-                        </p>
-
-                        <span class="service-link">
-                            Explore Service →
-                        </span>
-
-                    </a>
-
-                    <a
-                        href="#services"
-                        class="service-card search-item"
-                        data-search="tin tax revenue registration">
-
-                        <div class="service-image">
-
-                            <img
-                                src="assets/images/services/tin-registration.jpg"
-                                alt="TIN Registration Services in Sri Lanka"
-                                loading="lazy">
-
-                        </div>
-
-                        <h3>Tax Registration (TIN)</h3>
-
-                        <p>
-                            Information about taxpayer identification registration.
-                        </p>
-
-                        <span class="service-link">
-                            Explore Service →
-                        </span>
-
+                    <a href="pages/service-details/birth-certificate-online.html"
+                       class="service-option">
+                        Fully Online
                     </a>
 
                 </div>
 
             </div>
 
-        </section>
+
+            <!-- 02. NATIONAL IDENTITY CARD -->
+
+            <div class="service-card search-item"
+                 data-search="national identity card nic identity personal documents">
+
+                <div class="service-image">
+
+                    <img
+                        src="assets/images/services/national-id.jpeg"
+                        alt="National Identity Card Service in Sri Lanka"
+                        loading="lazy">
+
+                </div>
+
+                <h3>National Identity Card</h3>
+
+                <p>
+                    Information about obtaining or replacing a National Identity Card.
+                </p>
+
+                <div class="service-options">
+
+                    <a href="pages/service-details/national-id-physical.html"
+                       class="service-option">
+                        Physical
+                    </a>
+
+                    <span class="service-divider"></span>
+
+                    <a href="pages/service-details/national-id-online.html"
+                       class="service-option">
+                        Fully Online
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- 03. PASSPORT SERVICES -->
+
+            <div class="service-card search-item"
+                 data-search="passport immigration travel">
+
+                <div class="service-image">
+
+                    <img
+                        src="assets/images/services/passport.png"
+                        alt="Passport Services in Sri Lanka"
+                        loading="lazy">
+
+                </div>
+
+                <h3>Passport Services</h3>
+
+                <p>
+                    Passport application information and official procedures.
+                </p>
+
+                <div class="service-options">
+
+                    <a href="pages/service-details/passport-physical.html"
+                       class="service-option">
+                        Physical
+                    </a>
+
+                    <span class="service-divider"></span>
+
+                    <a href="pages/service-details/passport-online.html"
+                       class="service-option">
+                        Fully Online
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- 04. DRIVING LICENCE -->
+
+            <div class="service-card search-item"
+                 data-search="driving licence transport motor traffic">
+
+                <div class="service-image">
+
+                    <img
+                        src="assets/images/services/driving-licence.png"
+                        alt="Driving Licence Services in Sri Lanka"
+                        loading="lazy">
+
+                </div>
+
+                <h3>Driving Licence</h3>
+
+                <p>
+                    Driving licence application and renewal information.
+                </p>
+
+                <div class="service-options">
+
+                    <a href="pages/service-details/driving-licence-physical.html"
+                       class="service-option">
+                        Physical
+                    </a>
+
+                    <span class="service-divider"></span>
+
+                    <a href="pages/service-details/driving-licence-online.html"
+                       class="service-option">
+                        Fully Online
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- 05. VEHICLE REVENUE LICENCE -->
+
+            <div class="service-card search-item"
+                 data-search="vehicle registration transportation revenue licence">
+
+                <div class="service-image">
+
+                    <img
+                        src="assets/images/services/vehicle-registration.jpeg"
+                        alt="Vehicle Revenue Licence Services in Sri Lanka"
+                        loading="lazy">
+
+                </div>
+
+                <h3>Vehicle Revenue Licence</h3>
+
+                <p>
+                    Vehicle registration and related government information.
+                </p>
+
+                <div class="service-options">
+
+                    <a href="pages/service-details/vehicle-licence-physical.html"
+                       class="service-option">
+                        Physical
+                    </a>
+
+                    <span class="service-divider"></span>
+
+                    <a href="pages/service-details/vehicle-licence-online.html"
+                       class="service-option">
+                        Fully Online
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- 06. POLICE CLEARANCE -->
+
+            <div class="service-card search-item"
+                 data-search="police clearance security police">
+
+                <div class="service-image">
+
+                    <img
+                        src="assets/images/services/police-clearance.png"
+                        alt="Police Clearance Services in Sri Lanka"
+                        loading="lazy">
+
+                </div>
+
+                <h3>Police Clearance</h3>
+
+                <p>
+                    Information about police clearance certificate services.
+                </p>
+
+                <div class="service-options">
+
+                    <a href="pages/service-details/police-clearance-physical.html"
+                       class="service-option">
+                        Physical
+                    </a>
+
+                    <span class="service-divider"></span>
+
+                    <a href="pages/service-details/police-clearance-online.html"
+                       class="service-option">
+                        Fully Online
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- 07. MARRIAGE CERTIFICATE -->
+
+            <div class="service-card search-item"
+                 data-search="marriage certificate personal documents">
+
+                <div class="service-image">
+
+                    <img
+                        src="assets/images/services/marriage-certificate.png"
+                        alt="Marriage Certificate Services in Sri Lanka"
+                        loading="lazy">
+
+                </div>
+
+                <h3>Marriage Certificate</h3>
+
+                <p>
+                    Information about marriage registration and certificates.
+                </p>
+
+                <div class="service-options">
+
+                    <a href="pages/service-details/marriage-certificate-physical.html"
+                       class="service-option">
+                        Physical
+                    </a>
+
+                    <span class="service-divider"></span>
+
+                    <a href="pages/service-details/marriage-certificate-online.html"
+                       class="service-option">
+                        Fully Online
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- 08. TIN REGISTRATION -->
+
+            <div class="service-card search-item"
+                 data-search="tin tax revenue registration">
+
+                <div class="service-image">
+
+                    <img
+                        src="assets/images/services/tin-registration.jpg"
+                        alt="TIN Registration Services in Sri Lanka"
+                        loading="lazy">
+
+                </div>
+
+                <h3>Tax Registration (TIN)</h3>
+
+                <p>
+                    Information about taxpayer identification registration.
+                </p>
+
+                <div class="service-options">
+
+                    <a href="pages/service-details/tin-physical.html"
+                       class="service-option">
+                        Physical
+                    </a>
+
+                    <span class="service-divider"></span>
+
+                    <a href="pages/service-details/tin-online.html"
+                       class="service-option">
+                        Fully Online
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
 
 
         <!-- ========================================
@@ -1133,48 +1251,7 @@
 
                     </article>
 
-
-                    <!-- 09 SOCIAL WELFARE -->
-                    <article class="category-card">
-
-                        <img
-                            src="assets/images/categories/social-welfare.jpg"
-                            alt="Social Welfare"
-                            class="category-image">
-
-                        <div class="category-card-content">
-
-                            <h3>Social Welfare</h3>
-
-                            <ul class="category-services">
-                                <li>Social Assistance</li>
-                                <li>Pension Services</li>
-                                <li>Aswesuma Benefits</li>
-                                <li>Disability Assistance</li>
-                            </ul>
-
-                            <div class="category-actions">
-
-                                <a href="services.html?category=social-welfare&mode=physical"
-                                   class="physical-btn">
-                                    <i class="fa-solid fa-building"></i>
-                                    Physical
-                                </a>
-
-                                <a href="services.html?category=social-welfare&mode=online"
-                                   class="online-btn">
-                                    <i class="fa-solid fa-globe"></i>
-                                    Fully Online
-                                </a>
-
-                            </div>
-
-                        </div>
-
-                    </article>
-
-
-                    <!-- 10 POLICE & SECURITY -->
+                    <!-- 09 POLICE & SECURITY -->
                     <article class="category-card">
 
                         <img
@@ -1214,7 +1291,7 @@
                     </article>
 
 
-                    <!-- 11 EMPLOYMENT -->
+                    <!-- 10 EMPLOYMENT -->
                     <article class="category-card">
 
                         <img
@@ -1254,7 +1331,7 @@
                     </article>
 
 
-                    <!-- 12 AGRICULTURE & FISHERIES -->
+                    <!-- 11 AGRICULTURE & FISHERIES -->
                     <article class="category-card">
 
                         <img
@@ -1397,6 +1474,55 @@
             </div>
 
         </section>
+
+    <!-- ====================================
+             3D Robot Assistant
+        ===================================== -->
+
+<!-- AI ASSISTANT SECTION -->
+
+<section class="ai-assistant-section">
+
+    <div class="ai-assistant-content">
+
+        <!-- LEFT SIDE: 3D ROBOT -->
+
+        <div class="ai-robot-container" id="aiRobot">
+
+            <div class="robot-loading" id="robotLoading">
+                Loading AI Assistant...
+            </div>
+
+        </div>
+
+
+        <!-- RIGHT SIDE: TEXT -->
+
+        <div class="ai-assistant-info">
+
+            <span class="ai-label">
+                YOUR DIGITAL GOVERNMENT ASSISTANT
+            </span>
+
+            <h2>
+                Meet Your Smart
+                <span>AI Assistant</span>
+            </h2>
+
+            <p>
+                Get guidance and access government services
+                easily with our intelligent AI assistant.
+            </p>
+
+            <button class="ai-start-button">
+                Start Conversation
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
 
     </main>
 

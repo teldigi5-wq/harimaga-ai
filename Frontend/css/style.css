@@ -714,7 +714,7 @@ button {
 
   gap: 40px;
 
-  border-top: 1px solid rgba(246, 249, 245, 0.75);
+  border-top: 1px solid rgba(255, 255, 255, 0.889);
 }
 
 .hero .trust-item {
@@ -999,7 +999,7 @@ button {
 .quick-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  background: rgb(255, 255, 255);
+  background: 	#B71C1C;
   border-radius: 12px;
   box-shadow: var(--shadow);
   overflow: hidden;
@@ -1015,7 +1015,7 @@ button {
 }
 
 .quick-item:hover {
-  background: #f7faff;
+  background: #eaf2fb;
 }
 
 .quick-item:last-child {
@@ -1025,7 +1025,7 @@ button {
 .quick-icon {
   width: 45px;
   height: 45px;
-  background: #eaf2fb;
+  background: #E67E22;
   color: var(--secondary);
   display: flex;
   align-items: center;
@@ -2647,5 +2647,336 @@ body.large-text span {
     .category-track {
         transform: none;
     }
+
+}
+
+/* =========================================
+   AI ASSISTANT SECTION
+========================================= */
+
+.ai-assistant-section {
+
+    width: 100%;
+
+    padding: 80px 0;
+
+    background: #f7fbff;
+
+    overflow: hidden;
+
+}
+
+
+/* MAIN LAYOUT */
+
+.ai-assistant-content {
+
+    max-width: 1250px;
+
+    width: 90%;
+
+    margin: auto;
+
+    display: grid;
+
+    grid-template-columns: 1.15fr 0.85fr;
+
+    align-items: center;
+
+    gap: 30px;
+
+    min-height: 600px;
+
+}
+
+
+/* =========================================
+   LEFT SIDE CONTENT
+========================================= */
+
+.ai-assistant-info {
+
+    padding: 30px 0;
+
+}
+
+
+.ai-label {
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    letter-spacing: 2px;
+
+    color: #0891b2;
+
+}
+
+
+.ai-assistant-info h2 {
+
+    font-size: 42px;
+
+    line-height: 1.2;
+
+    color: #102a43;
+
+    margin: 20px 0;
+
+}
+
+
+.ai-assistant-info h2 span {
+
+    display: block;
+
+    color: #0891b2;
+
+}
+
+
+.ai-assistant-info p {
+
+    font-size: 16px;
+
+    line-height: 1.8;
+
+    color: #64748b;
+
+    max-width: 450px;
+
+}
+
+
+.ai-start-button {
+
+    margin-top: 25px;
+
+    padding: 14px 28px;
+
+    border: none;
+
+    border-radius: 8px;
+
+    background: #0891b2;
+
+    color: white;
+
+    font-size: 15px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+}
+
+
+/* =========================================
+   RIGHT SIDE 3D ROBOT
+========================================= */
+
+.ai-robot-container {
+
+    width: 100%;
+
+    height: 600px;
+
+    min-width: 0;
+
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    overflow: visible;
+
+}
+
+
+.ai-robot-container canvas {
+
+    width: 100% !important;
+
+    height: 100% !important;
+
+    display: block;
+
+}
+
+
+.robot-loading {
+
+    position: absolute;
+
+    top: 50%;
+
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    color: #0891b2;
+
+    font-size: 14px;
+
+    z-index: 2;
+
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 768px) {
+
+    .ai-assistant-content {
+
+        grid-template-columns: 1fr;
+
+        gap: 10px;
+
+        text-align: center;
+
+    }
+
+
+    .ai-assistant-info p {
+
+        margin: auto;
+
+    }
+
+
+    .ai-assistant-info h2 {
+
+        font-size: 32px;
+
+    }
+
+
+    .ai-robot-container {
+
+        height: 450px;
+
+    }
+
+}
+
+/* ============================================
+   SERVICE OPTIONS
+============================================ */
+
+.service-options {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    position: relative;
+
+    width: 100%;
+
+    margin-top: 22px;
+
+    padding-top: 1px;
+
+    gap: 0;
+
+}
+
+
+/* TOP HORIZONTAL LINE */
+
+.service-options::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+
+    left: 0;
+
+    width: 0;
+
+    height: 1px;
+
+    background: #dbe3ed;
+
+}
+
+
+/* SERVICE OPTION LINKS */
+
+.service-option {
+
+    position: relative;
+
+    flex: 1;
+
+    text-align: center;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    color: #1455a0;
+
+    text-decoration: none;
+
+    cursor: pointer;
+
+    transition: color 0.3s ease;
+
+}
+
+
+/* MIDDLE VERTICAL DIVIDER */
+
+.service-divider {
+
+    display: block;
+
+    width: 2px;
+
+    height: 38px;
+
+    background: #dbe3ed;
+
+    flex-shrink: 0;
+
+}
+
+
+/* HOVER EFFECT */
+
+.service-option:hover {
+
+    color: #e53935;
+
+}
+
+.service-option:hover::after {
+
+    width: 65%;
+
+}
+
+
+/* KEYBOARD ACCESSIBILITY */
+
+.service-option:focus-visible {
+
+    outline: 2px solid #1455a0;
+
+    outline-offset: 4px;
+
+    border-radius: 3px;
 
 }
