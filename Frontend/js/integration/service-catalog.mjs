@@ -100,12 +100,47 @@ function verifySimulatedConsistency(raw, nic, birth) {
             finding.status === "insufficient_evidence" && finding.reason === "missing_field");
     }
 }
+// The ordinary local citizen readiness path is simulated or not assessed.
+function verifyReadiness(raw, selection, references) {
+    const full = references.size === 2;
+    check(exactKeys(raw, ["schemaVersion", "serviceId", "categoryId", "configurationVersion", "verificationStatus", "status", "documents", "consistency", "nextActions", "manualVerificationRequired", "disclaimer"]) &&
+        raw.schemaVersion === 1 && raw.serviceId === selection.serviceId && raw.categoryId === selection.categoryId &&
+        raw.configurationVersion === selection.version && raw.verificationStatus === "unverified_prototype" &&
+        raw.manualVerificationRequired === true && raw.status === (full ? "requires_review" : "incomplete"));
+    const expectedActions = [];
+    check(Array.isArray(raw.documents) && raw.documents.length === selection.entries.length);
+    const seen = new Set();
+    for (const d of raw.documents) {
+        check(exactKeys(d, ["documentTypeId", "title", "requirementLevel", "status", "reference"]) && !seen.has(d.documentTypeId));
+        seen.add(d.documentTypeId);
+        const entry = selection.entries.find(e => e.id === d.documentTypeId), record = references.get(d.documentTypeId);
+        check(entry && entry.level === d.requirementLevel && english(d.title) === entry.title);
+        const expected = record ? "available" : entry.level === "mandatory" ? "missing_required" : entry.level === "conditional" ? "conditional_unresolved" : "optional_not_provided";
+        check(d.status === expected && (record ? exactKeys(d.reference, ["documentId", "version"]) && d.reference.documentId === record.documentId && d.reference.version === record.version : d.reference === null));
+        if (expected === "missing_required") expectedActions.push({code:"upload_required_document", documentTypeId:entry.id});
+        if (entry.level === "conditional") expectedActions.push({code:"confirm_conditional_requirement", documentTypeId:entry.id});
+    }
+    check(exactKeys(raw.consistency, ["mode", "findings"]) && raw.consistency.mode === (full ? "simulated" : "not_run"));
+    const findings = raw.consistency.findings;
+    check(Array.isArray(findings) && findings.length === 2 && new Set(findings.map(f => f?.field)).size === 2 && new Set(findings.map(f => f?.ruleId)).size === 2);
+    for (const f of findings) check(exactKeys(f, ["ruleId", "field", "severity", "status"]) && ids(f.ruleId) &&
+        ["fullName", "dateOfBirth"].includes(f.field) && ["blocking", "advisory"].includes(f.severity) && f.status === (full ? "insufficient_evidence" : "not_assessed"));
+    if (full) expectedActions.push({code:"complete_consistency_verification"});
+    expectedActions.push({code:"human_verification_required"});
+    check(Array.isArray(raw.nextActions) && raw.nextActions.length === expectedActions.length);
+    const remaining = [...expectedActions];
+    for (const action of raw.nextActions) {
+        const index = remaining.findIndex(e => exactKeys(action,Object.keys(e)) && Object.keys(e).every(k => action[k] === e[k]));
+        check(index >= 0); remaining.splice(index,1);
+    }
+    check(english(raw.disclaimer) === selection.disclaimer);
+}
 export function mountCatalog({doc, client, isActive}) {
-    const nodes = Object.fromEntries(["catalogLoad", "catalogService", "catalogCategory", "catalogStatus", "catalogDetails", "catalogRequirements", "checklistFields", "checklistEvaluate", "checklistResult", "walletDocument", "walletUpload", "walletReplace", "walletStatus", "walletRecords", "walletRetrieve", "walletPreview", "walletHide", "consistencyCheck", "consistencyResult", "consistencyStatus"].map(id => [id, doc.getElementById(id)]));
+    const nodes = Object.fromEntries(["catalogLoad", "catalogService", "catalogCategory", "catalogStatus", "catalogDetails", "catalogRequirements", "checklistFields", "checklistEvaluate", "checklistResult", "walletDocument", "walletUpload", "walletReplace", "walletStatus", "walletRecords", "walletRetrieve", "walletPreview", "walletHide", "consistencyCheck", "consistencyResult", "consistencyStatus", "readinessCheck", "readinessStatus", "readinessResult"].map(id => [id, doc.getElementById(id)]));
     if (!Object.values(nodes).every(Boolean)) return () => {};
     const {catalogLoad: load, catalogService: select, catalogCategory: categories,
         catalogStatus: status, catalogDetails: details, catalogRequirements: requirements,
-        checklistFields: fields, checklistEvaluate: evaluate, checklistResult: evaluation, walletDocument, walletUpload, walletReplace, walletStatus, walletRecords, walletRetrieve, walletPreview, walletHide, consistencyCheck, consistencyResult, consistencyStatus} = nodes;
+        checklistFields: fields, checklistEvaluate: evaluate, checklistResult: evaluation, walletDocument, walletUpload, walletReplace, walletStatus, walletRecords, walletRetrieve, walletPreview, walletHide, consistencyCheck, consistencyResult, consistencyStatus, readinessCheck, readinessStatus, readinessResult} = nodes;
     let services = [], types = [], busy = false, stopped = false;
     let selection = null, controls = [];
     let stored = new Map(), keys = new Map(), replacementKeys = new Map();
@@ -130,7 +165,27 @@ export function mountCatalog({doc, client, isActive}) {
         consistencyResult.textContent = "";
         consistencyStatus.textContent = "Requires two confirmed passport document versions; simulated extraction only.";
     }
+    function readinessReferences() {
+        if (!currentSelection() || selection.serviceId !== "passport_service" || selection.categoryId !== "new_passport") return null;
+        const mandatory = selection.entries.filter(e => e.level === "mandatory").map(e => e.id);
+        if (!sameIds(mandatory, ["national_identity_card", "birth_certificate"]) || replacementKeys.size ||
+            [...keys.keys()].some(id => !stored.has(id))) return null;
+        const refs = new Map();
+        for (const id of ["national_identity_card", "birth_certificate"]) {
+            const record = stored.get(id);
+            if (record) {
+                if (record.expiresAtMs <= Date.now() || [...refs.values()].some(r => r.documentId === record.documentId)) return null;
+                refs.set(id, record);
+            }
+        }
+        return refs;
+    }
+    function clearReadiness() {
+        readinessResult.textContent = "";
+        readinessStatus.textContent = "New ordinary passport only. Assessment uses confirmed synthetic documents, not checklist declarations.";
+    }
     function clearWallet() {
+        clearReadiness();
         clearConsistency();
         clearPreview();
         stored.clear(); keys.clear(); replacementKeys.clear(); resetSelect(walletDocument, "Select document type");
@@ -162,6 +217,9 @@ export function mountCatalog({doc, client, isActive}) {
         const record = entry && stored.get(entry.id);
         walletRetrieve.disabled = locked || !record || record.expiresAtMs <= Date.now();
         walletHide.disabled = locked || !previewUrl;
+        const refs = readinessReferences();
+        readinessCheck.disabled = locked || !refs;
+        if (!isActive() || !refs) clearReadiness();
         const pair = consistencyPair();
         consistencyCheck.disabled = locked || !pair;
         if (!isActive() || !pair) consistencyResult.textContent = "";
@@ -217,7 +275,7 @@ export function mountCatalog({doc, client, isActive}) {
         check(category(result?.category).id === type.id);
         const entries = unique(result?.documentRequirements, "documentTypeId").map(requirement);
         check(select.value === selected.id && categories.value === type.id);
-        selection = {serviceId: selected.id, categoryId: type.id, version: selected.version, entries};
+        selection = {serviceId: selected.id, categoryId: type.id, version: selected.version, disclaimer: selected.disclaimer, entries};
         for (const entry of entries.filter(e => uploadTypes.has(e.id))) walletDocument.append(option(entry.id, entry.title));
         walletStatus.textContent = entries.some(e => uploadTypes.has(e.id)) ? "Select a supported document type. Only a generated synthetic image can be uploaded." : "No supported upload types for this category.";
         for (const entry of entries) {
@@ -255,6 +313,7 @@ export function mountCatalog({doc, client, isActive}) {
         const entry = walletEntry();
         if (!entry || stored.has(entry.id)) return;
         clearConsistency();
+        clearReadiness();
         const snapshot = selection;
         let key = keys.get(entry.id);
         if (!key) { key = crypto.randomUUID(); keys.set(entry.id, key); }
@@ -280,6 +339,7 @@ export function mountCatalog({doc, client, isActive}) {
         const previous = entry && stored.get(entry.id);
         if (!previous) return;
         clearConsistency();
+        clearReadiness();
         const snapshot = selection;
         let key = replacementKeys.get(entry.id);
         if (!key) { key = crypto.randomUUID(); replacementKeys.set(entry.id, key); }
@@ -331,6 +391,35 @@ export function mountCatalog({doc, client, isActive}) {
             clearPreview();
             if (!stopped && isActive()) walletStatus.textContent = "Retrieval not confirmed. No image displayed.";
             throw new Error("Retrieval not confirmed");
+        }
+    }));
+    readinessCheck.addEventListener("click", () => perform(async () => {
+        clearReadiness();
+        const refs = readinessReferences();
+        if (!refs) return;
+        const snapshot = selection;
+        readinessStatus.textContent = "Assessing confirmed synthetic document evidence...";
+        try {
+            const raw = await request("assessApplicationReadiness", {
+                serviceId: snapshot.serviceId, categoryId: snapshot.categoryId,
+                documents: [...refs.values()].map(r => ({documentId:r.documentId,version:r.version}))
+            });
+            const current = readinessReferences();
+            check(selection === snapshot && current && current.size === refs.size && [...refs].every(([id,r]) => current.get(id) === r));
+            verifyReadiness(raw, snapshot, refs);
+            const documents = snapshot.entries.map(e => {
+                const r = refs.get(e.id);
+                return e.title + ": " + (r ? "stored version " + r.version : e.level === "mandatory" ? "missing required document" : e.level === "conditional" ? "conditional requirement unresolved" : "optional, not provided");
+            }).join("; ");
+            readinessResult.textContent = (raw.status === "incomplete" ? "Incomplete. " : "Requires review. ") + documents + ". " +
+                (refs.size === 2 ? "Simulated consistency: insufficient evidence for full name and date of birth. No live AI analysis. Complete consistency verification. " : "Consistency not assessed. Upload missing required documents. ") +
+                "Manual verification required. No official eligibility, authenticity or approval established. " + snapshot.disclaimer;
+            readinessStatus.textContent = "Server readiness report returned. Unverified prototype.";
+            status.textContent = "Prototype requirements available.";
+        } catch {
+            clearReadiness();
+            if (!stopped && isActive()) readinessStatus.textContent = "Readiness not confirmed. No report available. No automatic retry.";
+            throw new Error("Readiness not confirmed");
         }
     }));
     consistencyCheck.addEventListener("click", () => perform(async () => {
