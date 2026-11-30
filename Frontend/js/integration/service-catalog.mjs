@@ -75,12 +75,37 @@ function verifyEvaluation(result, selection, declared) {
         sameIds(result.unresolvedConditionalDocumentTypeIds, conditional));
     return result;
 }
+// The callable currently guarantees simulated, inconclusive extraction only.
+const exactKeys = (value, keys) => value !== null && typeof value === "object" && !Array.isArray(value) &&
+    Object.keys(value).length === keys.length && keys.every(k => Object.hasOwn(value, k));
+function verifySimulatedConsistency(raw, nic, birth) {
+    check(exactKeys(raw, ["consistency", "extraction", "manualVerificationRequired", "provider", "simulated", "disclaimer"]) &&
+        raw.provider === "mock" && raw.simulated === true && raw.manualVerificationRequired === true &&
+        raw.disclaimer === "Simulated extraction. No AI analysis occurred. Manual verification required.");
+    const result = raw.consistency;
+    check(exactKeys(result, ["schemaVersion", "documents", "findings", "overallStatus", "manualVerificationRequired"]) &&
+        result.schemaVersion === 1 && result.manualVerificationRequired === true && result.overallStatus === "insufficient_evidence");
+    check(Array.isArray(result.documents) && result.documents.length === 2 && Array.isArray(raw.extraction) && raw.extraction.length === 2);
+    for (const [i, record, type] of [[0, nic, "national_identity_card"], [1, birth, "birth_certificate"]]) {
+        const d = result.documents[i], e = raw.extraction[i];
+        check(exactKeys(d, ["documentId", "version", "documentType"]) && d.documentId === record.documentId &&
+            d.version === record.version && d.documentType === type);
+        check(exactKeys(e, ["documentId", "version", "status"]) && e.documentId === record.documentId &&
+            e.version === record.version && e.status === "inconclusive");
+    }
+    check(Array.isArray(result.findings) && result.findings.length === 2);
+    for (const [i, field] of ["fullName", "dateOfBirth"].entries()) {
+        const finding = result.findings[i];
+        check(exactKeys(finding, ["field", "status", "reason"]) && finding.field === field &&
+            finding.status === "insufficient_evidence" && finding.reason === "missing_field");
+    }
+}
 export function mountCatalog({doc, client, isActive}) {
-    const nodes = Object.fromEntries(["catalogLoad", "catalogService", "catalogCategory", "catalogStatus", "catalogDetails", "catalogRequirements", "checklistFields", "checklistEvaluate", "checklistResult", "walletDocument", "walletUpload", "walletReplace", "walletStatus", "walletRecords", "walletRetrieve", "walletPreview", "walletHide"].map(id => [id, doc.getElementById(id)]));
+    const nodes = Object.fromEntries(["catalogLoad", "catalogService", "catalogCategory", "catalogStatus", "catalogDetails", "catalogRequirements", "checklistFields", "checklistEvaluate", "checklistResult", "walletDocument", "walletUpload", "walletReplace", "walletStatus", "walletRecords", "walletRetrieve", "walletPreview", "walletHide", "consistencyCheck", "consistencyResult", "consistencyStatus"].map(id => [id, doc.getElementById(id)]));
     if (!Object.values(nodes).every(Boolean)) return () => {};
     const {catalogLoad: load, catalogService: select, catalogCategory: categories,
         catalogStatus: status, catalogDetails: details, catalogRequirements: requirements,
-        checklistFields: fields, checklistEvaluate: evaluate, checklistResult: evaluation, walletDocument, walletUpload, walletReplace, walletStatus, walletRecords, walletRetrieve, walletPreview, walletHide} = nodes;
+        checklistFields: fields, checklistEvaluate: evaluate, checklistResult: evaluation, walletDocument, walletUpload, walletReplace, walletStatus, walletRecords, walletRetrieve, walletPreview, walletHide, consistencyCheck, consistencyResult, consistencyStatus} = nodes;
     let services = [], types = [], busy = false, stopped = false;
     let selection = null, controls = [];
     let stored = new Map(), keys = new Map(), replacementKeys = new Map();
@@ -93,7 +118,20 @@ export function mountCatalog({doc, client, isActive}) {
         walletHide.disabled = true;
     }
     function walletEntry() { return currentSelection() && selection.entries.find(e => e.id === walletDocument.value && uploadTypes.has(e.id)); }
+    function consistencyPair() {
+        if (!currentSelection() || selection.serviceId !== "passport_service") return null;
+        const nic = stored.get("national_identity_card"), birth = stored.get("birth_certificate");
+        if (!nic || !birth || nic.documentId === birth.documentId ||
+            replacementKeys.has("national_identity_card") || replacementKeys.has("birth_certificate") ||
+            nic.expiresAtMs <= Date.now() || birth.expiresAtMs <= Date.now()) return null;
+        return [nic, birth];
+    }
+    function clearConsistency() {
+        consistencyResult.textContent = "";
+        consistencyStatus.textContent = "Requires two confirmed passport document versions; simulated extraction only.";
+    }
     function clearWallet() {
+        clearConsistency();
         clearPreview();
         stored.clear(); keys.clear(); replacementKeys.clear(); resetSelect(walletDocument, "Select document type");
         walletRecords.replaceChildren(); walletStatus.textContent = "Select a service category first.";
@@ -124,6 +162,9 @@ export function mountCatalog({doc, client, isActive}) {
         const record = entry && stored.get(entry.id);
         walletRetrieve.disabled = locked || !record || record.expiresAtMs <= Date.now();
         walletHide.disabled = locked || !previewUrl;
+        const pair = consistencyPair();
+        consistencyCheck.disabled = locked || !pair;
+        if (!isActive() || !pair) consistencyResult.textContent = "";
         if (!isActive() || !currentSelection()) clearPreview();
     }
     function stop() {
@@ -213,6 +254,7 @@ export function mountCatalog({doc, client, isActive}) {
     walletUpload.addEventListener("click", () => perform(async () => {
         const entry = walletEntry();
         if (!entry || stored.has(entry.id)) return;
+        clearConsistency();
         const snapshot = selection;
         let key = keys.get(entry.id);
         if (!key) { key = crypto.randomUUID(); keys.set(entry.id, key); }
@@ -237,6 +279,7 @@ export function mountCatalog({doc, client, isActive}) {
         const entry = walletEntry();
         const previous = entry && stored.get(entry.id);
         if (!previous) return;
+        clearConsistency();
         const snapshot = selection;
         let key = replacementKeys.get(entry.id);
         if (!key) { key = crypto.randomUUID(); replacementKeys.set(entry.id, key); }
@@ -288,6 +331,31 @@ export function mountCatalog({doc, client, isActive}) {
             clearPreview();
             if (!stopped && isActive()) walletStatus.textContent = "Retrieval not confirmed. No image displayed.";
             throw new Error("Retrieval not confirmed");
+        }
+    }));
+    consistencyCheck.addEventListener("click", () => perform(async () => {
+        clearConsistency();
+        const pair = consistencyPair();
+        if (!pair) return;
+        const [nic, birth] = pair, snapshot = selection;
+        consistencyStatus.textContent = "Checking stored synthetic document evidence...";
+        try {
+            const raw = await request("verifyDocumentConsistency", {
+                firstDocument: {documentId: nic.documentId, version: nic.version},
+                secondDocument: {documentId: birth.documentId, version: birth.version}
+            });
+            const current = consistencyPair();
+            check(selection === snapshot && current?.[0] === nic && current?.[1] === birth);
+            verifySimulatedConsistency(raw, nic, birth);
+            consistencyResult.textContent = "Insufficient evidence. Full name: insufficient evidence; date of birth: insufficient evidence. " +
+                "NIC version " + nic.version + "; birth certificate version " + birth.version + ". " +
+                "Simulated extraction (mock). No AI analysis occurred. Manual verification required. No authenticity or approval established.";
+            consistencyStatus.textContent = "Server consistency report returned (simulation only).";
+            status.textContent = "Prototype requirements available.";
+        } catch {
+            clearConsistency();
+            if (!stopped && isActive()) consistencyStatus.textContent = "Consistency check not confirmed. No result available. No automatic retry.";
+            throw new Error("Consistency check not confirmed");
         }
     }));
     walletHide.addEventListener("click", () => {

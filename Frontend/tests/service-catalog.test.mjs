@@ -13,7 +13,7 @@ function element() {
         addEventListener(event, fn) {this.handlers[event] = fn;}};
 }
 function fixture() {
-    const nodes = Object.fromEntries(["catalogLoad", "catalogService", "catalogCategory", "catalogStatus", "catalogDetails", "catalogRequirements", "checklistFields", "checklistEvaluate", "checklistResult", "walletDocument", "walletUpload", "walletReplace", "walletStatus", "walletRecords", "walletRetrieve", "walletPreview", "walletHide"].map(id => [id, element()]));
+    const nodes = Object.fromEntries(["catalogLoad", "catalogService", "catalogCategory", "catalogStatus", "catalogDetails", "catalogRequirements", "checklistFields", "checklistEvaluate", "checklistResult", "walletDocument", "walletUpload", "walletReplace", "walletStatus", "walletRecords", "walletRetrieve", "walletPreview", "walletHide", "consistencyCheck", "consistencyResult", "consistencyStatus"].map(id => [id, element()]));
     const calls = []; let active = true;
     const responses = {listServices: {services: [service, pending]}, getServiceCategories: {service, categories: [category]}, getServiceRequirements: {service, category, documentRequirements: [requirement]}};
     const client = {async call(name, data) {calls.push([name, data]); return responses[name];}};
@@ -279,4 +279,68 @@ test("logout and detected session loss clear preview or suppress late response",
     const f=await retrieval(); await f.retrieve(); const url=f.nodes.walletPreview.children[0].src; f.stop(); await assert.rejects(fetch(url)); assert.equal(f.nodes.walletPreview.children.length,0);
     const g=await retrieval(); let resolve; g.client.call=()=>new Promise(r=>resolve=r); const work=g.retrieve(); g.end(); resolve(g.responses.getDocument); await work;
     assert.equal(g.nodes.walletPreview.children.length,0); assert.equal(g.nodes.walletRetrieve.disabled,true);
+});
+
+const nicType = {...requirement, documentTypeId: "national_identity_card", title: words("NIC")};
+async function consistencyFixture({both = true} = {}) {
+    const f = fixture();
+    f.responses.getServiceRequirements.documentRequirements = [nicType, requirement];
+    await f.load(); await f.select(service.serviceId); await f.category(category.categoryId);
+    const nic = uploadResponse({documentId:"22345678-1234-4234-9234-123456789abc", documentTypeId:nicType.documentTypeId, declaredDocumentType:nicType.documentTypeId});
+    const birth = uploadResponse();
+    f.choose = id => {f.nodes.walletDocument.value=id; f.nodes.walletDocument.handlers.change();};
+    f.upload = async metadata => {f.choose(metadata.documentTypeId); f.responses.uploadDocument=metadata; await f.nodes.walletUpload.handlers.click();};
+    f.verify = () => f.nodes.consistencyCheck.handlers.click();
+    f.nic=nic; f.birth=birth;
+    f.report = (n=nic,b=birth) => ({provider:"mock", simulated:true, manualVerificationRequired:true,
+        disclaimer:"Simulated extraction. No AI analysis occurred. Manual verification required.",
+        consistency:{schemaVersion:1, overallStatus:"insufficient_evidence", manualVerificationRequired:true,
+            documents:[n,b].map(x=>({documentId:x.documentId,version:x.version,documentType:x.declaredDocumentType})),
+            findings:["fullName","dateOfBirth"].map(field=>({field,status:"insufficient_evidence",reason:"missing_field"}))},
+        extraction:[n,b].map(x=>({documentId:x.documentId,version:x.version,status:"inconclusive"}))});
+    if (both) {await f.upload(nic); await f.upload(birth);}
+    f.responses.verifyDocumentConsistency=f.report();
+    return f;
+}
+test("consistency requires both confirmed passport documents", async () => {
+    const f=await consistencyFixture({both:false}); const count=f.calls.length; await f.verify(); assert.equal(f.calls.length,count);
+    await f.upload(f.nic); assert.equal(f.nodes.consistencyCheck.disabled,true); await f.upload(f.birth); assert.equal(f.nodes.consistencyCheck.disabled,false);
+    await f.select(pending.serviceId); assert.equal(f.nodes.consistencyCheck.disabled,true);
+});
+test("consistency uses exact references and renders only simulated insufficient evidence", async () => {
+    const f=await consistencyFixture(); await f.verify();
+    assert.deepEqual(f.calls.at(-1),["verifyDocumentConsistency",{firstDocument:{documentId:f.nic.documentId,version:1},secondDocument:{documentId:f.birth.documentId,version:1}}]);
+    assert.match(f.nodes.consistencyResult.textContent,/Insufficient evidence.*Full name: insufficient evidence.*date of birth: insufficient evidence.*No AI analysis occurred.*Manual verification required/);
+});
+test("consistency rejects positive or non-simulated responses", async () => {
+    const f=await consistencyFixture(); for(const mutate of [r=>r.simulated=false,r=>r.provider="gemini",r=>r.manualVerificationRequired=false,r=>r.consistency.overallStatus="match",r=>r.consistency.findings[0].status="match",r=>r.extraction[0].status="extracted",r=>r.disclaimer="Approved"]) {
+        const r=f.report(); mutate(r); f.responses.verifyDocumentConsistency=r; await f.verify(); assert.equal(f.nodes.consistencyResult.textContent,""); assert.match(f.nodes.consistencyStatus.textContent,/not confirmed/);
+    }
+});
+test("consistency rejects malformed, mismatched or duplicate evidence", async () => {
+    const f=await consistencyFixture(); for(const mutate of [r=>r.consistency.documents[0].version=2,r=>r.extraction[1].documentId=f.nic.documentId,r=>r.consistency.documents[1].documentType="national_identity_card",r=>r.consistency.findings[1].field="fullName",r=>r.consistency.schemaVersion=2,r=>r.consistency.manualVerificationRequired=false,r=>r.extra="private"]) {
+        const r=f.report(); mutate(r); f.responses.verifyDocumentConsistency=r; await f.verify(); assert.equal(f.nodes.consistencyResult.textContent,"");
+    }
+});
+test("replacement invalidates consistency and uses newer confirmed version", async () => {
+    const f=await consistencyFixture(); await f.verify(); f.choose(f.nic.documentTypeId);
+    const next={...f.nic,version:2}; f.responses.replaceDocument=next; await f.nodes.walletReplace.handlers.click(); assert.equal(f.nodes.consistencyResult.textContent,"");
+    f.responses.verifyDocumentConsistency=f.report(next,f.birth); await f.verify(); assert.equal(f.calls.at(-1)[1].firstDocument.version,2); assert.match(f.nodes.consistencyResult.textContent,/NIC version 2/);
+});
+test("unconfirmed replacement blocks consistency until reconciled", async () => {
+    const f=await consistencyFixture(); await f.verify(); f.choose(f.nic.documentTypeId); await f.nodes.walletReplace.handlers.click();
+    assert.equal(f.nodes.consistencyResult.textContent,""); assert.equal(f.nodes.consistencyCheck.disabled,true); const n=f.calls.length; await f.verify(); assert.equal(f.calls.length,n);
+    f.responses.replaceDocument={...f.nic,version:2}; await f.nodes.walletReplace.handlers.click(); assert.equal(f.nodes.consistencyCheck.disabled,false);
+});
+test("category reset and request failure clear previous consistency result", async () => {
+    const f=await consistencyFixture(); await f.verify(); const original=f.client.call; f.client.call=async()=>{throw Error("private diagnostic")}; await f.verify();
+    assert.equal(f.nodes.consistencyResult.textContent,""); assert.doesNotMatch(f.nodes.consistencyStatus.textContent,/private diagnostic/);
+    f.client.call=original; await f.verify(); await f.category(category.categoryId); assert.equal(f.nodes.consistencyResult.textContent,""); assert.equal(f.nodes.consistencyCheck.disabled,true);
+});
+test("duplicate consistency requests and stale selections are suppressed", async () => {
+    const f=await consistencyFixture(); let resolve,count=0; f.client.call=()=>{count++; return new Promise(r=>resolve=r);};
+    const work=f.verify(); await f.verify(); assert.equal(count,1); f.nodes.catalogCategory.value="other"; resolve(f.report()); await work; assert.equal(f.nodes.consistencyResult.textContent,""); assert.equal(f.nodes.consistencyCheck.disabled,true);
+});
+test("logout and detected session loss suppress late consistency results", async () => {
+    for (const action of ["stop","end"]) {const f=await consistencyFixture(); let resolve; f.client.call=()=>new Promise(r=>resolve=r); const work=f.verify(); f[action](); resolve(f.report()); await work; assert.equal(f.nodes.consistencyResult.textContent,""); assert.equal(f.nodes.consistencyCheck.disabled,true);}
 });

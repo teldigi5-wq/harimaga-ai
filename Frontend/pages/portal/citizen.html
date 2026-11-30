@@ -55,6 +55,13 @@
                     <ul id="walletRecords"></ul>
                     <p>Current page and category only. Replacement updates the current reference. Preview retrieves only the last confirmed version. Persistent wallet listing is not connected yet.</p>
                 </article>
+                <article>
+                    <h2>Document consistency</h2>
+                    <p>Passport prototype only. Both stored synthetic document versions are required. This is simulated extraction, not live AI, authenticity verification or eligibility approval.</p>
+                    <button id="consistencyCheck" type="button" disabled>Check synthetic document consistency</button>
+                    <p id="consistencyStatus" role="status" aria-live="polite">Requires two confirmed passport document versions; simulated extraction only.</p>
+                    <p id="consistencyResult" role="status" aria-live="polite"></p>
+                </article>
                 <article><h2>Application tracking</h2><p>Integration pending.</p></article>
                 <article><h2>LifePath AI and Smart Access</h2><p>Integration pending.</p></article>
             </div>
