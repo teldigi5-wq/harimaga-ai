@@ -163,6 +163,11 @@ const writeDocument = async (
   request: CallableRequest,
   mode: DocumentApiWriteMode
 ): Promise<PublicDocumentMetadata> => {
+  request.rawRequest.res?.setHeader(
+    "Cache-Control",
+    "no-store"
+  );
+
   const ownerUid = await authorizeAndLimit(request, "write");
 
   const input = parseDocumentWriteRequest(
@@ -229,6 +234,11 @@ const writeDocument = async (
 const readDocument = async (
   request: CallableRequest
 ): Promise<DocumentReadResponse> => {
+  request.rawRequest.res?.setHeader(
+    "Cache-Control",
+    "no-store"
+  );
+
   await authorizeAndLimit(request, "read");
 
   const input = parseDocumentReadRequest(
@@ -248,11 +258,6 @@ const readDocument = async (
       request,
       input.documentId,
       input.version
-    );
-
-    request.rawRequest.res?.setHeader(
-      "Cache-Control",
-      "no-store"
     );
 
     return Object.freeze({
