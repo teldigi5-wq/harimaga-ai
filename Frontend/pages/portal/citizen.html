@@ -77,7 +77,21 @@
                     <p id="submissionStatus" role="status" aria-live="polite">Requires a current two-document readiness report and acknowledgement.</p>
                     <p id="submissionResult" role="status" aria-live="polite"></p>
                 </article>
-                <article><h2>Application tracking</h2><p>Integration pending.</p></article>
+                <article>
+                    <h2>Application tracking and notifications</h2>
+                    <p>Read-only internal prototype history. No official approval or push notifications.</p>
+                    <button id="trackingLoad" type="button" disabled>Load my applications</button>
+                    <button id="trackingNext" type="button" disabled>Next page</button>
+                    <label for="trackingSelect">Application</label>
+                    <select id="trackingSelect" disabled></select>
+                    <button id="trackingDetail" type="button" disabled>View application status</button>
+                    <p id="trackingStatus" role="status" aria-live="polite">Load applications after signing in.</p>
+                    <p id="trackingResult" role="status" aria-live="polite"></p>
+                    <label for="trackingLanguage">Notification language</label>
+                    <select id="trackingLanguage" disabled><option value="en">English</option><option value="si">සිංහල</option><option value="ta">தமிழ்</option></select>
+                    <button id="trackingNotify" type="button" disabled>Load milestone notifications</button>
+                    <p id="trackingNotices" role="status" aria-live="polite"></p>
+                </article>
                 <article><h2>LifePath AI and Smart Access</h2><p>Integration pending.</p></article>
             </div>
         </section>
