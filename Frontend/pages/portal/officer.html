@@ -20,10 +20,31 @@
         </section>
         <section class="panel" id="portalContent" data-role="officer" hidden>
             <h1>Officer portal</h1>
-            <p>Navigation checkpoint only. No official transactions or real personal data.</p>
+            <p>Local internal review prototype. No official transactions or real personal data.</p>
             <div class="cards">
-                <article><h2>Department applications</h2><p>Integration pending.</p></article>
-                <article><h2>Evidence and review</h2><p>Integration pending.</p></article>
+                <article>
+                    <h2>Department applications</h2>
+                    <p>Only applications authorized for your department are returned. Review leases last five minutes and cannot be renewed by refreshing.</p>
+                    <button id="reviewLoad" type="button" disabled>Load department applications</button>
+                    <button id="reviewNext" type="button" disabled>Next page</button>
+                    <label for="reviewSelect">Application</label>
+                    <select id="reviewSelect" disabled></select>
+                    <button id="reviewClaim" type="button" disabled>Claim or resume review</button>
+                </article>
+                <article>
+                    <h2>Evidence and internal review</h2>
+                    <p>Inspect both submitted synthetic document versions. No official approval or document authentication is granted.</p>
+                    <label for="reviewDocument">Bound evidence</label>
+                    <select id="reviewDocument" disabled></select>
+                    <button id="reviewRead" type="button" disabled>Inspect selected evidence</button>
+                    <div id="reviewPreview" aria-label="Synthetic evidence preview"></div>
+                    <label for="reviewOutcome">Internal review outcome</label>
+                    <select id="reviewOutcome" disabled><option value="">Select outcome</option><option value="review_completed">Internal review completed</option><option value="correction_requested">Correction requested</option></select>
+                    <label><input id="reviewAck" type="checkbox" disabled> I inspected both bound synthetic document versions and confirm this internal review outcome, not government approval.</label>
+                    <button id="reviewComplete" type="button" disabled>Record internal review outcome</button>
+                    <p id="reviewStatus" role="status" aria-live="polite">Load department applications after signing in.</p>
+                    <p id="reviewResult" role="status" aria-live="polite"></p>
+                </article>
                 <article><h2>Appointment queue</h2><p>Integration pending.</p></article>
             </div>
         </section>

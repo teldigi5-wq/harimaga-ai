@@ -20,7 +20,8 @@ function summary(v, detail = false) {
         requireValid(Array.isArray(v.milestones) && v.milestones.length === expected.length);
         let time = v.submittedAtMs;
         for (const [i,m] of v.milestones.entries()) { requireValid(exact(m,['status','occurredAtMs']) && m.status === expected[i] && int(m.occurredAtMs) && m.occurredAtMs >= time && (i !== 0 || m.occurredAtMs === v.submittedAtMs)); time = m.occurredAtMs; }
-        requireValid(time === v.updatedAtMs);
+        // A reclaimed under-review lease updates the record, not its first public milestone.
+        requireValid(v.status === statuses[1] && v.reviewRevision > 1 ? time <= v.updatedAtMs : time === v.updatedAtMs);
     }
     return v;
 }

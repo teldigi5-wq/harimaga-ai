@@ -2,6 +2,7 @@
 import {mountCatalog} from "./service-catalog.mjs";
 import {mountTracking} from "./application-tracking.mjs";
 import {mountLifePath} from "./lifepath-ui.mjs";
+import {mountOfficerReview} from "./officer-review.mjs";
 
 export function portalPathFor(session) {
     if (session?.authenticated !== true || typeof session.uid !== "string" ||
@@ -41,11 +42,13 @@ export async function mountPortal({
     let stopCatalog = () => {};
     let stopTracking = () => {};
     let stopLifePath = () => {};
+    let stopOfficerReview = () => {};
 
     function lock(message) {
         stopCatalog();
         stopTracking();
         stopLifePath();
+        stopOfficerReview();
         content.hidden = true;
         logout.disabled = true;
         back.hidden = false;
@@ -113,6 +116,9 @@ export async function mountPortal({
             stopTracking = mountTracking({doc, client, isActive: () =>
                 !disposed && !busy && sameSession(session, client.getSession())});
             stopLifePath = mountLifePath({doc, client, isActive: () =>
+                !disposed && !busy && sameSession(session, client.getSession())});
+        } else if (role === "officer") {
+            stopOfficerReview = mountOfficerReview({doc, client, isActive: () =>
                 !disposed && !busy && sameSession(session, client.getSession())});
         }
     } catch {
