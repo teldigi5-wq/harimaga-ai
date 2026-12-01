@@ -5,12 +5,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="description"
-        content="හරි මඟ - Sri Lanka's Smart Digital Government Information and Services Portal.">
+
+
+    <meta name="description" content="HARIMAGA AI - independent local synthetic government-service prototype.">
 
     <meta name="theme-color" content="#092b55">
 
-    <title>හරි මඟ | RIGHT PATH - Sri Lanka Government Portal</title>
+    <title>HARIMAGA AI | Independent government-service prototype</title>
 
     <!-- Main Stylesheet -->
     <link rel="stylesheet" href="css/style.css">
@@ -24,6 +25,7 @@
     <script src="js/script.js" defer></script>
     <script src="js/hero-slideshow.js" defer></script>
 
+
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -31,6 +33,11 @@
     <link
         href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap"
         rel="stylesheet">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
 </head>
 
 <body>
@@ -60,7 +67,7 @@
                     Home
                 </a>
 
-                <a href="#services" data-i18n="services">
+                <a href="#popular-services" data-i18n="services">
                     Services
                 </a>
 
@@ -68,12 +75,12 @@
                     Applications
                 </a>
 
-                <a href="pages/AI-Assistance.html" class="nav-link">
+                <a href="pages/authentication/signin.html" class="nav-link">
                     <i class="fa-solid fa-robot"></i>
                     AI Assistance
                 </a>
 
-                <a href="pages/digital-wallet.html" class="nav-link">
+                <a href="pages/authentication/signin.html" class="nav-link">
                     <i class="fa-solid fa-user"></i>
                     Digital Profile
                 </a>
@@ -94,10 +101,7 @@
 
                 </select>
 
-                <button
-                    class="login-btn"
-                    type="button"
-                    onclick="window.location.href='pages/authentication/signin.html'">
+                <a class="login-btn" href="pages/authentication/signin.html">
 
                     <i class="fa-regular fa-user"></i>
 
@@ -105,7 +109,7 @@
                         Sign In
                     </span>
 
-                </button>
+                </a>
 
                 <button
                     class="menu-toggle"
@@ -115,7 +119,7 @@
                     aria-expanded="false"
                     aria-controls="navMenu">
 
-                    <i class="fa-solid fa-bars"></i>
+                    <i class="fa-solid fa-bars" aria-hidden="true"></i><span>Menu</span>
 
                 </button>
 
@@ -131,7 +135,7 @@
                         aria-expanded="false"
                         aria-controls="moreMenu">
 
-                        <i class="fa-solid fa-ellipsis-vertical"></i>
+                        <i class="fa-solid fa-ellipsis-vertical" aria-hidden="true"></i><span class="more-menu-label">More</span>
 
                     </button>
 
@@ -366,13 +370,7 @@
                     </h2>
 
                     <!-- DESCRIPTION -->
-                    <p class="hero-description" data-i18n="heroDescription">
-
-                        Access Sri Lankan government services, official
-                        information, institutions and digital resources
-                        through one convenient platform.
-
-                    </p>
+                    <p class="hero-description">Explore prototype guidance, passport preparation and demo appointments. Independent student project; not an official government portal. Use fictional information only.</p>
 
                     <!-- SEARCH BAR -->
                     <form class="search-box" id="searchForm">
@@ -400,6 +398,7 @@
                         </button>
 
                     </form>
+                    <div id="searchResults" class="reconciled-search" aria-live="polite"><div id="resultsContainer"></div></div>
 
                     <!-- POPULAR SEARCHES -->
                     <div class="popular-searches">
@@ -408,19 +407,19 @@
                             Popular:
                         </span>
 
-                        <a href="#services" class="service-link">
+                        <a href="#popular-services" class="service-link">
                             NIC
                         </a>
 
-                        <a href="#services" class="service-link">
+                        <a href="#popular-services" class="service-link">
                             Passport
                         </a>
 
-                        <a href="#services" class="service-link">
+                        <a href="#popular-services" class="service-link">
                             Driving Licence
                         </a>
 
-                        <a href="#services" class="service-link">
+                        <a href="#popular-services" class="service-link">
                             Birth Certificate
                         </a>
 
@@ -429,7 +428,7 @@
                     <!-- HERO ACTIONS -->
                     <div class="hero-buttons">
 
-                        <a href="#services" class="primary-btn">
+                        <a href="#popular-services" class="primary-btn">
 
                             <span>Explore Services</span>
 
@@ -462,7 +461,7 @@
 
             <div class="quick-grid">
 
-                <a href="#services" class="quick-item">
+                <a href="#popular-services" class="quick-item">
 
                     <div class="quick-icon">
                         <i class="fa-solid fa-file-circle-check"></i>
@@ -478,21 +477,7 @@
 
                 </a>
 
-                <a href="#institutions" class="quick-item">
-
-                    <div class="quick-icon">
-                        <i class="fa-solid fa-building-columns"></i>
-                    </div>
-
-                    <div>
-                        <h3 data-i18n="quickInstitutions">
-                            Government Institutions
-                        </h3>
-
-                        <p>Find government organizations</p>
-                    </div>
-
-                </a>
+                <a href="pages/authentication/signin.html" class="quick-item"><div class="quick-icon"><i class="fa-solid fa-calendar-check"></i></div><div><h3>Smart Access</h3><p>Demo appointments and personal queue</p></div></a>
 
                 <a href="#applications" class="quick-item">
 
@@ -510,790 +495,226 @@
 
                 </a>
 
-                <a href="#support" class="quick-item">
-
-                    <div class="quick-icon">
-                        <i class="fa-solid fa-headset"></i>
-                    </div>
-
-                    <div>
-                        <h3 data-i18n="quickSupport">
-                            Citizen Support
-                        </h3>
-
-                        <p>Get help and assistance</p>
-                    </div>
-
-                </a>
+                <a href="#support" class="quick-item"><div class="quick-icon"><i class="fa-solid fa-circle-info"></i></div><div><h3>Prototype scope</h3><p>Safety and service limitations</p></div></a>
 
             </div>
 
         </section>
 
-
-        <!-- ====================================
-             POPULAR GOVERNMENT SERVICES
-        ===================================== -->
-
-        <section class="section" id="popular-services">
-
-            <div class="container">
-
-                <div class="section-top">
-
-                    <div class="section-heading">
-
-                        <h2 data-i18n="popularServices">
-                            Popular Government Services
-                        </h2>
-
-                        <p>
-                            Access frequently requested government services.
-                        </p>
-
-                    </div>
-
-                </div>
-
-                <div class="service-grid">
-
-                    <a
-                        href="#services"
-                        class="service-card search-item"
-                        data-search="birth certificate personal documents">
-
-                        <div class="service-image">
-
-                            <img
-                                src="assets/images/services/birth-certificate.jpeg"
-                                alt="Birth Certificate Services in Sri Lanka"
-                                loading="lazy">
-
-                        </div>
-
-                        <h3>Birth Certificate</h3>
-
-                        <p>
-                            Information about birth certificate applications and copies.
-                        </p>
-
-                        <span class="service-link">
-                            Explore Service →
-                        </span>
-
-                    </a>
-
-                    <a
-                        href="pages/service-details/national-id.html"
-                        class="service-card search-item"
-                        data-search="national identity card nic identity personal documents">
-
-                        <div class="service-image">
-
-                            <img
-                                src="assets/images/services/national-id.jpeg"
-                                alt="National Identity Card Service in Sri Lanka"
-                                loading="lazy">
-
-                        </div>
-
-                        <h3>National Identity Card</h3>
-
-                        <p>
-                            Information about obtaining or replacing a National Identity Card.
-                        </p>
-
-                        <span class="service-link">
-                            Explore Service →
-                        </span>
-
-                    </a>
-
-                    <a
-                        href="pages/service-details/passport.html"
-                        class="service-card search-item"
-                        data-search="passport immigration travel">
-
-                        <div class="service-image">
-
-                            <img
-                                src="assets/images/services/passport.png"
-                                alt="Passport Services in Sri Lanka"
-                                loading="lazy">
-
-                        </div>
-
-                        <h3>Passport Services</h3>
-
-                        <p>
-                            Passport application information and official procedures.
-                        </p>
-
-                        <span class="service-link">
-                            Explore Service →
-                        </span>
-
-                    </a>
-
-                    <a
-                        href="#services"
-                        class="service-card search-item"
-                        data-search="driving licence transport motor traffic">
-
-                        <div class="service-image">
-
-                            <img
-                                src="assets/images/services/driving-licence.png"
-                                alt="Driving Licence Services in Sri Lanka"
-                                loading="lazy">
-
-                        </div>
-
-                        <h3>Driving Licence</h3>
-
-                        <p>
-                            Driving licence application and renewal information.
-                        </p>
-
-                        <span class="service-link">
-                            Explore Service →
-                        </span>
-
-                    </a>
-
-                    <a
-                        href="#services"
-                        class="service-card search-item"
-                        data-search="vehicle registration transportation">
-
-                        <div class="service-image">
-
-                            <img
-                                src="assets/images/services/vehicle-registration.jpeg"
-                                alt="Vehicle Registration Services in Sri Lanka"
-                                loading="lazy">
-
-                        </div>
-
-                        <h3>Vehicle Revenue Licence</h3>
-
-                        <p>
-                            Vehicle registration and related government information.
-                        </p>
-
-                        <span class="service-link">
-                            Explore Service →
-                        </span>
-
-                    </a>
-
-                    <a
-                        href="#services"
-                        class="service-card search-item"
-                        data-search="police clearance security police">
-
-                        <div class="service-image">
-
-                            <img
-                                src="assets/images/services/police-clearance.png"
-                                alt="Police Clearance Services in Sri Lanka"
-                                loading="lazy">
-
-                        </div>
-
-                        <h3>Police Clearance</h3>
-
-                        <p>
-                            Information about police clearance certificate services.
-                        </p>
-
-                        <span class="service-link">
-                            Explore Service →
-                        </span>
-
-                    </a>
-
-                    <a
-                        href="#services"
-                        class="service-card search-item"
-                        data-search="marriage certificate personal documents">
-
-                        <div class="service-image">
-
-                            <img
-                                src="assets/images/services/marriage-certificate.png"
-                                alt="Marriage Certificate Services in Sri Lanka"
-                                loading="lazy">
-
-                        </div>
-
-                        <h3>Marriage Certificate</h3>
-
-                        <p>
-                            Information about marriage registration and certificates.
-                        </p>
-
-                        <span class="service-link">
-                            Explore Service →
-                        </span>
-
-                    </a>
-
-                    <a
-                        href="#services"
-                        class="service-card search-item"
-                        data-search="tin tax revenue registration">
-
-                        <div class="service-image">
-
-                            <img
-                                src="assets/images/services/tin-registration.jpg"
-                                alt="TIN Registration Services in Sri Lanka"
-                                loading="lazy">
-
-                        </div>
-
-                        <h3>Tax Registration (TIN)</h3>
-
-                        <p>
-                            Information about taxpayer identification registration.
-                        </p>
-
-                        <span class="service-link">
-                            Explore Service →
-                        </span>
-
-                    </a>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- ========================================
-                BROWSE SERVICES BY CATEGORY
-             ========================================= -->
-
-<section class="category-section" id="categories">
+<!-- ====================================
+     POPULAR GOVERNMENT SERVICES
+===================================== -->
+
+<section class="section" id="popular-services">
 
     <div class="container">
 
-        <!-- SECTION HEADER -->
-        <div class="category-header">
+        <div class="section-top">
 
-            <div class="category-heading">
+            <div class="section-heading">
 
-                <span class="section-label">
-                    EXPLORE GOVERNMENT SERVICES
-                </span>
-
-                <h2>Browse Services by Category</h2>
+                <h2 data-i18n="popularServices">
+                    Popular Government Services
+                </h2>
 
                 <p>
-                    Find government services according to your needs.
+                    Access frequently requested government services.
                 </p>
 
             </div>
 
-            <a href="services.html" class="all-categories-btn">
-                All Categories
-                <i class="fa-solid fa-arrow-right"></i>
-            </a>
-
         </div>
 
+        <div class="service-grid">
 
-        <!-- CATEGORY CAROUSEL -->
-        <div class="category-carousel">
+            <!-- 01. BIRTH CERTIFICATE -->
 
-            <div class="category-track" id="categoryTrack">
+            <div class="service-card search-item" id="service-birth-certificate" data-search="birth certificate personal documents">
 
-                <!-- CATEGORY GROUP -->
-                <div class="category-group">
+                <div class="service-image">
 
-
-                    <!-- 01 PERSONAL DOCUMENTS -->
-                    <article class="category-card">
-
-                        <img
-                            src="assets/images/categories/personal-documents.jpg"
-                            alt="Personal Documents"
-                            class="category-image">
-
-                        <div class="category-card-content">
-
-                            <h3>Personal Documents</h3>
-
-                            <ul class="category-services">
-                                <li>National Identity Card (NIC)</li>
-                                <li>Birth Certificates</li>
-                                <li>Marriage Certificates</li>
-                                <li>Death Certificates</li>
-                            </ul>
-
-                            <div class="category-actions">
-
-                                <a href="services.html?category=personal-documents&mode=physical"
-                                   class="physical-btn">
-                                    <i class="fa-solid fa-building"></i>
-                                    Physical
-                                </a>
-
-                                <a href="services.html?category=personal-documents&mode=online"
-                                   class="online-btn">
-                                    <i class="fa-solid fa-globe"></i>
-                                    Fully Online
-                                </a>
-
-                            </div>
-
-                        </div>
-
-                    </article>
-
-
-                    <!-- 02 IMMIGRATION & TRAVEL -->
-                    <article class="category-card">
-
-                        <img
-                            src="assets/images/categories/immigration.jpg"
-                            alt="Immigration and Travel"
-                            class="category-image">
-
-                        <div class="category-card-content">
-
-                            <h3>Immigration & Travel</h3>
-
-                            <ul class="category-services">
-                                <li>Passport Applications</li>
-                                <li>Visa Services</li>
-                                <li>Citizenship Applications</li>
-                                <li>Travel Documents</li>
-                            </ul>
-
-                            <div class="category-actions">
-
-                                <a href="services.html?category=immigration&mode=physical"
-                                   class="physical-btn">
-                                    <i class="fa-solid fa-building"></i>
-                                    Physical
-                                </a>
-
-                                <a href="services.html?category=immigration&mode=online"
-                                   class="online-btn">
-                                    <i class="fa-solid fa-globe"></i>
-                                    Fully Online
-                                </a>
-
-                            </div>
-
-                        </div>
-
-                    </article>
-
-
-                    <!-- 03 EDUCATION -->
-                    <article class="category-card">
-
-                        <img
-                            src="assets/images/categories/education.jpg"
-                            alt="Education"
-                            class="category-image">
-
-                        <div class="category-card-content">
-
-                            <h3>Education</h3>
-
-                            <ul class="category-services">
-                                <li>University Admissions</li>
-                                <li>Scholarship Applications</li>
-                                <li>Examination Services</li>
-                                <li>Educational Certificates</li>
-                            </ul>
-
-                            <div class="category-actions">
-
-                                <a href="services.html?category=education&mode=physical"
-                                   class="physical-btn">
-                                    <i class="fa-solid fa-building"></i>
-                                    Physical
-                                </a>
-
-                                <a href="services.html?category=education&mode=online"
-                                   class="online-btn">
-                                    <i class="fa-solid fa-globe"></i>
-                                    Fully Online
-                                </a>
-
-                            </div>
-
-                        </div>
-
-                    </article>
-
-
-                    <!-- 04 HEALTH -->
-                    <article class="category-card">
-
-                        <img
-                            src="assets/images/categories/health.jpg"
-                            alt="Health Services"
-                            class="category-image">
-
-                        <div class="category-card-content">
-
-                            <h3>Health</h3>
-
-                            <ul class="category-services">
-                                <li>Hospital Services</li>
-                                <li>Medical Certificates</li>
-                                <li>Public Health Services</li>
-                                <li>Health Programmes</li>
-                            </ul>
-
-                            <div class="category-actions">
-
-                                <a href="services.html?category=health&mode=physical"
-                                   class="physical-btn">
-                                    <i class="fa-solid fa-building"></i>
-                                    Physical
-                                </a>
-
-                                <a href="services.html?category=health&mode=online"
-                                   class="online-btn">
-                                    <i class="fa-solid fa-globe"></i>
-                                    Fully Online
-                                </a>
-
-                            </div>
-
-                        </div>
-
-                    </article>
-
-
-                    <!-- 05 TRANSPORTATION -->
-                    <article class="category-card">
-
-                        <img
-                            src="assets/images/categories/transportation.jpg"
-                            alt="Transportation"
-                            class="category-image">
-
-                        <div class="category-card-content">
-
-                            <h3>Transportation</h3>
-
-                            <ul class="category-services">
-                                <li>Driving Licence Services</li>
-                                <li>Vehicle Registration</li>
-                                <li>Vehicle Revenue Licence</li>
-                                <li>Vehicle Ownership Transfer</li>
-                            </ul>
-
-                            <div class="category-actions">
-
-                                <a href="services.html?category=transportation&mode=physical"
-                                   class="physical-btn">
-                                    <i class="fa-solid fa-building"></i>
-                                    Physical
-                                </a>
-
-                                <a href="services.html?category=transportation&mode=online"
-                                   class="online-btn">
-                                    <i class="fa-solid fa-globe"></i>
-                                    Fully Online
-                                </a>
-
-                            </div>
-
-                        </div>
-
-                    </article>
-
-
-                    <!-- 06 BUSINESS & INDUSTRY -->
-                    <article class="category-card">
-
-                        <img
-                            src="assets/images/categories/business.jpg"
-                            alt="Business and Industry"
-                            class="category-image">
-
-                        <div class="category-card-content">
-
-                            <h3>Business & Industry</h3>
-
-                            <ul class="category-services">
-                                <li>Business Registration</li>
-                                <li>Trade Licences</li>
-                                <li>Industry Permits</li>
-                                <li>Business Development</li>
-                            </ul>
-
-                            <div class="category-actions">
-
-                                <a href="services.html?category=business&mode=physical"
-                                   class="physical-btn">
-                                    <i class="fa-solid fa-building"></i>
-                                    Physical
-                                </a>
-
-                                <a href="services.html?category=business&mode=online"
-                                   class="online-btn">
-                                    <i class="fa-solid fa-globe"></i>
-                                    Fully Online
-                                </a>
-
-                            </div>
-
-                        </div>
-
-                    </article>
-
-
-                    <!-- 07 TAX & REVENUE -->
-                    <article class="category-card">
-
-                        <img
-                            src="assets/images/categories/tax.jpg"
-                            alt="Tax and Revenue"
-                            class="category-image">
-
-                        <div class="category-card-content">
-
-                            <h3>Tax & Revenue</h3>
-
-                            <ul class="category-services">
-                                <li>Tax Registration</li>
-                                <li>Income Tax Services</li>
-                                <li>Tax Payments</li>
-                                <li>Tax Clearance</li>
-                            </ul>
-
-                            <div class="category-actions">
-
-                                <a href="services.html?category=tax&mode=physical"
-                                   class="physical-btn">
-                                    <i class="fa-solid fa-building"></i>
-                                    Physical
-                                </a>
-
-                                <a href="services.html?category=tax&mode=online"
-                                   class="online-btn">
-                                    <i class="fa-solid fa-globe"></i>
-                                    Fully Online
-                                </a>
-
-                            </div>
-
-                        </div>
-
-                    </article>
-
-
-                    <!-- 08 LAND & PROPERTY -->
-                    <article class="category-card">
-
-                        <img
-                            src="assets/images/categories/land.jpg"
-                            alt="Land and Property"
-                            class="category-image">
-
-                        <div class="category-card-content">
-
-                            <h3>Land & Property</h3>
-
-                            <ul class="category-services">
-                                <li>Land Registration</li>
-                                <li>Land Title Services</li>
-                                <li>Property Registration</li>
-                                <li>Land Information</li>
-                            </ul>
-
-                            <div class="category-actions">
-
-                                <a href="services.html?category=land&mode=physical"
-                                   class="physical-btn">
-                                    <i class="fa-solid fa-building"></i>
-                                    Physical
-                                </a>
-
-                                <a href="services.html?category=land&mode=online"
-                                   class="online-btn">
-                                    <i class="fa-solid fa-globe"></i>
-                                    Fully Online
-                                </a>
-
-                            </div>
-
-                        </div>
-
-                    </article>
-
-
-                    <!-- 09 SOCIAL WELFARE -->
-                    <article class="category-card">
-
-                        <img
-                            src="assets/images/categories/social-welfare.jpg"
-                            alt="Social Welfare"
-                            class="category-image">
-
-                        <div class="category-card-content">
-
-                            <h3>Social Welfare</h3>
-
-                            <ul class="category-services">
-                                <li>Social Assistance</li>
-                                <li>Pension Services</li>
-                                <li>Aswesuma Benefits</li>
-                                <li>Disability Assistance</li>
-                            </ul>
-
-                            <div class="category-actions">
-
-                                <a href="services.html?category=social-welfare&mode=physical"
-                                   class="physical-btn">
-                                    <i class="fa-solid fa-building"></i>
-                                    Physical
-                                </a>
-
-                                <a href="services.html?category=social-welfare&mode=online"
-                                   class="online-btn">
-                                    <i class="fa-solid fa-globe"></i>
-                                    Fully Online
-                                </a>
-
-                            </div>
-
-                        </div>
-
-                    </article>
-
-
-                    <!-- 10 POLICE & SECURITY -->
-                    <article class="category-card">
-
-                        <img
-                            src="assets/images/categories/police.jpg"
-                            alt="Police and Security"
-                            class="category-image">
-
-                        <div class="category-card-content">
-
-                            <h3>Police & Security</h3>
-
-                            <ul class="category-services">
-                                <li>Police Clearance Reports</li>
-                                <li>Police Complaints</li>
-                                <li>Lost Property Reports</li>
-                                <li>Public Safety Services</li>
-                            </ul>
-
-                            <div class="category-actions">
-
-                                <a href="services.html?category=police&mode=physical"
-                                   class="physical-btn">
-                                    <i class="fa-solid fa-building"></i>
-                                    Physical
-                                </a>
-
-                                <a href="services.html?category=police&mode=online"
-                                   class="online-btn">
-                                    <i class="fa-solid fa-globe"></i>
-                                    Fully Online
-                                </a>
-
-                            </div>
-
-                        </div>
-
-                    </article>
-
-
-                    <!-- 11 EMPLOYMENT -->
-                    <article class="category-card">
-
-                        <img
-                            src="assets/images/categories/employment.jpg"
-                            alt="Employment"
-                            class="category-image">
-
-                        <div class="category-card-content">
-
-                            <h3>Employment</h3>
-
-                            <ul class="category-services">
-                                <li>Government Job Vacancies</li>
-                                <li>Public Service Recruitment</li>
-                                <li>Employment Registration</li>
-                                <li>Career Guidance</li>
-                            </ul>
-
-                            <div class="category-actions">
-
-                                <a href="services.html?category=employment&mode=physical"
-                                   class="physical-btn">
-                                    <i class="fa-solid fa-building"></i>
-                                    Physical
-                                </a>
-
-                                <a href="services.html?category=employment&mode=online"
-                                   class="online-btn">
-                                    <i class="fa-solid fa-globe"></i>
-                                    Fully Online
-                                </a>
-
-                            </div>
-
-                        </div>
-
-                    </article>
-
-
-                    <!-- 12 AGRICULTURE & FISHERIES -->
-                    <article class="category-card">
-
-                        <img
-                            src="assets/images/categories/agriculture.jpg"
-                            alt="Agriculture and Fisheries"
-                            class="category-image">
-
-                        <div class="category-card-content">
-
-                            <h3>Agriculture & Fisheries</h3>
-
-                            <ul class="category-services">
-                                <li>Farmer Registration</li>
-                                <li>Agricultural Assistance</li>
-                                <li>Fisheries Registration</li>
-                                <li>Fisheries Development</li>
-                            </ul>
-
-                            <div class="category-actions">
-
-                                <a href="services.html?category=agriculture&mode=physical"
-                                   class="physical-btn">
-                                    <i class="fa-solid fa-building"></i>
-                                    Physical
-                                </a>
-
-                                <a href="services.html?category=agriculture&mode=online"
-                                   class="online-btn">
-                                    <i class="fa-solid fa-globe"></i>
-                                    Fully Online
-                                </a>
-
-                            </div>
-
-                        </div>
-
-                    </article>
+                    <img
+                        src="assets/images/services/birth-certificate.jpeg"
+                        alt="Birth Certificate Service in Sri Lanka"
+                        loading="lazy">
 
                 </div>
+
+                <h3>Birth Certificate</h3>
+
+                <p>
+                    Information about Birth Certificate applications and copies.
+                </p>
+
+                <div class="service-options"><a class="service-option" href="pages/authentication/signin.html">Prototype requirements</a><span class="service-divider" aria-hidden="true"></span><span class="service-option unavailable">No online issuance</span></div>
+
+            </div>
+
+
+            <!-- 02. NATIONAL IDENTITY CARD -->
+
+            <div class="service-card search-item" id="service-national-id" data-search="national identity card nic identity personal documents">
+
+                <div class="service-image">
+
+                    <img
+                        src="assets/images/services/national-id.jpeg"
+                        alt="National Identity Card Service in Sri Lanka"
+                        loading="lazy">
+
+                </div>
+
+                <h3>National Identity Card</h3>
+
+                <p>
+                    Information about obtaining or replacing a National Identity Card.
+                </p>
+
+                <div class="service-options"><a class="service-option" href="pages/authentication/signin.html">LifePath guidance</a><span class="service-divider" aria-hidden="true"></span><span class="service-option unavailable">No NIC application</span></div>
+
+            </div>
+
+
+            <!-- 03. PASSPORT SERVICES -->
+
+            <div class="service-card search-item" id="service-passport" data-search="passport immigration travel">
+
+                <div class="service-image">
+
+                    <img
+                        src="assets/images/services/passport.png"
+                        alt="Passport Services in Sri Lanka"
+                        loading="lazy">
+
+                </div>
+
+                <h3>Passport Services</h3>
+
+                <p>
+                    Passport application information and official procedures.
+                </p>
+
+                <div class="service-options"><a class="service-option" href="pages/authentication/signin.html">Prepare demo application</a><span class="service-divider" aria-hidden="true"></span><span class="service-option unavailable">No official submission</span></div>
+
+            </div>
+
+
+            <!-- 04. DRIVING LICENCE -->
+
+            <div class="service-card search-item" id="service-driving-licence" data-search="driving licence transport motor traffic">
+
+                <div class="service-image">
+
+                    <img
+                        src="assets/images/services/driving-licence.png"
+                        alt="Driving Licence Services in Sri Lanka"
+                        loading="lazy">
+
+                </div>
+
+                <h3>Driving Licence</h3>
+
+                <p>
+                    Driving licence application and renewal information.
+                </p>
+
+                <div class="service-options"><a class="service-option" href="pages/authentication/signin.html">LifePath guidance</a><span class="service-divider" aria-hidden="true"></span><span class="service-option unavailable">No licence application</span></div>
+
+            </div>
+
+
+            <!-- 05. VEHICLE REVENUE LICENCE -->
+
+            <div class="service-card search-item" id="service-vehicle-revenue-licence" data-search="vehicle registration transportation revenue licence">
+
+                <div class="service-image">
+
+                    <img
+                        src="assets/images/services/vehicle-registration.jpeg"
+                        alt="Vehicle Revenue Licence Services in Sri Lanka"
+                        loading="lazy">
+
+                </div>
+
+                <h3>Vehicle Revenue Licence</h3>
+
+                <p>
+                    Vehicle registration and related government information.
+                </p>
+
+                <div class="service-options"><span class="service-option unavailable">Registry placeholder - pending</span></div>
+
+            </div>
+
+
+            <!-- 06. POLICE CLEARANCE -->
+
+            <div class="service-card search-item" id="service-police-clearance" data-search="police clearance security police">
+
+                <div class="service-image">
+
+                    <img
+                        src="assets/images/services/police-clearance.png"
+                        alt="Police Clearance Services in Sri Lanka"
+                        loading="lazy">
+
+                </div>
+
+                <h3>Police Clearance</h3>
+
+                <p>
+                    Information about police clearance certificate services.
+                </p>
+
+                <div class="service-options"><span class="service-option unavailable">Not in current demo</span></div>
+
+            </div>
+
+
+            <!-- 07. MARRIAGE CERTIFICATE -->
+
+            <div class="service-card search-item" id="service-marriage-certificate" data-search="marriage certificate personal documents">
+
+                <div class="service-image">
+
+                    <img
+                        src="assets/images/services/marriage-certificate.png"
+                        alt="Marriage Certificate Services in Sri Lanka"
+                        loading="lazy">
+
+                </div>
+
+                <h3>Marriage Certificate</h3>
+
+                <p>
+                    Information about marriage registration and certificates.
+                </p>
+
+                <div class="service-options"><span class="service-option unavailable">Not in current demo</span></div>
+
+            </div>
+
+
+            <!-- 08. TIN REGISTRATION -->
+
+            <div class="service-card search-item" id="service-tin-registration" data-search="tin tax revenue registration">
+
+                <div class="service-image">
+
+                    <img
+                        src="assets/images/services/tin-registration.jpg"
+                        alt="TIN Registration Services in Sri Lanka"
+                        loading="lazy">
+
+                </div>
+
+                <h3>Tax Registration (TIN)</h3>
+
+                <p>
+                    Information about taxpayer identification registration.
+                </p>
+
+                <div class="service-options"><span class="service-option unavailable">Not in current demo</span></div>
 
             </div>
 
@@ -1303,100 +724,22 @@
 
 </section>
 
+
+        <!-- ========================================
+                BROWSE SERVICES BY CATEGORY
+             ========================================= -->
+
+<section class="section section-light" id="categories"><div class="container"><div class="section-heading"><h2>Available prototype workflows</h2><p>Only the following capabilities are integrated. Other service cards indicate planned scope, not operational services.</p></div><div class="service-grid"><article class="service-card scope-card"><h3>Passport preparation</h3><p>Requirements, synthetic documents, internal submission, review and demo appointments.</p><a class="service-link" href="pages/authentication/signin.html">Sign in to access</a></article><article class="service-card scope-card"><h3>Birth certificate requirements</h3><p>Prototype checklist guidance; no official issuance.</p><a class="service-link" href="pages/authentication/signin.html">Sign in to access</a></article><article class="service-card scope-card"><h3>LifePath AI</h3><p>English, Sinhala and Tamil prototype guidance. Live Gemini requires a designated synthetic account and server opt-in.</p><a class="service-link" href="pages/authentication/signin.html">Sign in to access</a></article></div></div></section>
+
         <!-- ====================================
              GOVERNMENT APPLICATIONS & FORMS
         ===================================== -->
 
-        <section class="section section-light" id="applications">
+        <section class="section section-light" id="applications"><div class="container"><div class="application-wrapper"><div class="application-content"><h2>Track your prototype application</h2><p>Access the verified citizen portal for synthetic passport preparation, document readiness, internal application tracking, milestone notifications and Smart Access appointments.</p><p>Authorized immigration officers can review bound evidence and operate the demo queue. Official inspection remains required.</p><a href="pages/authentication/signin.html" class="primary-btn">Sign in to verified portal</a></div><div class="application-visual"><i class="fa-solid fa-folder-open" aria-hidden="true"></i><h3>Internal review only</h3><p>No government approval, real appointments or payments.</p></div></div></div></section>
 
-            <div class="container">
+<!-- AI ASSISTANT SECTION -->
 
-                <div class="application-wrapper">
-
-                    <div class="application-content">
-
-                        <h2 data-i18n="applicationTitle">
-                            Government Applications & Forms
-                        </h2>
-
-                        <p>
-                            Find official application forms, guidelines
-                            and online government application resources
-                            in one convenient place.
-                        </p>
-
-                        <div class="application-list">
-
-                            <div class="application-item">
-
-                                <i class="fa-solid fa-file-circle-check"></i>
-
-                                <div>
-                                    <h4>Online Applications</h4>
-                                    <p>Access available online government services.</p>
-                                </div>
-
-                            </div>
-
-                            <div class="application-item">
-
-                                <i class="fa-solid fa-file-pdf"></i>
-
-                                <div>
-                                    <h4>Download Application Forms</h4>
-                                    <p>Find official downloadable forms.</p>
-                                </div>
-
-                            </div>
-
-                            <div class="application-item">
-
-                                <i class="fa-solid fa-book-open"></i>
-
-                                <div>
-                                    <h4>Application Guidelines</h4>
-                                    <p>Understand application requirements and procedures.</p>
-                                </div>
-
-                            </div>
-
-                            <div class="application-item">
-
-                                <i class="fa-solid fa-magnifying-glass-chart"></i>
-
-                                <div>
-                                    <h4>Application Tracking</h4>
-                                    <p>Access tracking through supported official systems.</p>
-                                </div>
-
-                            </div>
-
-                        </div>
-
-                    </div>
-
-                    <div class="application-visual">
-
-                        <i class="fa-solid fa-folder-open"></i>
-
-                        <h3>Everything in One Place</h3>
-
-                        <p>
-                            Find government forms and application resources
-                            without searching multiple websites.
-                        </p>
-
-                        <a href="#services" class="gold-btn">
-                            Explore Applications
-                        </a>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </section>
+<section class="ai-assistant-section" id="lifepath"><div class="ai-assistant-content"><div class="ai-robot-container"><img class="assistant-static" src="assets/images/ai/hari-ai-hologram.png" alt="HARIMAGA AI assistant illustration" loading="lazy"></div><div class="ai-assistant-info"><span class="ai-label">LIFEPATH AI - PROTOTYPE GUIDANCE</span><h2>Meet your <span>AI Assistant</span></h2><p>Explore suggested government-service journeys in English, Sinhala and Tamil. Use fictional situations only. The server controls live Gemini access; guidance is not official advice.</p><a href="pages/authentication/signin.html" class="ai-start-button">Sign in to LifePath AI</a></div></div></section>
 
     </main>
 
@@ -1405,100 +748,7 @@
          FOOTER
     ========================================= -->
 
-    <footer class="footer">
-
-        <div class="container">
-
-            <div class="footer-grid">
-
-                <!-- ABOUT -->
-                <div class="footer-about">
-
-                    <a href="#home" class="logo">
-
-                        <img
-                            src="assets/images/logo/header.jpeg"
-                            alt="හරි මඟ Logo"
-                            class="logo-image">
-
-                    </a>
-
-                    <p>
-                        Making Sri Lankan Government Services
-                        and Public Information Accessible Through
-                        One Intelligent Digital Platform.
-                    </p>
-
-                </div>
-
-                <!-- QUICK LINKS -->
-                <div class="footer-column">
-
-                    <h3>Quick Links</h3>
-
-                    <a href="#home">Home</a>
-
-                    <a href="#services">Services</a>
-
-                    <a href="#institutions">Institutions</a>
-
-                    <a href="#applications">Applications</a>
-
-                    <a href="#information">Information</a>
-
-                </div>
-
-                <!-- RESOURCES -->
-                <div class="footer-column">
-
-                    <h3>Resources</h3>
-
-                    <a href="#news">News & Updates</a>
-
-                    <a href="#support">Help & Support</a>
-
-                    <a href="#support">FAQs</a>
-
-                    <a href="#support">Contact Us</a>
-
-                    <a href="#support">Feedback</a>
-
-                </div>
-
-                <!-- LEGAL -->
-                <div class="footer-column">
-
-                    <h3>Legal & Policies</h3>
-
-                    <a href="#support">Privacy Policy</a>
-
-                    <a href="#support">Terms & Conditions</a>
-
-                    <a href="#support">Accessibility</a>
-
-                    <a href="#support">Disclaimer</a>
-
-                </div>
-
-            </div>
-
-            <!-- FOOTER BOTTOM -->
-            <div class="footer-bottom">
-
-                <p>
-                    © 2026 හරි මඟ | RIGHT PATH.
-                    All Rights Reserved.
-                </p>
-
-                <p>
-                    Designed for Sri Lanka 🇱🇰
-                </p>
-
-            </div>
-
-        </div>
-
-    </footer>
+    <footer class="footer" id="footer"><div class="container" id="support"><div class="footer-grid"><div class="footer-about"><h3>HARIMAGA AI</h3><p>Independent student prototype. Not affiliated with a government authority. Do not enter real personal information or upload real documents.</p></div><div class="footer-column"><h3>Explore</h3><a href="#home">Home</a><a href="#popular-services">Services</a><a href="#categories">Prototype scope</a></div><div class="footer-column"><h3>Verified workflows</h3><a href="#applications">Application tracking</a><a href="#lifepath">LifePath AI</a><a href="pages/authentication/signin.html">Sign in</a></div></div><div class="footer-bottom"><p>2026 HARIMAGA AI - Student prototype</p><p>No official transactions or approvals.</p></div></div></footer>
 
 </body>
 

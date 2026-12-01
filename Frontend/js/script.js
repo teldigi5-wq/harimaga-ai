@@ -151,7 +151,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
                     const result = document.createElement("a");
 
-                    result.href = item.getAttribute("href");
+                    const target = item.id;
+                    if (!/^service-[a-z-]+$/.test(target)) return;
+                    result.href = "#" + target;
 
                     result.className = "search-result-item";
 
