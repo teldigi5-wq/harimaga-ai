@@ -1,6 +1,7 @@
 // Local prototype navigation only. Server-side authorization remains authoritative.
 import {mountCatalog} from "./service-catalog.mjs";
 import {mountTracking} from "./application-tracking.mjs";
+import {mountLifePath} from "./lifepath-ui.mjs";
 
 export function portalPathFor(session) {
     if (session?.authenticated !== true || typeof session.uid !== "string" ||
@@ -39,10 +40,12 @@ export async function mountPortal({
     let disposed = false;
     let stopCatalog = () => {};
     let stopTracking = () => {};
+    let stopLifePath = () => {};
 
     function lock(message) {
         stopCatalog();
         stopTracking();
+        stopLifePath();
         content.hidden = true;
         logout.disabled = true;
         back.hidden = false;
@@ -108,6 +111,8 @@ export async function mountPortal({
             stopCatalog = mountCatalog({doc, client, isActive: () =>
                 !disposed && !busy && sameSession(session, client.getSession())});
             stopTracking = mountTracking({doc, client, isActive: () =>
+                !disposed && !busy && sameSession(session, client.getSession())});
+            stopLifePath = mountLifePath({doc, client, isActive: () =>
                 !disposed && !busy && sameSession(session, client.getSession())});
         }
     } catch {

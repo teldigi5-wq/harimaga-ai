@@ -92,7 +92,19 @@
                     <button id="trackingNotify" type="button" disabled>Load milestone notifications</button>
                     <p id="trackingNotices" role="status" aria-live="polite"></p>
                 </article>
-                <article><h2>LifePath AI and Smart Access</h2><p>Integration pending.</p></article>
+                <article>
+                    <h2>LifePath AI — AI Assistance</h2>
+                    <p>Controlled live Gemini prototype. Fictional situations only. Do not enter names, identification numbers, addresses, contact details or real citizen information. Text is sent to Gemini when enabled.</p>
+                    <label for="lifePathLanguage">Guidance language</label>
+                    <select id="lifePathLanguage" disabled><option value="en">English</option><option value="si">සිංහල</option><option value="ta">தமிழ்</option></select>
+                    <label for="lifePathText">Describe a fictional government-service situation</label>
+                    <textarea id="lifePathText" maxlength="480" rows="4" autocomplete="off" disabled></textarea>
+                    <label><input id="lifePathAck" type="checkbox" disabled> I confirm this is fictional text with no personal data and consent to processing by Gemini.</label>
+                    <button id="lifePathSend" type="button" disabled>Plan my suggested journey</button>
+                    <p id="lifePathStatus" role="status" aria-live="polite">Live AI requires a designated synthetic account and server opt-in.</p>
+                    <div id="lifePathResult" role="status" aria-live="polite" style="white-space: pre-wrap; overflow-wrap: anywhere;"></div>
+                    <p>Smart Access appointment integration pending.</p>
+                </article>
             </div>
         </section>
     </main>
