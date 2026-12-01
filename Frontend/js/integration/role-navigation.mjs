@@ -4,6 +4,7 @@ import {mountTracking} from "./application-tracking.mjs";
 import {mountLifePath} from "./lifepath-ui.mjs";
 import {mountOfficerReview} from "./officer-review.mjs";
 import {mountSmartAccess} from "./smart-access.mjs";
+import {mountOfficerQueue} from "./officer-queue.mjs";
 
 export function portalPathFor(session) {
     if (session?.authenticated !== true || typeof session.uid !== "string" ||
@@ -45,6 +46,7 @@ export async function mountPortal({
     let stopLifePath = () => {};
     let stopOfficerReview = () => {};
     let stopSmartAccess = () => {};
+    let stopOfficerQueue = () => {};
 
     function lock(message) {
         stopCatalog();
@@ -52,6 +54,7 @@ export async function mountPortal({
         stopLifePath();
         stopOfficerReview();
         stopSmartAccess();
+        stopOfficerQueue();
         content.hidden = true;
         logout.disabled = true;
         back.hidden = false;
@@ -124,6 +127,9 @@ export async function mountPortal({
                 !disposed && !busy && sameSession(session, client.getSession())});
         } else if (role === "officer") {
             stopOfficerReview = mountOfficerReview({doc, client, isActive: () =>
+                !disposed && !busy && sameSession(session, client.getSession())});
+            stopOfficerQueue = mountOfficerQueue({doc, client, isActive: () =>
+                current.departmentId === "department_immigration_emigration" &&
                 !disposed && !busy && sameSession(session, client.getSession())});
         }
     } catch {

@@ -45,7 +45,18 @@
                     <p id="reviewStatus" role="status" aria-live="polite">Load department applications after signing in.</p>
                     <p id="reviewResult" role="status" aria-live="polite"></p>
                 </article>
-                <article><h2>Appointment queue</h2><p>Integration pending.</p></article>
+                <article>
+                    <h2>Smart Access — Officer counter</h2>
+                    <p>Immigration and Emigration synthetic schedule only. Select a slot in Sri Lanka time, then retrieve the authoritative queue. Counter calls do not establish inspection or approval.</p>
+                    <button id="counterSchedule" type="button" disabled>Refresh demo schedule</button>
+                    <label for="counterSlot">Demo appointment slot</label>
+                    <select id="counterSlot" disabled></select>
+                    <button id="counterRead" type="button" disabled>Read selected queue</button>
+                    <p id="counterResult" role="status" aria-live="polite"></p>
+                    <label><input id="counterAck" type="checkbox" disabled> I confirm calling the next demo ticket, not completing inspection or granting approval.</label>
+                    <button id="counterAdvance" type="button" disabled>Call next demo ticket</button>
+                    <p id="counterStatus" role="status" aria-live="polite">Requires an authorized immigration officer session.</p>
+                </article>
             </div>
         </section>
     </main>
