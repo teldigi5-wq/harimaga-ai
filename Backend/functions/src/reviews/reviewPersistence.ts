@@ -119,7 +119,7 @@ export const authorizeReviewOfficer = async (
   return {uid: identity.uid, grant};
 };
 
-const readApplication = async (
+export const readApplication = async (
   applicationId: string,
   transaction: Transaction
 ): Promise<ApplicationSubmissionRecord> => {
@@ -200,7 +200,7 @@ const readApplication = async (
   return record;
 };
 
-const readReview = async (
+export const readReview = async (
   application: ApplicationSubmissionRecord,
   transaction: Transaction
 ): Promise<ReviewState | null> => {

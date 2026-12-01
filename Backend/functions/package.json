@@ -11,7 +11,7 @@
     "logs": "firebase functions:log",
     "test:rules": "node --test tests/firestore.rules.test.cjs",
     "test:api": "node --test tests/assessment.api.test.cjs",
-    "test:ci": "npm run test:documents && npm run test:document-requests && npm run test:images && npm run test:extraction && npm run test:gemini && npm run test:rules && npm run test:api && npm run test:rbac && npm run test:registry && npm run test:storage && npm run test:consistency && npm run test:readiness && npm run test:applications && npm run test:reviews",
+    "test:ci": "npm run test:documents && npm run test:document-requests && npm run test:images && npm run test:extraction && npm run test:gemini && npm run test:rules && npm run test:api && npm run test:rbac && npm run test:registry && npm run test:storage && npm run test:consistency && npm run test:readiness && npm run test:applications && npm run test:reviews && npm run test:tracking",
     "test:documents": "node --test tests/document.validation.test.cjs",
     "test:document-requests": "node --test tests/document.request.test.cjs",
     "test:images": "node --test tests/image.sanitization.test.cjs",
@@ -38,7 +38,10 @@
     "test:applications": "npm run test:applications:unit && npm run test:applications:integration",
     "test:reviews:unit": "node --test --test-reporter=tap --test-concurrency=1 tests/review.lifecycle.test.cjs",
     "test:reviews:integration": "node --test --test-reporter=tap --test-concurrency=1 tests/review.api.test.cjs",
-    "test:reviews": "npm run test:reviews:unit && npm run test:reviews:integration"
+    "test:reviews": "npm run test:reviews:unit && npm run test:reviews:integration",
+    "test:tracking:unit": "node --test --test-reporter=tap --test-concurrency=1 tests/tracking.contracts.test.cjs",
+    "test:tracking:integration": "node --test --test-reporter=tap --test-concurrency=1 tests/tracking.api.test.cjs",
+    "test:tracking": "npm run test:tracking:unit && npm run test:tracking:integration"
   },
   "engines": {
     "node": "24"
