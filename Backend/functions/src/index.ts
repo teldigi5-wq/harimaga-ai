@@ -79,4 +79,4 @@ export {
   advanceAppointmentQueue,
 } from "./appointments/appointmentApi";
 
-export {planLifePath} from "./lifepath/lifePathApi";
+export {planLifePath, planNaturalLifePath} from "./lifepath/lifePathApi";

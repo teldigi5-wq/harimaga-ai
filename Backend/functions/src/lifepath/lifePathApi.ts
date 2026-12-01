@@ -12,13 +12,19 @@ import {
 import {readExactReviewRecord} from "../reviews/reviewValidation";
 import {
   createLiveSyntheticLifePathClassifier,
+  createSyntheticNaturalLanguageLifePathClassifier,
   parseLifePathFixtureRequest,
 } from "./lifePathClassifier";
 import {
   reserveLifePathLiveAttempt,
+  requireNaturalLifePathLiveMode,
   resolveLifePathApiMode,
 } from "./lifePathApiMode";
 import {buildLifePath} from "./lifePathEngine";
+import {parseNaturalLifePathRequest} from "./lifePathNaturalRequest";
+import {
+  DefaultGeminiSdkTransport,
+} from "../documents/geminiExtractionProvider";
 import type {LifePathJourneyId} from "./lifePathEngine";
 
 const WINDOW_MS = 60000;
@@ -127,6 +133,67 @@ export const planLifePath = onCall({
     classificationMode,
     classificationStatus: result.classificationStatus,
     fixtureId,
+    plan: result.plan,
+  };
+});
+
+// Separate callable; never falls back to simulated classification.
+export const planNaturalLifePath = onCall({
+  region: "asia-south1",
+  memory: "256MiB",
+  concurrency: 1,
+  maxInstances: 1,
+  timeoutSeconds: 60,
+}, async (request) => {
+  request.rawRequest.res?.setHeader("Cache-Control", "no-store");
+  // Same citizen authorization and quota as the fixture endpoint.
+  const uid = await reserveQuota(request);
+  const input = parseNaturalLifePathRequest(request.data);
+  requireNaturalLifePathLiveMode(uid, process.env);
+
+  // Never store request text. Reserve before any outbound model request.
+  await db.runTransaction(async (transaction) => {
+    if (await authorize(request, transaction) !== uid) {
+      throw new HttpsError("permission-denied", "LifePath access denied.");
+    }
+    requireNaturalLifePathLiveMode(uid, process.env);
+    const ref = db.collection("lifePathLiveBudget").doc("demo");
+    const snapshot = await transaction.get(ref);
+    transaction.set(ref, reserveLifePathLiveAttempt(
+      snapshot.exists, snapshot.data(), uid
+    ));
+  });
+
+  requireNaturalLifePathLiveMode(uid, process.env);
+  const key = process.env.GEMINI_API_KEY?.trim();
+  if (!key) {
+    throw new HttpsError("failed-precondition", "Classifier unavailable.");
+  }
+  const result = await (async () => {
+    try {
+      const classify = createSyntheticNaturalLanguageLifePathClassifier(
+        new DefaultGeminiSdkTransport(key, 15000)
+      );
+      return await classify(input);
+    } catch {
+      return {
+        classificationStatus: "unavailable" as const,
+        plan: buildLifePath({journeyId: "unknown"}),
+      };
+    }
+  })();
+
+  await db.runTransaction(async (transaction) => {
+    if (await authorize(request, transaction) !== uid) {
+      throw new HttpsError("permission-denied", "LifePath access denied.");
+    }
+    requireNaturalLifePathLiveMode(uid, process.env);
+  });
+  return {
+    schemaVersion: 1,
+    classificationMode: "live" as const,
+    classificationStatus: result.classificationStatus,
+    language: input.language,
     plan: result.plan,
   };
 });

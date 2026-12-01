@@ -50,3 +50,25 @@ export const reserveLifePathLiveAttempt = (
   }
   return Object.freeze({ownerUid: uid, count: count + 1});
 };
+
+// Free-text live calls require a separate server-controlled opt-in.
+// Both live callables share the existing emulator-lifetime budget.
+export const requireNaturalLifePathLiveMode = (
+  uid: string, env: Readonly<NodeJS.ProcessEnv>
+): void => {
+  const selected = env.HARIMAGA_LIFEPATH_API_UID;
+  const fixtureFlag = env.HARIMAGA_LIFEPATH_API_LIVE;
+  if (env.HARIMAGA_NATURAL_LIFEPATH_LIVE !== "true" || env.CI ||
+    !isLocalDocumentStorageEnvironment(env) ||
+    env.HARIMAGA_LIVE_LIFEPATH !== "true" ||
+    env.HARIMAGA_NATURAL_LIFEPATH_CONSENT !== "fictional-text-only" ||
+    (fixtureFlag !== undefined && fixtureFlag !== "" &&
+      fixtureFlag !== "false") ||
+    !selected || !/^lifepath-live-[a-z0-9-]{1,64}$/.test(selected) ||
+    !env.GEMINI_API_KEY?.trim()) {
+    return invalid();
+  }
+  if (uid !== selected) {
+    throw new HttpsError("permission-denied", "LifePath access denied.");
+  }
+};

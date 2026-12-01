@@ -56,3 +56,50 @@ test("budget corruption and owner changes fail closed", () => {
     assert.throws(() => reserve(true, record, uid), {code: "data-loss"});
   }
 });
+
+const {requireNaturalLifePathLiveMode: naturalMode} =
+  require("../lib/lifepath/lifePathApiMode");
+const naturalLocal = Object.freeze({
+  ...local,
+  HARIMAGA_LIFEPATH_API_LIVE: "false",
+  HARIMAGA_NATURAL_LIFEPATH_LIVE: "true",
+  HARIMAGA_NATURAL_LIFEPATH_CONSENT: "fictional-text-only"
+});
+test("natural callable disabled by default and rejects invalid flag", () => {
+  for (const flag of [undefined, "", "false", "TRUE"]) {
+    assert.throws(() => naturalMode(uid, {...naturalLocal,
+      HARIMAGA_NATURAL_LIFEPATH_LIVE: flag}), {code: "failed-precondition"});
+  }
+});
+test("natural live mode admits only designated synthetic citizen", () => {
+  assert.doesNotThrow(() => naturalMode(uid, naturalLocal));
+  assert.throws(() => naturalMode("other-citizen", naturalLocal),
+    {code: "permission-denied"});
+  assert.throws(() => naturalMode("ordinary-citizen", {...naturalLocal,
+    HARIMAGA_LIFEPATH_API_UID: "ordinary-citizen"}),
+    {code: "failed-precondition"});
+});
+test("natural live mode requires explicit server consent and key", () => {
+  for (const [key, value] of [
+    ["HARIMAGA_LIVE_LIFEPATH", "false"],
+    ["HARIMAGA_NATURAL_LIFEPATH_CONSENT", "six-synthetic-only"],
+    ["GEMINI_API_KEY", " "], ["HARIMAGA_LIFEPATH_API_UID", undefined]
+  ]) assert.throws(() => naturalMode(uid, {...naturalLocal, [key]: value}),
+    {code: "failed-precondition"});
+});
+test("natural live mode rejects CI and conflicting project configuration", () => {
+  for (const [key, value] of [["CI", "true"],
+    ["FUNCTIONS_EMULATOR", "false"], ["GCLOUD_PROJECT", "real-project"],
+    ["GOOGLE_CLOUD_PROJECT", "real-project"],
+    ["FIRESTORE_EMULATOR_HOST", "remote:8080"]]) {
+    assert.throws(() => naturalMode(uid, {...naturalLocal, [key]: value}),
+      {code: "failed-precondition"});
+  }
+});
+test("fixture and natural live modes cannot both be enabled", () => {
+  for (const flag of ["true", "TRUE", "1"]) {
+    assert.throws(() => naturalMode(uid, {...naturalLocal,
+      HARIMAGA_LIFEPATH_API_LIVE: flag}), {code: "failed-precondition"});
+  }
+  assert.equal(mode(uid, naturalLocal), "simulated");
+});

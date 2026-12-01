@@ -48,10 +48,10 @@ async function makeUser(role = "citizen", department = "department_immigration_e
   assert.equal(typeof result.idToken, "string");
   return {uid, token: result.idToken};
 }
-async function call(user, data) {
+async function call(user, data, endpoint = "planLifePath") {
   const headers = {"Content-Type": "application/json"};
   if (user) headers.Authorization = "Bearer " + user.token;
-  const response = await fetch("http://127.0.0.1:5001/" + PROJECT + "/asia-south1/planLifePath", {
+  const response = await fetch("http://127.0.0.1:5001/" + PROJECT + "/asia-south1/" + endpoint, {
     method: "POST", redirect: "error", headers,
     body: JSON.stringify({data}), signal: AbortSignal.timeout(60000)
   });
@@ -174,4 +174,35 @@ test("LifePath authenticated HTTP orchestration and adversarial acceptance", {ti
     assert.equal((await db.collection("appointmentBookings").doc(user.uid).get()).exists, false);
   }
   console.log("PASS: COMPLETE LIFEPATH API ACCEPTANCE");
+});
+
+test("natural callable denies unauthorized and disabled requests without live budget", {timeout: 120000}, async () => {
+  const owner = await makeUser();
+  const officer = await makeUser("officer");
+  const admin = await makeUser("admin");
+  const endpoint = "planNaturalLifePath";
+  const input = {text: "I need a new passport.", language: "en", acknowledgeSyntheticOnly: true};
+  const budget = db.collection("lifePathLiveBudget").doc("demo");
+  assert.equal((await budget.get()).exists, false);
+  denied(await call(null, input, endpoint), 401, "UNAUTHENTICATED");
+  for (const user of [officer, admin]) {
+    denied(await call(user, input, endpoint), 403, "PERMISSION_DENIED");
+    assert.equal((await quota(user.uid).get()).exists, false);
+  }
+  for (const data of [{...input, acknowledgeSyntheticOnly: false},
+    {...input, ownerUid: owner.uid}, {...input, live: true},
+    {...input, apiKey: "NOT_A_REAL_KEY"}, {...input, text: "123456"}]) {
+    const response = await call(owner, data, endpoint);
+    denied(response, 400, "INVALID_ARGUMENT");
+    assert.equal(JSON.stringify(response.body).includes("NOT_A_REAL_KEY"), false);
+  }
+  denied(await call(owner, input, endpoint), 400, "FAILED_PRECONDITION");
+  const record = (await quota(owner.uid).get()).data();
+  assert.deepEqual(Object.keys(record).sort(), ["count", "windowStartMs"]);
+  assert.equal((await budget.get()).exists, false);
+  assert.equal((await db.collection("applications").where("ownerUid", "==", owner.uid).get()).size, 0);
+  assert.equal((await db.collection("appointmentBookings").doc(owner.uid).get()).exists, false);
+  await auth.updateUser(owner.uid, {disabled: true});
+  denied(await call(owner, input, endpoint), 401, "UNAUTHENTICATED");
+  console.log("PASS: Natural callable disabled, no model request or live reservation.");
 });
