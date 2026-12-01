@@ -11,6 +11,7 @@ import {
   assertLocalDocumentStorageEnvironment,
 } from "../storage/storageEnvironment";
 import {readExactReviewRecord} from "../reviews/reviewValidation";
+import {parseNaturalLifePathRequest} from "./lifePathNaturalRequest";
 import {
   buildLifePath,
   LIFE_PATH_INTENTS,
@@ -103,7 +104,7 @@ const parseModelResponse = (response: GeminiModelResponse) => {
   });
 };
 
-export const createSyntheticLifePathClassifier = (
+const createScenarioClassifier = (
   transport: GeminiModelTransport,
   timeoutMs = 15000
 ) => {
@@ -113,9 +114,8 @@ export const createSyntheticLifePathClassifier = (
     throw new HttpsError("failed-precondition", "Classifier unavailable.");
   }
 
-  return async (input: unknown) => {
+  return async (scenario: string) => {
     assertLocalDocumentStorageEnvironment();
-    const {fixtureId} = parseLifePathFixtureRequest(input);
     const controller = new AbortController();
     let timer: ReturnType<typeof setTimeout> | undefined;
     const deadline = new Promise<never>((_, reject) => {
@@ -129,7 +129,7 @@ export const createSyntheticLifePathClassifier = (
       const response = await Promise.race([
         transport.generateContent({
           model: VERIFIED_GEMINI_MODEL,
-          contents: [{text: fixtures[fixtureId]}],
+          contents: [{text: scenario}],
           config: {
             systemInstruction: instruction,
             responseMimeType: "application/json",
@@ -160,6 +160,32 @@ export const createSyntheticLifePathClassifier = (
     } finally {
       clearTimeout(timer);
     }
+  };
+};
+
+// Retain the existing fixture-only public contract and live gate.
+export const createSyntheticLifePathClassifier = (
+  transport: GeminiModelTransport,
+  timeoutMs = 15000
+) => {
+  const classify = createScenarioClassifier(transport, timeoutMs);
+  return async (input: unknown) => {
+    assertLocalDocumentStorageEnvironment();
+    const {fixtureId} = parseLifePathFixtureRequest(input);
+    return classify(fixtures[fixtureId]);
+  };
+};
+
+// Foundation only: no callable or live SDK constructor is connected to this.
+export const createSyntheticNaturalLanguageLifePathClassifier = (
+  transport: GeminiModelTransport,
+  timeoutMs = 15000
+) => {
+  const classify = createScenarioClassifier(transport, timeoutMs);
+  return async (input: unknown) => {
+    assertLocalDocumentStorageEnvironment();
+    const {text} = parseNaturalLifePathRequest(input);
+    return classify(text);
   };
 };
 

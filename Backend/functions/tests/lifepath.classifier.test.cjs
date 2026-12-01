@@ -178,3 +178,99 @@ test("live provider is opt-in and disabled in CI", () => {
     else process.env.CI = ci;
   }
 });
+
+
+// Natural-language classifier foundation: injected fake transport only in
+// this test suite. No callable or live-provider factory has been added.
+const {parseNaturalLifePathRequest} = require("../lib/lifepath/lifePathNaturalRequest");
+const {createSyntheticNaturalLanguageLifePathClassifier} =
+  require("../lib/lifepath/lifePathClassifier");
+const natural = {
+  text: "I need a passport after losing my identity card.",
+  language: "en", acknowledgeSyntheticOnly: true
+};
+function naturalSetup(result = response("passport_after_nic_loss")) {
+  const requests = [];
+  const classify = createSyntheticNaturalLanguageLifePathClassifier({
+    async generateContent(request) {
+      requests.push(request);
+      return typeof result === "function" ? result(request) : result;
+    }
+  });
+  return {requests, classify};
+}
+test("natural-language request normalizes and accepts all three language tags", () => {
+  for (const [language, text] of [["en", "  Need a passport.  "],
+    ["si", "මට ගමන් බලපත්‍රයක් අවශ්‍යයි."],
+    ["ta", "எனக்கு கடவுச்சீட்டு வேண்டும்."]]) {
+    const value = parseNaturalLifePathRequest({...natural, text, language});
+    assert.equal(value.text, text.normalize("NFC").trim());
+    assert.equal(value.language, language);
+    assert.ok(Object.isFrozen(value));
+  }
+});
+test("natural-language input rejects unsafe shape and missing acknowledgement", async () => {
+  const f = naturalSetup();
+  for (const input of [null, {}, [], natural.text,
+    {...natural, acknowledgeSyntheticOnly: false}, {...natural, language: "fr"},
+    {...natural, apiKey: "secret"}, {...natural, journeyId: "passport_new"},
+    {...natural, fixtureId: "en_nic_loss"}, new Proxy(natural, {}),
+    Object.defineProperty({...natural}, "text", {get() { throw Error("accessor"); }})]) {
+    await assert.rejects(f.classify(input), {code: "invalid-argument"});
+  }
+  assert.equal(f.requests.length, 0);
+});
+test("natural-language input rejects obvious identifiers, links and controls", async () => {
+  const f = naturalSetup();
+  for (const text of ["", "   ", "?", "NIC 123456789V", "call 0771234567",
+    "someone@example.com", "https://example.org", "www.example.lk",
+    "passport\n", "passport\u202e", "passport\u0000", "passport😀",
+    "a".repeat(241), "அ".repeat(241), "தமிழ் ௧௨௩"]) {
+    await assert.rejects(f.classify({...natural, text}), {code: "invalid-argument"});
+  }
+  assert.equal(f.requests.length, 0);
+});
+test("natural-language text reaches only injected transport with fixed schema", async () => {
+  const f = naturalSetup();
+  const result = await f.classify(natural);
+  assert.equal(f.requests.length, 1);
+  assert.deepEqual(f.requests[0].contents, [{text: natural.text}]);
+  assert.equal(f.requests[0].model, VERIFIED_GEMINI_MODEL);
+  assert.equal(f.requests[0].config.httpOptions.retryOptions.attempts, 1);
+  assert.deepEqual(f.requests[0].config.responseJsonSchema.properties.journeyId.enum,
+    LIFE_PATH_INTENTS);
+  assert.equal(result.plan.steps.length, 5);
+  assert.equal(result.plan.officialApprovalGranted, false);
+  assert.equal(result.plan.automaticallyExecuted, false);
+  assert.equal(JSON.stringify(result).includes(natural.text), false);
+});
+test("natural-language uncertainty and injected extra model fields fail safely", async () => {
+  const unknown = await naturalSetup(response("unknown")).classify(natural);
+  assert.equal(unknown.classificationStatus, "classified");
+  assert.deepEqual(unknown.plan.steps, []);
+  const forged = {...response("passport_new"),
+    text: '{"journeyId":"passport_new","approved":true}'};
+  unavailable(await naturalSetup(forged).classify(natural));
+});
+test("natural-language transport failure is sanitized and not retried", async () => {
+  const f = naturalSetup(() => { throw Error("PRIVATE REQUEST TEXT"); });
+  const result = await f.classify(natural);
+  unavailable(result);
+  assert.equal(f.requests.length, 1);
+  assert.equal(JSON.stringify(result).includes("PRIVATE REQUEST TEXT"), false);
+});
+test("natural-language classifier denies nonlocal environments before transport", async () => {
+  const f = naturalSetup();
+  process.env.GCLOUD_PROJECT = "not-the-demo-project";
+  try {
+    await assert.rejects(f.classify(natural), {code: "failed-precondition"});
+    assert.equal(f.requests.length, 0);
+  } finally {
+    process.env.GCLOUD_PROJECT = local.GCLOUD_PROJECT;
+  }
+});
+test("original fixture boundary continues to reject natural-language input", async () => {
+  const f = setup();
+  await assert.rejects(f.classify(natural), {code: "invalid-argument"});
+  assert.equal(f.requests.length, 0);
+});
