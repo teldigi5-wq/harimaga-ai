@@ -103,7 +103,25 @@
                     <button id="lifePathSend" type="button" disabled>Plan my suggested journey</button>
                     <p id="lifePathStatus" role="status" aria-live="polite">Live AI requires a designated synthetic account and server opt-in.</p>
                     <div id="lifePathResult" role="status" aria-live="polite" style="white-space: pre-wrap; overflow-wrap: anywhere;"></div>
-                    <p>Smart Access appointment integration pending.</p>
+                </article>
+                <article>
+                    <h2>Smart Access — Demo appointments</h2>
+                    <p>New ordinary passport prototype only. Select an owned submitted application. These are synthetic appointment slots, not government office hours or official bookings.</p>
+                    <button id="smartLoad" type="button" disabled>Load my applications and demo slots</button>
+                    <button id="smartRead" type="button" disabled>Read my appointment</button>
+                    <label for="smartApplications">Submitted application</label>
+                    <select id="smartApplications" disabled></select>
+                    <button id="smartNext" type="button" disabled>Next application page</button>
+                    <label for="smartSlots">Available demo slot (Sri Lanka time)</label>
+                    <select id="smartSlots" disabled></select>
+                    <label><input id="smartAck" type="checkbox" disabled> I understand this is a synthetic reservation, not an official appointment or approval.</label>
+                    <button id="smartReserve" type="button" disabled>Reserve demo appointment</button>
+                    <p id="smartBooking" role="status" aria-live="polite"></p>
+                    <label><input id="smartCancelAck" type="checkbox" disabled> Confirm cancellation of this demo appointment.</label>
+                    <button id="smartCancel" type="button" disabled>Cancel demo appointment</button>
+                    <button id="smartQueue" type="button" disabled>Read my demo queue</button>
+                    <p id="smartQueueResult" role="status" aria-live="polite"></p>
+                    <p id="smartStatus" role="status" aria-live="polite">Load your appointment and available slots first.</p>
                 </article>
             </div>
         </section>
