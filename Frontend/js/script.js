@@ -132,7 +132,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             const items = document.querySelectorAll(".search-item");
 
-            resultsContainer.innerHTML = "";
+            resultsContainer.replaceChildren();
 
             let count = 0;
 
@@ -520,10 +520,13 @@ function getLanguage() {
 
 function showResponse(message) {
 
-    aiResponse.innerHTML = `
-        <i class="fa-solid fa-sparkles"></i>
-        <span>${message}</span>
-    `;
+    if (!aiResponse) return;
+    const icon = document.createElement("i");
+    icon.className = "fa-solid fa-sparkles";
+    icon.setAttribute("aria-hidden", "true");
+    const label = document.createElement("span");
+    label.textContent = String(message);
+    aiResponse.replaceChildren(icon, label);
 
 }
 
