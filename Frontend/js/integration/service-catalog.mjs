@@ -135,16 +135,30 @@ function verifyReadiness(raw, selection, references) {
     }
     check(english(raw.disclaimer) === selection.disclaimer);
 }
+function verifySubmission(raw, snapshot, refs) {
+    check(exactKeys(raw, ["schemaVersion", "applicationId", "serviceId", "categoryId", "configurationVersion", "verificationStatus", "status", "readinessStatus", "consistencyMode", "submittedAtMs", "documents", "prototype", "manualVerificationRequired", "disclaimer"]) &&
+        raw.schemaVersion === 1 && uuid(raw.applicationId) && raw.serviceId === snapshot.serviceId && raw.categoryId === snapshot.categoryId &&
+        raw.configurationVersion === snapshot.version && raw.verificationStatus === "unverified_prototype" && raw.status === "submitted_for_review" &&
+        raw.readinessStatus === "requires_review" && raw.consistencyMode === "not_run" && raw.prototype === true && raw.manualVerificationRequired === true &&
+        Number.isSafeInteger(raw.submittedAtMs) && raw.submittedAtMs > 0 && raw.submittedAtMs <= Date.now() + 60000 &&
+        raw.disclaimer === "Prototype submission for internal human review only. Not submitted to a government department.");
+    check(Array.isArray(raw.documents) && raw.documents.length === 2);
+    for (const [i, type] of ["national_identity_card", "birth_certificate"].entries()) {
+        const d = raw.documents[i], r = refs.get(type);
+        check(exactKeys(d, ["documentId", "version", "documentTypeId"]) && d.documentTypeId === type && d.documentId === r.documentId && d.version === r.version);
+    }
+}
 export function mountCatalog({doc, client, isActive}) {
-    const nodes = Object.fromEntries(["catalogLoad", "catalogService", "catalogCategory", "catalogStatus", "catalogDetails", "catalogRequirements", "checklistFields", "checklistEvaluate", "checklistResult", "walletDocument", "walletUpload", "walletReplace", "walletStatus", "walletRecords", "walletRetrieve", "walletPreview", "walletHide", "consistencyCheck", "consistencyResult", "consistencyStatus", "readinessCheck", "readinessStatus", "readinessResult"].map(id => [id, doc.getElementById(id)]));
+    const nodes = Object.fromEntries(["catalogLoad", "catalogService", "catalogCategory", "catalogStatus", "catalogDetails", "catalogRequirements", "checklistFields", "checklistEvaluate", "checklistResult", "walletDocument", "walletUpload", "walletReplace", "walletStatus", "walletRecords", "walletRetrieve", "walletPreview", "walletHide", "consistencyCheck", "consistencyResult", "consistencyStatus", "readinessCheck", "readinessStatus", "readinessResult", "submissionAck", "submissionSend", "submissionStatus", "submissionResult"].map(id => [id, doc.getElementById(id)]));
     if (!Object.values(nodes).every(Boolean)) return () => {};
     const {catalogLoad: load, catalogService: select, catalogCategory: categories,
         catalogStatus: status, catalogDetails: details, catalogRequirements: requirements,
-        checklistFields: fields, checklistEvaluate: evaluate, checklistResult: evaluation, walletDocument, walletUpload, walletReplace, walletStatus, walletRecords, walletRetrieve, walletPreview, walletHide, consistencyCheck, consistencyResult, consistencyStatus, readinessCheck, readinessStatus, readinessResult} = nodes;
+        checklistFields: fields, checklistEvaluate: evaluate, checklistResult: evaluation, walletDocument, walletUpload, walletReplace, walletStatus, walletRecords, walletRetrieve, walletPreview, walletHide, consistencyCheck, consistencyResult, consistencyStatus, readinessCheck, readinessStatus, readinessResult, submissionAck, submissionSend, submissionStatus, submissionResult} = nodes;
     let services = [], types = [], busy = false, stopped = false;
     let selection = null, controls = [];
     let stored = new Map(), keys = new Map(), replacementKeys = new Map();
     let previewUrl = null, previewImage = null;
+    let readinessProof = null, submissionAttempt = null, submitted = false;
     function clearPreview() {
         walletPreview.replaceChildren();
         if (previewImage) previewImage.removeAttribute("src");
@@ -180,7 +194,15 @@ export function mountCatalog({doc, client, isActive}) {
         }
         return refs;
     }
+    function submissionReferences() {
+        const refs = readinessReferences();
+        if (!refs || refs.size !== 2 || !readinessProof || readinessProof.selection !== selection ||
+            ![...refs].every(([id, r]) => readinessProof.refs.get(id) === r)) return null;
+        return refs;
+    }
     function clearReadiness() {
+        readinessProof = null;
+        submissionAck.checked = false;
         readinessResult.textContent = "";
         readinessStatus.textContent = "New ordinary passport only. Assessment uses confirmed synthetic documents, not checklist declarations.";
     }
@@ -204,7 +226,13 @@ export function mountCatalog({doc, client, isActive}) {
     }
     function clearCategories() { types = []; resetSelect(categories, "Select category"); clearRequirements(); }
     function render() {
-        const locked = stopped || busy || !isActive();
+        const baseLocked = stopped || busy || !isActive();
+        const locked = baseLocked || !!submissionAttempt;
+        const eligible = submissionReferences();
+        submissionAck.disabled = locked || !eligible;
+        submissionSend.disabled = baseLocked || submitted || !eligible || submissionAck.checked !== true;
+        if (!isActive() || stopped) { submissionResult.textContent = ""; submissionStatus.textContent = "Session ended."; }
+
         load.disabled = locked;
         select.disabled = locked || !services.length;
         categories.disabled = locked || !types.length;
@@ -219,18 +247,19 @@ export function mountCatalog({doc, client, isActive}) {
         walletHide.disabled = locked || !previewUrl;
         const refs = readinessReferences();
         readinessCheck.disabled = locked || !refs;
-        if (!isActive() || !refs) clearReadiness();
+        if (!isActive() || !refs) { clearReadiness(); submissionAck.disabled = true; submissionSend.disabled = true; }
         const pair = consistencyPair();
         consistencyCheck.disabled = locked || !pair;
         if (!isActive() || !pair) consistencyResult.textContent = "";
         if (!isActive() || !currentSelection()) clearPreview();
     }
     function stop() {
+        submissionAttempt = null; submitted = false; readinessProof = null; submissionAck.checked = false; submissionResult.textContent = "";
         stopped = true; services = []; types = []; resetSelect(select, "Select service");
         clearCategories(); details.textContent = ""; status.textContent = "Session ended. Reload to continue."; walletStatus.textContent = status.textContent; render();
     }
-    async function perform(action) {
-        if (stopped || busy) return;
+    async function perform(action, submission = false) {
+        if (stopped || busy || (submissionAttempt && !submission)) return;
         if (!isActive()) { stop(); return; }
         clearPreview(); busy = true; render(); status.textContent = "Loading prototype registry...";
         try { await action(); }
@@ -414,6 +443,7 @@ export function mountCatalog({doc, client, isActive}) {
             readinessResult.textContent = (raw.status === "incomplete" ? "Incomplete. " : "Requires review. ") + documents + ". " +
                 (refs.size === 2 ? "Simulated consistency: insufficient evidence for full name and date of birth. No live AI analysis. Complete consistency verification. " : "Consistency not assessed. Upload missing required documents. ") +
                 "Manual verification required. No official eligibility, authenticity or approval established. " + snapshot.disclaimer;
+            if (refs.size === 2 && raw.status === "requires_review") readinessProof = {selection: snapshot, refs};
             readinessStatus.textContent = "Server readiness report returned. Unverified prototype.";
             status.textContent = "Prototype requirements available.";
         } catch {
@@ -422,6 +452,34 @@ export function mountCatalog({doc, client, isActive}) {
             throw new Error("Readiness not confirmed");
         }
     }));
+    submissionAck.addEventListener("change", () => { if (!isActive()) stop(); else if (!stopped && !busy) render(); });
+    submissionSend.addEventListener("click", () => perform(async () => {
+        const refs = submissionReferences();
+        if (!refs || submitted || submissionAck.checked !== true) return;
+        const snapshot = selection;
+        if (!submissionAttempt) {
+            submissionAttempt = {snapshot, refs, payload: Object.freeze({serviceId: snapshot.serviceId, categoryId: snapshot.categoryId,
+                documents: Object.freeze([...refs.values()].map(r => Object.freeze({documentId: r.documentId, version: r.version}))),
+                idempotencyKey: crypto.randomUUID(), acknowledgePrototype: true})};
+        }
+        const attempt = submissionAttempt;
+        check(attempt.snapshot === snapshot && [...refs].every(([id,r]) => attempt.refs.get(id) === r));
+        submissionResult.textContent = "";
+        submissionStatus.textContent = "Submitting synthetic application for internal review...";
+        try {
+            const raw = await request("submitApplication", attempt.payload);
+            const current = submissionReferences();
+            check(submissionAttempt === attempt && selection === snapshot && current && [...refs].every(([id,r]) => current.get(id) === r));
+            verifySubmission(raw, snapshot, refs);
+            submitted = true;
+            submissionResult.textContent = "Submitted for internal review. Application ID: " + raw.applicationId + ". NIC version " + refs.get("national_identity_card").version + "; birth certificate version " + refs.get("birth_certificate").version + ". Manual verification required. " + raw.disclaimer;
+            submissionStatus.textContent = "Server submission receipt confirmed. No further submission in this page session.";
+            status.textContent = "Internal prototype submission confirmed.";
+        } catch {
+            if (!stopped && isActive()) submissionStatus.textContent = "Submission not confirmed. It may already exist. Retry the identical request here; do not reload or create another application. No automatic retry.";
+            throw new Error("Submission not confirmed");
+        }
+    }, true));
     consistencyCheck.addEventListener("click", () => perform(async () => {
         clearConsistency();
         const pair = consistencyPair();
