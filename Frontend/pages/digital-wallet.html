@@ -2,7 +2,13 @@
 <html lang="en">
 
 <head>
+
+    <!-- =====================================================
+         01. DOCUMENT CONFIGURATION
+    ====================================================== -->
+
     <meta charset="UTF-8">
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <meta name="description"
@@ -10,64 +16,107 @@
 
     <meta name="theme-color" content="#092b55">
 
+    <meta name="author" content="Hari Maga - RIGHT PATH">
+
     <title>Digital Wallet | හරි මඟ - RIGHT PATH</title>
 
-    <!-- Fonts -->
+
+    <!-- =====================================================
+         02. EXTERNAL RESOURCES
+    ====================================================== -->
+
+    <!-- Google Fonts -->
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
+
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700&display=swap"
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700&display=swap"
         rel="stylesheet">
 
+
     <!-- Font Awesome -->
-    <link rel="stylesheet"
+
+    <link
+        rel="stylesheet"
         href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
-    <!-- Wallet CSS -->
+
+    <!-- =====================================================
+         03. STYLESHEETS
+    ====================================================== -->
+
     <link rel="stylesheet" href="../css/digital-wallet.css">
 
-    <!-- Wallet JavaScript -->
+
+    <!-- =====================================================
+         04. JAVASCRIPT
+    ====================================================== -->
+
     <script src="../js/wallet/digital-wallet.js" defer></script>
+
 </head>
+
 
 <body>
 
-    <!-- =========================================
-         DIGITAL WALLET DASHBOARD
-    ========================================== -->
+
+    <!-- =====================================================
+         05. DIGITAL WALLET APPLICATION
+    ====================================================== -->
 
     <section class="wallet-app" id="walletApp">
 
 
-        <!-- MOBILE OVERLAY -->
+        <!-- =================================================
+             05.1 MOBILE SIDEBAR OVERLAY
+        ================================================== -->
 
-        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+        <div
+            class="sidebar-overlay"
+            id="sidebarOverlay">
+        </div>
 
 
-        <!-- =====================================
-             SIDEBAR
-        ====================================== -->
 
-        <aside class="wallet-sidebar" id="walletSidebar">
+        <!-- =================================================
+             05.2 SIDEBAR NAVIGATION
+        ================================================== -->
+
+        <aside
+            class="wallet-sidebar"
+            id="walletSidebar">
+
+
+            <!-- SIDEBAR BRAND -->
 
             <div class="sidebar-brand">
 
                 <a href="../home.html" class="wallet-brand">
 
-                    <img src="../assets/images/logo/header.jpeg"
-                        alt="Hari Maga">
+                    <img
+                        src="../assets/images/logo/header.jpeg"
+                        alt="Hari Maga Logo">
 
                     <div>
+
                         <strong>හරි මඟ</strong>
+
                         <span>DIGITAL WALLET</span>
+
                     </div>
 
                 </a>
 
-                <button class="sidebar-close"
+
+                <!-- MOBILE SIDEBAR CLOSE -->
+
+                <button
+                    class="sidebar-close"
                     id="sidebarClose"
                     type="button"
-                    aria-label="Close menu">
+                    aria-label="Close navigation menu">
 
                     <i class="fa-solid fa-xmark"></i>
 
@@ -76,116 +125,206 @@
             </div>
 
 
-            <!-- PROFILE MINI CARD -->
+
+            <!-- SIDEBAR USER PROFILE -->
 
             <div class="sidebar-profile">
 
-                <div class="profile-avatar" id="sidebarAvatar">
+                <div
+                    class="profile-avatar"
+                    id="sidebarAvatar">
+
                     <i class="fa-solid fa-user"></i>
+
                 </div>
+
 
                 <div class="sidebar-profile-info">
 
-                    <strong id="sidebarUserName">Welcome User</strong>
+                    <strong id="sidebarUserName">
+                        Welcome User
+                    </strong>
 
                     <span>Personal Account</span>
 
                 </div>
 
-                <span class="online-indicator"></span>
+
+                <span
+                    class="online-indicator"
+                    aria-label="Online">
+                </span>
 
             </div>
 
 
-            <!-- NAVIGATION -->
 
-            <nav class="sidebar-navigation">
+            <!-- SIDEBAR NAVIGATION -->
+
+            <nav
+                class="sidebar-navigation"
+                aria-label="Wallet navigation">
+
+
+                <!-- =========================================
+                     WORKSPACE
+                ========================================== -->
 
                 <p class="nav-label">WORKSPACE</p>
 
-                <button class="sidebar-link active"
-                    data-page="overview">
+
+                <!-- Overview -->
+
+                <button
+                    type="button"
+                    class="sidebar-link active"
+                    data-page="overview"
+                    aria-current="page">
 
                     <i class="fa-solid fa-border-all"></i>
+
                     <span>Overview</span>
 
                 </button>
 
-                <button class="sidebar-link"
+
+                <!-- Digital Identity -->
+
+                <button
+                    type="button"
+                    class="sidebar-link"
                     data-page="identity">
 
                     <i class="fa-regular fa-user"></i>
+
                     <span>My Digital Identity</span>
 
                 </button>
 
-                <button class="sidebar-link"
+
+                <!-- Documents -->
+
+                <button
+                    type="button"
+                    class="sidebar-link"
                     data-page="documents">
 
                     <i class="fa-solid fa-folder-open"></i>
+
                     <span>My Documents</span>
 
-                    <span class="nav-count" id="documentNavCount">0</span>
+                    <span
+                        class="nav-count"
+                        id="documentNavCount">
+                        0
+                    </span>
 
                 </button>
 
-                <button class="sidebar-link"
+
+                <!-- Certificates -->
+
+                <button
+                    type="button"
+                    class="sidebar-link"
                     data-page="certificates">
 
                     <i class="fa-solid fa-certificate"></i>
+
                     <span>My Certificates</span>
 
                 </button>
 
-                <button class="sidebar-link"
+
+                <!-- Applications -->
+
+                <button
+                    type="button"
+                    class="sidebar-link"
                     data-page="applications">
 
                     <i class="fa-solid fa-file-circle-check"></i>
+
                     <span>My Applications</span>
 
                 </button>
 
-                <button class="sidebar-link"
+
+                <!-- Payments -->
+
+                <button
+                    type="button"
+                    class="sidebar-link"
                     data-page="payments">
 
                     <i class="fa-solid fa-credit-card"></i>
+
                     <span>Payment History</span>
 
                 </button>
 
 
+
+                <!-- =========================================
+                     CAREER & OPPORTUNITIES
+                ========================================== -->
+
                 <p class="nav-label">CAREER & OPPORTUNITIES</p>
 
-                <button class="sidebar-link"
+
+                <!-- Career Profile -->
+
+                <button
+                    type="button"
+                    class="sidebar-link"
                     data-page="career">
 
                     <i class="fa-solid fa-user-tie"></i>
+
                     <span>Career Profile</span>
 
                 </button>
 
-                <button class="sidebar-link"
+
+                <!-- Connected Accounts -->
+
+                <button
+                    type="button"
+                    class="sidebar-link"
                     data-page="connections">
 
                     <i class="fa-solid fa-link"></i>
+
                     <span>Connected Accounts</span>
 
                 </button>
 
-                <button class="sidebar-link"
+
+                <!-- AI CV Generator -->
+
+                <button
+                    type="button"
+                    class="sidebar-link"
                     data-page="cv">
 
                     <i class="fa-solid fa-file-pdf"></i>
+
                     <span>AI CV Generator</span>
 
                     <span class="ai-mini-badge">AI</span>
 
                 </button>
 
-                <button class="sidebar-link"
+
+                <!-- AI Career Assistant -->
+
+                <button
+                    type="button"
+                    class="sidebar-link"
                     data-page="career-ai">
 
                     <i class="fa-solid fa-wand-magic-sparkles"></i>
+
                     <span>AI Career Assistant</span>
 
                     <span class="ai-mini-badge">AI</span>
@@ -193,43 +332,73 @@
                 </button>
 
 
+
+                <!-- =========================================
+                     ACCOUNT
+                ========================================== -->
+
                 <p class="nav-label">ACCOUNT</p>
 
-                <button class="sidebar-link"
+
+                <!-- Notifications -->
+
+                <button
+                    type="button"
+                    class="sidebar-link"
                     data-page="notifications">
 
                     <i class="fa-regular fa-bell"></i>
+
                     <span>Notifications</span>
 
-                    <span class="notification-dot"></span>
+                    <span
+                        class="notification-dot"
+                        aria-label="Unread notifications">
+                    </span>
 
                 </button>
 
-                <button class="sidebar-link"
+
+                <!-- Security -->
+
+                <button
+                    type="button"
+                    class="sidebar-link"
                     data-page="security">
 
                     <i class="fa-solid fa-shield-halved"></i>
+
                     <span>Security & Privacy</span>
 
                 </button>
 
-                <button class="sidebar-link"
+
+                <!-- Settings -->
+
+                <button
+                    type="button"
+                    class="sidebar-link"
                     data-page="settings">
 
                     <i class="fa-solid fa-gear"></i>
+
                     <span>Settings</span>
 
                 </button>
 
+
             </nav>
 
 
-            <!-- SIDEBAR HELP CARD -->
+
+            <!-- SIDEBAR SUPPORT CARD -->
 
             <div class="sidebar-help">
 
                 <div class="help-icon">
+
                     <i class="fa-solid fa-headset"></i>
+
                 </div>
 
                 <h4>Need Assistance?</h4>
@@ -237,56 +406,91 @@
                 <p>We're here to help you.</p>
 
                 <a href="../home.html">
+
                     Get Support
+
                     <i class="fa-solid fa-arrow-right"></i>
+
                 </a>
 
             </div>
 
 
-            <button class="sidebar-logout" id="logoutButton">
+
+            <!-- SIDEBAR LOGOUT -->
+
+            <button
+                type="button"
+                class="sidebar-logout"
+                id="logoutButton">
 
                 <i class="fa-solid fa-right-from-bracket"></i>
+
                 <span>Sign Out</span>
 
             </button>
+
 
         </aside>
 
 
 
-        <!-- =====================================
-             MAIN CONTENT AREA
-        ====================================== -->
+        <!-- =================================================
+             05.3 MAIN CONTENT AREA
+        ================================================== -->
 
         <main class="wallet-main">
 
 
-            <!-- TOPBAR -->
+            <!-- =================================================
+                 05.3.1 TOP NAVIGATION BAR
+            ================================================== -->
 
             <header class="wallet-topbar">
 
+
+                <!-- TOPBAR LEFT -->
+
                 <div class="topbar-left">
 
-                    <button class="mobile-menu-button"
-                        id="mobileMenuButton"
+
+                    <!-- MOBILE MENU BUTTON -->
+
+                    <button
                         type="button"
-                        aria-label="Open navigation">
+                        class="mobile-menu-button"
+                        id="mobileMenuButton"
+                        aria-label="Open navigation menu">
 
                         <i class="fa-solid fa-bars"></i>
 
                     </button>
 
+
+                    <!-- BREADCRUMB -->
+
                     <div class="breadcrumb">
+
                         <span>Digital Wallet</span>
+
                         <i class="fa-solid fa-chevron-right"></i>
-                        <strong id="breadcrumbCurrent">Overview</strong>
+
+                        <strong id="breadcrumbCurrent">
+                            Overview
+                        </strong>
+
                     </div>
 
                 </div>
 
 
+
+                <!-- TOPBAR ACTIONS -->
+
                 <div class="topbar-actions">
+
+
+                    <!-- WALLET SEARCH -->
 
                     <div class="wallet-search">
 
@@ -295,49 +499,75 @@
                         <input
                             type="search"
                             id="walletSearch"
-                            placeholder="Search your wallet...">
+                            placeholder="Search your wallet..."
+                            aria-label="Search wallet">
 
-                        <span>⌘ K</span>
+                        <span>Ctrl K</span>
 
                     </div>
 
 
-                    <button class="topbar-icon-button"
-                        id="walletThemeToggle"
+
+                    <!-- THEME TOGGLE -->
+
+                    <button
                         type="button"
-                        title="Toggle theme">
+                        class="topbar-icon-button"
+                        id="walletThemeToggle"
+                        title="Toggle theme"
+                        aria-label="Toggle theme">
 
                         <i class="fa-regular fa-moon"></i>
 
                     </button>
 
 
-                    <button class="topbar-icon-button notification-button"
-                        id="notificationButton"
+
+                    <!-- NOTIFICATIONS BUTTON -->
+
+                    <button
                         type="button"
+                        class="topbar-icon-button notification-button"
+                        id="notificationButton"
                         data-open-page="notifications"
                         aria-label="Notifications">
 
                         <i class="fa-regular fa-bell"></i>
+
                         <span></span>
 
                     </button>
 
 
+
+                    <!-- TOPBAR USER PROFILE -->
+
                     <div class="topbar-user">
 
-                        <div class="topbar-avatar" id="topbarAvatar">
+                        <div
+                            class="topbar-avatar"
+                            id="topbarAvatar">
+
                             <i class="fa-solid fa-user"></i>
+
                         </div>
 
+
                         <div class="topbar-user-info">
-                            <strong id="topbarUserName">User</strong>
+
+                            <strong id="topbarUserName">
+                                User
+                            </strong>
+
                             <span>My Account</span>
+
                         </div>
+
 
                         <i class="fa-solid fa-chevron-down"></i>
 
                     </div>
+
 
                 </div>
 
@@ -345,17 +575,24 @@
 
 
 
-            <!-- PAGE CONTENT -->
+            <!-- =================================================
+                 05.3.2 WALLET PAGE CONTENT
+            ================================================== -->
 
             <div class="wallet-content">
 
 
-                <!-- =================================
-                     OVERVIEW PAGE
-                ================================== -->
 
-                <section class="wallet-page active"
+                <!-- =================================================
+                     06. OVERVIEW DASHBOARD
+                ================================================== -->
+
+                <section
+                    class="wallet-page active"
                     id="page-overview">
+
+
+                    <!-- WELCOME SECTION -->
 
                     <div class="welcome-section">
 
@@ -365,11 +602,21 @@
                                 YOUR PERSONAL DIGITAL SPACE
                             </span>
 
+
                             <h1>
+
                                 Welcome back,
-                                <span id="welcomeUserName">User</span>
-                                <span class="welcome-wave">👋</span>
+
+                                <span id="welcomeUserName">
+                                    User
+                                </span>
+
+                                <span class="welcome-wave">
+                                    👋
+                                </span>
+
                             </h1>
+
 
                             <p>
                                 Manage your digital identity, documents
@@ -378,12 +625,19 @@
 
                         </div>
 
+
+                        <!-- CURRENT DATE -->
+
                         <div class="welcome-date">
+
                             <i class="fa-regular fa-calendar"></i>
+
                             <span id="currentDate"></span>
+
                         </div>
 
                     </div>
+
 
 
                     <!-- DIGITAL IDENTITY BANNER -->
@@ -392,9 +646,13 @@
 
                         <div class="identity-banner-content">
 
+
                             <div class="identity-banner-icon">
+
                                 <i class="fa-solid fa-fingerprint"></i>
+
                             </div>
+
 
                             <div>
 
@@ -407,10 +665,14 @@
                                     organized and accessible.
                                 </p>
 
-                                <button class="banner-link"
+
+                                <button
+                                    type="button"
+                                    class="banner-link"
                                     data-open-page="identity">
 
                                     View Digital Identity
+
                                     <i class="fa-solid fa-arrow-right"></i>
 
                                 </button>
@@ -419,232 +681,397 @@
 
                         </div>
 
+
                         <div class="identity-decoration">
+
                             <i class="fa-solid fa-shield-halved"></i>
+
                         </div>
 
                     </div>
 
 
-                    <!-- STATISTICS -->
+
+                    <!-- WALLET STATISTICS HEADING -->
 
                     <div class="section-title-row">
 
                         <div>
+
                             <h2>Wallet Overview</h2>
-                            <p>A quick look at your digital activity.</p>
+
+                            <p>
+                                A quick look at your digital activity.
+                            </p>
+
                         </div>
 
+
                         <span class="live-status">
+
                             <span></span>
+
                             Account Overview
+
                         </span>
 
                     </div>
 
 
+
+                    <!-- WALLET STATISTICS -->
+
                     <div class="stats-grid">
+
+
+                        <!-- DOCUMENT STATISTICS -->
 
                         <article class="stat-card">
 
                             <div class="stat-top">
+
                                 <span class="stat-icon blue">
+
                                     <i class="fa-solid fa-folder-open"></i>
+
                                 </span>
+
 
                                 <span class="stat-trend">
+
                                     <i class="fa-solid fa-arrow-up"></i>
+
                                     Wallet
+
                                 </span>
+
                             </div>
 
-                            <h3 class="stat-number"
-                                id="statDocuments">0</h3>
+
+                            <h3
+                                class="stat-number"
+                                id="statDocuments">
+                                0
+                            </h3>
+
 
                             <p>My Documents</p>
 
+
                             <div class="stat-footer">
+
                                 <span>Uploaded documents</span>
-                                <button data-open-page="documents">
+
+                                <button
+                                    type="button"
+                                    data-open-page="documents">
+
                                     View
+
                                     <i class="fa-solid fa-arrow-right"></i>
+
                                 </button>
+
                             </div>
 
                         </article>
 
 
+
+                        <!-- APPLICATION STATISTICS -->
+
                         <article class="stat-card">
 
                             <div class="stat-top">
+
                                 <span class="stat-icon purple">
+
                                     <i class="fa-solid fa-file-circle-check"></i>
+
                                 </span>
+
 
                                 <span class="stat-tag">
                                     Applications
                                 </span>
+
                             </div>
 
-                            <h3 class="stat-number"
-                                id="statApplications">0</h3>
+
+                            <h3
+                                class="stat-number"
+                                id="statApplications">
+                                0
+                            </h3>
+
 
                             <p>Active Applications</p>
 
+
                             <div class="stat-footer">
+
                                 <span>Applications in progress</span>
-                                <button data-open-page="applications">
+
+                                <button
+                                    type="button"
+                                    data-open-page="applications">
+
                                     Track
+
                                     <i class="fa-solid fa-arrow-right"></i>
+
                                 </button>
+
                             </div>
 
                         </article>
 
 
+
+                        <!-- CERTIFICATE STATISTICS -->
+
                         <article class="stat-card">
 
                             <div class="stat-top">
+
                                 <span class="stat-icon green">
+
                                     <i class="fa-solid fa-certificate"></i>
+
                                 </span>
+
 
                                 <span class="stat-tag">
                                     Verified
                                 </span>
+
                             </div>
 
-                            <h3 class="stat-number"
-                                id="statCertificates">0</h3>
+
+                            <h3
+                                class="stat-number"
+                                id="statCertificates">
+                                0
+                            </h3>
+
 
                             <p>My Certificates</p>
 
+
                             <div class="stat-footer">
+
                                 <span>Available certificates</span>
-                                <button data-open-page="certificates">
+
+                                <button
+                                    type="button"
+                                    data-open-page="certificates">
+
                                     Explore
+
                                     <i class="fa-solid fa-arrow-right"></i>
+
                                 </button>
+
                             </div>
 
                         </article>
 
+
+
+                        <!-- CONNECTED ACCOUNT STATISTICS -->
 
                         <article class="stat-card">
 
                             <div class="stat-top">
+
                                 <span class="stat-icon orange">
+
                                     <i class="fa-solid fa-link"></i>
+
                                 </span>
+
 
                                 <span class="stat-tag">
                                     Connected
                                 </span>
+
                             </div>
 
-                            <h3 class="stat-number"
-                                id="statConnections">0</h3>
+
+                            <h3
+                                class="stat-number"
+                                id="statConnections">
+                                0
+                            </h3>
+
 
                             <p>Connected Accounts</p>
 
+
                             <div class="stat-footer">
+
                                 <span>Professional platforms</span>
-                                <button data-open-page="connections">
+
+                                <button
+                                    type="button"
+                                    data-open-page="connections">
+
                                     Manage
+
                                     <i class="fa-solid fa-arrow-right"></i>
+
                                 </button>
+
                             </div>
 
                         </article>
 
+
                     </div>
 
 
-                    <!-- QUICK ACTIONS -->
+
+                    <!-- QUICK ACTIONS HEADING -->
 
                     <div class="section-title-row">
 
                         <div>
+
                             <h2>Quick Actions</h2>
+
                             <p>Get things done faster.</p>
+
                         </div>
 
                     </div>
 
 
+
+                    <!-- QUICK ACTIONS -->
+
                     <div class="quick-actions-grid">
 
-                        <button class="quick-action"
+
+                        <!-- UPLOAD DOCUMENT -->
+
+                        <button
+                            type="button"
+                            class="quick-action"
                             data-open-page="documents">
 
                             <span class="quick-action-icon blue">
+
                                 <i class="fa-solid fa-cloud-arrow-up"></i>
+
                             </span>
 
+
                             <span>
+
                                 <strong>Upload Document</strong>
+
                                 <small>Add a new document</small>
+
                             </span>
+
 
                             <i class="fa-solid fa-arrow-up-right-from-square action-arrow"></i>
 
                         </button>
 
 
-                        <button class="quick-action"
+
+                        <!-- APPLICATIONS -->
+
+                        <button
+                            type="button"
+                            class="quick-action"
                             data-open-page="applications">
 
                             <span class="quick-action-icon purple">
+
                                 <i class="fa-solid fa-file-circle-plus"></i>
+
                             </span>
 
+
                             <span>
+
                                 <strong>My Applications</strong>
+
                                 <small>Track your applications</small>
+
                             </span>
+
 
                             <i class="fa-solid fa-arrow-up-right-from-square action-arrow"></i>
 
                         </button>
 
 
-                        <button class="quick-action"
+
+                        <!-- CV GENERATOR -->
+
+                        <button
+                            type="button"
+                            class="quick-action"
                             data-open-page="cv">
 
                             <span class="quick-action-icon green">
+
                                 <i class="fa-solid fa-file-pdf"></i>
+
                             </span>
 
+
                             <span>
+
                                 <strong>Generate CV</strong>
+
                                 <small>Create a professional CV</small>
+
                             </span>
+
 
                             <i class="fa-solid fa-arrow-up-right-from-square action-arrow"></i>
 
                         </button>
 
 
-                        <button class="quick-action"
+
+                        <!-- CONNECT ACCOUNT -->
+
+                        <button
+                            type="button"
+                            class="quick-action"
                             data-open-page="connections">
 
                             <span class="quick-action-icon orange">
+
                                 <i class="fa-solid fa-link"></i>
+
                             </span>
 
+
                             <span>
+
                                 <strong>Connect Account</strong>
+
                                 <small>Link your professional profiles</small>
+
                             </span>
+
 
                             <i class="fa-solid fa-arrow-up-right-from-square action-arrow"></i>
 
                         </button>
+
 
                     </div>
 
 
-                    <!-- LOWER GRID -->
+
+                    <!-- OVERVIEW LOWER CONTENT -->
 
                     <div class="overview-lower-grid">
 
@@ -653,31 +1080,48 @@
 
                         <div class="content-card activity-card">
 
+
                             <div class="card-heading">
 
                                 <div>
+
                                     <h2>Recent Activity</h2>
+
                                     <p>Your latest wallet activities.</p>
+
                                 </div>
 
-                                <button class="text-action"
+
+                                <button
+                                    type="button"
+                                    class="text-action"
                                     data-open-page="notifications">
 
                                     View All
+
                                     <i class="fa-solid fa-arrow-right"></i>
 
                                 </button>
 
                             </div>
 
-                            <div class="activity-list"
+
+
+                            <!-- ACTIVITY LIST -->
+
+                            <div
+                                class="activity-list"
                                 id="recentActivity">
+
 
                                 <div class="empty-state compact">
 
                                     <span>
+
                                         <i class="fa-regular fa-clock"></i>
+
                                     </span>
+
 
                                     <p>No recent activity yet.</p>
 
@@ -688,174 +1132,339 @@
                         </div>
 
 
+
                         <!-- PROFILE COMPLETION -->
 
                         <div class="content-card completion-card">
 
+
                             <div class="card-heading">
+
                                 <div>
+
                                     <h2>Profile Completion</h2>
+
                                     <p>Complete your digital profile.</p>
+
                                 </div>
+
                             </div>
 
-                            <div class="completion-circle"
+
+
+                            <div
+                                class="completion-circle"
                                 id="completionCircle"
                                 style="--progress: 0deg;">
 
                                 <div>
-                                    <strong id="completionPercentage">0%</strong>
+
+                                    <strong id="completionPercentage">
+                                        0%
+                                    </strong>
+
                                     <span>Completed</span>
+
                                 </div>
 
                             </div>
 
+
+
                             <div class="completion-description">
+
                                 A complete profile helps you use
                                 more wallet features.
+
                             </div>
 
-                            <button class="primary-outline-button"
+
+
+                            <button
+                                type="button"
+                                class="primary-outline-button"
                                 data-open-page="identity">
 
                                 Complete Profile
+
                                 <i class="fa-solid fa-arrow-right"></i>
 
                             </button>
 
+
                         </div>
 
+
                     </div>
+
 
                 </section>
 
 
 
-                <!-- =================================
-                     DIGITAL IDENTITY PAGE
-                ================================== -->
+                <!-- =================================================
+                     07. PERSONAL INFORMATION
+                ================================================== -->
 
-                <section class="wallet-page" id="page-identity">
+
+
+                <!-- =================================================
+                     07.1 MY DIGITAL IDENTITY
+                ================================================== -->
+
+                <section
+                    class="wallet-page"
+                    id="page-identity">
+
+
+                    <!-- PAGE HEADING -->
 
                     <div class="page-heading">
 
                         <div>
-                            <span class="page-eyebrow">PERSONAL INFORMATION</span>
+
+                            <span class="page-eyebrow">
+                                PERSONAL INFORMATION
+                            </span>
+
                             <h1>My Digital Identity</h1>
-                            <p>Manage your personal identity information.</p>
+
+                            <p>
+                                Manage your personal identity information.
+                            </p>
+
                         </div>
 
+
                         <span class="verified-badge">
-                            <i class="fa-solid fa-shield-check"></i>
+
+                            <i class="fa-solid fa-shield-halved"></i>
+
                             Secure Profile
+
                         </span>
 
                     </div>
 
 
+
+                    <!-- IDENTITY PROFILE CARD -->
+
                     <div class="content-card identity-profile-card">
+
+
+                        <!-- PROFILE HEADER -->
 
                         <div class="identity-profile-top">
 
-                            <div class="large-avatar" id="identityAvatar">
+
+                            <div
+                                class="large-avatar"
+                                id="identityAvatar">
+
                                 <i class="fa-solid fa-user"></i>
+
                             </div>
+
+
 
                             <div>
-                                <h2 id="identityName">Your Name</h2>
-                                <p id="identityEmail">your@email.com</p>
+
+                                <h2 id="identityName">
+                                    Your Name
+                                </h2>
+
+                                <p id="identityEmail">
+                                    your@email.com
+                                </p>
+
+
                                 <span class="profile-status">
+
                                     <i class="fa-solid fa-circle-check"></i>
+
                                     Digital Wallet Member
+
                                 </span>
+
                             </div>
 
-                            <button class="secondary-button"
+
+
+                            <button
+                                type="button"
+                                class="secondary-button"
                                 data-open-page="settings">
 
                                 <i class="fa-solid fa-pen"></i>
+
                                 Edit Profile
 
                             </button>
 
+
                         </div>
+
+
+
+                        <!-- IDENTITY INFORMATION -->
 
                         <div class="identity-information-grid">
 
+
                             <div class="information-field">
+
                                 <span>Full Name</span>
-                                <strong id="identityFullName">Not provided</strong>
+
+                                <strong id="identityFullName">
+                                    Not provided
+                                </strong>
+
                             </div>
 
+
+
                             <div class="information-field">
+
                                 <span>Email Address</span>
-                                <strong id="identityEmailField">Not provided</strong>
+
+                                <strong id="identityEmailField">
+                                    Not provided
+                                </strong>
+
                             </div>
 
+
+
                             <div class="information-field">
+
                                 <span>Phone Number</span>
-                                <strong id="identityPhone">Not provided</strong>
+
+                                <strong id="identityPhone">
+                                    Not provided
+                                </strong>
+
                             </div>
 
+
+
                             <div class="information-field">
+
                                 <span>National Identity Number</span>
-                                <strong id="identityNic">Not provided</strong>
+
+                                <strong id="identityNic">
+                                    Not provided
+                                </strong>
+
                             </div>
 
+
+
                             <div class="information-field">
+
                                 <span>Date of Birth</span>
-                                <strong id="identityDob">Not provided</strong>
+
+                                <strong id="identityDob">
+                                    Not provided
+                                </strong>
+
                             </div>
 
+
+
                             <div class="information-field">
+
                                 <span>Account Created</span>
-                                <strong id="identityCreated">Not available</strong>
+
+                                <strong id="identityCreated">
+                                    Not available
+                                </strong>
+
                             </div>
+
+
 
                             <div class="information-field full-field">
+
                                 <span>Address</span>
-                                <strong id="identityAddress">Not provided</strong>
+
+                                <strong id="identityAddress">
+                                    Not provided
+                                </strong>
+
                             </div>
+
 
                         </div>
 
+
+
+                        <!-- PRIVACY NOTICE -->
+
                         <div class="privacy-notice">
+
                             <i class="fa-solid fa-lock"></i>
+
+
                             <div>
+
                                 <strong>Your information matters.</strong>
+
                                 <p>
                                     Only display information that is returned
                                     by your authenticated backend. Do not
                                     expose sensitive identity information
                                     unnecessarily.
                                 </p>
+
                             </div>
+
                         </div>
 
+
                     </div>
+
 
                 </section>
 
 
 
-                <!-- =================================
-                     DOCUMENTS PAGE
-                ================================== -->
+                <!-- =================================================
+                     07.2 MY DOCUMENTS
+                ================================================== -->
 
-                <section class="wallet-page" id="page-documents">
+                <section
+                    class="wallet-page"
+                    id="page-documents">
+
+
+                    <!-- PAGE HEADING -->
 
                     <div class="page-heading">
 
                         <div>
-                            <span class="page-eyebrow">PERSONAL RECORDS</span>
+
+                            <span class="page-eyebrow">
+                                PERSONAL RECORDS
+                            </span>
+
                             <h1>My Documents</h1>
-                            <p>Store and organize your important documents.</p>
+
+                            <p>
+                                Store and organize your important documents.
+                            </p>
+
                         </div>
 
-                        <button class="primary-button"
+
+
+                        <button
+                            type="button"
+                            class="primary-button"
                             id="uploadDocumentButton">
 
                             <i class="fa-solid fa-cloud-arrow-up"></i>
+
                             Upload Document
 
                         </button>
@@ -863,478 +1472,967 @@
                     </div>
 
 
+
+                    <!-- DOCUMENT INFORMATION BANNER -->
+
                     <div class="document-info-banner">
 
                         <i class="fa-solid fa-shield-halved"></i>
 
+
                         <div>
+
                             <strong>Your documents, organized.</strong>
+
                             <p>
                                 Manage your uploaded files through your
                                 secure account.
                             </p>
+
                         </div>
 
                     </div>
 
+
+
+                    <!-- DOCUMENT FILTER BAR -->
 
                     <div class="document-filter-bar">
 
+
+                        <!-- DOCUMENT SEARCH -->
+
                         <div class="filter-search">
+
                             <i class="fa-solid fa-magnifying-glass"></i>
-                            <input type="search"
+
+                            <input
+                                type="search"
                                 id="documentSearch"
-                                placeholder="Search documents...">
+                                placeholder="Search documents..."
+                                aria-label="Search documents">
+
                         </div>
 
-                        <select id="documentCategoryFilter">
-                            <option value="all">All Categories</option>
-                            <option value="identity">Identity Documents</option>
-                            <option value="education">Educational Documents</option>
-                            <option value="personal">Personal Certificates</option>
-                            <option value="other">Other Documents</option>
+
+
+                        <!-- DOCUMENT CATEGORY FILTER -->
+
+                        <select
+                            id="documentCategoryFilter"
+                            aria-label="Filter documents by category">
+
+                            <option value="all">
+                                All Categories
+                            </option>
+
+                            <option value="identity">
+                                Identity Documents
+                            </option>
+
+                            <option value="education">
+                                Educational Documents
+                            </option>
+
+                            <option value="personal">
+                                Personal Certificates
+                            </option>
+
+                            <option value="other">
+                                Other Documents
+                            </option>
+
                         </select>
+
 
                     </div>
 
 
-                    <div class="document-grid" id="documentGrid">
+
+                    <!-- DOCUMENT GRID -->
+
+                    <div
+                        class="document-grid"
+                        id="documentGrid">
+
 
                         <div class="empty-state">
+
                             <span>
+
                                 <i class="fa-solid fa-folder-open"></i>
+
                             </span>
+
+
                             <h3>No documents available</h3>
+
+
                             <p>
                                 Your uploaded documents will appear here.
                             </p>
+
                         </div>
 
                     </div>
+
 
                 </section>
 
 
 
-                <!-- =================================
-                     CERTIFICATES PAGE
-                ================================== -->
+                <!-- =================================================
+                     07.3 MY CERTIFICATES
+                ================================================== -->
 
-                <section class="wallet-page" id="page-certificates">
+                <section
+                    class="wallet-page"
+                    id="page-certificates">
+
+
+                    <!-- PAGE HEADING -->
 
                     <div class="page-heading">
+
                         <div>
-                            <span class="page-eyebrow">DIGITAL RECORDS</span>
+
+                            <span class="page-eyebrow">
+                                DIGITAL RECORDS
+                            </span>
+
                             <h1>My Certificates</h1>
-                            <p>Access your available digital certificates.</p>
+
+                            <p>
+                                Access your available digital certificates.
+                            </p>
+
                         </div>
+
                     </div>
 
+
+
+                    <!-- CERTIFICATES CONTENT -->
+
                     <div class="content-card">
+
+
                         <div class="empty-state">
+
                             <span>
+
                                 <i class="fa-solid fa-certificate"></i>
+
                             </span>
+
+
                             <h3>No certificates available</h3>
+
+
                             <p>
                                 Your certificates will appear here
                                 when available through the connected services.
                             </p>
+
                         </div>
+
+
                     </div>
+
 
                 </section>
 
 
 
-                <!-- =================================
-                     APPLICATIONS PAGE
-                ================================== -->
+                <!-- =================================================
+                     08. GOVERNMENT SERVICES
+                ================================================== -->
 
-                <section class="wallet-page" id="page-applications">
+
+
+                <!-- =================================================
+                     08.1 MY APPLICATIONS
+                ================================================== -->
+
+                <section
+                    class="wallet-page"
+                    id="page-applications">
+
+
+                    <!-- PAGE HEADING -->
 
                     <div class="page-heading">
+
                         <div>
-                            <span class="page-eyebrow">GOVERNMENT SERVICES</span>
+
+                            <span class="page-eyebrow">
+                                GOVERNMENT SERVICES
+                            </span>
+
                             <h1>My Applications</h1>
-                            <p>Monitor your government service applications.</p>
+
+                            <p>
+                                Monitor your government service applications.
+                            </p>
+
                         </div>
 
-                        <a href="../home.html"
+
+
+                        <a
+                            href="../home.html"
                             class="primary-button">
 
                             <i class="fa-solid fa-plus"></i>
+
                             Explore Services
 
                         </a>
+
                     </div>
 
+
+
+                    <!-- APPLICATION SUMMARY -->
 
                     <div class="application-summary-grid">
 
+
                         <div class="summary-box">
+
                             <span>All Applications</span>
-                            <strong id="applicationTotal">0</strong>
+
+                            <strong id="applicationTotal">
+                                0
+                            </strong>
+
                         </div>
 
+
+
                         <div class="summary-box">
+
                             <span>In Progress</span>
-                            <strong id="applicationPending">0</strong>
+
+                            <strong id="applicationPending">
+                                0
+                            </strong>
+
                         </div>
 
+
+
                         <div class="summary-box">
+
                             <span>Completed</span>
-                            <strong id="applicationCompleted">0</strong>
+
+                            <strong id="applicationCompleted">
+                                0
+                            </strong>
+
                         </div>
+
 
                     </div>
 
 
+
+                    <!-- APPLICATION RECORDS -->
+
                     <div class="content-card">
 
+
                         <div class="card-heading">
+
                             <div>
+
                                 <h2>Application Records</h2>
-                                <p>Application status and updates.</p>
+
+                                <p>
+                                    Application status and updates.
+                                </p>
+
                             </div>
+
                         </div>
+
+
+
+                        <!-- APPLICATION TABLE -->
 
                         <div class="table-responsive">
 
                             <table class="wallet-table">
 
+
                                 <thead>
+
                                     <tr>
+
                                         <th>Application</th>
+
                                         <th>Reference ID</th>
+
                                         <th>Submitted Date</th>
+
                                         <th>Status</th>
+
                                         <th>Action</th>
+
                                     </tr>
+
                                 </thead>
+
+
 
                                 <tbody id="applicationsTable">
 
                                     <tr>
-                                        <td colspan="5" class="table-empty">
+
+                                        <td
+                                            colspan="5"
+                                            class="table-empty">
+
                                             No applications available.
+
                                         </td>
+
                                     </tr>
 
                                 </tbody>
+
 
                             </table>
 
                         </div>
 
+
                     </div>
+
 
                 </section>
 
 
 
-                <!-- =================================
-                     PAYMENT HISTORY PAGE
-                ================================== -->
+                <!-- =================================================
+                     08.2 PAYMENT HISTORY
+                ================================================== -->
 
-                <section class="wallet-page" id="page-payments">
+                <section
+                    class="wallet-page"
+                    id="page-payments">
+
+
+                    <!-- PAGE HEADING -->
 
                     <div class="page-heading">
+
                         <div>
-                            <span class="page-eyebrow">TRANSACTION RECORDS</span>
+
+                            <span class="page-eyebrow">
+                                TRANSACTION RECORDS
+                            </span>
+
                             <h1>Payment History</h1>
-                            <p>View payments associated with supported services.</p>
+
+                            <p>
+                                View payments associated with supported services.
+                            </p>
+
                         </div>
+
                     </div>
+
+
+
+                    <!-- PAYMENT HISTORY CONTENT -->
 
                     <div class="content-card">
 
+
                         <div class="card-heading">
+
                             <div>
+
                                 <h2>Recent Transactions</h2>
+
                                 <p>Your payment records.</p>
+
                             </div>
+
                         </div>
+
+
+
+                        <!-- PAYMENT TABLE -->
 
                         <div class="table-responsive">
 
                             <table class="wallet-table">
 
+
                                 <thead>
+
                                     <tr>
+
                                         <th>Transaction</th>
+
                                         <th>Reference</th>
+
                                         <th>Date</th>
+
                                         <th>Amount</th>
+
                                         <th>Status</th>
+
                                     </tr>
+
                                 </thead>
+
+
 
                                 <tbody id="paymentsTable">
 
                                     <tr>
-                                        <td colspan="5" class="table-empty">
+
+                                        <td
+                                            colspan="5"
+                                            class="table-empty">
+
                                             No payment records available.
+
                                         </td>
+
                                     </tr>
 
                                 </tbody>
+
 
                             </table>
 
                         </div>
 
+
                     </div>
+
 
                 </section>
 
 
 
-                <!-- =================================
-                     CAREER PROFILE PAGE
-                ================================== -->
+                <!-- =================================================
+                     09. CAREER & OPPORTUNITIES
+                ================================================== -->
 
-                <section class="wallet-page" id="page-career">
+
+
+                <!-- =================================================
+                     09.1 CAREER PROFILE
+                ================================================== -->
+
+                <section
+                    class="wallet-page"
+                    id="page-career">
+
+
+                    <!-- PAGE HEADING -->
 
                     <div class="page-heading">
+
                         <div>
-                            <span class="page-eyebrow">PROFESSIONAL DEVELOPMENT</span>
+
+                            <span class="page-eyebrow">
+                                PROFESSIONAL DEVELOPMENT
+                            </span>
+
                             <h1>Career Profile</h1>
-                            <p>Build your professional profile in one place.</p>
+
+                            <p>
+                                Build your professional profile in one place.
+                            </p>
+
                         </div>
+
                     </div>
+
+
+
+                    <!-- CAREER PROFILE CONTENT -->
 
                     <div class="content-card">
 
+
                         <div class="feature-empty-icon">
+
                             <i class="fa-solid fa-user-tie"></i>
+
                         </div>
 
+
+
                         <div class="empty-state">
+
                             <h3>Your career journey starts here.</h3>
+
                             <p>
                                 Add your education, skills, experience
                                 and professional achievements.
                             </p>
+
                         </div>
 
+
+
                         <div class="feature-action-row">
-                            <button class="primary-button"
+
+                            <button
+                                type="button"
+                                class="primary-button"
                                 data-open-page="settings">
 
                                 <i class="fa-solid fa-user-pen"></i>
+
                                 Manage Profile
 
                             </button>
+
                         </div>
 
+
                     </div>
+
 
                 </section>
 
 
 
-                <!-- =================================
-                     CONNECTED ACCOUNTS PAGE
-                ================================== -->
+                <!-- =================================================
+                     09.2 CONNECTED ACCOUNTS
+                ================================================== -->
 
-                <section class="wallet-page" id="page-connections">
+                <section
+                    class="wallet-page"
+                    id="page-connections">
+
+
+                    <!-- PAGE HEADING -->
 
                     <div class="page-heading">
+
                         <div>
-                            <span class="page-eyebrow">CONNECTED PLATFORMS</span>
+
+                            <span class="page-eyebrow">
+                                CONNECTED PLATFORMS
+                            </span>
+
                             <h1>Connected Accounts</h1>
-                            <p>Manage your professional platform connections.</p>
+
+                            <p>
+                                Manage your professional platform connections.
+                            </p>
+
                         </div>
+
                     </div>
 
 
+
+                    <!-- CONNECTED ACCOUNTS GRID -->
+
                     <div class="connections-grid">
+
+
+                        <!-- LINKEDIN CONNECTION -->
 
                         <article class="connection-card">
 
+
                             <div class="connection-brand linkedin-brand">
+
                                 <i class="fa-brands fa-linkedin-in"></i>
+
                             </div>
 
+
+
                             <div class="connection-content">
+
                                 <h3>LinkedIn</h3>
+
                                 <p>
                                     Connect your professional profile
                                     and career information.
                                 </p>
-                                <span class="connection-status"
+
+
+                                <span
+                                    class="connection-status"
                                     id="linkedinStatus">
+
                                     Not connected
+
                                 </span>
+
                             </div>
 
-                            <button class="connect-button"
+
+
+                            <button
+                                type="button"
+                                class="connect-button"
                                 data-provider="linkedin">
 
                                 Connect Account
 
                             </button>
 
+
                         </article>
 
 
+
+                        <!-- GITHUB CONNECTION -->
+
                         <article class="connection-card">
 
+
                             <div class="connection-brand github-brand">
+
                                 <i class="fa-brands fa-github"></i>
+
                             </div>
 
+
+
                             <div class="connection-content">
+
                                 <h3>GitHub</h3>
+
                                 <p>
                                     Connect your repositories and
                                     developer portfolio.
                                 </p>
-                                <span class="connection-status"
+
+
+                                <span
+                                    class="connection-status"
                                     id="githubStatus">
+
                                     Not connected
+
                                 </span>
+
                             </div>
 
-                            <button class="connect-button"
+
+
+                            <button
+                                type="button"
+                                class="connect-button"
                                 data-provider="github">
 
                                 Connect Account
 
                             </button>
 
+
                         </article>
+
 
                     </div>
 
+
+
+                    <!-- ACCOUNT CONNECTION PRIVACY NOTICE -->
+
                     <div class="privacy-notice">
+
                         <i class="fa-solid fa-circle-info"></i>
+
+
                         <div>
+
                             <strong>Account connection security</strong>
+
                             <p>
                                 Use your backend's official OAuth flow.
                                 Never request or store third-party passwords
                                 directly in this page.
                             </p>
+
                         </div>
+
                     </div>
+
 
                 </section>
 
 
 
-                <!-- =================================
-                     AI CV GENERATOR PAGE
-                ================================== -->
+                <!-- =================================================
+                     10. AI POWERED FEATURES
+                ================================================== -->
 
-                <section class="wallet-page" id="page-cv">
+
+
+                <!-- =================================================
+                     10.1 AI CV GENERATOR
+                ================================================== -->
+
+                <section
+                    class="wallet-page"
+                    id="page-cv">
+
+
+                    <!-- PAGE HEADING -->
 
                     <div class="page-heading">
+
                         <div>
-                            <span class="page-eyebrow">AI POWERED CAREER TOOLS</span>
+
+                            <span class="page-eyebrow">
+                                AI POWERED CAREER TOOLS
+                            </span>
+
                             <h1>AI CV Generator</h1>
-                            <p>Create a professional CV using your career profile.</p>
+
+                            <p>
+                                Create a professional CV using your career profile.
+                            </p>
+
                         </div>
 
+
+
                         <span class="ai-feature-label">
+
                             <i class="fa-solid fa-sparkles"></i>
+
                             AI POWERED
+
                         </span>
+
                     </div>
 
 
+
+                    <!-- AI CV BANNER -->
+
                     <div class="ai-feature-banner">
 
+
                         <div>
-                            <span>YOUR NEXT OPPORTUNITY STARTS HERE</span>
-                            <h2>Turn your experience into opportunity.</h2>
+
+                            <span>
+                                YOUR NEXT OPPORTUNITY STARTS HERE
+                            </span>
+
+
+                            <h2>
+                                Turn your experience into opportunity.
+                            </h2>
+
+
                             <p>
                                 Build a structured professional CV using
                                 your education, skills and experience.
                             </p>
+
                         </div>
 
+
+
                         <i class="fa-solid fa-file-circle-check"></i>
+
 
                     </div>
 
 
+
+                    <!-- CV BUILDER -->
+
                     <div class="content-card cv-builder-card">
 
+
                         <h2>CV Preferences</h2>
+
 
                         <p>
                             Choose the type of CV you want to generate.
                         </p>
 
+
+
+                        <!-- CV FORM -->
+
                         <form id="cvForm">
+
 
                             <div class="form-grid">
 
-                                <div class="form-group">
-                                    <label for="cvType">CV Type</label>
-                                    <select id="cvType" required>
-                                        <option value="professional">Professional CV</option>
-                                        <option value="academic">Academic CV</option>
-                                        <option value="graduate">Graduate / Entry Level CV</option>
-                                        <option value="technical">Technical CV</option>
-                                    </select>
-                                </div>
+
+                                <!-- CV TYPE -->
 
                                 <div class="form-group">
-                                    <label for="cvLanguage">CV Language</label>
-                                    <select id="cvLanguage" required>
-                                        <option value="en">English</option>
-                                        <option value="si">Sinhala</option>
-                                        <option value="ta">Tamil</option>
+
+                                    <label for="cvType">
+                                        CV Type
+                                    </label>
+
+
+                                    <select
+                                        id="cvType"
+                                        required>
+
+                                        <option value="professional">
+                                            Professional CV
+                                        </option>
+
+                                        <option value="academic">
+                                            Academic CV
+                                        </option>
+
+                                        <option value="graduate">
+                                            Graduate / Entry Level CV
+                                        </option>
+
+                                        <option value="technical">
+                                            Technical CV
+                                        </option>
+
                                     </select>
+
                                 </div>
+
+
+
+                                <!-- CV LANGUAGE -->
+
+                                <div class="form-group">
+
+                                    <label for="cvLanguage">
+                                        CV Language
+                                    </label>
+
+
+                                    <select
+                                        id="cvLanguage"
+                                        required>
+
+                                        <option value="en">
+                                            English
+                                        </option>
+
+                                        <option value="si">
+                                            Sinhala
+                                        </option>
+
+                                        <option value="ta">
+                                            Tamil
+                                        </option>
+
+                                    </select>
+
+                                </div>
+
 
                             </div>
 
-                            <button type="submit" class="primary-button">
+
+
+                            <!-- GENERATE CV BUTTON -->
+
+                            <button
+                                type="submit"
+                                class="primary-button">
+
                                 <i class="fa-solid fa-wand-magic-sparkles"></i>
+
                                 Generate My CV
+
                             </button>
+
 
                         </form>
 
-                        <div id="cvResult" class="feature-result"></div>
+
+
+                        <!-- CV GENERATION RESULT -->
+
+                        <div
+                            id="cvResult"
+                            class="feature-result">
+
+                        </div>
+
 
                     </div>
+
 
                 </section>
 
 
 
-                <!-- =================================
-                     AI CAREER ASSISTANT PAGE
-                ================================== -->
+                <!-- =================================================
+                     10.2 AI CAREER ASSISTANT
+                ================================================== -->
 
-                <section class="wallet-page" id="page-career-ai">
+                <section
+                    class="wallet-page"
+                    id="page-career-ai">
+
+
+                    <!-- PAGE HEADING -->
 
                     <div class="page-heading">
+
                         <div>
-                            <span class="page-eyebrow">INTELLIGENT CAREER GUIDANCE</span>
+
+                            <span class="page-eyebrow">
+                                INTELLIGENT CAREER GUIDANCE
+                            </span>
+
                             <h1>AI Career Assistant</h1>
-                            <p>Explore your skills, career paths and opportunities.</p>
+
+                            <p>
+                                Explore your skills, career paths and opportunities.
+                            </p>
+
                         </div>
 
+
+
                         <span class="ai-feature-label">
+
                             <i class="fa-solid fa-sparkles"></i>
+
                             AI POWERED
+
                         </span>
+
                     </div>
 
 
+
+                    <!-- CAREER AI ASSISTANT -->
+
                     <div class="career-ai-card">
 
+
+                        <!-- AI ICON -->
+
                         <div class="career-ai-icon">
+
                             <i class="fa-solid fa-robot"></i>
+
                         </div>
 
+
+
+                        <!-- AI INTRODUCTION -->
+
                         <h2>Let's plan your next step.</h2>
+
 
                         <p>
                             Ask questions about career development,
@@ -1342,326 +2440,710 @@
                             and professional skills.
                         </p>
 
-                        <div class="career-chat" id="careerChat">
+
+
+                        <!-- CAREER CHAT AREA -->
+
+                        <div
+                            class="career-chat"
+                            id="careerChat">
+
 
                             <div class="chat-welcome">
+
                                 <i class="fa-solid fa-sparkles"></i>
+
+
                                 <span>
                                     Hello! How can I support your career journey?
                                 </span>
+
                             </div>
+
 
                         </div>
 
-                        <form class="career-chat-form" id="careerChatForm">
 
-                            <input type="text"
+
+                        <!-- CAREER CHAT FORM -->
+
+                        <form
+                            class="career-chat-form"
+                            id="careerChatForm">
+
+
+                            <input
+                                type="text"
                                 id="careerQuestion"
                                 placeholder="Ask about your career..."
+                                aria-label="Enter your career question"
                                 required>
 
-                            <button type="submit"
+
+                            <button
+                                type="submit"
                                 aria-label="Send message">
 
                                 <i class="fa-solid fa-paper-plane"></i>
 
                             </button>
 
+
                         </form>
 
+
+
+                        <!-- AI DISCLAIMER -->
+
                         <div class="chat-disclaimer">
+
                             AI-generated guidance should be reviewed
                             before making important career decisions.
+
                         </div>
 
+
                     </div>
+
 
                 </section>
 
 
 
-                <!-- =================================
-                     NOTIFICATIONS PAGE
-                ================================== -->
+                <!-- =================================================
+                     11. ACCOUNT MANAGEMENT
+                ================================================== -->
 
-                <section class="wallet-page" id="page-notifications">
+
+
+                <!-- =================================================
+                     11.1 NOTIFICATIONS
+                ================================================== -->
+
+                <section
+                    class="wallet-page"
+                    id="page-notifications">
+
+
+                    <!-- PAGE HEADING -->
 
                     <div class="page-heading">
+
                         <div>
-                            <span class="page-eyebrow">ACCOUNT UPDATES</span>
+
+                            <span class="page-eyebrow">
+                                ACCOUNT UPDATES
+                            </span>
+
                             <h1>Notifications</h1>
-                            <p>Stay updated with your wallet activity.</p>
+
+                            <p>
+                                Stay updated with your wallet activity.
+                            </p>
+
                         </div>
+
                     </div>
 
+
+
+                    <!-- NOTIFICATIONS CONTENT -->
+
                     <div class="content-card">
+
+
                         <div class="empty-state">
+
                             <span>
+
                                 <i class="fa-regular fa-bell"></i>
+
                             </span>
+
+
                             <h3>You're all caught up.</h3>
+
+
                             <p>
                                 New notifications will appear here.
                             </p>
+
                         </div>
+
+
                     </div>
+
 
                 </section>
 
 
 
-                <!-- =================================
-                     SECURITY PAGE
-                ================================== -->
+                <!-- =================================================
+                     11.2 SECURITY & PRIVACY
+                ================================================== -->
 
-                <section class="wallet-page" id="page-security">
+                <section
+                    class="wallet-page"
+                    id="page-security">
+
+
+                    <!-- PAGE HEADING -->
 
                     <div class="page-heading">
+
                         <div>
-                            <span class="page-eyebrow">ACCOUNT PROTECTION</span>
+
+                            <span class="page-eyebrow">
+                                ACCOUNT PROTECTION
+                            </span>
+
                             <h1>Security & Privacy</h1>
-                            <p>Review your account security information.</p>
+
+                            <p>
+                                Review your account security information.
+                            </p>
+
                         </div>
+
                     </div>
+
+
+
+                    <!-- SECURITY GRID -->
 
                     <div class="security-grid">
 
+
+                        <!-- ACCOUNT SECURITY -->
+
                         <div class="content-card security-item">
+
+
                             <span class="security-icon green">
+
                                 <i class="fa-solid fa-shield-halved"></i>
+
                             </span>
+
+
+
                             <div>
+
                                 <h3>Account Security</h3>
-                                <p>Authentication is managed by your account service.</p>
+
+                                <p>
+                                    Authentication is managed by your account service.
+                                </p>
+
                             </div>
+
+
                         </div>
 
+
+
+                        <!-- PASSWORD MANAGEMENT -->
+
                         <div class="content-card security-item">
+
+
                             <span class="security-icon blue">
+
                                 <i class="fa-solid fa-key"></i>
+
                             </span>
+
+
+
                             <div>
+
                                 <h3>Password Management</h3>
-                                <p>Use the configured password reset process.</p>
+
+                                <p>
+                                    Use the configured password reset process.
+                                </p>
+
                             </div>
+
+
                         </div>
 
+
+
+                        <!-- PRIVACY CONTROLS -->
+
                         <div class="content-card security-item">
+
+
                             <span class="security-icon purple">
+
                                 <i class="fa-solid fa-user-shield"></i>
+
                             </span>
+
+
+
                             <div>
+
                                 <h3>Privacy Controls</h3>
-                                <p>Manage how your personal information is used.</p>
+
+                                <p>
+                                    Manage how your personal information is used.
+                                </p>
+
                             </div>
+
+
                         </div>
+
 
                     </div>
+
 
                 </section>
 
 
 
-                <!-- =================================
-                     SETTINGS PAGE
-                ================================== -->
+                <!-- =================================================
+                     11.3 ACCOUNT SETTINGS
+                ================================================== -->
 
-                <section class="wallet-page" id="page-settings">
+                <section
+                    class="wallet-page"
+                    id="page-settings">
+
+
+                    <!-- PAGE HEADING -->
 
                     <div class="page-heading">
+
                         <div>
-                            <span class="page-eyebrow">PERSONAL PREFERENCES</span>
+
+                            <span class="page-eyebrow">
+                                PERSONAL PREFERENCES
+                            </span>
+
                             <h1>Account Settings</h1>
-                            <p>Manage your account preferences.</p>
+
+                            <p>
+                                Manage your account preferences.
+                            </p>
+
                         </div>
+
                     </div>
+
+
+
+                    <!-- PROFILE SETTINGS CARD -->
 
                     <div class="content-card settings-card">
 
+
                         <h2>Basic Profile Information</h2>
+
+
+
+                        <!-- PROFILE FORM -->
 
                         <form id="profileForm">
 
+
                             <div class="form-grid">
 
+
+                                <!-- FULL NAME -->
+
                                 <div class="form-group">
-                                    <label for="profileName">Full Name</label>
-                                    <input type="text"
+
+                                    <label for="profileName">
+                                        Full Name
+                                    </label>
+
+
+                                    <input
+                                        type="text"
                                         id="profileName"
-                                        placeholder="Your full name">
+                                        placeholder="Your full name"
+                                        autocomplete="name">
+
                                 </div>
 
+
+
+                                <!-- PHONE NUMBER -->
+
                                 <div class="form-group">
-                                    <label for="profilePhone">Phone Number</label>
-                                    <input type="tel"
+
+                                    <label for="profilePhone">
+                                        Phone Number
+                                    </label>
+
+
+                                    <input
+                                        type="tel"
                                         id="profilePhone"
-                                        placeholder="Your phone number">
+                                        placeholder="Your phone number"
+                                        autocomplete="tel">
+
                                 </div>
 
-                                <div class="form-group">
-                                    <label for="profileDob">Date of Birth</label>
-                                    <input type="date" id="profileDob">
-                                </div>
+
+
+                                <!-- DATE OF BIRTH -->
 
                                 <div class="form-group">
-                                    <label for="profileNic">NIC Number</label>
-                                    <input type="text"
+
+                                    <label for="profileDob">
+                                        Date of Birth
+                                    </label>
+
+
+                                    <input
+                                        type="date"
+                                        id="profileDob">
+
+                                </div>
+
+
+
+                                <!-- NIC NUMBER -->
+
+                                <div class="form-group">
+
+                                    <label for="profileNic">
+                                        NIC Number
+                                    </label>
+
+
+                                    <input
+                                        type="text"
                                         id="profileNic"
-                                        placeholder="Your NIC number">
+                                        placeholder="Your NIC number"
+                                        autocomplete="off">
+
                                 </div>
+
 
                             </div>
+
+
+
+                            <!-- ADDRESS -->
 
                             <div class="form-group">
-                                <label for="profileAddress">Address</label>
-                                <textarea id="profileAddress"
+
+                                <label for="profileAddress">
+                                    Address
+                                </label>
+
+
+                                <textarea
+                                    id="profileAddress"
                                     rows="3"
-                                    placeholder="Your address"></textarea>
+                                    placeholder="Your address"
+                                    autocomplete="street-address"></textarea>
+
                             </div>
 
-                            <button type="submit" class="primary-button">
+
+
+                            <!-- SAVE PROFILE -->
+
+                            <button
+                                type="submit"
+                                class="primary-button">
+
                                 <i class="fa-solid fa-floppy-disk"></i>
+
                                 Save Profile
+
                             </button>
+
 
                         </form>
 
+
                     </div>
 
+
                 </section>
+
 
 
             </div>
 
 
-            <!-- MAIN FOOTER -->
+
+            <!-- =================================================
+                 05.3.3 MAIN FOOTER
+            ================================================== -->
 
             <footer class="wallet-footer">
+
+
+                <!-- COPYRIGHT -->
 
                 <span>
                     © 2026 හරි මඟ | RIGHT PATH
                 </span>
 
+
+
+                <!-- FOOTER TAGLINE -->
+
                 <span>
+
                     <i class="fa-solid fa-shield-halved"></i>
+
                     Your Digital Life, One Platform.
+
                 </span>
+
 
             </footer>
 
+
         </main>
+
 
     </section>
 
 
 
-    <!-- =========================================
-         DOCUMENT UPLOAD MODAL
-    ========================================== -->
+    <!-- =====================================================
+         12. GLOBAL COMPONENTS
+    ====================================================== -->
 
-    <div class="modal-backdrop" id="uploadModal">
 
-        <div class="modal-card">
+
+    <!-- =====================================================
+         12.1 DOCUMENT UPLOAD MODAL
+    ====================================================== -->
+
+    <div
+        class="modal-backdrop"
+        id="uploadModal">
+
+
+        <div
+            class="modal-card"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="uploadModalTitle">
+
+
+            <!-- MODAL HEADER -->
 
             <div class="modal-heading">
 
+
                 <div>
-                    <h2>Upload Document</h2>
-                    <p>Add a document to your digital wallet.</p>
+
+                    <h2 id="uploadModalTitle">
+                        Upload Document
+                    </h2>
+
+                    <p>
+                        Add a document to your digital wallet.
+                    </p>
+
                 </div>
 
-                <button class="modal-close"
-                    data-close-modal
+
+
+                <!-- CLOSE MODAL -->
+
+                <button
                     type="button"
-                    aria-label="Close">
+                    class="modal-close"
+                    data-close-modal
+                    aria-label="Close upload dialog">
 
                     <i class="fa-solid fa-xmark"></i>
 
                 </button>
 
+
             </div>
 
 
+
+            <!-- DOCUMENT UPLOAD FORM -->
+
             <form id="uploadForm">
 
+
+                <!-- DOCUMENT NAME -->
+
                 <div class="form-group">
+
 
                     <label for="documentName">
                         Document Name
                     </label>
 
-                    <input type="text"
+
+                    <input
+                        type="text"
                         id="documentName"
                         placeholder="e.g. National Identity Card"
                         required>
 
+
                 </div>
 
 
+
+                <!-- DOCUMENT CATEGORY -->
+
                 <div class="form-group">
+
 
                     <label for="documentCategory">
                         Category
                     </label>
 
-                    <select id="documentCategory" required>
 
-                        <option value="">Select Category</option>
-                        <option value="identity">Identity Documents</option>
-                        <option value="education">Educational Documents</option>
-                        <option value="personal">Personal Certificates</option>
-                        <option value="other">Other Documents</option>
+
+                    <select
+                        id="documentCategory"
+                        required>
+
+
+                        <option value="">
+                            Select Category
+                        </option>
+
+
+                        <option value="identity">
+                            Identity Documents
+                        </option>
+
+
+                        <option value="education">
+                            Educational Documents
+                        </option>
+
+
+                        <option value="personal">
+                            Personal Certificates
+                        </option>
+
+
+                        <option value="other">
+                            Other Documents
+                        </option>
+
 
                     </select>
 
+
                 </div>
 
 
-                <div class="file-upload-area" id="fileUploadArea">
+
+                <!-- DOCUMENT FILE UPLOAD -->
+
+                <div
+                    class="file-upload-area"
+                    id="fileUploadArea">
+
 
                     <i class="fa-solid fa-cloud-arrow-up"></i>
 
-                    <h3>Choose a file or drag it here</h3>
 
-                    <p>PDF, JPG or PNG files</p>
+                    <h3>
+                        Choose a file or drag it here
+                    </h3>
 
-                    <input type="file"
+
+                    <p>
+                        PDF, JPG or PNG files
+                    </p>
+
+
+
+                    <input
+                        type="file"
                         id="documentFile"
-                        accept=".pdf,.jpg,.jpeg,.png"
+                        accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png"
                         required>
+
 
                 </div>
 
-                <p id="selectedFileName" class="selected-file-name"></p>
+
+
+                <!-- SELECTED FILE NAME -->
+
+                <p
+                    id="selectedFileName"
+                    class="selected-file-name"
+                    aria-live="polite">
+
+                </p>
+
+
+
+                <!-- MODAL ACTION BUTTONS -->
 
                 <div class="modal-actions">
 
-                    <button type="button"
+
+                    <!-- CANCEL -->
+
+                    <button
+                        type="button"
                         class="secondary-button"
                         data-close-modal>
+
                         Cancel
+
                     </button>
 
-                    <button type="submit" class="primary-button">
+
+
+                    <!-- UPLOAD -->
+
+                    <button
+                        type="submit"
+                        class="primary-button">
+
                         <i class="fa-solid fa-cloud-arrow-up"></i>
+
                         Upload Document
+
                     </button>
+
 
                 </div>
 
+
             </form>
 
+
         </div>
+
 
     </div>
 
 
 
-    <!-- TOAST NOTIFICATIONS -->
+    <!-- =====================================================
+         12.2 GLOBAL TOAST NOTIFICATIONS
+    ====================================================== -->
 
-    <div class="toast-container" id="toastContainer"
-        aria-live="polite"></div>
+    <div
+        class="toast-container"
+        id="toastContainer"
+        aria-live="polite"
+        aria-atomic="false">
+
+    </div>
+
 
 
 </body>
+
 </html>

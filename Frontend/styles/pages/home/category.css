@@ -1,0 +1,468 @@
+/* =======================================================================================================
+   HARI MAGA - SERVICE CATEGORIES
+
+   File: styles/pages/home/category.css
+
+   Topics:
+   01. Category Grid
+   02. Category Card
+   03. Category Icon
+   04. Category Text
+   05. Browse Services Section
+   06. Category Header
+   07. Section Label
+   08. All Categories Button
+   09. Category Carousel
+   10. Category Track
+   11. Category Group
+   12. Category Cards
+   13. Category Images
+   14. Category Card Content
+   15. Category Services List
+   16. Category Action Buttons
+   17. Responsive Design
+   18. Accessibility
+======================================================================================================= */
+
+
+/* =========================================================
+   01. CATEGORY GRID
+========================================================= */
+
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+
+/* =========================================================
+   02. CATEGORY CARD
+========================================================= */
+
+.category-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 22px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    transition: 0.25s;
+}
+
+.category-card:hover {
+    border-color: var(--secondary);
+    transform: translateY(-3px);
+    box-shadow: var(--shadow);
+}
+
+
+/* =========================================================
+   03. CATEGORY ICON
+========================================================= */
+
+.category-icon {
+    min-width: 45px;
+    height: 45px;
+    border-radius: 9px;
+    background: #eef4fb;
+    color: var(--secondary);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 19px;
+}
+
+
+/* =========================================================
+   04. CATEGORY TEXT
+========================================================= */
+
+.category-card h3 {
+    font-size: 13px;
+    color: var(--primary);
+}
+
+.category-card p {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 4px;
+}
+
+
+/* ================================================================
+   05. BROWSE SERVICES BY CATEGORY
+================================================================ */
+
+.category-section {
+    padding: 80px 0;
+    background: #f7f9fc;
+    overflow: hidden;
+}
+
+
+/* =========================================================
+   06. CATEGORY HEADER
+========================================================= */
+
+.category-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 35px;
+    gap: 20px;
+}
+
+.category-heading h2 {
+    font-size: 30px;
+    font-weight: 700;
+    color: var(--primary-dark);
+    margin: 10px 0;
+}
+
+.category-heading p {
+    font-size: 15px;
+    color: #64748b;
+    margin: 0;
+}
+
+
+/* =========================================================
+   07. SECTION LABEL
+========================================================= */
+
+.section-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: var(--primary-color);
+}
+
+
+/* =========================================================
+   08. ALL CATEGORIES BUTTON
+========================================================= */
+
+.all-categories-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 20px;
+    border: 1px solid #dbe3ee;
+    border-radius: 8px;
+    color: var(--primary-dark);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: 0.3s ease;
+}
+
+.all-categories-btn:hover {
+    background: var(--primary-dark);
+    color: #fff;
+}
+
+
+/* =========================================================
+   09. CATEGORY CAROUSEL
+========================================================= */
+
+.category-carousel {
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+    overflow: hidden;
+    cursor: grab;
+    user-select: none;
+    touch-action: pan-y;
+}
+
+.category-carousel:active {
+    cursor: grabbing;
+}
+
+
+/* PREVENT IMAGE DRAGGING */
+
+.category-card img {
+    -webkit-user-drag: none;
+    pointer-events: none;
+}
+
+
+/* =========================================================
+   10. CATEGORY TRACK
+========================================================= */
+
+.category-track {
+    display: flex;
+    width: max-content;
+    gap: 0;
+    will-change: transform;
+}
+
+
+/* =========================================================
+   11. CATEGORY GROUP
+========================================================= */
+
+.category-group {
+    display: flex;
+    flex: 0 0 auto;
+    gap: 24px;
+    padding-right: 24px;
+    box-sizing: border-box;
+}
+
+
+/* =========================================================
+   12. CATEGORY CARDS
+========================================================= */
+
+.category-card {
+    flex: 0 0 357px;
+    box-sizing: border-box;
+    min-height: 510px;
+    background: #ffffff;
+    border: 1px solid #e5eaf1;
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.category-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.09);
+}
+
+
+/* =========================================================
+   13. CATEGORY IMAGES
+========================================================= */
+
+.category-image {
+    width: 100%;
+    height: 155px;
+    object-fit: cover;
+    display: block;
+}
+
+
+/* =========================================================
+   14. CATEGORY CARD CONTENT
+========================================================= */
+
+.category-card-content {
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+
+/* CATEGORY TITLE */
+
+.category-card-content h3 {
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--primary-dark);
+    margin: 0 0 16px;
+    min-height: 28px;
+}
+
+
+/* =========================================================
+   15. CATEGORY SERVICES LIST
+========================================================= */
+
+.category-services {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 20px;
+    flex: 1;
+}
+
+.category-services li {
+    position: relative;
+    padding-left: 22px;
+    margin-bottom: 12px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #64748b;
+}
+
+.category-services li::before {
+    content: "\f00c";
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    position: absolute;
+    left: 0;
+    top: 2px;
+    font-size: 11px;
+    color: #16a34a;
+}
+
+
+/* =========================================================
+   16. CATEGORY ACTION BUTTONS
+========================================================= */
+
+.category-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: auto;
+}
+
+.category-actions a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 12px 8px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: all 0.3s ease;
+}
+
+
+/* PHYSICAL BUTTON */
+
+.physical-btn {
+    background: #f1f5f9;
+    color: #334155;
+    border: 1px solid #e2e8f0;
+}
+
+.physical-btn:hover {
+    background: #334155;
+    color: #ffffff;
+}
+
+
+/* FULLY ONLINE BUTTON */
+
+.online-btn {
+    background: var(--primary-dark);
+    color: #ffffff;
+    border: 1px solid var(--primary-dark);
+}
+
+.online-btn:hover {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+
+/* =========================================================
+   17. RESPONSIVE DESIGN
+========================================================= */
+
+@media (max-width: 1100px) {
+
+    .category-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+}
+
+
+@media (max-width: 850px) {
+
+    .category-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+
+@media (max-width: 768px) {
+
+    .category-section {
+        padding: 55px 0;
+    }
+
+    .category-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .category-heading h2 {
+        font-size: 25px;
+    }
+
+    .category-card {
+        flex-basis: 320px;
+    }
+
+    .category-carousel {
+        max-width: 100%;
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .category-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .category-card {
+        padding: 12px;
+        gap: 9px;
+    }
+
+    .category-card h3 {
+        font-size: 11px;
+    }
+
+}
+
+
+@media (max-width: 480px) {
+
+    .category-card {
+        flex-basis: 285px;
+        min-height: 500px;
+    }
+
+    .category-card-content {
+        padding: 18px;
+    }
+
+    .category-heading h2 {
+        font-size: 22px;
+    }
+
+    .category-actions a {
+        font-size: 11px;
+        padding: 11px 5px;
+    }
+
+}
+
+
+/* =========================================================
+   18. ACCESSIBILITY
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .category-track {
+        transform: none;
+    }
+
+}

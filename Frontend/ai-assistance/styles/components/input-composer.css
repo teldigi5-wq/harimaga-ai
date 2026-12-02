@@ -1,0 +1,234 @@
+/* ==========================================================
+   HARI MAGA AI
+   SMART INPUT COMPOSER
+   ========================================================== */
+
+.message-composer {
+    width: 100%;
+    flex-shrink: 0;
+    position: relative;
+    z-index: var(--z-sticky);
+    padding: 10px 24px max(14px, env(safe-area-inset-bottom));
+    background: linear-gradient(to top, var(--color-bg-primary) 75%, rgba(11, 11, 12, 0.85));
+}
+
+.composer-shell {
+    width: 100%;
+    max-width: var(--chat-reading-width);
+    margin: 0 auto;
+    background: var(--color-bg-secondary);
+    border: 1px solid var(--color-border-light);
+    border-radius: 18px;
+    box-shadow: var(--shadow-md);
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.composer-shell:focus-within {
+    border-color: rgba(16, 163, 127, 0.65);
+    box-shadow: 0 0 0 3px rgba(16, 163, 127, 0.12), var(--shadow-md);
+}
+
+.composer-shell.is-drag-over {
+    border-color: var(--color-primary-light);
+    background: rgba(16, 163, 127, 0.08);
+}
+
+/* Drag Drop Banner */
+.composer-drop-banner {
+    padding: 8px 14px;
+    border-bottom: 1px dashed rgba(16, 163, 127, 0.45);
+    color: var(--color-primary-light);
+    font-size: var(--font-size-xs);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Attachment Preview Strip */
+.attachment-preview-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 10px 12px 2px;
+}
+
+.attachment-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    max-width: 240px;
+    padding: 6px 8px;
+    background: var(--color-bg-tertiary);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+}
+
+.attachment-thumb {
+    width: 34px;
+    height: 34px;
+    border-radius: 6px;
+    object-fit: cover;
+    flex-shrink: 0;
+    background: var(--color-surface-elevated);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-primary-light);
+}
+
+.attachment-meta {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.attachment-name {
+    font-size: var(--font-size-xs);
+    color: var(--color-text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.attachment-size {
+    font-size: 0.7rem;
+    color: var(--color-text-muted);
+}
+
+.attachment-remove {
+    width: 22px;
+    height: 22px;
+    border-radius: var(--radius-xs);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-text-muted);
+    flex-shrink: 0;
+}
+
+.attachment-remove:hover {
+    color: var(--color-danger);
+    background: rgba(239, 68, 68, 0.14);
+}
+
+.attachment-demo-note {
+    width: 100%;
+    font-size: var(--font-size-xs);
+    color: var(--color-text-muted);
+    padding: 2px 12px 6px;
+}
+
+/* Composer Input Row */
+.composer-inner {
+    display: flex;
+    align-items: flex-end;
+    gap: 6px;
+    padding: 8px 10px;
+}
+
+.composer-tools {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    flex-shrink: 0;
+    margin-bottom: 1px;
+}
+
+.composer-inner textarea {
+    flex: 1;
+    min-width: 0;
+    min-height: 38px;
+    max-height: 170px;
+    padding: 8px 6px;
+    resize: none;
+    overflow-y: hidden;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--color-text-primary);
+    font-size: var(--font-size-sm);
+    line-height: 1.55;
+}
+
+.composer-actions-right {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+    margin-bottom: 1px;
+}
+
+.voice-mode-trigger {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-sm);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-text-secondary);
+    border: 1px solid var(--color-border);
+    background: var(--color-bg-tertiary);
+    transition: background var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.voice-mode-trigger:hover {
+    color: var(--color-primary-light);
+    border-color: rgba(16, 163, 127, 0.4);
+    background: var(--color-primary-soft);
+}
+
+.send-button {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: var(--color-primary);
+    color: #FFFFFF;
+    transition: background var(--transition-fast), transform var(--transition-fast), opacity var(--transition-fast);
+}
+
+.send-button:hover:not(:disabled) {
+    background: var(--color-primary-dark);
+}
+
+.send-button:active:not(:disabled) {
+    transform: scale(0.95);
+}
+
+.send-button--stop {
+    background: var(--color-surface-elevated);
+    border: 1px solid var(--color-border-strong);
+    color: var(--color-text-primary);
+}
+
+.send-button--stop:hover {
+    background: rgba(239, 68, 68, 0.2);
+    border-color: rgba(239, 68, 68, 0.45);
+}
+
+/* Composer Meta / Dictation Pill */
+.composer-status-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    max-width: var(--chat-reading-width);
+    margin: 7px auto 0;
+    padding: 0 4px;
+}
+
+.composer-disclaimer {
+    font-size: var(--font-size-xs);
+    color: var(--color-text-muted);
+    line-height: 1.45;
+}
+
+.composer-char-count {
+    font-size: var(--font-size-xs);
+    color: var(--color-text-muted);
+    white-space: nowrap;
+}

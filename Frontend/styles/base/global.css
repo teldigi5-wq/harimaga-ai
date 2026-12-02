@@ -1,0 +1,167 @@
+/* =======================================================================================================
+   HARI MAGA - GLOBAL STYLES
+
+   File: styles/base/global.css
+
+   Topics:
+   01. CSS Reset
+   02. HTML Settings
+   03. Body Settings
+   04. Image Settings
+   05. Form Element Settings
+   06. Link Settings
+   07. Button Settings
+   08. Container
+   09. Common Section
+   10. Section Heading
+   11. Section Top
+   12. View All Button
+======================================================================================================= */
+
+
+/* =========================================================
+   01. CSS RESET
+========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* =========================================================
+   02. HTML SETTINGS
+========================================================= */
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+    -webkit-text-size-adjust: 100%;
+}
+
+
+/* =========================================================
+   03. BODY SETTINGS
+========================================================= */
+
+body {
+    font-family: "DM Sans", "Noto Sans Sinhala", sans-serif;
+    background: var(--white);
+    color: var(--text);
+    line-height: 1.6;
+    min-width: 320px;
+    overflow-x: hidden;
+}
+
+
+/* =========================================================
+   04. IMAGE SETTINGS
+========================================================= */
+
+img {
+    max-width: 100%;
+}
+
+
+/* =========================================================
+   05. FORM ELEMENT SETTINGS
+========================================================= */
+
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+}
+
+
+/* =========================================================
+   06. LINK SETTINGS
+========================================================= */
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+
+/* =========================================================
+   07. BUTTON SETTINGS
+========================================================= */
+
+button {
+    cursor: pointer;
+}
+
+
+/* =========================================================
+   08. CONTAINER
+========================================================= */
+
+.container {
+    width: min(1200px, 92%);
+    margin: auto;
+}
+
+
+/* =========================================================
+   09. COMMON SECTION
+========================================================= */
+
+.section {
+    padding: 75px 0;
+}
+
+.section-light {
+    background: var(--background);
+}
+
+
+/* =========================================================
+   10. SECTION HEADING
+========================================================= */
+
+.section-heading {
+    margin-bottom: 35px;
+}
+
+.section-heading h2 {
+    color: var(--primary);
+    font-size: 30px;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 15px;
+}
+
+
+/* =========================================================
+   11. SECTION TOP
+========================================================= */
+
+.section-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 20px;
+}
+
+
+/* =========================================================
+   12. VIEW ALL BUTTON
+========================================================= */
+
+.view-all {
+    color: var(--secondary);
+    font-weight: 700;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.view-all:hover {
+    text-decoration: underline;
+}

@@ -1,0 +1,456 @@
+/* =======================================================================================================
+   HARI MAGA - POPULAR GOVERNMENT SERVICES
+
+   File: styles/pages/home/popular-services.css
+
+   Topics:
+   01. Service Grid
+   02. Service Card
+   03. Service Icon
+   04. Service Title
+   05. Service Description
+   06. Service Link
+   07. Service Images
+   08. Image Hover Effects
+   09. Card Content Spacing
+   10. Responsive Design
+======================================================================================================= */
+
+
+/* =========================================================
+   01. SERVICE GRID
+========================================================= */
+
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+
+/* =========================================================
+   02. SERVICE CARD
+========================================================= */
+
+.service-card {
+    background: white;
+    border: 1px solid var(--border);
+    padding: 24px;
+    border-radius: var(--radius);
+    transition: 0.3s;
+    display: block;
+}
+
+.service-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow);
+    border-color: #b7cee9;
+}
+
+
+/* =========================================================
+   03. SERVICE ICON
+========================================================= */
+
+.service-icon {
+    width: 48px;
+    height: 48px;
+    background: #edf4fc;
+    color: var(--secondary);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 21px;
+    margin-bottom: 18px;
+}
+
+
+/* =========================================================
+   04. SERVICE TITLE
+========================================================= */
+
+.service-card h3 {
+    font-size: 15px;
+    color: var(--primary);
+    margin-bottom: 8px;
+}
+
+
+/* =========================================================
+   05. SERVICE DESCRIPTION
+========================================================= */
+
+.service-card p {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 15px;
+}
+
+
+/* =========================================================
+   06. SERVICE LINK
+========================================================= */
+
+.service-link {
+    color: var(--secondary);
+    font-size: 16px;
+    font-weight: 800;
+}
+
+
+/* =========================================================
+   07. POPULAR GOVERNMENT SERVICE IMAGES
+========================================================= */
+
+.service-card {
+    overflow: hidden;
+    padding: 0;
+    border-radius: 16px;
+    background: var(--card-bg, #ffffff);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.service-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 30px rgba(0, 40, 90, 0.12);
+}
+
+
+/* =========================================================
+   08. SERVICE IMAGE
+========================================================= */
+
+.service-image {
+    width: 100%;
+    height: 175px;
+    overflow: hidden;
+    background: #eaf1f8;
+}
+
+.service-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+.service-card:hover .service-image img {
+    transform: scale(1.06);
+}
+
+
+/* =========================================================
+   09. CARD CONTENT SPACING
+========================================================= */
+
+.service-card h3,
+.service-card p,
+.service-card .service-link {
+    margin-left: 20px;
+    margin-right: 20px;
+}
+
+.service-card h3 {
+    margin-top: 18px;
+}
+
+.service-card p {
+    line-height: 1.7;
+    margin-bottom: 16px;
+}
+
+.service-card .service-link {
+    display: inline-block;
+    margin-bottom: 20px;
+}
+
+
+/* =========================================================
+   10. RESPONSIVE DESIGN
+========================================================= */
+
+@media (max-width: 1100px) {
+
+    .service-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+}
+
+@media (max-width: 850px) {
+
+    .service-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .service-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .service-card {
+        padding: 15px;
+    }
+
+}
+
+/* =========================================================
+   APPLICATION SECTION
+========================================================= */
+
+.application-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 35px;
+    align-items: center;
+}
+
+.application-content h2 {
+    color: var(--primary);
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.application-content > p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+.application-list {
+    display: grid;
+    gap: 16px;
+}
+
+.application-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.application-item i {
+    width: 40px;
+    height: 40px;
+    background: #eaf2fb;
+    color: var(--secondary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9px;
+}
+
+.application-item h4 {
+    font-size: 13px;
+    color: var(--primary);
+}
+
+.application-item p {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.application-visual {
+    background: linear-gradient(135deg, #092b55, #145ca8);
+    padding: 45px;
+    border-radius: 15px;
+    color: white;
+    text-align: center;
+}
+
+.application-visual i {
+    font-size: 65px;
+    color: var(--gold);
+    margin-bottom: 25px;
+}
+
+.application-visual h3 {
+    font-size: 23px;
+    margin-bottom: 12px;
+}
+
+.application-visual p {
+    color: #d5e3f4;
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+.gold-btn {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--primary-dark);
+    padding: 12px 22px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+
+/* =========================================================
+   SEARCH RESULTS
+========================================================= */
+
+.search-results {
+    display: none;
+    background: white;
+    padding: 25px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.search-results.show {
+    display: block;
+}
+
+.search-results h3 {
+    color: var(--primary);
+    margin-bottom: 15px;
+}
+
+.search-result-item {
+    padding: 12px;
+    border: 1px solid var(--border);
+    margin-bottom: 8px;
+    border-radius: 7px;
+    font-size: 13px;
+}
+
+
+/* =========================================================
+   SERVICE OPTIONS
+========================================================= */
+
+.service-options {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    width: 100%;
+    margin-top: 22px;
+    padding-top: 1px;
+    gap: 0;
+}
+
+
+/* TOP HORIZONTAL LINE */
+
+.service-options::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: #dbe3ed;
+}
+
+
+/* SERVICE OPTION LINKS */
+
+.service-option {
+    position: relative;
+    flex: 1;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 600;
+    color: #1455a0;
+    text-decoration: none;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+
+/* MIDDLE VERTICAL DIVIDER */
+
+.service-divider {
+    display: block;
+    width: 2px;
+    height: 38px;
+    background: #dbe3ed;
+    flex-shrink: 0;
+}
+
+
+/* HOVER EFFECT */
+
+.service-option:hover {
+    color: #e53935;
+}
+
+.service-option:hover::after {
+    width: 65%;
+}
+
+
+/* KEYBOARD ACCESSIBILITY */
+
+.service-option:focus-visible {
+    outline: 2px solid #1455a0;
+    outline-offset: 4px;
+    border-radius: 3px;
+}
+
+
+/* =========================================================
+   RESPONSIVE DESIGN
+========================================================= */
+
+@media (max-width: 1100px) {
+
+    .institution-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+}
+
+@media (max-width: 850px) {
+
+    .application-wrapper {
+        grid-template-columns: 1fr;
+    }
+
+    .institution-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .application-wrapper {
+        grid-template-columns: 1fr;
+    }
+
+    .section {
+        padding: 55px 0;
+    }
+
+    .section-heading h2 {
+        font-size: 23px;
+    }
+
+    .section-top {
+        align-items: flex-start;
+    }
+
+    .section-top .view-all {
+        font-size: 11px;
+    }
+
+    .institution-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .information-grid,
+    .news-grid {
+        grid-template-columns: 1fr;
+    }
+
+}

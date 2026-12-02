@@ -1,0 +1,302 @@
+/* =======================================================================================================
+   HARI MAGA - AI ASSISTANT & 3D ROBOT
+
+   File: styles/pages/home/ai-robot.css
+
+   Topics:
+   01. AI Assistant Section
+   02. Main Layout
+   03. Left Side Content
+   04. AI Label
+   05. AI Heading
+   06. AI Description
+   07. AI Start Button
+   08. Right Side 3D Robot
+   09. Robot Loading
+   10. AI Animations
+   11. Dark Mode
+   12. AI Responsive Design
+======================================================================================================= */
+
+
+/* =========================================================
+   01. AI ASSISTANT SECTION
+========================================================= */
+
+.ai-assistant-section {
+    width: 100%;
+    padding: 80px 0;
+    background: #f7fbff;
+    overflow: hidden;
+}
+
+
+/* =========================================================
+   02. MAIN LAYOUT
+========================================================= */
+
+.ai-assistant-content {
+    max-width: 1250px;
+    width: 90%;
+    margin: auto;
+
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+
+    align-items: center;
+    gap: 30px;
+
+    min-height: 600px;
+}
+
+
+/* =========================================================
+   03. LEFT SIDE CONTENT
+========================================================= */
+
+.ai-assistant-info {
+    padding: 30px 0;
+}
+
+
+/* =========================================================
+   04. AI LABEL
+========================================================= */
+
+.ai-label {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #0891b2;
+}
+
+
+/* =========================================================
+   05. AI HEADING
+========================================================= */
+
+.ai-assistant-info h2 {
+    font-size: 42px;
+    line-height: 1.2;
+    color: #102a43;
+    margin: 20px 0;
+}
+
+.ai-assistant-info h2 span {
+    display: block;
+    color: #0891b2;
+}
+
+
+/* =========================================================
+   06. AI DESCRIPTION
+========================================================= */
+
+.ai-assistant-info p {
+    font-size: 16px;
+    line-height: 1.8;
+    color: #64748b;
+    max-width: 450px;
+}
+
+
+/* =========================================================
+   07. AI START BUTTON
+========================================================= */
+
+.ai-start-button {
+    margin-top: 25px;
+    padding: 14px 28px;
+    border: none;
+    border-radius: 8px;
+    background: #0891b2;
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+
+/* =========================================================
+   08. RIGHT SIDE 3D ROBOT
+========================================================= */
+
+.ai-robot-container {
+    width: 100%;
+    height: 600px;
+    min-width: 0;
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: visible;
+}
+
+.ai-robot-container canvas {
+    width: 100% !important;
+    height: 100% !important;
+    display: block;
+}
+
+
+/* =========================================================
+   09. ROBOT LOADING
+========================================================= */
+
+.robot-loading {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #0891b2;
+    font-size: 14px;
+    z-index: 2;
+}
+
+
+/* =========================================================
+   10. AI ANIMATIONS
+========================================================= */
+
+@keyframes avatarGlow {
+    from {
+        transform: scale(0.9);
+        opacity: 0.5;
+    }
+
+    to {
+        transform: scale(1.15);
+        opacity: 0.9;
+    }
+}
+
+
+@keyframes soundWave {
+    0% {
+        transform: scale(0.85);
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: scale(1.3);
+        opacity: 0;
+    }
+}
+
+
+@keyframes micPulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(227, 78, 100, 0.5);
+    }
+
+    70% {
+        box-shadow: 0 0 0 15px rgba(227, 78, 100, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(227, 78, 100, 0);
+    }
+}
+
+
+/* =========================================================
+   11. DARK MODE
+========================================================= */
+
+body.dark-mode {
+    background: #101827;
+    color: #ffffff;
+}
+
+body.dark-mode .main-header {
+    background: #172438;
+}
+
+body.dark-mode .brand-name,
+body.dark-mode .nav-item {
+    color: #ffffff;
+}
+
+body.dark-mode .brand-subtitle {
+    color: #c3cede;
+}
+
+body.dark-mode .nav-item:hover {
+    background: #293b55;
+}
+
+body.dark-mode .nav-item.active {
+    background: #075bc5;
+    color: #ffffff;
+}
+
+body.dark-mode .search-button {
+    background: #293b55;
+    color: #ffffff;
+}
+
+
+/* =========================================================
+   12. AI RESPONSIVE DESIGN
+========================================================= */
+
+@media (max-width: 1000px) {
+
+    .ai-card {
+        width: 340px;
+    }
+
+}
+
+
+@media (max-width: 768px) {
+
+    .ai-assistant-content {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        text-align: center;
+    }
+
+    .ai-assistant-info p {
+        margin: auto;
+    }
+
+    .ai-assistant-info h2 {
+        font-size: 32px;
+    }
+
+    .ai-robot-container {
+        height: 450px;
+    }
+
+    .hero-ai-area {
+        min-height: 520px;
+    }
+
+    .label-top {
+        right: 0;
+    }
+
+    .label-bottom {
+        left: 0;
+    }
+
+}
+
+
+@media (max-width: 480px) {
+
+    .ai-card {
+        width: 100%;
+        max-width: 350px;
+        padding: 18px;
+    }
+
+    .floating-label {
+        padding: 10px;
+        font-size: 9px;
+    }
+
+}
