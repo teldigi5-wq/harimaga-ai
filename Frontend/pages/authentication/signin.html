@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Sign in to Hari Maga Citizen Digital Services Portal." />
+    <title>Citizen Sign In | Hari Maga</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+    <link rel="stylesheet" href="../../styles/main.css" />
+    <link rel="stylesheet" href="../../styles/pages/authentication.css" />
+    <script type="module" src="../../scripts/pages/authentication.js"></script>
+</head>
+<body data-page="auth">
+    <div id="site-header"></div>
+
+    <main id="main-content" class="page-main auth-stage container">
+        <section class="auth-card" aria-labelledby="signInHeading">
+            <div class="auth-card-header">
+                <div class="auth-badge-icon" aria-hidden="true"><i class="fa-solid fa-shield-halved"></i></div>
+                <h1 id="signInHeading">Citizen Sign In</h1>
+                <p>Access your Digital Profile, Wallet, and Government Applications</p>
+            </div>
+
+            <div class="alert alert-warning mb-4 text-xs" role="note">
+                <div class="alert-icon"><i class="fa-solid fa-plug-circle-xmark" aria-hidden="true"></i></div>
+                <div class="alert-content">
+                    <strong>Authentication Provider Not Connected</strong>
+                    <p>This frontend validates your inputs locally. Actual login and session verification require connection to an authorized government identity provider.</p>
+                </div>
+            </div>
+
+            <form id="hmSignInForm" class="form" novalidate>
+                <div class="form-group">
+                    <label for="authEmailOrNic" class="form-label required">Email or NIC Number</label>
+                    <input type="text" id="authEmailOrNic" class="form-input" placeholder="e.g. citizen@domain.lk or 12-digit NIC" required />
+                </div>
+
+                <div class="form-group">
+                    <label for="authPassword" class="form-label required">Password</label>
+                    <div class="password-wrap">
+                        <input type="password" id="authPassword" class="form-input" placeholder="Enter your password" required />
+                        <button type="button" class="password-toggle-btn" data-toggle-password="authPassword" aria-label="Toggle password visibility">
+                            <i class="fa-regular fa-eye" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="authMfaCode" class="form-label">MFA / Authenticator Code (Optional UI)</label>
+                    <input type="text" id="authMfaCode" class="form-input" inputmode="numeric" maxlength="6" placeholder="6-digit verification code" />
+                </div>
+
+                <div id="signInStatusBox" class="alert alert-info text-xs" hidden role="status"></div>
+
+                <button type="submit" class="btn btn-primary w-full">Validate &amp; Sign In</button>
+            </form>
+
+            <div class="surface-card mt-4 text-xs">
+                <div class="flex items-center justify-between mb-1">
+                    <strong>Account Lockout &amp; Attempt Monitoring</strong>
+                    <span class="unverified-pill">0 Failed Attempts</span>
+                </div>
+                <p class="text-muted">Multiple consecutive failed login attempts trigger temporary account protection once connected to the identity service.</p>
+            </div>
+
+            <div class="auth-footer-links">
+                <a href="forgot-password.html">Reset Password / Recovery</a>
+                <a href="security.html">Security Center</a>
+                <a href="register.html">Create Account</a>
+            </div>
+        </section>
+    </main>
+
+    <div id="site-footer"></div>
+</body>
+</html>

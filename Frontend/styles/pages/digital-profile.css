@@ -1,0 +1,93 @@
+/* =========================================================
+   HARI MAGA | RIGHT PATH
+   DIGITAL PROFILE MODULE STYLES
+   File: styles/pages/digital-profile.css
+   ========================================================= */
+
+.profile-header-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    background-color: var(--hm-surface);
+    border: 1px solid var(--hm-border);
+    border-radius: var(--radius-xl);
+    padding: 1.5rem;
+    box-shadow: var(--shadow-sm);
+}
+
+.profile-identity-wrap {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+}
+
+.profile-avatar-box {
+    position: relative;
+    width: 84px;
+    height: 84px;
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    border: 2px solid var(--hm-blue);
+    background-color: var(--hm-blue-light);
+    flex-shrink: 0;
+}
+
+.profile-avatar-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.profile-field-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.profile-field-box {
+    padding: 0.9rem 1rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--hm-border-subtle);
+    background-color: var(--hm-bg-subtle);
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.profile-field-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+.profile-field-box small {
+    font-size: var(--font-size-xs);
+    color: var(--hm-text-secondary);
+}
+
+.profile-field-box strong {
+    font-size: var(--font-size-sm);
+    color: var(--hm-text-primary);
+}
+
+.profile-list-card {
+    padding: 0.9rem 1rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--hm-border);
+    background-color: var(--hm-bg-subtle);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+@media (max-width: 768px) {
+    .profile-field-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

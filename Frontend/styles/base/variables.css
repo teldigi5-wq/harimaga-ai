@@ -1,65 +1,236 @@
-/* =======================================================================================================
-   HARI MAGA - GLOBAL CSS VARIABLES
-
+/* =========================================================
+   HARI MAGA | RIGHT PATH
+   GLOBAL DESIGN SYSTEM TOKENS
    File: styles/base/variables.css
-
-   Topics:
-   01. Primary Colors
-   02. Secondary Colors
-   03. Background & Text Colors
-   04. Border & Status Colors
-   05. Global Shadows
-   06. Border Radius
-======================================================================================================= */
+   ========================================================= */
 
 :root {
+    /* =====================================================
+       01. OFFICIAL BLUE + WHITE BRAND PALETTE
+    ===================================================== */
+    --hm-navy: #092B55;
+    --hm-navy-deep: #061D3B;
+    --hm-blue: #3157D5;
+    --hm-blue-hover: #2546B5;
+    --hm-blue-secondary: #4778E8;
+    --hm-blue-light: #EAF2FF;
+    --hm-blue-pale: #F4F7FC;
 
-    /* =========================================================
-       01. PRIMARY COLORS
-    ========================================================= */
+    /* =====================================================
+       02. SURFACES & BACKGROUNDS
+    ===================================================== */
+    --hm-bg: #F8FAFC;
+    --hm-bg-subtle: #F4F7FC;
+    --hm-surface: #FFFFFF;
+    --hm-surface-elevated: #FFFFFF;
+    --hm-surface-muted: #F1F5F9;
 
-    --primary: #092b55;
-    --primary-dark: #061e3c;
-    --secondary: #145ca8;
+    /* =====================================================
+       03. TEXT COLORS
+    ===================================================== */
+    --hm-text-primary: #172B4D;
+    --hm-text-secondary: #667085;
+    --hm-text-muted: #7C8B9E;
+    --hm-text-inverse: #FFFFFF;
 
-    /* =========================================================
-       02. ACCENT COLORS
-    ========================================================= */
+    /* =====================================================
+       04. BORDERS
+    ===================================================== */
+    --hm-border: #E3EAF3;
+    --hm-border-subtle: #EDF2F7;
+    --hm-border-strong: #CBD5E1;
 
-    --gold: #e6b84c;
-    --gold-light: #fff6df;
+    /* =====================================================
+       05. SEMANTIC STATUS COLORS
+    ===================================================== */
+    --hm-success: #087F5B;
+    --hm-success-light: #E6F6F0;
+    --hm-warning: #B7791F;
+    --hm-warning-light: #FEF6E6;
+    --hm-danger: #D92D20;
+    --hm-danger-light: #FEECEB;
+    --hm-info: #2563EB;
+    --hm-info-light: #EAF2FF;
+    --hm-gold: #D9A434;
+    --hm-gold-light: #FFF7E2;
 
-    /* =========================================================
-       03. BACKGROUND COLORS
-    ========================================================= */
+    /* =====================================================
+       06. LEGACY & COMPONENT TOKEN ALIASES
+       Ensures 100% compatibility with existing component CSS
+    ===================================================== */
+    --primary: var(--hm-navy);
+    --primary-dark: var(--hm-navy-deep);
+    --primary-light: var(--hm-blue-light);
+    --primary-color: var(--hm-blue);
+    --secondary: var(--hm-blue);
+    --secondary-light: var(--hm-blue-secondary);
 
-    --white: #ffffff;
-    --background: #f5f7fa;
+    --color-primary: var(--hm-blue);
+    --color-primary-dark: var(--hm-navy);
+    --color-primary-light: var(--hm-blue-light);
+    --color-secondary: var(--hm-blue-secondary);
+    --color-gold: var(--hm-gold);
 
-    /* =========================================================
-       04. TEXT COLORS
-    ========================================================= */
+    --white: #FFFFFF;
+    --black: #000000;
+    --color-white: var(--hm-surface);
 
-    --text: #26364a;
-    --muted: #718096;
+    --background: var(--hm-bg);
+    --background-light: var(--hm-bg-subtle);
+    --bg-primary: var(--hm-bg);
+    --bg-secondary: var(--hm-bg-subtle);
+    --color-background: var(--hm-bg);
 
-    /* =========================================================
-       05. BORDER & STATUS COLORS
-    ========================================================= */
+    --surface: var(--hm-surface);
+    --surface-light: var(--hm-surface-muted);
+    --card-bg: var(--hm-surface);
+    --input-bg: var(--hm-surface);
 
-    --border: #e5eaf0;
-    --success: #198754;
+    --text: var(--hm-text-primary);
+    --text-dark: var(--hm-navy);
+    --text-primary: var(--hm-text-primary);
+    --text-secondary: var(--hm-text-secondary);
+    --text-light: var(--hm-text-secondary);
+    --text-muted: var(--hm-text-muted);
+    --muted: var(--hm-text-secondary);
+    --muted-light: var(--hm-text-muted);
+    --color-text: var(--hm-text-primary);
+    --color-text-primary: var(--hm-text-primary);
+    --color-text-secondary: var(--hm-text-secondary);
+    --color-text-muted: var(--hm-text-muted);
 
-    /* =========================================================
-       06. GLOBAL SHADOWS
-    ========================================================= */
+    --border: var(--hm-border);
+    --border-light: var(--hm-border-subtle);
+    --border-dark: var(--hm-border-strong);
+    --border-color: var(--hm-border);
+    --color-border: var(--hm-border);
 
-    --shadow: 0 5px 25px rgba(9, 43, 85, 0.07);
+    --gray-50: #F8FAFC;
+    --gray-100: #F1F5F9;
+    --gray-200: #E3EAF3;
+    --gray-300: #CBD5E1;
 
-    /* =========================================================
-       07. GLOBAL BORDER RADIUS
-    ========================================================= */
+    --success: var(--hm-success);
+    --success-light: var(--hm-success-light);
+    --color-success: var(--hm-success);
+    --color-success-light: var(--hm-success-light);
 
+    --warning: var(--hm-warning);
+    --warning-light: var(--hm-warning-light);
+    --color-warning: var(--hm-warning);
+    --color-warning-light: var(--hm-warning-light);
+
+    --danger: var(--hm-danger);
+    --danger-light: var(--hm-danger-light);
+    --color-danger: var(--hm-danger);
+    --color-danger-light: var(--hm-danger-light);
+
+    --info: var(--hm-info);
+    --info-light: var(--hm-info-light);
+    --color-info: var(--hm-info);
+    --color-info-light: var(--hm-info-light);
+
+    --gold: var(--hm-gold);
+    --gold-light: var(--hm-gold-light);
+    --cyan: #0891B2;
+    --cyan-light: #E0F7FA;
+    --purple: #4F46E5;
+    --purple-light: #EEF2FF;
+
+    --button-primary: var(--hm-blue);
+    --button-primary-hover: var(--hm-blue-hover);
+
+    /* =====================================================
+       07. TYPOGRAPHY SCALE & MULTILINGUAL FONTS
+    ===================================================== */
+    --font-primary: "Inter", "DM Sans", "Noto Sans Sinhala", "Noto Sans Tamil", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+    --font-scale: 1;
+    --font-size-xs: calc(0.75rem * var(--font-scale));
+    --font-size-sm: calc(0.875rem * var(--font-scale));
+    --font-size-base: calc(1rem * var(--font-scale));
+    --font-size-md: calc(1.0625rem * var(--font-scale));
+    --font-size-lg: calc(1.1875rem * var(--font-scale));
+    --font-size-xl: calc(1.5rem * var(--font-scale));
+    --font-size-2xl: calc(1.875rem * var(--font-scale));
+    --font-size-3xl: calc(2.625rem * var(--font-scale));
+
+    --font-regular: 400;
+    --font-medium: 500;
+    --font-semibold: 600;
+    --font-bold: 700;
+    --font-extrabold: 800;
+
+    --font-weight-regular: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+
+    --line-height-tight: 1.25;
+    --line-height-normal: 1.55;
+    --line-height-relaxed: 1.7;
+
+    /* =====================================================
+       08. SPACING SCALE
+    ===================================================== */
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-5: 1.25rem;
+    --space-6: 1.5rem;
+    --space-8: 2rem;
+    --space-10: 2.5rem;
+    --space-12: 3rem;
+    --space-16: 4rem;
+
+    /* =====================================================
+       09. ELEVATION & SHADOWS
+    ===================================================== */
+    --shadow-xs: 0 1px 2px rgba(9, 43, 85, 0.04);
+    --shadow-sm: 0 2px 8px rgba(9, 43, 85, 0.05);
+    --shadow: 0 4px 20px rgba(9, 43, 85, 0.07);
+    --shadow-md: 0 8px 24px rgba(9, 43, 85, 0.09);
+    --shadow-lg: 0 16px 40px rgba(9, 43, 85, 0.12);
+    --shadow-hover: 0 12px 28px rgba(49, 87, 213, 0.14);
+
+    /* =====================================================
+       10. BORDER RADIUS
+    ===================================================== */
+    --radius-sm: 6px;
+    --radius-md: 10px;
     --radius: 12px;
+    --radius-lg: 16px;
+    --radius-xl: 22px;
+    --radius-full: 9999px;
 
+    /* =====================================================
+       11. LAYOUT & Z-INDEX
+    ===================================================== */
+    --container-width: 1240px;
+    --container-padding: 1.25rem;
+    --header-height: 76px;
+    --header-height-mobile: 66px;
+    --section-spacing: 4.5rem;
+
+    --z-base: 1;
+    --z-content: 10;
+    --z-dropdown: 900;
+    --z-sticky: 950;
+    --z-header: 1000;
+    --z-overlay: 1200;
+    --z-modal: 1400;
+    --z-toast: 1600;
+
+    /* =====================================================
+       12. TRANSITIONS & ACCESSIBILITY
+    ===================================================== */
+    --transition-fast: 150ms cubic-bezier(0.2, 0, 0, 1);
+    --transition-normal: 240ms cubic-bezier(0.2, 0, 0, 1);
+    --transition-slow: 400ms cubic-bezier(0.2, 0, 0, 1);
+
+    --focus-color: #3157D5;
+    --focus-ring: 0 0 0 3px rgba(49, 87, 213, 0.25);
+    --focus-outline: 3px solid var(--focus-color);
 }

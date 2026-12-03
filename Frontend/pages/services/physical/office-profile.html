@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Government Office Profile — Address, Province, District, DS Division, Postal Code, Opening Hours, Available Services, Public Holidays, and Accessibility." />
+    <title>Government Office Profile | Hari Maga</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="../../../styles/main.css" />
+    <link rel="stylesheet" href="../../../styles/pages/services.css" />
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
+    <script type="module" src="../../../scripts/services/office-profile.js"></script>
+</head>
+<body data-page="services">
+    <div id="site-header"></div>
+
+    <main id="main-content" class="page-main">
+        <section class="service-hero">
+            <div class="container service-hero-grid">
+                <div>
+                    <nav class="mb-3 text-xs" aria-label="Breadcrumb">
+                        <a href="../../../index.html">Home</a> /
+                        <a href="index.html">Offices &amp; Map</a> /
+                        <span id="opBreadcrumb" aria-current="page">Office Profile</span>
+                    </nav>
+                    <span class="portal-pill mb-3" style="background:rgba(255,255,255,0.16);color:#fff;border-color:rgba(255,255,255,0.28);">
+                        <i class="fa-solid fa-building-columns" aria-hidden="true"></i>
+                        <span>Government Office Profile</span>
+                    </span>
+                    <h1 id="opName">Loading Office Profile...</h1>
+                    <p id="opNotes"></p>
+                </div>
+
+                <div class="service-meta-card">
+                    <div class="service-meta-item">
+                        <small>Province / District</small>
+                        <strong id="opProvinceDistrict">—</strong>
+                    </div>
+                    <div class="service-meta-item">
+                        <small>DS Division / City</small>
+                        <strong id="opDsCity">—</strong>
+                    </div>
+                    <div class="service-meta-item">
+                        <small>Postal Code</small>
+                        <strong id="opPostalCode">—</strong>
+                    </div>
+                    <div class="service-meta-item">
+                        <small>Distance from You</small>
+                        <strong id="opDistance">Click "Calculate Distance"</strong>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container service-detail-grid">
+                <div>
+                    <div class="detail-panel">
+                        <div class="flex justify-between items-center flex-wrap gap-2 mb-3">
+                            <h2 class="detail-panel-title mb-0"><i class="fa-solid fa-address-book" aria-hidden="true"></i> Address, Hours &amp; Contact Information</h2>
+                            <span class="unverified-pill">Live Feed Required for Hours/Phone</span>
+                        </div>
+                        <div id="opContactList" class="flex flex-col gap-2 text-sm"></div>
+                        <div class="mt-4 flex flex-wrap gap-2" id="opDirectionsWrap"></div>
+                    </div>
+
+                    <div class="detail-panel">
+                        <h2 class="detail-panel-title"><i class="fa-solid fa-briefcase" aria-hidden="true"></i> Available Services at This Office</h2>
+                        <div id="opServicesGrid" class="hm-grid-2"></div>
+                    </div>
+
+                    <div class="detail-panel">
+                        <h2 class="detail-panel-title"><i class="fa-solid fa-calendar-day" aria-hidden="true"></i> Public Holiday &amp; Closure Information</h2>
+                        <p id="opHolidayInfo" class="text-sm text-muted mb-2"></p>
+                        <div class="alert alert-info text-xs" role="note">
+                            Official Sri Lankan Poya days, mercantile/public holidays, and temporary counter notices require live synchronization with the government calendar API.
+                        </div>
+                    </div>
+
+                    <div class="detail-panel">
+                        <h2 class="detail-panel-title"><i class="fa-solid fa-wheelchair" aria-hidden="true"></i> Accessibility &amp; Citizen Facilities</h2>
+                        <ul id="opAccessibilityList" class="check-list"></ul>
+                    </div>
+                </div>
+
+                <aside>
+                    <div class="detail-panel">
+                        <h2 class="detail-panel-title"><i class="fa-solid fa-map-pin" aria-hidden="true"></i> Map Location</h2>
+                        <div id="opMap" class="hm-leaflet-map" style="min-height:280px;" aria-label="Office location map"></div>
+                        <button type="button" id="opCalcDistanceBtn" class="btn btn-outline btn-sm w-full mt-3">
+                            <i class="fa-solid fa-location-crosshairs" aria-hidden="true"></i> Calculate Distance From My Location
+                        </button>
+                    </div>
+
+                    <div class="detail-panel">
+                        <h2 class="detail-panel-title"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i> Appointments</h2>
+                        <p class="text-sm mb-3">Proceed to Appointment &amp; Queue Management for this facility.</p>
+                        <a href="../../appointments/index.html" class="btn btn-primary w-full">Open Appointment Scheduling</a>
+                    </div>
+                </aside>
+            </div>
+        </section>
+    </main>
+
+    <div id="site-footer"></div>
+</body>
+</html>

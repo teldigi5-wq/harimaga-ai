@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Hari Maga Account Security Center — Multi-Factor Authentication, Session Management, Device Management, Login History, and Suspicious Login Alerts." />
+    <title>Account Security Center | Hari Maga</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+    <link rel="stylesheet" href="../../styles/main.css" />
+    <link rel="stylesheet" href="../../styles/layouts/dashboard.css" />
+    <script type="module" src="../../scripts/pages/authentication.js"></script>
+</head>
+<body data-page="security">
+    <div id="site-header"></div>
+
+    <main id="main-content" class="page-main">
+        <div class="container dash-shell">
+            <aside class="dash-sidebar" aria-label="Security Navigation">
+                <div class="portal-pill is-neutral">
+                    <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+                    <span>Identity Service Disconnected</span>
+                </div>
+                <nav class="dash-nav">
+                    <a href="#sec-mfa" class="dash-nav-btn is-active"><span class="dash-nav-label"><i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i> Multi-Factor Auth</span></a>
+                    <a href="#sec-sessions" class="dash-nav-btn"><span class="dash-nav-label"><i class="fa-solid fa-laptop" aria-hidden="true"></i> Sessions &amp; Devices</span></a>
+                    <a href="#sec-history" class="dash-nav-btn"><span class="dash-nav-label"><i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i> Login History</span></a>
+                    <a href="#sec-alerts" class="dash-nav-btn"><span class="dash-nav-label"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> Suspicious Alerts</span></a>
+                    <a href="#sec-lockout" class="dash-nav-btn"><span class="dash-nav-label"><i class="fa-solid fa-lock" aria-hidden="true"></i> Lockout &amp; Monitoring</span></a>
+                </nav>
+                <div class="more-menu-divider"></div>
+                <a href="signin.html" class="btn btn-primary btn-sm w-full">Sign In Page</a>
+                <a href="forgot-password.html" class="btn btn-outline btn-sm w-full">Account Recovery</a>
+            </aside>
+
+            <div class="dash-main">
+                <header class="dash-hero-bar">
+                    <div>
+                        <h1>Account Security &amp; Access Control</h1>
+                        <p>Multi-factor authentication, session and device management, login audit logs, and lockout safeguards.</p>
+                    </div>
+                    <button type="button" class="btn btn-danger btn-sm" disabled title="Requires active identity provider connection">
+                        <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i>
+                        <span>Logout From All Devices (Unavailable)</span>
+                    </button>
+                </header>
+
+                <!-- MFA -->
+                <section id="sec-mfa" class="dash-panel">
+                    <div class="dash-panel-header">
+                        <h2 class="dash-panel-title"><i class="fa-solid fa-key" aria-hidden="true"></i> Multi-Factor Authentication (MFA)</h2>
+                        <span class="unverified-pill">Not Configured</span>
+                    </div>
+                    <div class="hm-grid-3">
+                        <article class="surface-card flex flex-col gap-2">
+                            <strong>Authenticator App (TOTP)</strong>
+                            <p class="text-xs text-muted">Pair an authenticator app using a time-based 6-digit security token.</p>
+                            <button type="button" class="btn btn-outline btn-sm mt-auto" disabled>Enable Authenticator (Requires Backend)</button>
+                        </article>
+                        <article class="surface-card flex flex-col gap-2">
+                            <strong>Mobile SMS OTP</strong>
+                            <p class="text-xs text-muted">Receive one-time security codes on your verified Sri Lankan mobile number.</p>
+                            <button type="button" class="btn btn-outline btn-sm mt-auto" disabled>Enable SMS OTP (Requires Backend)</button>
+                        </article>
+                        <article class="surface-card flex flex-col gap-2">
+                            <strong>Recovery Backup Codes</strong>
+                            <p class="text-xs text-muted">Single-use emergency codes generated upon MFA enrollment.</p>
+                            <button type="button" class="btn btn-outline btn-sm mt-auto" disabled>Generate Codes (Requires Backend)</button>
+                        </article>
+                    </div>
+                </section>
+
+                <!-- Session & Device Management -->
+                <section id="sec-sessions" class="dash-panel">
+                    <div class="dash-panel-header">
+                        <h2 class="dash-panel-title"><i class="fa-solid fa-laptop" aria-hidden="true"></i> Session &amp; Device Management</h2>
+                        <span class="unverified-pill">0 Active Sessions</span>
+                    </div>
+                    <div class="empty-state">
+                        <div class="empty-state-icon"><i class="fa-solid fa-desktop" aria-hidden="true"></i></div>
+                        <h3>No Active Authenticated Sessions</h3>
+                        <p>Recognized browsers, mobile devices, IP locations, and remote session revocation controls appear here once signed in via an identity server.</p>
+                    </div>
+                </section>
+
+                <!-- Login History -->
+                <section id="sec-history" class="dash-panel">
+                    <div class="dash-panel-header">
+                        <h2 class="dash-panel-title"><i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i> Login History</h2>
+                    </div>
+                    <div class="dash-table-wrap">
+                        <table class="dash-table">
+                            <thead>
+                                <tr>
+                                    <th>Date &amp; Time</th>
+                                    <th>Device / Browser</th>
+                                    <th>Method</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td colspan="4" class="text-center text-muted">No login history recorded. Authentication audit log requires backend integration.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Suspicious Login Alerts & Lockout Info -->
+                <div class="hm-grid-2">
+                    <section id="sec-alerts" class="dash-panel">
+                        <div class="dash-panel-header">
+                            <h2 class="dash-panel-title"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> Suspicious Login Alerts</h2>
+                        </div>
+                        <div class="empty-state">
+                            <p>No suspicious login activity alerts reported. Unrecognized device or location attempts will trigger real-time alerts when security telemetry is connected.</p>
+                        </div>
+                    </section>
+
+                    <section id="sec-lockout" class="dash-panel">
+                        <div class="dash-panel-header">
+                            <h2 class="dash-panel-title"><i class="fa-solid fa-lock" aria-hidden="true"></i> Account Lockout &amp; Attempt Monitoring</h2>
+                        </div>
+                        <div class="flex flex-col gap-2 text-sm">
+                            <div class="flex justify-between">
+                                <span class="text-muted">Lockout Status</span>
+                                <span class="unverified-pill">Monitoring Unavailable</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-muted">Recent Failed Attempts</span>
+                                <strong>—</strong>
+                            </div>
+                            <p class="text-xs text-muted mt-2">If an account is locked after repeated unsuccessful login attempts, citizens can verify identity via Account Recovery or contact the support desk.</p>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="site-footer"></div>
+</body>
+</html>

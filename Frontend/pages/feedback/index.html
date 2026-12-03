@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Hari Maga Citizen Feedback & Complaint Management — Submit complaints, suggestions, service issue reports, track references, escalate cases, and rate satisfaction." />
+    <title>Feedback &amp; Complaint Management | Hari Maga</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+    <link rel="stylesheet" href="../../styles/main.css" />
+    <link rel="stylesheet" href="../../styles/layouts/dashboard.css" />
+    <script type="module" src="../../scripts/pages/feedback.js"></script>
+</head>
+<body data-page="feedback">
+    <div id="site-header"></div>
+
+    <main id="main-content" class="page-main">
+        <div class="container dash-shell">
+            <aside class="dash-sidebar" aria-label="Feedback & Complaint Navigation">
+                <div class="portal-pill is-warning">
+                    <i class="fa-solid fa-plug-circle-xmark" aria-hidden="true"></i>
+                    <span>Grievance Desk Offline</span>
+                </div>
+                <nav class="dash-nav">
+                    <button type="button" class="dash-nav-btn is-active" data-fb-tab="submit"><span class="dash-nav-label"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i> Submit Case</span></button>
+                    <button type="button" class="dash-nav-btn" data-fb-tab="track"><span class="dash-nav-label"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> Track &amp; Escalate</span></button>
+                    <button type="button" class="dash-nav-btn" data-fb-tab="satisfaction"><span class="dash-nav-label"><i class="fa-solid fa-star" aria-hidden="true"></i> Satisfaction Rating</span></button>
+                    <button type="button" class="dash-nav-btn" data-fb-tab="analytics"><span class="dash-nav-label"><i class="fa-solid fa-chart-column" aria-hidden="true"></i> Satisfaction Analytics</span></button>
+                </nav>
+            </aside>
+
+            <div class="dash-main">
+                <header class="dash-hero-bar">
+                    <div>
+                        <h1>Citizen Feedback &amp; Complaint Management</h1>
+                        <p>Submit complaints, suggestions, or service issue reports, track departmental responses, and submit service quality feedback.</p>
+                    </div>
+                    <span class="unverified-pill" style="background:rgba(255,255,255,0.18);color:#fff;border-color:rgba(255,255,255,0.35);">Backend Required</span>
+                </header>
+
+                <!-- TAB 1: SUBMIT COMPLAINT / SUGGESTION / ISSUE -->
+                <section id="fbPanel-submit" class="dash-panel">
+                    <div class="dash-panel-header">
+                        <h2 class="dash-panel-title"><i class="fa-solid fa-comment-dots" aria-hidden="true"></i> Submit Complaint, Suggestion, or Service Issue</h2>
+                    </div>
+
+                    <form id="fbSubmitForm" class="form" novalidate>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="fbType" class="form-label required">Submission Type</label>
+                                <select id="fbType" class="form-select" required>
+                                    <option value="">Select Submission Type</option>
+                                    <option value="complaint">Submit Complaint</option>
+                                    <option value="suggestion">Submit Suggestion</option>
+                                    <option value="service-issue">Report Service Issue</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="fbDept" class="form-label required">Related Department / Service</label>
+                                <select id="fbDept" class="form-select" required>
+                                    <option value="">Select Department</option>
+                                    <option value="Department of Immigration & Emigration">Department of Immigration &amp; Emigration</option>
+                                    <option value="Department for Registration of Persons">Department for Registration of Persons</option>
+                                    <option value="Registrar General's Department">Registrar General's Department</option>
+                                    <option value="Department of Motor Traffic">Department of Motor Traffic</option>
+                                    <option value="Inland Revenue Department">Inland Revenue Department</option>
+                                    <option value="Sri Lanka Police">Sri Lanka Police</option>
+                                    <option value="Portal / Technical">Hari Maga Digital Portal</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="fbSubject" class="form-label required">Subject</label>
+                            <input type="text" id="fbSubject" class="form-input" placeholder="Brief summary of complaint, suggestion, or issue" required />
+                        </div>
+
+                        <div class="form-group">
+                            <label for="fbDetails" class="form-label required">Detailed Description</label>
+                            <textarea id="fbDetails" class="form-textarea" rows="4" placeholder="Include office location, date of incident, or relevant details..." required></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="fbFiles" class="form-label">Supporting Document Upload (Optional)</label>
+                            <input type="file" id="fbFiles" class="form-input" multiple accept=".pdf,.jpg,.jpeg,.png" />
+                            <div id="fbFileList" class="file-chip-list mt-2"></div>
+                        </div>
+
+                        <div id="fbSubmitStatus" class="alert alert-warning text-xs" hidden role="status"></div>
+                        <button type="submit" class="btn btn-primary" style="width:fit-content;">Validate Submission</button>
+                    </form>
+                </section>
+
+                <!-- TAB 2: TRACKING, DEPARTMENT RESPONSES & ESCALATION -->
+                <section id="fbPanel-track" class="dash-panel" hidden>
+                    <div class="dash-panel-header">
+                        <h2 class="dash-panel-title"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> Complaint Tracking, Responses &amp; Escalation</h2>
+                    </div>
+
+                    <form id="fbTrackForm" class="flex flex-wrap gap-2 mb-4" novalidate>
+                        <label for="fbRefInput" class="sr-only">Complaint Reference Number</label>
+                        <input type="text" id="fbRefInput" class="form-input" style="max-width:340px;" placeholder="Enter Complaint Reference Number..." required />
+                        <button type="submit" class="btn btn-primary btn-sm">Track Reference</button>
+                    </form>
+                    <div id="fbTrackStatus" class="alert alert-warning text-xs mb-4" hidden role="status"></div>
+
+                    <div class="hm-grid-2">
+                        <article class="surface-card">
+                            <h3 class="mb-2">Department Responses</h3>
+                            <div class="empty-state">
+                                <p>No complaint records loaded. Official officer responses and resolution notes appear once connected to the citizen grievance system.</p>
+                            </div>
+                        </article>
+                        <form id="fbEscalateForm" class="surface-card form" novalidate>
+                            <h3>Complaint Escalation Request</h3>
+                            <p class="text-xs text-muted">Escalate an unresolved complaint to a supervising officer or Ombudsman channel.</p>
+                            <div class="form-group">
+                                <label for="fbEscalateRef" class="form-label required">Complaint Reference Number</label>
+                                <input type="text" id="fbEscalateRef" class="form-input" placeholder="Enter existing complaint reference" required />
+                            </div>
+                            <div class="form-group">
+                                <label for="fbEscalateReason" class="form-label required">Escalation Justification</label>
+                                <textarea id="fbEscalateReason" class="form-textarea" rows="3" placeholder="Explain why escalation is requested..." required></textarea>
+                            </div>
+                            <div id="fbEscalateStatus" class="alert alert-warning text-xs" hidden role="status"></div>
+                            <button type="submit" class="btn btn-outline btn-sm">Validate Escalation</button>
+                        </form>
+                    </div>
+                </section>
+
+                <!-- TAB 3: SATISFACTION RATING & DETAILED FEEDBACK -->
+                <section id="fbPanel-satisfaction" class="dash-panel" hidden>
+                    <div class="dash-panel-header">
+                        <h2 class="dash-panel-title"><i class="fa-solid fa-star" aria-hidden="true"></i> Citizen Satisfaction &amp; Service Quality Feedback</h2>
+                    </div>
+
+                    <form id="fbRatingForm" class="form" novalidate>
+                        <div class="hm-grid-2">
+                            <div class="surface-card">
+                                <label class="form-label">Overall Citizen Satisfaction Rating</label>
+                                <div class="star-rating-group" data-rating-group="overall" role="radiogroup" aria-label="Overall Satisfaction Rating"></div>
+                            </div>
+                            <div class="surface-card">
+                                <label class="form-label">Service Quality Feedback</label>
+                                <div class="star-rating-group" data-rating-group="quality" role="radiogroup" aria-label="Service Quality Rating"></div>
+                            </div>
+                            <div class="surface-card">
+                                <label class="form-label">Processing Time Feedback</label>
+                                <div class="star-rating-group" data-rating-group="time" role="radiogroup" aria-label="Processing Time Rating"></div>
+                            </div>
+                            <div class="surface-card">
+                                <label class="form-label">Staff Assistance Feedback</label>
+                                <div class="star-rating-group" data-rating-group="staff" role="radiogroup" aria-label="Staff Assistance Rating"></div>
+                            </div>
+                        </div>
+
+                        <div class="form-group mt-4">
+                            <label for="fbRatingComment" class="form-label">Additional Comments (Optional)</label>
+                            <textarea id="fbRatingComment" class="form-textarea" rows="3" placeholder="Share constructive feedback on counter experience, clarity, or waiting times..."></textarea>
+                        </div>
+                        <div id="fbRatingStatus" class="alert alert-warning text-xs" hidden role="status"></div>
+                        <button type="submit" class="btn btn-primary" style="width:fit-content;">Validate Satisfaction Feedback</button>
+                    </form>
+                </section>
+
+                <!-- TAB 4: SATISFACTION ANALYTICS -->
+                <section id="fbPanel-analytics" class="dash-panel" hidden>
+                    <div class="dash-panel-header">
+                        <h2 class="dash-panel-title"><i class="fa-solid fa-chart-column" aria-hidden="true"></i> Satisfaction Analytics</h2>
+                        <span class="unverified-pill">Telemetry Offline</span>
+                    </div>
+
+                    <div class="dash-kpi-grid mb-4">
+                        <div class="dash-kpi-card"><small>Average Satisfaction Score</small><strong>—</strong></div>
+                        <div class="dash-kpi-card"><small>Service Quality Index</small><strong>—</strong></div>
+                        <div class="dash-kpi-card"><small>Avg Processing Rating</small><strong>—</strong></div>
+                        <div class="dash-kpi-card"><small>Staff Assistance Rating</small><strong>—</strong></div>
+                    </div>
+
+                    <div class="empty-state">
+                        <div class="empty-state-icon"><i class="fa-solid fa-chart-simple" aria-hidden="true"></i></div>
+                        <h3>No Live Analytics Data Loaded</h3>
+                        <p>Aggregated citizen satisfaction benchmarks by department will populate once connected to the official feedback analytics service.</p>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <div id="site-footer"></div>
+</body>
+</html>

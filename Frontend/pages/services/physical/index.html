@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Find Sri Lankan government offices by Province, District, DS Division, City, Postal Code, or nearby location with interactive OpenStreetMap directions." />
+    <title>Government Office Locator &amp; Physical Services | Hari Maga</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="../../../styles/main.css" />
+    <link rel="stylesheet" href="../../../styles/pages/services.css" />
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
+    <script type="module" src="../../../scripts/services/physical-service.js"></script>
+</head>
+<body data-page="services" data-catalog-mode="physical">
+    <div id="site-header"></div>
+
+    <main id="main-content" class="page-main">
+        <section class="svc-page-banner">
+            <div class="container">
+                <nav class="mb-4" aria-label="Breadcrumb">
+                    <a href="../../../index.html" class="text-sm">Home</a> /
+                    <a href="../index.html" class="text-sm">All Services</a> /
+                    <span class="text-sm" aria-current="page">Offices &amp; Physical Services</span>
+                </nav>
+                <h1 data-i18n="nav.physicalServices">Government Office &amp; Location Services</h1>
+                <p>Search Sri Lankan government offices by Province, District, DS Division, City, or Postal Code, calculate distance, and inspect office profiles.</p>
+            </div>
+        </section>
+
+        <!-- Interactive Map & Office Locator -->
+        <section class="section section-surface">
+            <div class="container">
+                <div class="section-heading section-top">
+                    <div>
+                        <span class="section-eyebrow">Interactive Office Locator</span>
+                        <h2>Find Government Offices Across Sri Lanka</h2>
+                        <p id="officeDirectoryNotice" class="text-sm">Office directory structure for frontend discovery. Verify official hours and holiday schedules before travelling.</p>
+                    </div>
+                    <button type="button" id="officeLocateMeBtn" class="btn btn-primary btn-sm">
+                        <i class="fa-solid fa-location-crosshairs" aria-hidden="true"></i>
+                        <span>Find Nearby Offices</span>
+                    </button>
+                </div>
+
+                <div class="svc-toolbar" style="grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));">
+                    <div class="form-group">
+                        <label for="officeSearchInput" class="sr-only">Search city, DS division, postal code, or office</label>
+                        <input type="search" id="officeSearchInput" class="form-input" placeholder="City, DS Division, Postal Code..." />
+                    </div>
+                    <div class="form-group">
+                        <label for="officeProvinceFilter" class="sr-only">Province</label>
+                        <select id="officeProvinceFilter" class="form-select">
+                            <option value="all">All Provinces</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="officeDistrictFilter" class="sr-only">District</label>
+                        <select id="officeDistrictFilter" class="form-select">
+                            <option value="all">All Districts</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="officeDsFilter" class="sr-only">DS Division</label>
+                        <select id="officeDsFilter" class="form-select">
+                            <option value="all">All DS Divisions</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="officeServiceFilter" class="sr-only">Service</label>
+                        <select id="officeServiceFilter" class="form-select">
+                            <option value="all">All Services</option>
+                        </select>
+                    </div>
+                    <button type="button" id="officeResetBtn" class="btn btn-outline btn-sm">Clear</button>
+                </div>
+
+                <p id="officeDistanceBanner" class="text-xs text-muted mb-3" hidden></p>
+
+                <div class="locator-shell">
+                    <div id="officeListPanel" class="office-list-panel" role="listbox" aria-label="Government Offices"></div>
+                    <div class="map-column">
+                        <div id="hmOfficeMap" class="hm-leaflet-map" aria-label="Interactive map of Sri Lankan government office locations"></div>
+                        <div id="selectedOfficeBox" class="selected-office-box"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Public Holiday & Accessibility Summary -->
+        <section class="section section-subtle">
+            <div class="container hm-grid-2">
+                <article class="surface-card">
+                    <h2 class="mb-2"><i class="fa-solid fa-calendar-day text-primary-brand mr-2" aria-hidden="true"></i> Public Holiday Information</h2>
+                    <p class="text-sm text-muted">Sri Lankan public, bank, and Poya day closures affect counter operations. Live holiday closure calendars require connection to the Ministry of Public Administration calendar feed.</p>
+                </article>
+                <article class="surface-card">
+                    <h2 class="mb-2"><i class="fa-solid fa-wheelchair text-primary-brand mr-2" aria-hidden="true"></i> Office Accessibility Information</h2>
+                    <p class="text-sm text-muted">Select any office above and open its dedicated <strong>Government Office Profile</strong> page to review wheelchair access, priority counters, and assistive facilities.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- Physical Service Guides -->
+        <section class="section section-surface">
+            <div class="container">
+                <div class="section-heading">
+                    <span class="section-eyebrow">In-Person Service Guides</span>
+                    <h2>Browse Physical Service Procedures</h2>
+                </div>
+                <div id="physicalServicesGrid" class="svc-catalog-grid"></div>
+            </div>
+        </section>
+    </main>
+
+    <div id="site-footer"></div>
+</body>
+</html>

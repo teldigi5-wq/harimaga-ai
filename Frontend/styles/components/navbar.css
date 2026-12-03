@@ -1,0 +1,575 @@
+/* =========================================================
+   HARI MAGA | RIGHT PATH
+   NAVIGATION COMPONENT
+   File: styles/components/navbar.css
+
+   Description:
+   - Desktop Navigation
+   - Navigation Links
+   - Active Navigation States
+   - Dropdown Menus
+   - Mobile Navigation
+   - Responsive Dropdowns
+   - Accessibility
+   ========================================================= */
+
+
+/* =========================================================
+   01. NAVIGATION BAR
+   ========================================================= */
+
+.navbar {
+    position: relative;
+    z-index: 999;
+
+    width: 100%;
+
+    background-color: var(--color-primary, #092B55);
+
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+
+/* =========================================================
+   02. NAVIGATION CONTAINER
+   ========================================================= */
+
+.navbar-container {
+    width: 100%;
+
+    min-height: 52px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+/* =========================================================
+   03. NAVIGATION MENU
+   ========================================================= */
+
+.nav-menu {
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 5px;
+
+    margin: 0;
+    padding: 0;
+
+    list-style: none;
+}
+
+
+/* =========================================================
+   04. NAVIGATION ITEMS
+   ========================================================= */
+
+.nav-item {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    min-height: 52px;
+}
+
+
+/* =========================================================
+   05. NAVIGATION LINKS
+   ========================================================= */
+
+.nav-link {
+    position: relative;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 52px;
+
+    padding: 0 17px;
+
+    color: #ffffff;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+
+    text-decoration: none;
+    white-space: nowrap;
+
+    transition:
+        color 0.25s ease,
+        background-color 0.25s ease;
+}
+
+
+/* Hover State */
+
+.nav-link:hover {
+    color: var(--color-gold, #E6B84C);
+
+    background-color: rgba(255, 255, 255, 0.06);
+}
+
+
+/* Active Page */
+
+.nav-link.active,
+.nav-link[aria-current="page"] {
+    color: var(--color-gold, #E6B84C);
+}
+
+
+/* Active Indicator */
+
+.nav-link.active::after,
+.nav-link[aria-current="page"]::after {
+    content: "";
+
+    position: absolute;
+
+    bottom: 0;
+
+    left: 17px;
+    right: 17px;
+
+    height: 3px;
+
+    background-color: var(--color-gold, #E6B84C);
+
+    border-radius: 3px 3px 0 0;
+}
+
+
+/* =========================================================
+   06. DROPDOWN CONTAINER
+   ========================================================= */
+
+.dropdown {
+    position: relative;
+}
+
+
+/* Dropdown Toggle */
+
+.dropdown-toggle {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 8px;
+}
+
+
+/* =========================================================
+   07. DROPDOWN ARROW
+   ========================================================= */
+
+.dropdown-arrow {
+    display: inline-block;
+
+    width: 7px;
+    height: 7px;
+
+    flex-shrink: 0;
+
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+
+    transform: rotate(45deg);
+
+    margin-top: -4px;
+
+    transition:
+        transform 0.25s ease,
+        margin-top 0.25s ease;
+}
+
+
+/* Arrow Rotation */
+
+.dropdown:hover .dropdown-arrow,
+.dropdown:focus-within .dropdown-arrow,
+.dropdown.open .dropdown-arrow {
+    transform: rotate(225deg);
+
+    margin-top: 4px;
+}
+
+
+/* =========================================================
+   08. DROPDOWN MENU
+   ========================================================= */
+
+.dropdown-menu {
+    position: absolute;
+
+    top: 100%;
+    left: 0;
+
+    z-index: 1001;
+
+    width: max-content;
+    min-width: 230px;
+    max-width: min(320px, 90vw);
+
+    margin: 0;
+    padding: 8px 0;
+
+    list-style: none;
+
+    background-color: #ffffff;
+
+    border: 1px solid var(--color-border, #E3EDF5);
+    border-radius: 0 0 8px 8px;
+
+    box-shadow: var(
+        --shadow-lg,
+        0 10px 30px rgba(0, 0, 0, 0.12)
+    );
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transform: translateY(10px);
+
+    transition:
+        opacity 0.25s ease,
+        visibility 0.25s ease,
+        transform 0.25s ease;
+}
+
+
+/* Show Dropdown */
+
+.dropdown:hover > .dropdown-menu,
+.dropdown:focus-within > .dropdown-menu,
+.dropdown.open > .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+
+    transform: translateY(0);
+}
+
+
+/* =========================================================
+   09. DROPDOWN ITEMS
+   ========================================================= */
+
+.dropdown-item {
+    display: flex;
+    align-items: center;
+
+    width: 100%;
+    min-height: 42px;
+
+    padding: 11px 18px;
+
+    color: var(--color-text, #334155);
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 400;
+
+    text-decoration: none;
+
+    transition:
+        color 0.2s ease,
+        background-color 0.2s ease,
+        padding-left 0.2s ease;
+}
+
+
+/* Hover State */
+
+.dropdown-item:hover {
+    color: var(--color-primary, #092B55);
+
+    background-color: var(--color-background, #F1F5F9);
+
+    padding-left: 22px;
+}
+
+
+/* Active Dropdown Item */
+
+.dropdown-item.active,
+.dropdown-item[aria-current="page"] {
+    color: var(--color-secondary, #145CA8);
+
+    background-color: rgba(20, 92, 168, 0.07);
+
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   10. DROPDOWN DIVIDER
+   ========================================================= */
+
+.dropdown-divider {
+    height: 1px;
+
+    margin: 7px 0;
+
+    background-color: var(--color-border, #E3EDF5);
+
+    border: none;
+}
+
+
+/* =========================================================
+   11. MOBILE NAVIGATION
+   ========================================================= */
+
+@media (max-width: 768px) {
+
+    .navbar {
+        position: absolute;
+
+        top: 100%;
+        left: 0;
+
+        width: 100%;
+
+        z-index: 998;
+
+        background-color: var(--color-primary, #092B55);
+
+        box-shadow: var(
+            --shadow-lg,
+            0 10px 25px rgba(0, 0, 0, 0.12)
+        );
+
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+
+        transform: translateY(-10px);
+
+        transition:
+            opacity 0.25s ease,
+            visibility 0.25s ease,
+            transform 0.25s ease;
+    }
+
+
+    /* Mobile Menu Open */
+
+    .navbar.mobile-open {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+
+        transform: translateY(0);
+    }
+
+
+    /* Navigation Container */
+
+    .navbar-container {
+        display: block;
+
+        width: 100%;
+
+        min-height: auto;
+
+        padding: 10px 20px 20px;
+    }
+
+
+    /* Navigation Menu */
+
+    .nav-menu {
+        display: flex;
+
+        flex-direction: column;
+        align-items: stretch;
+
+        gap: 2px;
+    }
+
+
+    /* Navigation Items */
+
+    .nav-item {
+        display: block;
+
+        width: 100%;
+
+        min-height: auto;
+    }
+
+
+    /* Navigation Links */
+
+    .nav-link {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        width: 100%;
+
+        min-height: 46px;
+
+        padding: 0 15px;
+
+        border-radius: 5px;
+    }
+
+
+    .nav-link:hover {
+        background-color: rgba(255, 255, 255, 0.08);
+    }
+
+
+    /* Mobile Active Indicator */
+
+    .nav-link.active::after,
+    .nav-link[aria-current="page"]::after {
+        left: 0;
+        right: auto;
+
+        top: 10px;
+        bottom: 10px;
+
+        width: 3px;
+        height: auto;
+
+        border-radius: 0 3px 3px 0;
+    }
+
+
+    /* =====================================================
+       MOBILE DROPDOWN
+       ===================================================== */
+
+    .dropdown-menu {
+        position: static;
+
+        display: none;
+
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+
+        padding: 5px 0 5px 15px;
+
+        background-color: rgba(0, 0, 0, 0.12);
+
+        border: none;
+        border-radius: 5px;
+
+        box-shadow: none;
+
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+
+        transform: none;
+
+        transition: none;
+    }
+
+
+    /* Open Dropdown */
+
+    .dropdown.open > .dropdown-menu {
+        display: block;
+    }
+
+
+    /* Disable Desktop Hover on Mobile */
+
+    .dropdown:hover > .dropdown-menu,
+    .dropdown:focus-within > .dropdown-menu {
+        transform: none;
+    }
+
+
+    /* Mobile Dropdown Items */
+
+    .dropdown-item {
+        min-height: 42px;
+
+        color: rgba(255, 255, 255, 0.85);
+
+        padding: 10px 15px;
+    }
+
+
+    .dropdown-item:hover {
+        color: var(--color-gold, #E6B84C);
+
+        background-color: rgba(255, 255, 255, 0.07);
+
+        padding-left: 19px;
+    }
+
+
+    /* Active Mobile Dropdown Item */
+
+    .dropdown-item.active,
+    .dropdown-item[aria-current="page"] {
+        color: var(--color-gold, #E6B84C);
+
+        background-color: rgba(255, 255, 255, 0.07);
+    }
+
+
+    /* Mobile Divider */
+
+    .dropdown-divider {
+        background-color: rgba(255, 255, 255, 0.15);
+    }
+
+}
+
+
+/* =========================================================
+   12. NAVIGATION ACCESSIBILITY
+   ========================================================= */
+
+.navbar a:focus-visible {
+    outline: 2px solid var(--color-gold, #E6B84C);
+
+    outline-offset: -3px;
+}
+
+
+/* =========================================================
+   13. RESPONSIVE DROPDOWN POSITIONING
+   ========================================================= */
+
+@media (min-width: 769px) {
+
+    .dropdown-menu {
+        display: block;
+    }
+
+}
+
+
+/* =========================================================
+   14. REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .navbar,
+    .nav-link,
+    .dropdown-menu,
+    .dropdown-arrow,
+    .dropdown-item {
+        transition: none !important;
+        animation: none !important;
+    }
+
+}

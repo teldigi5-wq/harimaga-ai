@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Online Government Services — Multi-step application forms, eligibility requirements, document checklists, and digital signature preparation." />
+    <title>Online Services | Hari Maga</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+    <link rel="stylesheet" href="../../../styles/main.css" />
+    <link rel="stylesheet" href="../../../styles/pages/services.css" />
+    <script type="module" src="../../../scripts/services/services-catalog.js"></script>
+</head>
+<body data-page="services" data-catalog-mode="online">
+    <div id="site-header"></div>
+
+    <main id="main-content" class="page-main">
+        <section class="svc-page-banner">
+            <div class="container">
+                <nav class="mb-4" aria-label="Breadcrumb">
+                    <a href="../../../index.html" class="text-sm">Home</a> /
+                    <a href="../index.html" class="text-sm">All Services</a> /
+                    <span class="text-sm" aria-current="page">Online Services</span>
+                </nav>
+                <h1 data-i18n="nav.onlineServices">Online Services</h1>
+                <p>Explore multi-step digital application forms, eligibility requirements, document attachments, and application preview workflows.</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <div class="svc-toolbar">
+                    <div class="form-group">
+                        <label for="svcSearchInput" class="sr-only">Search online services</label>
+                        <input type="search" id="svcSearchInput" class="form-input" placeholder="Search online services..." />
+                    </div>
+                    <div class="form-group">
+                        <label for="svcCategoryFilter" class="sr-only">Category</label>
+                        <select id="svcCategoryFilter" class="form-select">
+                            <option value="all">All Categories</option>
+                        </select>
+                    </div>
+                    <input type="hidden" id="svcModeFilter" value="online" />
+                    <button type="button" id="svcResetFilters" class="btn btn-outline btn-sm">Clear</button>
+                </div>
+
+                <p id="svcResultCount" class="text-sm text-muted mb-4">Loading online services...</p>
+                <div id="svcCatalogGrid" class="svc-catalog-grid"></div>
+            </div>
+        </section>
+    </main>
+
+    <div id="site-footer"></div>
+</body>
+</html>

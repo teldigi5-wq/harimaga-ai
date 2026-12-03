@@ -1,0 +1,294 @@
+{
+  "catalogNotice": "Service procedures and document checklists below are structured for frontend guidance. Official fee tariffs and live processing timelines require direct integration with the respective Sri Lankan government department.",
+  "categories": [
+    {
+      "id": "identity",
+      "name": "Identity & Civil Registration",
+      "icon": "fa-id-card",
+      "description": "National Identity Cards, Birth Certificates, and Marriage Certificates."
+    },
+    {
+      "id": "immigration",
+      "name": "Immigration & Passports",
+      "icon": "fa-passport",
+      "description": "Passport applications, renewals, and travel documentation."
+    },
+    {
+      "id": "transport",
+      "name": "Transport & Licensing",
+      "icon": "fa-car",
+      "description": "Driving licences, renewals, and vehicle revenue licences."
+    },
+    {
+      "id": "police-legal",
+      "name": "Police & Clearance",
+      "icon": "fa-shield-halved",
+      "description": "Police clearance certificates and verification services."
+    },
+    {
+      "id": "tax-revenue",
+      "name": "Tax & Revenue",
+      "icon": "fa-file-invoice-dollar",
+      "description": "Taxpayer Identification Number (TIN) registration and filings."
+    }
+  ],
+  "services": [
+    {
+      "id": "passport",
+      "title": "Sri Lankan Passport",
+      "category": "immigration",
+      "categoryLabel": "Immigration & Passports",
+      "department": "Department of Immigration & Emigration",
+      "popular": true,
+      "modes": ["online", "physical"],
+      "image": "assets/images/services/passport.png",
+      "summary": "Apply for a new Sri Lankan passport, renew an expiring passport, or prepare for lost or damaged replacement.",
+      "feeNote": "Official tariff schedule (Department lookup required)",
+      "timelineNote": "Standard / One-Day service (Verify official schedule)",
+      "dedicatedPhysicalPage": "pages/services/physical/passport.html",
+      "eligibility": [
+        "Sri Lankan citizen by descent or registration.",
+        "Valid National Identity Card (NIC) for applicants aged 16 and above.",
+        "Birth Certificate issued by the Registrar General's Department."
+      ],
+      "requiredDocuments": [
+        "Original Birth Certificate and certified photocopy",
+        "National Identity Card (original and copy)",
+        "Existing passport (for renewals or replacements)",
+        "Approved photograph studio slip / digital photo reference",
+        "Completed Form K-35A"
+      ],
+      "onlineSteps": [
+        "Select passport service category and confirm eligibility requirements.",
+        "Complete applicant identity details and attach digital supporting documents.",
+        "Provide digital signature and review the complete application summary.",
+        "Submit via connected government gateway when live backend integration is active."
+      ],
+      "physicalSteps": [
+        "Complete the Form K-35A application and confirm appointment requirements.",
+        "Gather original Birth Certificate, NIC, and approved photograph reference.",
+        "Visit the Head Office (Battaramulla) or designated regional office.",
+        "Complete biometric capture and counter fee settlement."
+      ],
+      "keywords": ["passport", "travel", "immigration", "battaramulla", "renewal", "one day", "ගමන් බලපත්‍රය", "கடவுச்சீட்டு"]
+    },
+    {
+      "id": "national-id",
+      "title": "National Identity Card (NIC)",
+      "category": "identity",
+      "categoryLabel": "Identity & Civil Registration",
+      "department": "Department for Registration of Persons",
+      "popular": true,
+      "modes": ["online", "physical"],
+      "image": "assets/images/services/national-id.jpeg",
+      "summary": "Prepare applications for a first-time National Identity Card, personal detail updates, or replacement card.",
+      "feeNote": "Official DRP fee schedule applies",
+      "timelineNote": "Verify processing schedule with DRP",
+      "eligibility": [
+        "Sri Lankan citizen aged 15 years or older.",
+        "Certified by Grama Niladhari and Divisional Secretariat (or school principal for students)."
+      ],
+      "requiredDocuments": [
+        "Original Birth Certificate (or certified extract)",
+        "Grama Niladhari certification / Form D.R.P/1,7,8",
+        "ICAO standard photograph receipt",
+        "Police complaint copy (for lost NIC replacement)"
+      ],
+      "onlineSteps": [
+        "Select issuance reason (First-time, Renewal, or Replacement).",
+        "Enter applicant and registration division details.",
+        "Attach scanned Birth Certificate and certification references.",
+        "Review and submit once official DRP portal integration is active."
+      ],
+      "physicalSteps": [
+        "Obtain Grama Niladhari certification in your division.",
+        "Submit certified application via Divisional Secretariat or DRP Battaramulla.",
+        "Retain acknowledgement slip and collect card upon official notification."
+      ],
+      "keywords": ["nic", "national identity card", "id card", "drp", "හැඳුනුම්පත", "அடையாள அட்டை"]
+    },
+    {
+      "id": "birth-certificate",
+      "title": "Birth Certificate Certified Copy",
+      "category": "identity",
+      "categoryLabel": "Identity & Civil Registration",
+      "department": "Registrar General's Department",
+      "popular": true,
+      "modes": ["online", "physical"],
+      "image": "assets/images/services/birth-certificate.jpeg",
+      "summary": "Prepare requests for certified copies or official translations of a registered Sri Lankan Birth Certificate.",
+      "feeNote": "Official stamp / copy fee applies",
+      "timelineNote": "Verify turnaround with Divisional Secretariat",
+      "eligibility": [
+        "Applicant whose birth was registered in Sri Lanka, parent, or authorized legal representative."
+      ],
+      "requiredDocuments": [
+        "Applicant's National Identity Card (NIC)",
+        "Birth registration district, division, and certificate number (if known)",
+        "Authorization letter (if applying on behalf of another adult)"
+      ],
+      "onlineSteps": [
+        "Provide birth registration district, division, and certificate reference.",
+        "Attach requester NIC copy and select delivery preference.",
+        "Preview application and submit when civil registry gateway is connected."
+      ],
+      "physicalSteps": [
+        "Visit the Divisional Secretariat where the birth was registered.",
+        "Submit copy request form with applicable counter fee.",
+        "Collect the certified extract."
+      ],
+      "keywords": ["birth", "birth certificate", "registrar general", "උප්පැන්න", "பிறப்புச் சான்றிதழ்"]
+    },
+    {
+      "id": "driving-licence",
+      "title": "Driving Licence Application & Renewal",
+      "category": "transport",
+      "categoryLabel": "Transport & Licensing",
+      "department": "Department of Motor Traffic",
+      "popular": true,
+      "modes": ["online", "physical"],
+      "image": "assets/images/services/driving-licence.png",
+      "summary": "Prepare forms and document checklists for new driving licences, renewals, or duplicate card requests.",
+      "feeNote": "Official DMT tariff applies",
+      "timelineNote": "Verify processing schedule with DMT",
+      "eligibility": [
+        "Minimum age 18 years for light vehicles with valid Sri Lankan NIC.",
+        "Valid medical fitness certificate from National Transport Medical Institute (NTMI)."
+      ],
+      "requiredDocuments": [
+        "National Identity Card (original and copy)",
+        "NTMI Medical Fitness Certificate",
+        "Original Birth Certificate (for first-time applicants)",
+        "Existing Driving Licence (for renewals)"
+      ],
+      "onlineSteps": [
+        "Choose application category (Renewal, Replacement, or New Learner).",
+        "Enter NTMI medical certificate reference and attach NIC copy.",
+        "Preview summary and submit when DMT online integration is connected."
+      ],
+      "physicalSteps": [
+        "Complete medical examination at an NTMI branch.",
+        "Book an appointment at DMT Werahera or regional district office.",
+        "Complete biometric capture or tests as applicable."
+      ],
+      "keywords": ["driving", "licence", "license", "dmt", "werahera", "ntmi", "රියදුරු", "சாரதி"]
+    },
+    {
+      "id": "marriage-certificate",
+      "title": "Marriage Certificate Copy",
+      "category": "identity",
+      "categoryLabel": "Identity & Civil Registration",
+      "department": "Registrar General's Department",
+      "popular": false,
+      "modes": ["online", "physical"],
+      "image": "assets/images/services/marriage-certificate.png",
+      "summary": "Prepare requests for certified copies of a registered marriage certificate for official or legal purposes.",
+      "feeNote": "Official RGD copy fee applies",
+      "timelineNote": "Verify turnaround with Divisional Secretariat",
+      "eligibility": [
+        "Either spouse or legally authorized representative."
+      ],
+      "requiredDocuments": [
+        "National Identity Cards of spouses",
+        "Marriage registration date, district, and registrar division"
+      ],
+      "onlineSteps": [
+        "Enter marriage registration details and spouse NIC numbers.",
+        "Attach supporting ID and review application summary."
+      ],
+      "physicalSteps": [
+        "Visit the relevant Divisional Secretariat Office.",
+        "Submit certified copy request and collect extract."
+      ],
+      "keywords": ["marriage", "certificate", "spouse", "විවාහ", "திருமண"]
+    },
+    {
+      "id": "police-clearance",
+      "title": "Police Clearance Certificate",
+      "category": "police-legal",
+      "categoryLabel": "Police & Clearance",
+      "department": "Sri Lanka Police",
+      "popular": false,
+      "modes": ["online", "physical"],
+      "image": "assets/images/services/police-clearance.png",
+      "summary": "Prepare applications for local or overseas police clearance certificates for employment or migration.",
+      "feeNote": "Official Sri Lanka Police fee applies",
+      "timelineNote": "Verify clearance processing time",
+      "eligibility": [
+        "Sri Lankan citizens or residents requiring background verification."
+      ],
+      "requiredDocuments": [
+        "National Identity Card and Passport copies",
+        "Supporting letter from embassy or employer (if applicable)"
+      ],
+      "onlineSteps": [
+        "Provide residential address history and identity details.",
+        "Attach NIC/Passport scans and review application."
+      ],
+      "physicalSteps": [
+        "Submit application to your local Police Station or Police Clearance Division.",
+        "Complete OIC verification and collect certificate."
+      ],
+      "keywords": ["police", "clearance", "background", "පොලිස්", "காவல்துறை"]
+    },
+    {
+      "id": "tin-registration",
+      "title": "Taxpayer Identification Number (TIN)",
+      "category": "tax-revenue",
+      "categoryLabel": "Tax & Revenue",
+      "department": "Inland Revenue Department",
+      "popular": false,
+      "modes": ["online", "physical"],
+      "image": "assets/images/services/tin-registration.jpg",
+      "summary": "Prepare for individual or business Taxpayer Identification Number (TIN) registration.",
+      "feeNote": "Verify fee applicability with IRD",
+      "timelineNote": "Verify registration timeline with IRD",
+      "eligibility": [
+        "Individuals aged 18+ or registered businesses in Sri Lanka."
+      ],
+      "requiredDocuments": [
+        "National Identity Card or Passport",
+        "Proof of residential address or business registration"
+      ],
+      "onlineSteps": [
+        "Fill individual taxpayer profile and contact details.",
+        "Attach NIC scan and review registration form."
+      ],
+      "physicalSteps": [
+        "Visit Inland Revenue Department Head Office or regional branch.",
+        "Submit registration form with NIC copy."
+      ],
+      "keywords": ["tin", "tax", "ird", "inland revenue", "බදු", "வரி"]
+    },
+    {
+      "id": "vehicle-revenue-licence",
+      "title": "Vehicle Revenue Licence",
+      "category": "transport",
+      "categoryLabel": "Transport & Licensing",
+      "department": "Department of Motor Traffic / Provincial Council",
+      "popular": false,
+      "modes": ["online", "physical"],
+      "image": "assets/images/services/vehicle-registration.jpeg",
+      "summary": "Prepare annual provincial vehicle revenue licence renewals with insurance and emission verification.",
+      "feeNote": "Provincial revenue tariff applies",
+      "timelineNote": "Verify provincial portal issuance status",
+      "eligibility": [
+        "Registered vehicle owner with valid insurance and emission certificate."
+      ],
+      "requiredDocuments": [
+        "Vehicle Registration Certificate (CR) details",
+        "Valid Vehicle Insurance Certificate",
+        "Valid Vehicle Emission Test Certificate (VET)"
+      ],
+      "onlineSteps": [
+        "Enter vehicle registration number and insurance/emission references.",
+        "Review renewal summary and connect official payment portal when available."
+      ],
+      "physicalSteps": [
+        "Visit your Divisional Secretariat revenue counter with insurance and VET certificates.",
+        "Settle applicable fee and collect revenue licence."
+      ],
+      "keywords": ["vehicle", "revenue licence", "emission", "car", "වාහන", "வாகன"]
+    }
+  ]
+}

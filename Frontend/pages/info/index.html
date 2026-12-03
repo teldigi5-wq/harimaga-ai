@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Hari Maga Government Information & Transparency Portal — Announcements, News, Circulars, Gazette, Public Notices, Policies, Regulations, Guidelines, Department Directory, FAQs, and Public Information Access." />
+    <title>Government Information &amp; Transparency Portal | Hari Maga</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+    <link rel="stylesheet" href="../../styles/main.css" />
+    <script type="module" src="../../scripts/pages/info.js"></script>
+</head>
+<body data-page="info">
+    <div id="site-header"></div>
+
+    <main id="main-content" class="page-main">
+        <section class="service-hero" style="padding-block:2.5rem;">
+            <div class="container">
+                <nav class="mb-2 text-xs" aria-label="Breadcrumb">
+                    <a href="../../index.html">Home</a> /
+                    <span aria-current="page">Transparency &amp; Public Information</span>
+                </nav>
+                <h1>Government Information &amp; Transparency Portal</h1>
+                <p>Access official announcements, circulars, gazettes, policies, service regulations, department directory, FAQs, and public information tools.</p>
+            </div>
+        </section>
+
+        <!-- Search & Category Filter Bar -->
+        <section class="section section-surface">
+            <div class="container">
+                <div class="svc-toolbar mb-5" role="search" aria-label="Search transparency portal">
+                    <div class="form-group">
+                        <label for="infoSearchInput" class="sr-only">Search documents, circulars, or FAQs</label>
+                        <input type="search" id="infoSearchInput" class="form-input" placeholder="Search departments, circulars, policies, or FAQs..." />
+                    </div>
+                    <div class="form-group">
+                        <label for="infoCategorySelect" class="sr-only">Filter Category</label>
+                        <select id="infoCategorySelect" class="form-select">
+                            <option value="all">All Publications</option>
+                            <option value="announcements">Government Announcements</option>
+                            <option value="news">Government News</option>
+                            <option value="circulars">Official Circulars</option>
+                            <option value="gazette">Government Gazette</option>
+                            <option value="notices">Public Notices</option>
+                            <option value="policies">Government Policies</option>
+                            <option value="regulations">Service Regulations</option>
+                            <option value="guidelines">Public Service Guidelines</option>
+                        </select>
+                    </div>
+                    <button type="button" id="infoClearFilterBtn" class="btn btn-outline btn-sm">Clear</button>
+                </div>
+
+                <!-- Category Pills -->
+                <div id="infoCategoryPills" class="hm-tab-bar" role="tablist" aria-label="Information Categories">
+                    <button type="button" class="hm-tab-btn is-active" data-info-cat="announcements" id="announcements">Announcements</button>
+                    <button type="button" class="hm-tab-btn" data-info-cat="news" id="news">Gov News</button>
+                    <button type="button" class="hm-tab-btn" data-info-cat="circulars" id="circulars">Official Circulars</button>
+                    <button type="button" class="hm-tab-btn" data-info-cat="gazette" id="gazette">Gazette</button>
+                    <button type="button" class="hm-tab-btn" data-info-cat="notices" id="notices">Public Notices</button>
+                    <button type="button" class="hm-tab-btn" data-info-cat="policies" id="policies">Policies</button>
+                    <button type="button" class="hm-tab-btn" data-info-cat="regulations" id="regulations">Regulations</button>
+                    <button type="button" class="hm-tab-btn" data-info-cat="guidelines" id="guidelines">Guidelines</button>
+                </div>
+
+                <!-- Official Publications Viewer Panel -->
+                <div class="hm-grid-2 mb-8">
+                    <article class="surface-card">
+                        <div class="flex justify-between items-center mb-3">
+                            <h2 id="infoFeedHeading">Government Announcements</h2>
+                            <span class="unverified-pill">Official Feed Required</span>
+                        </div>
+                        <div class="empty-state">
+                            <div class="empty-state-icon"><i class="fa-solid fa-file-lines" aria-hidden="true"></i></div>
+                            <h3 id="infoFeedEmptyTitle">No Live Official Records Loaded</h3>
+                            <p id="infoFeedEmptyDesc">Official announcements, circulars, gazettes, policies, and regulations will populate here once connected to an authoritative Sri Lankan government publication feed.</p>
+                        </div>
+                    </article>
+
+                    <article class="surface-card">
+                        <div class="flex justify-between items-center mb-3">
+                            <h2>Document Viewer Interface</h2>
+                            <span class="unverified-pill">No Document Selected</span>
+                        </div>
+                        <p class="text-sm text-muted mb-3">Select an official Gazette, Circular, or Policy document to inspect publication metadata, reference number, effective date, and PDF preview.</p>
+                        <div class="empty-state">
+                            <p>For downloadable application forms (NIC and Passport K-35A), visit the <a href="../applications/index.html#document-centre" class="text-primary-brand">Applications Document Centre</a>.</p>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Department Directory -->
+                <article id="departments" class="surface-card mb-6">
+                    <div class="flex justify-between items-center flex-wrap gap-2 mb-4">
+                        <div>
+                            <h2><i class="fa-solid fa-building-columns text-primary-brand mr-2" aria-hidden="true"></i> Department Directory</h2>
+                            <p class="text-xs text-muted">Sri Lankan public departments represented in the service catalog.</p>
+                        </div>
+                        <a href="../services/physical/index.html" class="btn btn-outline btn-sm">Open Office Map</a>
+                    </div>
+                    <div id="infoDeptGrid" class="hm-grid-3"></div>
+                </article>
+
+                <!-- Public Information Access (RTI) -->
+                <article id="rti" class="surface-card mb-6">
+                    <h2 class="mb-2"><i class="fa-solid fa-folder-open text-primary-brand mr-2" aria-hidden="true"></i> Public Information Access</h2>
+                    <p class="text-sm text-muted mb-4">Prepare a structured public information request under Right to Information guidelines.</p>
+                    <form id="infoRtiForm" class="form" style="max-width:640px;" novalidate>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="rtiDept" class="form-label required">Public Authority / Department</label>
+                                <input type="text" id="rtiDept" class="form-input" placeholder="Enter ministry or department name" required />
+                            </div>
+                            <div class="form-group">
+                                <label for="rtiEmail" class="form-label required">Applicant Email</label>
+                                <input type="email" id="rtiEmail" class="form-input" placeholder="name@example.lk" required />
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="rtiDetails" class="form-label required">Information Requested</label>
+                            <textarea id="rtiDetails" class="form-textarea" rows="3" placeholder="Specify records, circular reference, or timeframe..." required></textarea>
+                        </div>
+                        <div id="rtiStatus" class="alert alert-warning text-xs" hidden role="status"></div>
+                        <button type="submit" class="btn btn-primary btn-sm" style="width:fit-content;">Validate Information Request</button>
+                    </form>
+                </article>
+
+                <!-- FAQ Accordion -->
+                <article id="faq" class="surface-card mb-6">
+                    <h2 class="mb-4"><i class="fa-solid fa-circle-question text-primary-brand mr-2" aria-hidden="true"></i> Frequently Asked Questions</h2>
+                    <div id="infoFaqList" class="accordion"></div>
+                </article>
+
+                <!-- Help, About, Contact, Privacy, Terms -->
+                <div class="flex flex-col gap-6">
+                    <article id="help" class="surface-card">
+                        <h2 class="mb-2"><i class="fa-solid fa-life-ring text-primary-brand mr-2" aria-hidden="true"></i> Help Center</h2>
+                        <p class="text-sm">Use <strong>Services</strong> to explore eligibility and document checklists, <strong>Applications</strong> to prepare multi-step forms and view PDFs, <strong>Offices &amp; Map</strong> to search regional offices by Province, District, DS Division, or Postal Code, and <strong>Dashboard</strong> to view module status.</p>
+                    </article>
+
+                    <article id="about" class="surface-card">
+                        <h2 class="mb-2"><i class="fa-solid fa-circle-info text-primary-brand mr-2" aria-hidden="true"></i> About Hari Maga (හරි මඟ | Right Path)</h2>
+                        <p class="text-sm">Hari Maga is a unified Sri Lankan citizen digital services frontend engineered for clarity, trilingual accessibility (English, Sinhala, Tamil), responsive design across desktop and mobile devices, and strict privacy boundaries.</p>
+                    </article>
+
+                    <article id="contact" class="surface-card">
+                        <h2 class="mb-3"><i class="fa-solid fa-envelope text-primary-brand mr-2" aria-hidden="true"></i> Contact Support</h2>
+                        <form id="infoContactForm" class="form" style="max-width:600px;" novalidate>
+                            <div class="form-group">
+                                <label for="contactName" class="form-label required">Your Name</label>
+                                <input type="text" id="contactName" class="form-input" required />
+                            </div>
+                            <div class="form-group">
+                                <label for="contactEmail" class="form-label required">Email Address</label>
+                                <input type="email" id="contactEmail" class="form-input" required />
+                            </div>
+                            <div class="form-group">
+                                <label for="contactMsg" class="form-label required">Message</label>
+                                <textarea id="contactMsg" class="form-textarea" rows="3" required></textarea>
+                            </div>
+                            <div id="contactStatus" class="alert alert-warning text-xs" hidden role="status"></div>
+                            <button type="submit" class="btn btn-primary" style="width:fit-content;">Validate Inquiry</button>
+                        </form>
+                    </article>
+
+                    <article id="privacy" class="surface-card">
+                        <h2 class="mb-2"><i class="fa-solid fa-shield-halved text-primary-brand mr-2" aria-hidden="true"></i> Privacy Policy</h2>
+                        <p class="text-sm">Only non-sensitive UI preferences (theme, language, text size, high contrast, reduced motion, notification channel UI toggles) are stored in browser <code>localStorage</code>. Personal details, identity numbers, passwords, and staged document uploads are never written to persistent browser storage.</p>
+                    </article>
+
+                    <article id="terms" class="surface-card">
+                        <h2 class="mb-2"><i class="fa-solid fa-file-contract text-primary-brand mr-2" aria-hidden="true"></i> Terms &amp; Conditions</h2>
+                        <p class="text-sm">This frontend interface provides structured citizen service UI/UX and navigation. Official applications, payments, verifications, appointments, and authoritative emergency hotlines require connection to authorized Sri Lankan government systems.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="site-footer"></div>
+</body>
+</html>

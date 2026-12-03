@@ -1,0 +1,98 @@
+/* =========================================================
+   HARI MAGA | RIGHT PATH
+   SEARCH & NATURAL LANGUAGE QUERY COMPONENT
+   File: styles/components/search.css
+   ========================================================= */
+
+.hm-search-wrap {
+    position: relative;
+    width: 100%;
+}
+
+.hm-search-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.45rem 0.5rem 0.45rem 1.1rem;
+    background-color: var(--hm-surface);
+    border: 1.5px solid var(--hm-border);
+    border-radius: var(--radius-full);
+    box-shadow: var(--shadow-md);
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.hm-search-bar:focus-within {
+    border-color: var(--hm-blue);
+    box-shadow: var(--focus-ring), var(--shadow-md);
+}
+
+.hm-search-bar i.search-lead-icon {
+    color: var(--hm-blue);
+    font-size: 1rem;
+    flex-shrink: 0;
+}
+
+.hm-search-bar input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    background: transparent;
+    color: var(--hm-text-primary);
+    font-size: var(--font-size-base);
+    padding-block: 0.45rem;
+    outline: none;
+}
+
+.hm-search-suggestions {
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    left: 0;
+    right: 0;
+    z-index: var(--z-dropdown);
+    background-color: var(--hm-surface);
+    border: 1px solid var(--hm-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    padding: 0.5rem;
+    max-height: 360px;
+    overflow-y: auto;
+}
+
+.hm-search-suggestion-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.7rem 0.9rem;
+    border-radius: var(--radius-md);
+    transition: background-color var(--transition-fast);
+}
+
+.hm-search-suggestion-item:hover {
+    background-color: var(--hm-blue-light);
+}
+
+.hm-search-suggestion-title {
+    display: block;
+    font-weight: var(--font-weight-semibold);
+    color: var(--hm-text-primary);
+    font-size: var(--font-size-sm);
+}
+
+.hm-search-suggestion-meta {
+    display: block;
+    font-size: var(--font-size-xs);
+    color: var(--hm-text-secondary);
+}
+
+@media (max-width: 560px) {
+    .hm-search-bar {
+        flex-wrap: wrap;
+        border-radius: var(--radius-lg);
+        padding: 0.65rem;
+    }
+
+    .hm-search-bar .btn {
+        width: 100%;
+    }
+}

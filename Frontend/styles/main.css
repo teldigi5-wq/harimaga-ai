@@ -1,80 +1,42 @@
-/* =======================================================================================================
-   HARI MAGA - MAIN STYLESHEET
-
+/* =========================================================
+   HARI MAGA | RIGHT PATH
+   MASTER DESIGN SYSTEM ENTRYPOINT
    File: styles/main.css
+   ========================================================= */
 
-   Main CSS Entry Point
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=DM+Sans:wght@500;600;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap");
 
-   Architecture:
-   01. BASE
-   02. GLOBAL COMPONENTS
-   03. HOME PAGE
-   04. DOCUMENT CENTRE
-   05. ADDITIONAL PAGE STYLES
-
-======================================================================================================= */
-
-
-/* =======================================================================================================
-   01. BASE STYLES
-======================================================================================================= */
-
-/* 01.01 - CSS Variables */
+/* 01. Base Layer */
 @import url("./base/variables.css");
-
-/* 01.02 - Reset & Global Styles */
+@import url("./base/reset.css");
+@import url("./base/typography.css");
 @import url("./base/global.css");
+@import url("./base/utilities.css");
 
+/* 02. Themes & Accessibility */
+@import url("./themes/themes.css");
 
-/* =======================================================================================================
-   02. GLOBAL COMPONENTS
-======================================================================================================= */
-
-/* 02.01 - Reusable Cards */
+/* 03. Shared Component Library */
+@import url("./components/buttons.css");
 @import url("./components/cards.css");
+@import url("./components/forms.css");
+@import url("./components/accordions.css");
+@import url("./components/alerts.css");
+@import url("./components/badges.css");
+@import url("./components/breadcrumbs.css");
+@import url("./components/dropdowns.css");
+@import url("./components/loaders.css");
+@import url("./components/modals.css");
+@import url("./components/pagination.css");
+@import url("./components/progress.css");
+@import url("./components/tabs.css");
+@import url("./components/tooltips.css");
+@import url("./components/search.css");
+@import url("./components/header.css");
+@import url("./components/footer.css");
+@import url("./components/notifications.css");
+@import url("./components/accessibility.css");
+@import url("./components/modules.css");
 
-
-/* =======================================================================================================
-   03. HOME PAGE
-======================================================================================================= */
-
-/* 03.01 - Header & Navigation */
-@import url("./pages/home/header.css");
-
-/* 03.02 - Hero Section */
-@import url("./pages/home/hero-section.css");
-
-/* 03.03 - Quick Access */
-@import url("./pages/home/quick-access.css");
-
-/* 03.04 - Popular Government Services */
-@import url("./pages/home/popular-services.css");
-
-/* 03.05 - Service Categories */
-@import url("./pages/home/category.css");
-
-/* 03.06 - AI Assistant & 3D Robot */
-@import url("./pages/home/ai-robot.css");
-
-/* 03.07 - Home Page Footer */
-@import url("./pages/home/footer.css");
-
-
-/* =======================================================================================================
-   04. DOCUMENT CENTRE
-======================================================================================================= */
-
-/* 04.01 - Document Centre */
-@import url("./pages/home/document.css");
-
-
-/* =======================================================================================================
-   05. ADDITIONAL PAGE STYLES
-======================================================================================================= */
-
-/* Add future page styles here */
-
-
-/* =======================================================================================================
-   END OF MAIN STYLESHEET
-======================================================================================================= */
+/* 04. Shared Layouts */
+@import url("./layouts/service-detail.css");

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Physical Government Service Details, Required Documents, and Office Locations on Hari Maga." />
+    <title>Physical Service Guide | Hari Maga</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="../../../styles/main.css" />
+    <link rel="stylesheet" href="../../../styles/pages/services.css" />
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
+    <script type="module" src="../../../scripts/services/physical-service.js"></script>
+</head>
+<body data-page="services" data-physical-detail="true">
+    <div id="site-header"></div>
+
+    <main id="main-content" class="page-main">
+        <section class="service-hero">
+            <div class="container service-hero-grid">
+                <div>
+                    <nav class="mb-3 text-xs" aria-label="Breadcrumb">
+                        <a href="../../../index.html">Home</a> /
+                        <a href="../index.html">All Services</a> /
+                        <a href="index.html">Offices &amp; Physical Services</a> /
+                        <span id="physBreadcrumbTitle" aria-current="page">Service</span>
+                    </nav>
+                    <span class="portal-pill mb-3" style="background:rgba(255,255,255,0.16);color:#fff;border-color:rgba(255,255,255,0.28);">
+                        <i class="fa-solid fa-building-columns" aria-hidden="true"></i>
+                        <span>Physical Office Preparation Guide</span>
+                    </span>
+                    <h1 id="physTitle">Loading Physical Service...</h1>
+                    <p id="physSummary"></p>
+                </div>
+
+                <div class="service-meta-card">
+                    <div class="service-meta-item">
+                        <small>Department</small>
+                        <strong id="physDept">—</strong>
+                    </div>
+                    <div class="service-meta-item">
+                        <small>Category</small>
+                        <strong id="physCategory">—</strong>
+                    </div>
+                    <div class="service-meta-item">
+                        <small>Fee Schedule</small>
+                        <strong id="physFee">—</strong>
+                    </div>
+                    <div class="service-meta-item">
+                        <small>Processing Schedule</small>
+                        <strong id="physTimeline">—</strong>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container service-detail-grid">
+                <div>
+                    <div class="detail-panel">
+                        <h2 class="detail-panel-title"><i class="fa-solid fa-user-check" aria-hidden="true"></i> Eligibility</h2>
+                        <ul id="physEligibilityList" class="check-list"></ul>
+                    </div>
+
+                    <div class="detail-panel">
+                        <h2 class="detail-panel-title"><i class="fa-solid fa-clipboard-check" aria-hidden="true"></i> Documents to Bring</h2>
+                        <ul id="physDocsList" class="check-list"></ul>
+                    </div>
+
+                    <div class="detail-panel">
+                        <h2 class="detail-panel-title"><i class="fa-solid fa-shoe-prints" aria-hidden="true"></i> In-Person Visit Steps</h2>
+                        <ul id="physStepsList" class="check-list"></ul>
+                    </div>
+
+                    <div class="detail-panel">
+                        <h2 class="detail-panel-title"><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i> Matching Service Offices</h2>
+                        <div class="locator-shell" style="grid-template-columns: 1fr;">
+                            <div id="hmOfficeMap" class="hm-leaflet-map"></div>
+                            <div id="selectedOfficeBox" class="selected-office-box"></div>
+                            <div id="officeListPanel" class="office-list-panel" style="max-height:280px;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <aside>
+                    <div class="detail-panel">
+                        <h2 class="detail-panel-title"><i class="fa-solid fa-laptop" aria-hidden="true"></i> Online Form Preparation</h2>
+                        <p class="text-sm mb-4">Prepare application details and attach digital files using the online form interface.</p>
+                        <a id="physOnlineSwitchLink" href="../online/detail.html" class="btn btn-primary w-full">Open Online Application Form</a>
+                    </div>
+                    <div class="detail-panel">
+                        <h2 class="detail-panel-title"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i> Book Appointment</h2>
+                        <p class="text-sm mb-4">Inspect appointment scheduling and live counter queue interfaces.</p>
+                        <a href="../../appointments/index.html" class="btn btn-outline w-full">Appointments &amp; Queue</a>
+                    </div>
+                    <div class="detail-panel">
+                        <h2 class="detail-panel-title"><i class="fa-solid fa-robot" aria-hidden="true"></i> Hari AI Guidance</h2>
+                        <p class="text-sm mb-4">Open Hari AI with this service context.</p>
+                        <a id="physAiHelpLink" href="../../ai-assistance/index.html" class="btn btn-outline w-full">Open Hari AI Assistant</a>
+                    </div>
+                </aside>
+            </div>
+        </section>
+    </main>
+
+    <div id="site-footer"></div>
+</body>
+</html>

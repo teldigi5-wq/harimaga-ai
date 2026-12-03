@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Hari Maga Appointment & Queue Management — Appointment booking, rescheduling, cancellation, digital ticket, QR verification, live queue status, and reminders." />
+    <title>Appointments &amp; Queue Management | Hari Maga</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+    <link rel="stylesheet" href="../../styles/main.css" />
+    <link rel="stylesheet" href="../../styles/layouts/dashboard.css" />
+    <script type="module" src="../../scripts/pages/appointments.js"></script>
+</head>
+<body data-page="appointments">
+    <div id="site-header"></div>
+
+    <main id="main-content" class="page-main">
+        <div class="container dash-shell">
+            <aside class="dash-sidebar" aria-label="Appointment Navigation">
+                <div class="portal-pill is-warning">
+                    <i class="fa-solid fa-plug-circle-xmark" aria-hidden="true"></i>
+                    <span>Booking Server Not Connected</span>
+                </div>
+                <nav class="dash-nav">
+                    <button type="button" class="dash-nav-btn is-active" data-appt-tab="book"><span class="dash-nav-label"><i class="fa-solid fa-calendar-plus" aria-hidden="true"></i> Book Appointment</span></button>
+                    <button type="button" class="dash-nav-btn" data-appt-tab="manage"><span class="dash-nav-label"><i class="fa-solid fa-calendar-days" aria-hidden="true"></i> Reschedule &amp; Cancel</span></button>
+                    <button type="button" class="dash-nav-btn" data-appt-tab="ticket"><span class="dash-nav-label"><i class="fa-solid fa-ticket" aria-hidden="true"></i> Digital Ticket &amp; QR</span></button>
+                    <button type="button" class="dash-nav-btn" data-appt-tab="queue"><span class="dash-nav-label"><i class="fa-solid fa-people-line" aria-hidden="true"></i> Live Queue Status</span></button>
+                </nav>
+                <div class="more-menu-divider"></div>
+                <a href="../services/physical/index.html" class="btn btn-outline btn-sm w-full">Office Locator</a>
+                <a href="../notifications/index.html" class="btn btn-outline btn-sm w-full">Reminder Preferences</a>
+            </aside>
+
+            <div class="dash-main">
+                <header class="dash-hero-bar">
+                    <div>
+                        <h1>Appointment &amp; Queue Management</h1>
+                        <p>Schedule government office visits, manage existing bookings, inspect digital tickets, and view live counter queue status.</p>
+                    </div>
+                    <span class="unverified-pill" style="background:rgba(255,255,255,0.18);color:#fff;border-color:rgba(255,255,255,0.35);">Queue Telemetry Offline</span>
+                </header>
+
+                <!-- TAB 1: BOOK APPOINTMENT -->
+                <section id="apptPanel-book" class="dash-panel">
+                    <div class="dash-panel-header">
+                        <h2 class="dash-panel-title"><i class="fa-solid fa-calendar-plus" aria-hidden="true"></i> Appointment Booking Form</h2>
+                        <span class="unverified-pill">Requires Scheduling Backend</span>
+                    </div>
+
+                    <form id="apptBookForm" class="form" novalidate>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="apptService" class="form-label required">Government Service</label>
+                                <select id="apptService" class="form-select" required>
+                                    <option value="">Select Service</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="apptOffice" class="form-label required">Government Office</label>
+                                <select id="apptOffice" class="form-select" required>
+                                    <option value="">Select Office</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="apptDate" class="form-label required">Preferred Date</label>
+                                <input type="date" id="apptDate" class="form-input" required />
+                            </div>
+                            <div class="form-group">
+                                <label for="apptSlot" class="form-label required">Preferred Time Window</label>
+                                <select id="apptSlot" class="form-select" required>
+                                    <option value="">Select Time Window</option>
+                                    <option value="08:30 - 10:00">Morning Slot 1 (08:30 – 10:00)</option>
+                                    <option value="10:00 - 11:30">Morning Slot 2 (10:00 – 11:30)</option>
+                                    <option value="13:00 - 14:30">Afternoon Slot 1 (13:00 – 14:30)</option>
+                                    <option value="14:30 - 16:00">Afternoon Slot 2 (14:30 – 16:00)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="apptNic" class="form-label required">Applicant NIC</label>
+                                <input type="text" id="apptNic" class="form-input" placeholder="12-digit or 9-digit + V/X" required />
+                            </div>
+                            <div class="form-group">
+                                <label for="apptPhone" class="form-label required">Mobile Number (for Reminders)</label>
+                                <input type="tel" id="apptPhone" class="form-input" placeholder="+94 7X XXX XXXX" required />
+                            </div>
+                        </div>
+
+                        <div id="apptBookStatus" class="alert alert-warning text-xs" hidden role="status"></div>
+                        <button type="submit" class="btn btn-primary" style="width:fit-content;">Validate Appointment Request</button>
+                    </form>
+                </section>
+
+                <!-- TAB 2: RESCHEDULE, CANCELLATION & REMINDERS -->
+                <section id="apptPanel-manage" class="dash-panel" hidden>
+                    <div class="dash-panel-header">
+                        <h2 class="dash-panel-title"><i class="fa-solid fa-calendar-days" aria-hidden="true"></i> Rescheduling, Cancellation &amp; Reminders</h2>
+                    </div>
+
+                    <div class="empty-state mb-5">
+                        <div class="empty-state-icon"><i class="fa-regular fa-calendar-xmark" aria-hidden="true"></i></div>
+                        <h3>No Active Appointments Recorded</h3>
+                        <p>Confirmed office appointments and upcoming reminder schedules appear here once connected to the departmental booking service.</p>
+                    </div>
+
+                    <div class="hm-grid-2">
+                        <form id="apptRescheduleForm" class="surface-card form" novalidate>
+                            <h3>Reschedule Appointment</h3>
+                            <div class="form-group">
+                                <label for="reschedRef" class="form-label required">Appointment Reference</label>
+                                <input type="text" id="reschedRef" class="form-input" placeholder="Enter appointment reference" required />
+                            </div>
+                            <div class="form-group">
+                                <label for="reschedDate" class="form-label required">New Preferred Date</label>
+                                <input type="date" id="reschedDate" class="form-input" required />
+                            </div>
+                            <div id="reschedStatus" class="alert alert-warning text-xs" hidden role="status"></div>
+                            <button type="submit" class="btn btn-outline btn-sm">Validate Reschedule</button>
+                        </form>
+
+                        <form id="apptCancelForm" class="surface-card form" novalidate>
+                            <h3>Cancel Appointment</h3>
+                            <div class="form-group">
+                                <label for="apptCancelRef" class="form-label required">Appointment Reference</label>
+                                <input type="text" id="apptCancelRef" class="form-input" placeholder="Enter appointment reference" required />
+                            </div>
+                            <div class="form-group">
+                                <label for="apptCancelReason" class="form-label required">Reason</label>
+                                <input type="text" id="apptCancelReason" class="form-input" placeholder="Reason for cancellation" required />
+                            </div>
+                            <div id="apptCancelStatus" class="alert alert-warning text-xs" hidden role="status"></div>
+                            <button type="submit" class="btn btn-outline btn-sm">Validate Cancellation</button>
+                        </form>
+                    </div>
+                </section>
+
+                <!-- TAB 3: APPOINTMENT CONFIRMATION, DIGITAL TICKET & QR VERIFICATION -->
+                <section id="apptPanel-ticket" class="dash-panel" hidden>
+                    <div class="dash-panel-header">
+                        <h2 class="dash-panel-title"><i class="fa-solid fa-ticket" aria-hidden="true"></i> Digital Appointment Ticket &amp; QR Verification</h2>
+                        <span class="unverified-pill">No Ticket Issued</span>
+                    </div>
+
+                    <div class="hm-grid-2">
+                        <div class="surface-card flex flex-col gap-3">
+                            <h3>Digital Appointment Confirmation Ticket</h3>
+                            <div class="receipt-row"><span class="text-muted">Appointment Reference</span><strong>Not Issued</strong></div>
+                            <div class="receipt-row"><span class="text-muted">Service &amp; Office</span><strong>—</strong></div>
+                            <div class="receipt-row"><span class="text-muted">Scheduled Date &amp; Slot</span><strong>—</strong></div>
+                            <div class="receipt-row"><span class="text-muted">Queue / Token Number</span><strong>Not Assigned</strong></div>
+                            <div class="receipt-row"><span class="text-muted">Confirmation Status</span><span class="unverified-pill">No Active Booking</span></div>
+                        </div>
+
+                        <div class="qr-verification-box">
+                            <div class="qr-frame-icon"><i class="fa-solid fa-qrcode" aria-hidden="true"></i></div>
+                            <strong>Counter QR Verification Interface</strong>
+                            <p class="text-xs text-muted">Digital appointment QR tokens are generated only after an official booking confirmation is returned by the office server.</p>
+                            <button type="button" class="btn btn-outline btn-sm" disabled>Verify Ticket QR (Requires Backend)</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TAB 4: QUEUE NUMBER, LIVE QUEUE STATUS & ESTIMATED WAITING TIME -->
+                <section id="apptPanel-queue" class="dash-panel" hidden>
+                    <div class="dash-panel-header">
+                        <h2 class="dash-panel-title"><i class="fa-solid fa-people-line" aria-hidden="true"></i> Live Queue Status &amp; Estimated Waiting Time</h2>
+                        <span class="unverified-pill">Live Telemetry Disconnected</span>
+                    </div>
+
+                    <div class="dash-kpi-grid mb-5">
+                        <div class="dash-kpi-card">
+                            <small>Your Queue Number</small>
+                            <strong>—</strong>
+                        </div>
+                        <div class="dash-kpi-card">
+                            <small>Now Serving Counter</small>
+                            <strong>—</strong>
+                        </div>
+                        <div class="dash-kpi-card">
+                            <small>Tokens Ahead</small>
+                            <strong>—</strong>
+                        </div>
+                        <div class="dash-kpi-card">
+                            <small>Estimated Waiting Time</small>
+                            <strong>Unavailable</strong>
+                        </div>
+                    </div>
+
+                    <div class="empty-state">
+                        <div class="empty-state-icon"><i class="fa-solid fa-tower-broadcast" aria-hidden="true"></i></div>
+                        <h3>Live Office Queue Server Not Connected</h3>
+                        <p>Real-time counter token progression and estimated waiting times require connection to the selected government office's queue management system.</p>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <div id="site-footer"></div>
+</body>
+</html>

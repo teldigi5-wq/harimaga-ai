@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Hari Maga Smart Notification & Alert Center — Manage application updates, payment notifications, appointment reminders, expiry alerts, and channel preferences." />
+    <title>Notification &amp; Alert Center | Hari Maga</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+    <link rel="stylesheet" href="../../styles/main.css" />
+    <link rel="stylesheet" href="../../styles/layouts/dashboard.css" />
+    <script type="module" src="../../scripts/pages/notifications.js"></script>
+</head>
+<body data-page="notifications">
+    <div id="site-header"></div>
+
+    <main id="main-content" class="page-main">
+        <div class="container dash-shell">
+            <aside class="dash-sidebar" aria-label="Notification Center Navigation">
+                <div class="portal-pill is-neutral">
+                    <i class="fa-regular fa-bell" aria-hidden="true"></i>
+                    <span>Notification Feed Offline</span>
+                </div>
+                <nav class="dash-nav">
+                    <button type="button" class="dash-nav-btn is-active" data-notif-tab="inbox"><span class="dash-nav-label"><i class="fa-solid fa-inbox" aria-hidden="true"></i> Inbox &amp; Categories</span></button>
+                    <button type="button" class="dash-nav-btn" data-notif-tab="history"><span class="dash-nav-label"><i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i> Notification History</span></button>
+                    <button type="button" class="dash-nav-btn" data-notif-tab="preferences"><span class="dash-nav-label"><i class="fa-solid fa-sliders" aria-hidden="true"></i> Channel Preferences</span></button>
+                </nav>
+            </aside>
+
+            <div class="dash-main">
+                <header class="dash-hero-bar">
+                    <div>
+                        <h1>Smart Notification &amp; Alert Center</h1>
+                        <p>Manage notifications across 7 citizen categories and 4 delivery channels (Email, SMS, Push, In-App).</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button type="button" id="ncMarkAllBtn" class="btn btn-sm" style="background:#fff;color:#092B55;">Mark All as Read</button>
+                        <button type="button" id="ncClearAllBtn" class="btn btn-outline btn-sm" style="color:#fff;border-color:rgba(255,255,255,0.45);">Delete All</button>
+                    </div>
+                </header>
+
+                <!-- INBOX & 7 CATEGORIES -->
+                <section id="ncPanel-inbox" class="dash-panel">
+                    <div class="dash-panel-header">
+                        <h2 class="dash-panel-title"><i class="fa-regular fa-bell" aria-hidden="true"></i> Notification Categories</h2>
+                        <span id="ncCountBadge" class="unverified-pill">0 Notifications</span>
+                    </div>
+
+                    <div id="ncCategoryTabs" class="wallet-filter-tabs" role="tablist" aria-label="Notification Categories">
+                        <button type="button" class="wallet-tab-btn is-active" data-nc-cat="all">All</button>
+                        <button type="button" class="wallet-tab-btn" data-nc-cat="applications">Application Updates</button>
+                        <button type="button" class="wallet-tab-btn" data-nc-cat="payments">Payment Notifications</button>
+                        <button type="button" class="wallet-tab-btn" data-nc-cat="appointments">Appointment Reminders</button>
+                        <button type="button" class="wallet-tab-btn" data-nc-cat="expiry">Document Expiry Alerts</button>
+                        <button type="button" class="wallet-tab-btn" data-nc-cat="announcements">Government Announcements</button>
+                        <button type="button" class="wallet-tab-btn" data-nc-cat="security">Security Alerts</button>
+                        <button type="button" class="wallet-tab-btn" data-nc-cat="service-updates">Service Updates</button>
+                    </div>
+
+                    <div id="ncListContainer" class="empty-state">
+                        <div class="empty-state-icon"><i class="fa-regular fa-bell-slash" aria-hidden="true"></i></div>
+                        <h3>No Notifications in Selected Category</h3>
+                        <p>Live notifications will appear once connected to the citizen notification and messaging gateway.</p>
+                    </div>
+                </section>
+
+                <!-- HISTORY -->
+                <section id="ncPanel-history" class="dash-panel" hidden>
+                    <div class="dash-panel-header">
+                        <h2 class="dash-panel-title"><i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i> Notification History</h2>
+                    </div>
+                    <div class="dash-table-wrap">
+                        <table class="dash-table">
+                            <thead>
+                                <tr>
+                                    <th>Date &amp; Time</th>
+                                    <th>Category</th>
+                                    <th>Subject</th>
+                                    <th>Channels</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td colspan="5" class="text-center text-muted">No historical notifications recorded.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- CHANNEL PREFERENCES (4 CHANNELS) -->
+                <section id="ncPanel-preferences" class="dash-panel" hidden>
+                    <div class="dash-panel-header">
+                        <div>
+                            <h2 class="dash-panel-title"><i class="fa-solid fa-sliders" aria-hidden="true"></i> Notification Channel Preferences</h2>
+                            <p class="text-xs text-muted">Configure Email, SMS, Push Notifications, and In-App UI preferences.</p>
+                        </div>
+                        <button type="button" id="ncResetPrefsBtn" class="btn btn-outline btn-sm">Reset Defaults</button>
+                    </div>
+
+                    <div class="dash-table-wrap">
+                        <table class="dash-table">
+                            <thead>
+                                <tr>
+                                    <th>Category</th>
+                                    <th>Email</th>
+                                    <th>SMS</th>
+                                    <th>Push Notifications</th>
+                                    <th>In-App</th>
+                                </tr>
+                            </thead>
+                            <tbody id="ncPrefsTableBody"></tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <div id="site-footer"></div>
+</body>
+</html>

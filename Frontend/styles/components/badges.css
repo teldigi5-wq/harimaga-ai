@@ -1,0 +1,246 @@
+/* =========================================================
+   HARI MAGA | BADGE COMPONENTS
+   File: styles/components/badges.css
+   Description: Status labels and informational badges
+   ========================================================= */
+
+
+/* ---------------------------------------------------------
+   01. BASE BADGE
+   --------------------------------------------------------- */
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+
+    width: fit-content;
+    max-width: 100%;
+
+    padding: 5px 11px;
+
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
+    line-height: 1.4;
+
+    white-space: nowrap;
+
+    border: 1px solid transparent;
+    border-radius: var(--radius-full);
+}
+
+
+/* ---------------------------------------------------------
+   02. BADGE DOT
+   --------------------------------------------------------- */
+
+.badge-dot {
+    width: 7px;
+    height: 7px;
+
+    display: inline-block;
+    flex-shrink: 0;
+
+    background: currentColor;
+    border-radius: 50%;
+}
+
+
+/* ---------------------------------------------------------
+   03. PRIMARY BADGE
+   --------------------------------------------------------- */
+
+.badge-primary {
+    color: var(--color-primary);
+    background: var(--color-primary-light);
+}
+
+
+/* ---------------------------------------------------------
+   04. SUCCESS BADGE
+   --------------------------------------------------------- */
+
+.badge-success {
+    color: var(--color-success);
+    background: var(--color-success-light);
+}
+
+
+/* ---------------------------------------------------------
+   05. WARNING BADGE
+   --------------------------------------------------------- */
+
+.badge-warning {
+    color: var(--color-warning);
+    background: var(--color-warning-light);
+}
+
+
+/* ---------------------------------------------------------
+   06. DANGER BADGE
+   --------------------------------------------------------- */
+
+.badge-danger {
+    color: var(--color-danger);
+    background: var(--color-danger-light);
+}
+
+
+/* ---------------------------------------------------------
+   07. INFO BADGE
+   --------------------------------------------------------- */
+
+.badge-info {
+    color: var(--color-info);
+    background: var(--color-info-light);
+}
+
+
+/* ---------------------------------------------------------
+   08. NEUTRAL BADGE
+   --------------------------------------------------------- */
+
+.badge-neutral {
+    color: var(--color-text-secondary);
+    background: var(--color-background);
+    border-color: var(--color-border);
+}
+
+
+/* ---------------------------------------------------------
+   09. OUTLINE BADGES
+   --------------------------------------------------------- */
+
+.badge-outline {
+    background: transparent;
+    border-color: currentColor;
+}
+
+
+/* ---------------------------------------------------------
+   10. SOLID BADGES
+   --------------------------------------------------------- */
+
+.badge-solid {
+    color: var(--color-white);
+}
+
+.badge-solid.badge-primary {
+    background: var(--color-primary);
+}
+
+.badge-solid.badge-success {
+    background: var(--color-success);
+}
+
+.badge-solid.badge-warning {
+    background: var(--color-warning);
+}
+
+.badge-solid.badge-danger {
+    background: var(--color-danger);
+}
+
+.badge-solid.badge-info {
+    background: var(--color-info);
+}
+
+
+/* ---------------------------------------------------------
+   11. BADGE SIZES
+   --------------------------------------------------------- */
+
+.badge-sm {
+    padding: 3px 8px;
+    font-size: 10px;
+}
+
+.badge-md {
+    padding: 5px 11px;
+}
+
+.badge-lg {
+    padding: 7px 14px;
+    font-size: var(--font-size-sm);
+}
+
+
+/* ---------------------------------------------------------
+   12. STATUS BADGES
+   --------------------------------------------------------- */
+
+.badge-pending {
+    color: var(--color-warning);
+    background: var(--color-warning-light);
+}
+
+.badge-approved {
+    color: var(--color-success);
+    background: var(--color-success-light);
+}
+
+.badge-rejected {
+    color: var(--color-danger);
+    background: var(--color-danger-light);
+}
+
+.badge-processing {
+    color: var(--color-info);
+    background: var(--color-info-light);
+}
+
+
+/* ---------------------------------------------------------
+   13. SERVICE BADGES
+   --------------------------------------------------------- */
+
+.badge-online {
+    color: var(--color-success);
+    background: var(--color-success-light);
+}
+
+.badge-physical {
+    color: var(--color-info);
+    background: var(--color-info-light);
+}
+
+.badge-new {
+    color: var(--color-primary);
+    background: var(--color-primary-light);
+}
+
+.badge-popular {
+    color: var(--color-warning);
+    background: var(--color-warning-light);
+}
+
+
+/* ---------------------------------------------------------
+   14. BADGE GROUP
+   --------------------------------------------------------- */
+
+.badge-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+
+/* ---------------------------------------------------------
+   15. RESPONSIVE DESIGN
+   --------------------------------------------------------- */
+
+@media (max-width: 480px) {
+
+    .badge {
+        padding: 4px 9px;
+        font-size: 10px;
+    }
+
+    .badge-group {
+        gap: 6px;
+    }
+
+}

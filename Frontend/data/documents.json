@@ -1,0 +1,52 @@
+{
+  "categories": [
+    {
+      "id": "identity",
+      "name": "National Identity",
+      "icon": "fa-id-card",
+      "description": "National Identity Card application forms and registration guides."
+    },
+    {
+      "id": "passport",
+      "name": "Passports",
+      "icon": "fa-passport",
+      "description": "Sri Lankan passport application forms and instructions."
+    },
+    {
+      "id": "birth",
+      "name": "Birth & Civil Certificates",
+      "icon": "fa-file-circle-check",
+      "description": "Birth and marriage registration forms and certified extract guides."
+    },
+    {
+      "id": "driving",
+      "name": "Driving & Transport",
+      "icon": "fa-car",
+      "description": "Driving licence and vehicle revenue licence checklists."
+    }
+  ],
+  "documents": [
+    {
+      "id": "nic-application-001",
+      "title": "National Identity Card Application Form",
+      "category": "identity",
+      "language": "en",
+      "issuer": "Department for Registration of Persons",
+      "description": "Official-format application form for National Identity Card registration and replacement.",
+      "pdfUrl": "assets/documents/identity/nic-application.pdf",
+      "size": "594 KB",
+      "updated": "Local Archive"
+    },
+    {
+      "id": "passport-application-001",
+      "title": "Sri Lankan Passport Application Form K-35A",
+      "category": "passport",
+      "language": "en",
+      "issuer": "Department of Immigration & Emigration",
+      "description": "Application form K-35A for Sri Lankan passport issuance and renewals.",
+      "pdfUrl": "assets/documents/passport/passport-application.pdf",
+      "size": "1.14 MB",
+      "updated": "Local Archive"
+    }
+  ]
+}

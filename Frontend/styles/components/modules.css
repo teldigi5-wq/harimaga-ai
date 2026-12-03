@@ -1,0 +1,326 @@
+/* =========================================================
+   HARI MAGA | RIGHT PATH
+   SHARED MODULE UI PATTERNS
+   File: styles/components/modules.css
+   ========================================================= */
+
+/* Status Pill Banner */
+.status-banner-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 0.85rem;
+    border-radius: var(--radius-full);
+    background-color: var(--hm-blue-light);
+    border: 1px solid rgba(49, 87, 213, 0.2);
+    color: var(--hm-navy);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
+}
+
+.status-banner-pill.is-warning {
+    background-color: var(--hm-warning-light);
+    border-color: rgba(183, 121, 31, 0.3);
+    color: var(--hm-warning);
+}
+
+.status-banner-pill.is-neutral {
+    background-color: var(--hm-surface-muted);
+    border-color: var(--hm-border);
+    color: var(--hm-text-secondary);
+}
+
+/* Neutral Verification States (Never Fake Verified) */
+.unverified-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.24rem 0.65rem;
+    border-radius: var(--radius-full);
+    background-color: var(--hm-surface-muted);
+    border: 1px solid var(--hm-border-strong);
+    color: var(--hm-text-secondary);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
+}
+
+/* Segmented Tabs Bar */
+.hm-tab-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid var(--hm-border);
+    padding-bottom: 0.75rem;
+}
+
+.hm-tab-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.55rem 1rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--hm-border);
+    background-color: var(--hm-surface);
+    color: var(--hm-text-secondary);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+    cursor: pointer;
+    transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.hm-tab-btn:hover {
+    border-color: var(--hm-blue);
+    color: var(--hm-blue);
+}
+
+.hm-tab-btn.is-active {
+    background-color: var(--hm-blue);
+    border-color: var(--hm-blue);
+    color: #FFFFFF;
+}
+
+/* Password Strength Meter */
+.pw-strength-wrap {
+    margin-top: 0.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.pw-strength-bar {
+    height: 6px;
+    border-radius: var(--radius-full);
+    background-color: var(--hm-surface-muted);
+    overflow: hidden;
+}
+
+.pw-strength-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: var(--radius-full);
+    background-color: var(--hm-danger);
+    transition: width var(--transition-normal), background-color var(--transition-normal);
+}
+
+.pw-strength-fill.is-weak { width: 25%; background-color: var(--hm-danger); }
+.pw-strength-fill.is-fair { width: 50%; background-color: var(--hm-warning); }
+.pw-strength-fill.is-good { width: 75%; background-color: var(--hm-info); }
+.pw-strength-fill.is-strong { width: 100%; background-color: var(--hm-success); }
+
+.pw-checklist {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.35rem 0.75rem;
+    font-size: var(--font-size-xs);
+    color: var(--hm-text-secondary);
+}
+
+.pw-checklist li {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.pw-checklist li.is-met {
+    color: var(--hm-success);
+    font-weight: var(--font-weight-semibold);
+}
+
+/* Signature Canvas */
+.signature-pad-wrap {
+    border: 1px solid var(--hm-border-strong);
+    border-radius: var(--radius-md);
+    background-color: #FFFFFF;
+    padding: 0.5rem;
+}
+
+.signature-canvas {
+    width: 100%;
+    height: 160px;
+    display: block;
+    border: 1px dashed var(--hm-border);
+    border-radius: var(--radius-sm);
+    cursor: crosshair;
+    touch-action: none;
+}
+
+/* QR Frame Placeholder */
+.qr-verification-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 0.75rem;
+    padding: 1.75rem;
+    border: 1px dashed var(--hm-border-strong);
+    border-radius: var(--radius-lg);
+    background-color: var(--hm-bg-subtle);
+}
+
+.qr-frame-icon {
+    width: 112px;
+    height: 112px;
+    border-radius: var(--radius-md);
+    border: 2px solid var(--hm-border-strong);
+    background-color: var(--hm-surface);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    color: var(--hm-text-muted);
+}
+
+/* Application Timeline */
+.hm-timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    position: relative;
+}
+
+.hm-timeline-item {
+    display: grid;
+    grid-template-columns: 36px minmax(0, 1fr);
+    gap: 0.9rem;
+    align-items: start;
+}
+
+.hm-timeline-dot {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-full);
+    background-color: var(--hm-surface-muted);
+    border: 1px solid var(--hm-border-strong);
+    color: var(--hm-text-secondary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+}
+
+.hm-timeline-card {
+    background-color: var(--hm-bg-subtle);
+    border: 1px solid var(--hm-border);
+    border-radius: var(--radius-md);
+    padding: 0.9rem 1rem;
+}
+
+.hm-timeline-meta-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.65rem;
+    margin-top: 0.65rem;
+    font-size: var(--font-size-xs);
+}
+
+/* Star Rating Control */
+.star-rating-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.star-rating-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--hm-border);
+    background-color: var(--hm-surface);
+    color: var(--hm-text-muted);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: color var(--transition-fast), border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.star-rating-btn.is-selected,
+.star-rating-btn:hover {
+    color: var(--hm-gold);
+    border-color: var(--hm-gold);
+    background-color: var(--hm-gold-light);
+}
+
+/* Emergency Banner & Cards */
+.emergency-hero {
+    background: linear-gradient(135deg, #7A1212 0%, #B42318 65%, #D92D20 100%);
+    color: #FFFFFF;
+    padding-block: 2.5rem;
+}
+
+.emergency-hero h1,
+.emergency-hero p,
+.emergency-hero a {
+    color: #FFFFFF;
+}
+
+.emergency-strip {
+    background-color: var(--hm-danger-light);
+    border: 1px solid rgba(217, 45, 32, 0.25);
+    border-radius: var(--radius-lg);
+    padding: 1.15rem 1.35rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+/* Grids for Dashboard & Modules */
+.hm-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+}
+
+.hm-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+}
+
+.hm-grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+/* Status Chips Grid */
+.status-matrix-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 0.75rem;
+}
+
+.status-matrix-card {
+    background-color: var(--hm-bg-subtle);
+    border: 1px solid var(--hm-border);
+    border-radius: var(--radius-md);
+    padding: 0.85rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1024px) {
+    .hm-grid-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .hm-grid-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 720px) {
+    .hm-grid-2,
+    .hm-grid-3,
+    .hm-grid-4,
+    .pw-checklist,
+    .hm-timeline-meta-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
