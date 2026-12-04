@@ -8,7 +8,7 @@ AI Kasthiram 2026 · Independent student prototype · Local demonstration
 
 </div>
 
-> **Release boundary:** This README describes the independently reviewed local demonstration candidate (checkpoint 33.17C-13B/13C), not a publicly deployed service or the current contents of `main`. HARIMAGA is not an official government website. Only fictional evidence and synthetic accounts are permitted. No official applications, payments, identity verification, approval or issuance are performed. Do not submit real personal information.
+> **Release boundary:** This README describes the independently reviewed local competition prototype and CI-verified review source, not a publicly deployed government service. HARIMAGA is not an official government website. Only fictional evidence and synthetic accounts are permitted. No official applications, payments, identity verification, approval or issuance are performed. Do not submit real personal information.
 
 ## Overview
 
@@ -60,7 +60,7 @@ The accepted execution path uses a loopback-only, explicitly allowlisted demonst
 - TypeScript, Node.js 24, Firebase Functions v2 and Firebase Admin SDK.
 - Firebase Auth/Firestore emulators, private SQLite, `sharp` image processing.
 - Google Gemini integration adapters and explicitly guarded live mode; deterministic/simulated classification and extraction for the accepted local demo.
-- GitHub Actions backend lint, build, audit and emulator test workflow (repository baseline; promoted release CI remains pending).
+- GitHub Actions backend lint, build, dependency audits and emulator tests; the corrected review commit passed all 849 configured tests.
 
 ## Local demonstration
 
@@ -84,6 +84,8 @@ The 13B package is **source review only**, not a runnable distribution. It exclu
 
 These are recorded assertions across eight suites, not a claim of 447 unique tests or comprehensive production certification. The visual rehearsal captured nine independently verified screens. The recording environment was accepted; the final video is reviewed separately. The 13B/13C source inventory contains 115 accepted frontend files, 139 approved backend files and two supplemental emulator inputs; all 256 source hashes and sizes match.
 
+**Remote CI acceptance:** [GitHub Actions run 47317872923](https://github.com/teldigi5-wq/harimaga-ai/actions/runs/47317872923) completed successfully on commit `46fd851234d39170cd62d6019d6c6c085bb20bdb`: 849/849 tests, zero failed or skipped tests, successful lint/build, and zero vulnerabilities reported by both npm audits. Earlier local checks include 251 HTTP boundary checks and 23 CI compatibility tests. These records overlap and are not unique test counts or production certification. The CI workflow uses emulators and does not certify live Gemini or hosted cloud acceptance.
+
 ## Engineering safeguards
 
 - Strict runtime/project selection, verified identity, active authorization grants and department/resource boundaries.
@@ -96,7 +98,7 @@ These are recorded assertions across eight suites, not a claim of 447 unique tes
 
 **Accepted locally:** core citizen and officer workflows, service discovery, advisory readiness, tracking, simulated appointments/queue, milestone localization, guarded LifePath and competition demonstration environment.
 
-**Before Git integration:** preserve the protected fallback; reconcile the secure demo server's old file allowlist and MIME map; review the full proposed diff, retained tests and CI configuration in a separate worktree; do not merge historical PRs solely to close them. Explicit promotion approval is required.
+**Git integration:** the protected fallback is retained; the separate review server was reconciled and passed 251 HTTP boundary checks. The isolated source tree and corrected tests passed remote CI. The accepted source has been reconciled with the pinned main history locally; final PR checks and merge approval remain separate. Do not merge historical PRs solely to close them.
 
 **Before any public restoration:** resolve the reported deceptive-page issue through the legitimate review process; verify hosted authentication and authorization, App Check, cloud storage/privacy/retention, hosted quota and cost controls, and independent privileged staff admission. Obtain reviewed translations and verified statutory sources. Any live Gemini use requires separate explicit authorization, synthetic scope, secret handling and budget approval. Never use real identity evidence in this competition prototype.
 
