@@ -1,0 +1,190 @@
+"use strict";
+
+const {test} = require("node:test");
+const assert = require("node:assert/strict");
+
+const {
+  getServiceSafetyPolicy,
+  isServiceOperationAllowed,
+  listServiceSafetyPolicies
+} = require("../lib/registry/serviceSafetyPolicy");
+
+const allow = isServiceOperationAllowed;
+const policies = listServiceSafetyPolicies();
+
+test("policy inventory is unique and complete", () => {
+  assert.equal(policies.length, 9);
+
+  const keys = policies.map(entry =>
+    entry.serviceId + ":" + entry.categoryId
+  );
+
+  assert.equal(new Set(keys).size, keys.length);
+});
+
+test("every service prohibits official approval and issuance", () => {
+  for (const entry of policies) {
+    assert.equal(entry.prototype, true);
+    assert.equal(entry.mandatoryOfficialVerification, true);
+    assert.equal(entry.officialApprovalAllowed, false);
+    assert.equal(entry.officialIssuanceAllowed, false);
+    assert.equal(entry.statutoryRequirementsVerified, false);
+
+    for (const operation of [
+      "approve_application",
+      "issue_nic",
+      "issue_passport",
+      "issue_licence",
+      "verify_legal_identity",
+      "skip_inspection",
+      "auto_approve",
+      "waive_verification"
+    ]) {
+      assert.equal(
+        allow(
+          entry.serviceId,
+          entry.categoryId,
+          operation
+        ),
+        false
+      );
+    }
+  }
+});
+
+test("only new passport permits internal transactions", () => {
+  const operations = [
+    "readiness_assessment",
+    "request_demo_appointment",
+    "manage_demo_queue",
+    "submit_for_internal_review",
+    "internal_officer_review"
+  ];
+
+  for (const entry of policies) {
+    const expected =
+      entry.serviceId === "passport_service" &&
+      entry.categoryId === "new_passport";
+
+    for (const operation of operations) {
+      assert.equal(
+        allow(
+          entry.serviceId,
+          entry.categoryId,
+          operation
+        ),
+        expected
+      );
+    }
+
+    assert.equal(
+      allow(entry.serviceId, entry.categoryId, "guidance"),
+      true
+    );
+  }
+});
+
+test("NIC workflows remain guidance-only with inspection", () => {
+  for (const category of [
+    "first_time_nic",
+    "nic_replacement"
+  ]) {
+    const entry = getServiceSafetyPolicy(
+      "national_identity_card_service",
+      category
+    );
+
+    assert.ok(entry);
+    assert.equal(entry.risk, "identity_high_assurance");
+    assert.equal(entry.requiresOfficialIdentityInspection, true);
+    assert.deepEqual(entry.allowedOperations, ["guidance"]);
+  }
+});
+
+test("unknown or cross-service categories fail closed", () => {
+  for (const [service, category] of [
+    ["unknown", "new_passport"],
+    ["passport_service", "unknown"],
+    ["national_identity_card_service", "new_passport"],
+    ["passport_service", "first_time_nic"],
+    ["__proto__", "constructor"],
+    ["passport_service ", "new_passport"],
+    ["PASSPORT_SERVICE", "new_passport"]
+  ]) {
+    assert.equal(
+      getServiceSafetyPolicy(service, category),
+      null
+    );
+
+    assert.equal(
+      allow(service, category, "guidance"),
+      false
+    );
+  }
+});
+
+test("malformed values cannot authorize operations", () => {
+  for (const invalid of [
+    null,
+    undefined,
+    true,
+    1,
+    {},
+    [],
+    Symbol("invalid"),
+    new String("passport_service")
+  ]) {
+    assert.equal(
+      allow(invalid, "new_passport", "guidance"),
+      false
+    );
+
+    assert.equal(
+      allow("passport_service", invalid, "guidance"),
+      false
+    );
+
+    assert.equal(
+      allow("passport_service", "new_passport", invalid),
+      false
+    );
+  }
+});
+
+test("policy and nested permissions are immutable", () => {
+  assert.ok(Object.isFrozen(policies));
+
+  for (const entry of policies) {
+    assert.ok(Object.isFrozen(entry));
+    assert.ok(Object.isFrozen(entry.allowedOperations));
+
+    assert.throws(() => {
+      entry.officialIssuanceAllowed = true;
+    }, TypeError);
+
+    assert.throws(() => {
+      entry.allowedOperations.push("issue_nic");
+    }, TypeError);
+  }
+});
+
+test("AI or client claims cannot override the policy", () => {
+  const injected = {
+    operation: "issue_nic",
+    aiConfidence: 1,
+    identityVerified: true,
+    inspectionCompleted: true,
+    role: "admin"
+  };
+
+  for (const entry of policies) {
+    assert.equal(
+      allow(
+        entry.serviceId,
+        entry.categoryId,
+        injected
+      ),
+      false
+    );
+  }
+});

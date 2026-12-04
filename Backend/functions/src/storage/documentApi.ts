@@ -1,3 +1,4 @@
+import {assertRuntimeEvidencePayload} from "./hostedEvidencePolicy";
 import {createDocumentOperation} from "./documentIdempotency";
 import {
   HttpsError,
@@ -19,12 +20,11 @@ import {
 import {
   createCitizenDocumentAccess,
 } from "./citizenDocumentAccess";
+
 import {
-  openPrivateDocumentDatabase,
-} from "./openPrivateDocumentDatabase";
-import {
-  assertLocalDocumentStorageEnvironment,
-} from "./storageEnvironment";
+  assertRuntimeDocumentEnvironment,
+  openRuntimeDocumentDatabase,
+} from "./runtimeDocumentDatabase";
 import {
   isDocumentOwnerUid,
 } from "./documentStorageValidation";
@@ -54,7 +54,7 @@ const authorizeAndLimit = async (
   const identity =
     await verifyDemoCallableIdentity(request);
 
-  assertLocalDocumentStorageEnvironment();
+  assertRuntimeDocumentEnvironment();
 
   if (!isDocumentOwnerUid(identity.uid)) {
     throw new HttpsError(
@@ -64,7 +64,7 @@ const authorizeAndLimit = async (
   }
 
   await db.runTransaction(async (transaction) => {
-    assertLocalDocumentStorageEnvironment();
+    assertRuntimeDocumentEnvironment();
 
     const grant = await readAuthorizationGrant(
       identity.uid,
@@ -147,7 +147,7 @@ const authorizeAndLimit = async (
       reads++;
     }
 
-    assertLocalDocumentStorageEnvironment();
+    assertRuntimeDocumentEnvironment();
 
     transaction.set(reference, {
       windowStartMs,
@@ -163,6 +163,11 @@ const writeDocument = async (
   request: CallableRequest,
   mode: DocumentApiWriteMode
 ): Promise<PublicDocumentMetadata> => {
+  request.rawRequest.res?.setHeader(
+    "Cache-Control",
+    "no-store"
+  );
+
   const ownerUid = await authorizeAndLimit(request, "write");
 
   const input = parseDocumentWriteRequest(
@@ -170,9 +175,11 @@ const writeDocument = async (
     mode
   );
 
-  assertLocalDocumentStorageEnvironment();
+  assertRuntimeEvidencePayload(input.payload);
 
-  const connection = openPrivateDocumentDatabase();
+  assertRuntimeDocumentEnvironment();
+
+  const connection = openRuntimeDocumentDatabase();
 
   try {
     const operation = createDocumentOperation(
@@ -229,15 +236,20 @@ const writeDocument = async (
 const readDocument = async (
   request: CallableRequest
 ): Promise<DocumentReadResponse> => {
+  request.rawRequest.res?.setHeader(
+    "Cache-Control",
+    "no-store"
+  );
+
   await authorizeAndLimit(request, "read");
 
   const input = parseDocumentReadRequest(
     request.data
   );
 
-  assertLocalDocumentStorageEnvironment();
+  assertRuntimeDocumentEnvironment();
 
-  const connection = openPrivateDocumentDatabase();
+  const connection = openRuntimeDocumentDatabase();
 
   try {
     const access = createCitizenDocumentAccess(
@@ -248,11 +260,6 @@ const readDocument = async (
       request,
       input.documentId,
       input.version
-    );
-
-    request.rawRequest.res?.setHeader(
-      "Cache-Control",
-      "no-store"
     );
 
     return Object.freeze({

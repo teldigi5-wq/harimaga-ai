@@ -20,7 +20,7 @@ jobs:
   backend-checks:
     name: Backend Security and Quality Checks
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 40
 
     env:
       HARIMAGA_TEST_PROJECT: demo-harimaga-ai

@@ -1,4 +1,10 @@
 {
   "indexes": [],
-  "fieldOverrides": []
+  "fieldOverrides": [
+    {
+      "collectionGroup": "competitionDocumentObjects",
+      "fieldPath": "content",
+      "indexes": []
+    }
+  ]
 }

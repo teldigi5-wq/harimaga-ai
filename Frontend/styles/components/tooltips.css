@@ -1,0 +1,243 @@
+/* =========================================================
+   HARI MAGA | TOOLTIP COMPONENTS
+   File: styles/components/tooltips.css
+   Description: Contextual information and help tooltips
+   ========================================================= */
+
+
+/* ---------------------------------------------------------
+   01. TOOLTIP CONTAINER
+   --------------------------------------------------------- */
+
+.tooltip {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+}
+
+
+/* ---------------------------------------------------------
+   02. TOOLTIP TRIGGER
+   --------------------------------------------------------- */
+
+.tooltip-trigger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    cursor: help;
+}
+
+
+/* ---------------------------------------------------------
+   03. TOOLTIP CONTENT
+   --------------------------------------------------------- */
+
+.tooltip-content {
+    position: absolute;
+
+    z-index: 1200;
+
+    width: max-content;
+    max-width: 240px;
+
+    padding: 9px 12px;
+
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.5;
+
+    text-align: center;
+
+    color: var(--color-white);
+    background: var(--color-text-primary);
+
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-md);
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transition:
+        opacity 0.2s ease,
+        visibility 0.2s ease;
+}
+
+
+/* ---------------------------------------------------------
+   04. TOOLTIP ARROW
+   --------------------------------------------------------- */
+
+.tooltip-content::after {
+    content: "";
+
+    position: absolute;
+
+    width: 8px;
+    height: 8px;
+
+    background: var(--color-text-primary);
+
+    transform: rotate(45deg);
+}
+
+
+/* ---------------------------------------------------------
+   05. TOOLTIP POSITION - TOP
+   --------------------------------------------------------- */
+
+.tooltip-top .tooltip-content {
+    bottom: calc(100% + 10px);
+    left: 50%;
+
+    transform: translateX(-50%);
+}
+
+.tooltip-top .tooltip-content::after {
+    top: calc(100% - 4px);
+    left: calc(50% - 4px);
+}
+
+
+/* ---------------------------------------------------------
+   06. TOOLTIP POSITION - BOTTOM
+   --------------------------------------------------------- */
+
+.tooltip-bottom .tooltip-content {
+    top: calc(100% + 10px);
+    left: 50%;
+
+    transform: translateX(-50%);
+}
+
+.tooltip-bottom .tooltip-content::after {
+    bottom: calc(100% - 4px);
+    left: calc(50% - 4px);
+}
+
+
+/* ---------------------------------------------------------
+   07. TOOLTIP POSITION - LEFT
+   --------------------------------------------------------- */
+
+.tooltip-left .tooltip-content {
+    top: 50%;
+    right: calc(100% + 10px);
+
+    transform: translateY(-50%);
+}
+
+.tooltip-left .tooltip-content::after {
+    top: calc(50% - 4px);
+    left: calc(100% - 4px);
+}
+
+
+/* ---------------------------------------------------------
+   08. TOOLTIP POSITION - RIGHT
+   --------------------------------------------------------- */
+
+.tooltip-right .tooltip-content {
+    top: 50%;
+    left: calc(100% + 10px);
+
+    transform: translateY(-50%);
+}
+
+.tooltip-right .tooltip-content::after {
+    top: calc(50% - 4px);
+    right: calc(100% - 4px);
+}
+
+
+/* ---------------------------------------------------------
+   09. SHOW TOOLTIP
+   --------------------------------------------------------- */
+
+.tooltip:hover .tooltip-content,
+.tooltip:focus-within .tooltip-content,
+.tooltip.is-active .tooltip-content {
+    opacity: 1;
+    visibility: visible;
+}
+
+
+/* ---------------------------------------------------------
+   10. TOOLTIP VARIANTS
+   --------------------------------------------------------- */
+
+.tooltip-light .tooltip-content {
+    color: var(--color-text-primary);
+    background: var(--color-white);
+
+    border: 1px solid var(--color-border);
+}
+
+.tooltip-light .tooltip-content::after {
+    background: var(--color-white);
+}
+
+
+/* ---------------------------------------------------------
+   11. TOOLTIP SIZES
+   --------------------------------------------------------- */
+
+.tooltip-sm .tooltip-content {
+    max-width: 160px;
+    padding: 6px 9px;
+}
+
+.tooltip-lg .tooltip-content {
+    max-width: 320px;
+    padding: 12px 16px;
+}
+
+
+/* ---------------------------------------------------------
+   12. HELP ICON
+   --------------------------------------------------------- */
+
+.tooltip-help-icon {
+    width: 18px;
+    height: 18px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 12px;
+    font-weight: var(--font-weight-semibold);
+
+    color: var(--color-text-secondary);
+    background: var(--color-background);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-full);
+
+    cursor: help;
+}
+
+
+/* ---------------------------------------------------------
+   13. ACCESSIBILITY
+   --------------------------------------------------------- */
+
+.tooltip-trigger:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 4px;
+    border-radius: var(--radius-sm);
+}
+
+
+/* ---------------------------------------------------------
+   14. REDUCED MOTION
+   --------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .tooltip-content {
+        transition: none;
+    }
+
+}

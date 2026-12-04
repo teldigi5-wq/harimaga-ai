@@ -17,8 +17,8 @@ import {
   verifyDocumentIntegrity,
 } from "../storage/documentIntegrity";
 import {
-  assertLocalDocumentStorageEnvironment,
-} from "../storage/storageEnvironment";
+  assertRuntimeDocumentEnvironment,
+} from "../storage/runtimeDocumentDatabase";
 import type {
   DocumentConsistencyResult,
 } from "./consistencyTypes";
@@ -90,7 +90,7 @@ export const createStoredDocumentConsistency = (
   access: CitizenDocumentAccess,
   extract: ConsistencyExtractor
 ) => {
-  assertLocalDocumentStorageEnvironment();
+  assertRuntimeDocumentEnvironment();
 
   const read = async (
     request: CallableRequest,
@@ -137,7 +137,7 @@ export const createStoredDocumentConsistency = (
     firstRef: ConsistencyDocumentReference,
     secondRef: ConsistencyDocumentReference
   ): Promise<StoredConsistencyResult> => {
-    assertLocalDocumentStorageEnvironment();
+    assertRuntimeDocumentEnvironment();
 
     validateReference(firstRef);
     validateReference(secondRef);
@@ -219,7 +219,7 @@ export const createStoredDocumentConsistency = (
       return unavailable();
     }
 
-    assertLocalDocumentStorageEnvironment();
+    assertRuntimeDocumentEnvironment();
 
     const consistency = compareDocumentEvidence(
       {

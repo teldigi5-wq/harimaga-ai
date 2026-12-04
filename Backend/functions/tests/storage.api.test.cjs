@@ -210,9 +210,14 @@ const call = async (endpoint, user, data) => {
     signal: AbortSignal.timeout(60000)
   });
 
+  const cacheControl = response.headers.get("cache-control");
+
+  assert.match(cacheControl ?? "", /(?:^|,\s*)no-store(?:\s*,|$)/i,
+    endpoint + " HTTP " + response.status + " must prohibit caching");
+
   return {
     status: response.status,
-    cacheControl: response.headers.get("cache-control"),
+    cacheControl,
     body: await response.json()
   };
 };

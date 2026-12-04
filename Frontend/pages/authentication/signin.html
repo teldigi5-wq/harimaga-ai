@@ -1,118 +1,23 @@
-<!doctype html>
-<html lang="en">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#092b55">
-    <meta name="description" content="Sign in or create an account to continue with Hari Maga government services.">
-    <title>Sign in | හරි මඟ - RIGHT PATH</title>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-    <link rel="stylesheet" href="../../css/authentication.css">
-    <script src="../../js/authentication.js" defer></script>
-</head>
-<body>
-    <main class="auth-page">
-        <a class="auth-brand" href="../../home.html" aria-label="Hari Maga home">
-            <img src="../../assets/images/logo/header.jpeg" alt="හරි මඟ — RIGHT PATH">
-        </a>
-
-        <section class="auth-shell" aria-label="Account access">
-            <div class="auth-form-panel">
-                <section class="auth-form-view" id="loginView" aria-labelledby="loginHeading">
-                    <p class="auth-eyebrow"><span class="auth-eyebrow-dot" aria-hidden="true"></span>WELCOME BACK</p>
-                    <h1 id="loginHeading">Sign in to your account</h1>
-                    <p class="auth-intro">Your guide to Sri Lankan public services is ready when you are.</p>
-
-                    <form class="auth-form" id="loginForm">
-                        <div class="auth-field">
-                            <label for="loginIdentity">Email or username</label>
-                            <input id="loginIdentity" name="identity" type="text" autocomplete="username" placeholder="you@example.com" required>
-                        </div>
-                        <div class="auth-field">
-                            <label for="loginPassword">Password</label>
-                            <div class="auth-password-field">
-                                <input id="loginPassword" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required>
-                                <button class="auth-password-toggle" type="button" data-password-toggle="loginPassword" aria-label="Show password" aria-pressed="false">
-                                    <i class="fa-regular fa-eye" aria-hidden="true"></i>
-                                </button>
-                            </div>
-                        </div>
-                        <div class="auth-form-options">
-                            <label class="auth-checkbox"><input type="checkbox" name="remember"><span>Remember me</span></label>
-                            <a href="forgot-password.html">Forgot password?</a>
-                        </div>
-                        <button class="auth-submit" type="submit">Sign in <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
-                        <p class="auth-feedback" id="loginFeedback" role="status" aria-live="polite"></p>
-                    </form>
-
-                    <p class="auth-mobile-switch">New to Hari Maga? <button type="button" data-auth-mode="register">Create an account</button></p>
-                </section>
-
-                <section class="auth-form-view" id="registerView" aria-labelledby="registerHeading" hidden>
-                    <p class="auth-eyebrow"><span class="auth-eyebrow-dot" aria-hidden="true"></span>GET STARTED</p>
-                    <h1 id="registerHeading">Create your account</h1>
-                    <p class="auth-intro">One account to keep your public service journey together.</p>
-
-                    <form class="auth-form" id="registerForm">
-                        <div class="auth-field">
-                            <label for="registerName">Full name</label>
-                            <input id="registerName" name="name" type="text" autocomplete="name" placeholder="Your full name" required>
-                        </div>
-                        <div class="auth-field">
-                            <label for="registerEmail">Email address</label>
-                            <input id="registerEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
-                        </div>
-                        <div class="auth-field">
-                            <label for="registerPassword">Password</label>
-                            <div class="auth-password-field">
-                                <input id="registerPassword" name="password" type="password" autocomplete="new-password" minlength="8" placeholder="At least 8 characters" required>
-                                <button class="auth-password-toggle" type="button" data-password-toggle="registerPassword" aria-label="Show password" aria-pressed="false">
-                                    <i class="fa-regular fa-eye" aria-hidden="true"></i>
-                                </button>
-                            </div>
-                        </div>
-                        <div class="auth-field">
-                            <label for="confirmPassword">Confirm password</label>
-                            <div class="auth-password-field">
-                                <input id="confirmPassword" name="confirmPassword" type="password" autocomplete="new-password" minlength="8" placeholder="Enter your password again" required>
-                                <button class="auth-password-toggle" type="button" data-password-toggle="confirmPassword" aria-label="Show password" aria-pressed="false">
-                                    <i class="fa-regular fa-eye" aria-hidden="true"></i>
-                                </button>
-                            </div>
-                        </div>
-                        <label class="auth-checkbox auth-terms"><input type="checkbox" name="terms" required><span>I agree to the terms and conditions.</span></label>
-                        <button class="auth-submit" type="submit">Create account <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
-                        <p class="auth-feedback" id="registerFeedback" role="status" aria-live="polite"></p>
-                    </form>
-
-                    <p class="auth-mobile-switch">Already have an account? <button type="button" data-auth-mode="login">Sign in</button></p>
-                </section>
-            </div>
-
-            <aside class="auth-promo-panel" aria-label="Hari Maga account benefits">
-                <div class="auth-promo-content" id="loginPromo" aria-labelledby="loginPromoHeading">
-                    <span class="auth-promo-icon" aria-hidden="true"><i class="fa-solid fa-landmark"></i></span>
-                    <p class="auth-eyebrow">YOUR RIGHT PATH STARTS HERE</p>
-                    <h2 id="loginPromoHeading">Public services, with a little more clarity.</h2>
-                    <p>Find trusted guidance and keep your next steps close at hand.</p>
-                    <button class="auth-promo-action" type="button" data-auth-mode="register">Create an account <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
-                </div>
-                <div class="auth-promo-content" id="registerPromo" aria-labelledby="registerPromoHeading" hidden>
-                    <span class="auth-promo-icon" aria-hidden="true"><i class="fa-solid fa-compass"></i></span>
-                    <p class="auth-eyebrow">A CLEARER WAY FORWARD</p>
-                    <h2 id="registerPromoHeading">Your next step is easier to find.</h2>
-                    <p>Sign in to continue exploring services and practical guidance for your journey.</p>
-                    <button class="auth-promo-action" type="button" data-auth-mode="login">I already have an account <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
-                </div>
-                <p class="auth-promo-footer"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> A digital guide for Sri Lanka</p>
-            </aside>
-        </section>
-
-        <p class="auth-page-footer">© 2026 හරි මඟ | RIGHT PATH. Designed for Sri Lanka.</p>
-    </main>
-</body>
-</html>
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Independent HARIMAGA AI student prototype account access."><title>Project account sign in | HARIMAGA AI</title>
+<link rel="stylesheet" href="../../styles/main.css"><link rel="stylesheet" href="../../styles/pages/authentication.css">
+<script type="module" src="../../scripts/pages/authentication.js"></script></head>
+<body data-page="auth"><div id="site-header"></div><main id="main-content" class="page-main auth-stage container"><section class="auth-card" aria-labelledby="accountHeading">
+<div class="auth-card-header"><h1 id="accountHeading">Project account sign in</h1><p>HARIMAGA AI project account</p></div>
+<div class="alert alert-warning mb-4 text-xs" role="note"><p>Independent student prototype. Not affiliated with any government authority. Use only a dedicated HARIMAGA AI project account; never enter government, banking or other service credentials. Local mode uses fictional test accounts only.</p><p lang="si">මෙය ස්වාධීන ශිෂ්‍ය මූලාකෘතියකි. නිල රජයේ සේවාවක් නොවේ.</p><p lang="ta">இது ஒரு சுயாதீன மாணவர் முன்மாதிரி. அதிகாரப்பூர்வ அரசு சேவை அல்ல.</p></div>
+<form id="loginForm" method="post" class="form">
+<div class="form-group"><label for="loginIdentity" class="form-label required">Verified email address</label><input id="loginIdentity" type="email" class="form-input" autocomplete="username" required disabled maxlength="320"></div>
+<div class="form-group"><label for="loginPassword" class="form-label required">Project account password</label><input id="loginPassword" type="password" class="form-input" autocomplete="current-password" required disabled maxlength="4096"></div>
+<button id="loginSubmit" type="submit" class="btn btn-primary w-full" disabled>Sign in</button>
+<p id="loginFeedback" class="alert alert-info text-xs" role="status" aria-live="polite">Authentication unavailable until verified initialization completes.</p></form>
+<div class="auth-footer-links"><button id="loginResendVerification" class="btn btn-outline" type="button" disabled hidden>Resend verification</button><a id="loginRecovery" hidden>Password reset</a><button id="loginSignOut" type="button" class="btn btn-outline" disabled hidden>Sign out</button><a id="loginContinue" class="btn btn-primary" hidden>Continue to verified portal</a><a id="loginStaffInvitation" hidden>Open staff invitation portal</a></div>
+<details id="create-account" class="surface-card mt-4"><summary>Create citizen account</summary><p class="text-xs">Email verification is required. Administrator and officer access requires separate approved provisioning. No NIC, OTP or government credentials are collected.</p>
+<form id="registerForm" method="post" class="form">
+<div class="form-group"><label for="registerEmail" class="form-label required">Email address</label><input id="registerEmail" type="email" class="form-input" autocomplete="email" required disabled maxlength="320"></div>
+<div class="form-group"><label for="registerPassword" class="form-label required">Choose a password</label><input id="registerPassword" type="password" class="form-input" autocomplete="new-password" required disabled minlength="8" maxlength="4096"></div>
+<div class="form-group"><label for="confirmPassword" class="form-label required">Confirm password</label><input id="confirmPassword" type="password" class="form-input" autocomplete="new-password" required disabled minlength="8" maxlength="4096"></div>
+<label><input type="checkbox" id="registerConsent" required disabled> I understand this is an independent student prototype and will use a dedicated project account.</label>
+<button id="registerSubmit" type="submit" class="btn btn-primary w-full" disabled>Create citizen account</button><p id="registerFeedback" role="status" class="alert alert-info text-xs" aria-live="polite">Registration unavailable until verified initialization completes.</p></form></details>
+<div class="auth-footer-links"><a href="security.html">Account security information</a></div>
+</section></main><div id="site-footer"></div></body></html>

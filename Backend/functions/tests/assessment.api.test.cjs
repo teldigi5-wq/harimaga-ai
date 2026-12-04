@@ -202,31 +202,36 @@ test("Null request is rejected", async () => {
   assert.equal(response.status, 400);
 });
 
-test("Assessment owner can retrieve stored result", async () => {
+test("Assessment owner cannot directly retrieve stored result", async () => {
   const response = await readAssessment(
     userA,
     assessmentId,
     userA
   );
 
-  assert.equal(response.status, 200);
+  assert.equal(response.status, 403);
+});
 
-  const fields = response.body.fields;
+test("Trusted emulator backend persists the assessment result", async () => {
+  assert.equal(PROJECT, "demo-harimaga-ai");
+  assert.equal(process.env.FIRESTORE_EMULATOR_HOST, "127.0.0.1:8080");
 
-  assert.equal(fields.status.stringValue, "incomplete");
-  assert.equal(fields.rulesVersion.stringValue, "prototype-v1");
-  assert.equal(
-    fields.manualVerificationRequired.booleanValue,
-    true
-  );
-  assert.ok(fields.createdAt.timestampValue);
+  const snapshot = await testDb
+    .collection("users")
+    .doc(userA.localId)
+    .collection("assessments")
+    .doc(assessmentId)
+    .get();
 
-  assert.deepEqual(
-    fields.missingDocuments.arrayValue.values.map(
-      (value) => value.stringValue
-    ),
-    ["national_identity_card"]
-  );
+  assert.equal(snapshot.exists, true);
+  const fields = snapshot.data();
+
+  assert.equal(fields.applicationType, "new_passport");
+  assert.equal(fields.status, "incomplete");
+  assert.equal(fields.rulesVersion, "prototype-v1");
+  assert.equal(fields.manualVerificationRequired, true);
+  assert.ok(Number.isFinite(fields.createdAt.toMillis()));
+  assert.deepEqual(fields.missingDocuments, ["national_identity_card"]);
 });
 
 test("Another authenticated user cannot read assessment", async () => {

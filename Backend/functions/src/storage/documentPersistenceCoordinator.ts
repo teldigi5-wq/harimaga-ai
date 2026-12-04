@@ -1,3 +1,4 @@
+import {assertRuntimePreparedSize} from "./hostedEvidencePolicy";
 import {randomUUID} from "node:crypto";
 import type {Firestore} from "firebase-admin/firestore";
 import {HttpsError} from "firebase-functions/v2/https";
@@ -30,8 +31,8 @@ import type {
   PrivateDocumentStorage,
 } from "./privateDocumentStorage";
 import {
-  assertLocalDocumentStorageEnvironment,
-} from "./storageEnvironment";
+  assertRuntimeDocumentEnvironment,
+} from "./runtimeDocumentDatabase";
 
 export interface DocumentPersistenceCoordinator {
   readonly persistDocument: (
@@ -56,7 +57,7 @@ export const createDocumentPersistenceCoordinator = (
   authorizeOwner?: DocumentOwnerGuard,
   recordReservation?: DocumentReservationRecorder
 ): DocumentPersistenceCoordinator => {
-  assertLocalDocumentStorageEnvironment();
+  assertRuntimeDocumentEnvironment();
 
   const transactions =
     createDocumentMetadataTransactions(
@@ -72,7 +73,7 @@ export const createDocumentPersistenceCoordinator = (
     request: unknown,
     mode: DocumentReservationMode
   ): Promise<ReadyDocumentVersion> => {
-    assertLocalDocumentStorageEnvironment();
+    assertRuntimeDocumentEnvironment();
 
     if (
       !isDocumentOwnerUid(ownerUid) ||
@@ -100,6 +101,8 @@ export const createDocumentPersistenceCoordinator = (
     const prepared =
       await prepareDocumentForStorage(request);
 
+    assertRuntimePreparedSize(prepared.metadata.sizeBytes);
+
     if (
       prepared.declaredDocumentType !==
       trustedContext.declaredDocumentType
@@ -120,7 +123,7 @@ export const createDocumentPersistenceCoordinator = (
       return integrityFailure();
     }
 
-    assertLocalDocumentStorageEnvironment();
+    assertRuntimeDocumentEnvironment();
 
     const reservation =
       await transactions.reserveDocumentVersion(
@@ -170,7 +173,7 @@ export const createDocumentPersistenceCoordinator = (
       return integrityFailure();
     }
 
-    assertLocalDocumentStorageEnvironment();
+    assertRuntimeDocumentEnvironment();
 
     // Do not automatically delete content when a write or
     // finalization has an ambiguous outcome.

@@ -10,11 +10,10 @@ import {
   isDocumentUuid,
 } from "../storage/documentStorageValidation";
 import {
-  assertLocalDocumentStorageEnvironment,
-} from "../storage/storageEnvironment";
-import {
-  openPrivateDocumentDatabase,
-} from "../storage/openPrivateDocumentDatabase";
+  assertRuntimeDocumentEnvironment,
+  openRuntimeDocumentDatabase,
+} from "../storage/runtimeDocumentDatabase";
+
 import {
   parseClaimReviewRequest,
   parseCompleteReviewRequest,
@@ -96,7 +95,7 @@ const authorizeAndLimit = async (
       );
     }
 
-    assertLocalDocumentStorageEnvironment();
+    assertRuntimeDocumentEnvironment();
 
     transaction.set(reference, {
       windowStartMs,
@@ -152,7 +151,7 @@ export const getApplicationReviewEvidence = onCall(
       );
     }
 
-    const connection = openPrivateDocumentDatabase();
+    const connection = openRuntimeDocumentDatabase();
 
     try {
       const result = await readStoredReviewEvidence(
@@ -179,7 +178,7 @@ export const completeApplicationReview = onCall(
 
     const input = parseCompleteReviewRequest(request.data);
 
-    const connection = openPrivateDocumentDatabase();
+    const connection = openRuntimeDocumentDatabase();
 
     try {
       const result = await completeStoredReview(

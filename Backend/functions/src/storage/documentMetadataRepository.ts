@@ -17,8 +17,8 @@ import {
   isVersionForSeries,
 } from "./documentStorageValidation";
 import {
-  assertLocalDocumentStorageEnvironment,
-} from "./storageEnvironment";
+  assertRuntimeDocumentEnvironment,
+} from "./runtimeDocumentDatabase";
 
 export interface DocumentMetadataRepository {
   readonly seriesReference: (
@@ -79,13 +79,13 @@ const readSnapshot = (
 export const createDocumentMetadataRepository = (
   database: Firestore
 ): DocumentMetadataRepository => {
-  assertLocalDocumentStorageEnvironment();
+  assertRuntimeDocumentEnvironment();
 
   const seriesReference = (
     ownerUid: string,
     documentId: string
   ): DocumentReference => {
-    assertLocalDocumentStorageEnvironment();
+    assertRuntimeDocumentEnvironment();
 
     if (
       !isDocumentOwnerUid(ownerUid) ||
@@ -106,7 +106,7 @@ export const createDocumentMetadataRepository = (
     documentId: string,
     version: number
   ): DocumentReference => {
-    assertLocalDocumentStorageEnvironment();
+    assertRuntimeDocumentEnvironment();
 
     if (!isVersionNumber(version)) {
       return invalidReference();
@@ -135,7 +135,7 @@ export const createDocumentMetadataRepository = (
       transaction
     );
 
-    assertLocalDocumentStorageEnvironment();
+    assertRuntimeDocumentEnvironment();
 
     if (!snapshot.exists) {
       return null;
@@ -159,7 +159,7 @@ export const createDocumentMetadataRepository = (
     version: number,
     transaction?: Transaction
   ): Promise<DocumentVersion | null> => {
-    assertLocalDocumentStorageEnvironment();
+    assertRuntimeDocumentEnvironment();
 
     if (
       !isDocumentSeries(series) ||
@@ -184,7 +184,7 @@ export const createDocumentMetadataRepository = (
       transaction
     );
 
-    assertLocalDocumentStorageEnvironment();
+    assertRuntimeDocumentEnvironment();
 
     if (!snapshot.exists) {
       return null;

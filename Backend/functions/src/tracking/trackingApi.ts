@@ -28,8 +28,8 @@ import {
   isDocumentOwnerUid,
 } from "../storage/documentStorageValidation";
 import {
-  assertLocalDocumentStorageEnvironment,
-} from "../storage/storageEnvironment";
+  assertRuntimeDocumentEnvironment,
+} from "../storage/runtimeDocumentDatabase";
 import {
   parseTrackingPage,
   parseTrackingApplicationId,
@@ -41,6 +41,11 @@ import {
 import type {
   TrackingActor,
 } from "./trackingService";
+
+import {
+  parseNotificationRequest,
+  buildApplicationNotifications,
+} from "../notifications/notificationContracts";
 
 export const TRACKING_WINDOW_MS = 60000;
 export const TRACKING_REQUEST_LIMIT = 30;
@@ -67,7 +72,7 @@ const authorize = async (
   scope: TrackingScope,
   transaction: Transaction
 ): Promise<TrackingActor> => {
-  assertLocalDocumentStorageEnvironment();
+  assertRuntimeDocumentEnvironment();
 
   if (scope === "officer") {
     return authorizeReviewOfficer(
@@ -173,7 +178,7 @@ const authorizeAndLimit = async (
       );
     }
 
-    assertLocalDocumentStorageEnvironment();
+    assertRuntimeDocumentEnvironment();
 
     transaction.set(reference, {
       windowStartMs,
@@ -222,7 +227,7 @@ const runTracking = async <T>(
     requireSameActor(initial, current);
   });
 
-  assertLocalDocumentStorageEnvironment();
+  assertRuntimeDocumentEnvironment();
 
   request.rawRequest.res?.setHeader(
     "Cache-Control",
@@ -271,5 +276,28 @@ export const listDepartmentApplications = onCall(
         parseTrackingPage(request.data),
         transaction
       )
+  )
+);
+
+export const getMyApplicationNotifications = onCall(
+  options,
+  (request) => runTracking(
+    request,
+    "citizen",
+    async (actor, transaction) => {
+      const input = parseNotificationRequest(request.data);
+
+      const status = await readCitizenApplicationStatus(
+        actor,
+        input.applicationId,
+        transaction
+      );
+
+      return buildApplicationNotifications(
+        status.applicationId,
+        input.language,
+        status.milestones
+      );
+    }
   )
 );

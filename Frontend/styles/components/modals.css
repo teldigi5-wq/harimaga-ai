@@ -1,0 +1,305 @@
+/* =========================================================
+   HARI MAGA | MODAL COMPONENTS
+   File: styles/components/modals.css
+   Description: Global modal and dialog styles
+   ========================================================= */
+
+
+/* ---------------------------------------------------------
+   01. MODAL OVERLAY
+   --------------------------------------------------------- */
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 24px;
+
+    background: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(4px);
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition:
+        opacity 0.25s ease,
+        visibility 0.25s ease;
+}
+
+.modal-overlay.is-active {
+    opacity: 1;
+    visibility: visible;
+}
+
+
+/* ---------------------------------------------------------
+   02. MODAL CONTAINER
+   --------------------------------------------------------- */
+
+.modal {
+    position: relative;
+
+    width: 100%;
+    max-width: 520px;
+    max-height: calc(100vh - 48px);
+
+    display: flex;
+    flex-direction: column;
+
+    overflow: hidden;
+
+    background: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+
+    box-shadow: var(--shadow-lg);
+
+    transform: translateY(20px) scale(0.98);
+
+    transition: transform 0.25s ease;
+}
+
+.modal-overlay.is-active .modal {
+    transform: translateY(0) scale(1);
+}
+
+
+/* ---------------------------------------------------------
+   03. MODAL SIZES
+   --------------------------------------------------------- */
+
+.modal-sm {
+    max-width: 380px;
+}
+
+.modal-md {
+    max-width: 520px;
+}
+
+.modal-lg {
+    max-width: 760px;
+}
+
+.modal-xl {
+    max-width: 1000px;
+}
+
+.modal-full {
+    max-width: calc(100vw - 48px);
+}
+
+
+/* ---------------------------------------------------------
+   04. MODAL HEADER
+   --------------------------------------------------------- */
+
+.modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+
+    padding: 22px 24px;
+
+    border-bottom: 1px solid var(--color-border);
+}
+
+.modal-title {
+    margin: 0;
+
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
+
+    color: var(--color-text-primary);
+    line-height: 1.4;
+}
+
+
+/* ---------------------------------------------------------
+   05. MODAL CLOSE BUTTON
+   --------------------------------------------------------- */
+
+.modal-close {
+    width: 36px;
+    height: 36px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    font-size: 22px;
+    color: var(--color-text-secondary);
+
+    background: transparent;
+    border: none;
+    border-radius: var(--radius-md);
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease;
+}
+
+.modal-close:hover {
+    color: var(--color-text-primary);
+    background: var(--color-background);
+}
+
+
+/* ---------------------------------------------------------
+   06. MODAL BODY
+   --------------------------------------------------------- */
+
+.modal-body {
+    padding: 24px;
+
+    overflow-y: auto;
+
+    font-size: var(--font-size-base);
+    color: var(--color-text-secondary);
+    line-height: 1.7;
+}
+
+
+/* ---------------------------------------------------------
+   07. MODAL FOOTER
+   --------------------------------------------------------- */
+
+.modal-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+
+    padding: 18px 24px;
+
+    border-top: 1px solid var(--color-border);
+}
+
+
+/* ---------------------------------------------------------
+   08. CONFIRMATION MODAL
+   --------------------------------------------------------- */
+
+.modal-confirmation {
+    max-width: 420px;
+    text-align: center;
+}
+
+.modal-confirmation .modal-body {
+    padding: 32px 24px;
+}
+
+.modal-icon {
+    width: 56px;
+    height: 56px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin: 0 auto 18px;
+
+    font-size: 26px;
+
+    border-radius: 50%;
+    background: var(--color-primary-light);
+    color: var(--color-primary);
+}
+
+
+/* ---------------------------------------------------------
+   09. MODAL VARIANTS
+   --------------------------------------------------------- */
+
+.modal-success .modal-icon {
+    color: var(--color-success);
+}
+
+.modal-danger .modal-icon {
+    color: var(--color-danger);
+}
+
+.modal-warning .modal-icon {
+    color: var(--color-warning);
+}
+
+
+/* ---------------------------------------------------------
+   10. SCROLLBAR
+   --------------------------------------------------------- */
+
+.modal-body::-webkit-scrollbar {
+    width: 6px;
+}
+
+.modal-body::-webkit-scrollbar-thumb {
+    background: var(--color-border);
+    border-radius: 10px;
+}
+
+
+/* ---------------------------------------------------------
+   11. RESPONSIVE DESIGN
+   --------------------------------------------------------- */
+
+@media (max-width: 768px) {
+
+    .modal-overlay {
+        padding: 16px;
+    }
+
+    .modal {
+        max-height: calc(100vh - 32px);
+    }
+
+    .modal-header {
+        padding: 18px 20px;
+    }
+
+    .modal-body {
+        padding: 20px;
+    }
+
+    .modal-footer {
+        padding: 16px 20px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .modal-overlay {
+        align-items: center;
+        padding: 12px;
+    }
+
+    .modal {
+        max-width: 100%;
+        max-height: calc(100vh - 24px);
+        border-radius: var(--radius-md);
+    }
+
+    .modal-header {
+        padding: 16px;
+    }
+
+    .modal-body {
+        padding: 18px 16px;
+    }
+
+    .modal-footer {
+        padding: 14px 16px;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+}

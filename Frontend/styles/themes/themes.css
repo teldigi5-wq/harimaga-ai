@@ -1,0 +1,145 @@
+/* =========================================================
+   HARI MAGA | RIGHT PATH
+   THEMES & ACCESSIBILITY MODES
+   File: styles/themes/themes.css
+   Supports: Dark Mode, High Contrast, Text Scaling, Reduced Motion
+   ========================================================= */
+
+/* =========================================================
+   01. DARK MODE (BLUE-SLATE GOVERNMENT PALETTE)
+========================================================= */
+html[data-theme="dark"],
+body.dark-mode,
+body.dark-theme {
+    --hm-navy: #E8F0FE;
+    --hm-navy-deep: #071326;
+    --hm-blue: #608EFF;
+    --hm-blue-hover: #7DA4FF;
+    --hm-blue-secondary: #8AB4F8;
+    --hm-blue-light: rgba(71, 120, 232, 0.18);
+    --hm-blue-pale: #13213A;
+
+    --hm-bg: #0A1424;
+    --hm-bg-subtle: #0F1D33;
+    --hm-surface: #13223B;
+    --hm-surface-elevated: #182B49;
+    --hm-surface-muted: #1A2F50;
+
+    --hm-text-primary: #dce0e7;
+    --hm-text-secondary: #bdc6d4;
+    --hm-text-muted: #7F91AD;
+
+    --hm-border: #24395C;
+    --hm-border-subtle: #1D2F4D;
+    --hm-border-strong: #34507C;
+
+    --hm-success: #34D399;
+    --hm-success-light: rgba(8, 127, 91, 0.24);
+    --hm-warning: #FBBF24;
+    --hm-warning-light: rgba(183, 121, 31, 0.24);
+    --hm-danger: #F87171;
+    --hm-danger-light: rgba(217, 45, 32, 0.24);
+    --hm-info: #60A5FA;
+    --hm-info-light: rgba(37, 99, 235, 0.22);
+
+    --gray-50: #0F1D33;
+    --gray-100: #182B49;
+    --gray-200: #24395C;
+    --gray-300: #34507C;
+
+    --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.25);
+    --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.3);
+    --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+    --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 18px 46px rgba(0, 0, 0, 0.5);
+
+    color-scheme: dark;
+}
+
+html[data-theme="dark"] .btn-primary {
+    background-color: #3157D5;
+    border-color: #3157D5;
+    color: #FFFFFF;
+}
+
+html[data-theme="dark"] .btn-primary:hover {
+    background-color: #4778E8;
+    border-color: #4778E8;
+}
+
+html[data-theme="dark"] .btn-outline {
+    color: #93B4FF;
+    border-color: #4778E8;
+}
+
+html[data-theme="dark"] .btn-outline:hover {
+    background-color: #3157D5;
+    color: #FFFFFF;
+}
+
+/* =========================================================
+   02. TEXT SIZE ACCESSIBILITY
+========================================================= */
+html[data-text-size="large"],
+body.large-text {
+    --font-scale: 1.125;
+}
+
+html[data-text-size="xl"] {
+    --font-scale: 1.25;
+}
+
+/* =========================================================
+   03. HIGH CONTRAST ACCESSIBILITY (WCAG 2.2 AA/AAA)
+========================================================= */
+html[data-contrast="high"] {
+    --hm-border: #092B55;
+    --hm-border-subtle: #172B4D;
+    --hm-border-strong: #061D3B;
+    --hm-text-secondary: #0F2342;
+    --hm-text-muted: #172B4D;
+    --focus-outline: 3px solid #092B55;
+}
+
+html[data-theme="dark"][data-contrast="high"] {
+    --hm-bg: #040914;
+    --hm-surface: #0B1424;
+    --hm-border: #93B4FF;
+    --hm-border-strong: #ffffff;
+    --hm-text-primary: #ffffff;
+    --hm-text-secondary: #E2ECFF;
+    --hm-text-muted: #CBD8F6;
+    --focus-outline: 3px solid #FBBF24;
+}
+
+html[data-contrast="high"] .card,
+html[data-contrast="high"] .surface-card,
+html[data-contrast="high"] input,
+html[data-contrast="high"] select,
+html[data-contrast="high"] textarea,
+html[data-contrast="high"] .btn {
+    border-width: 2px;
+}
+
+/* =========================================================
+   04. REDUCED MOTION ACCESSIBILITY
+========================================================= */
+html[data-motion="reduced"] *,
+html[data-motion="reduced"] *::before,
+html[data-motion="reduced"] *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}

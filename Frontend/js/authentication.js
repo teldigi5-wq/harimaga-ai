@@ -94,6 +94,7 @@
     }
 
     document.querySelectorAll(".auth-form").forEach((form) => {
+        if (form.id === "loginForm" && document.getElementById("loginSubmit")) return;
         form.querySelectorAll("input").forEach((input) => {
             input.addEventListener("input", () => {
                 input.removeAttribute("aria-invalid");

@@ -6,15 +6,26 @@ import {
   VerifiedIdentity,
   verifyCurrentIdentity,
 } from "./identityVerification";
+import {
+  publicCallableMode,
+  verifyPublicCallableIdentity,
+} from "./hostedCallableAccess";
+import {verifyHostedCallableIdentity} from "./hostedIdentity";
+import {resolveApplicationRuntimeMode} from "./runtimeMode";
 
 /**
- * Verifies identity for a protected local prototype callable.
+ * Verifies identity for a protected prototype callable.
  * @param {CallableRequest} request Firebase callable request.
  * @return {Promise<VerifiedIdentity>} Current verified identity.
  */
 export async function verifyDemoCallableIdentity(
   request: CallableRequest
 ): Promise<VerifiedIdentity> {
+  if (resolveApplicationRuntimeMode(process.env) === "hosted") {
+    return publicCallableMode() ?
+      verifyPublicCallableIdentity(request) :
+      verifyHostedCallableIdentity(request);
+  }
   if (!request.auth) {
     throw new HttpsError(
       "unauthenticated",
