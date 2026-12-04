@@ -1,0 +1,175 @@
+/* =========================================================
+   HARI MAGA | RIGHT PATH
+   REUSABLE SERVICE DETAIL & WORKFLOW LAYOUT
+   File: styles/layouts/service-detail.css
+   ========================================================= */
+
+.service-hero {
+    background: linear-gradient(135deg, #092B55 0%, #17469E 65%, #3157D5 100%);
+    color: #FFFFFF;
+    padding-block: 3.25rem;
+}
+
+.service-hero-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 2rem;
+    align-items: center;
+}
+
+.service-hero h1 {
+    color: #FFFFFF;
+    margin-bottom: 0.75rem;
+}
+
+.service-hero p {
+    color: #DCE8FF;
+    max-width: 62ch;
+}
+
+.service-meta-card {
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: var(--radius-lg);
+    padding: 1.25rem;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.service-meta-item small {
+    display: block;
+    color: #BFD4FF;
+    font-size: var(--font-size-xs);
+}
+
+.service-meta-item strong {
+    color: #FFFFFF;
+    font-size: var(--font-size-sm);
+}
+
+.service-detail-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+    gap: 2rem;
+    align-items: start;
+}
+
+.detail-panel {
+    background-color: var(--hm-surface);
+    border: 1px solid var(--hm-border);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    box-shadow: var(--shadow-sm);
+}
+
+.detail-panel + .detail-panel {
+    margin-top: 1.5rem;
+}
+
+.detail-panel-title {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 1rem;
+    font-size: var(--font-size-lg);
+    color: var(--hm-navy);
+}
+
+.detail-panel-title i {
+    color: var(--hm-blue);
+}
+
+.check-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+}
+
+.check-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+    font-size: var(--font-size-sm);
+    color: var(--hm-text-primary);
+}
+
+.check-list li i {
+    color: var(--hm-success);
+    margin-top: 0.25rem;
+    flex-shrink: 0;
+}
+
+/* Stepper */
+.workflow-stepper {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin-bottom: 1.75rem;
+}
+
+.workflow-step {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.75rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--hm-border);
+    background-color: var(--hm-surface);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
+    color: var(--hm-text-secondary);
+}
+
+.workflow-step-num {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background-color: var(--hm-blue-light);
+    color: var(--hm-blue);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: var(--font-weight-bold);
+    flex-shrink: 0;
+}
+
+.workflow-step.is-active {
+    border-color: var(--hm-blue);
+    background-color: var(--hm-blue-light);
+    color: var(--hm-navy);
+}
+
+.workflow-step.is-active .workflow-step-num {
+    background-color: var(--hm-blue);
+    color: #FFFFFF;
+}
+
+.workflow-step.is-done {
+    border-color: var(--hm-success);
+    background-color: var(--hm-success-light);
+    color: var(--hm-success);
+}
+
+.workflow-step.is-done .workflow-step-num {
+    background-color: var(--hm-success);
+    color: #FFFFFF;
+}
+
+@media (max-width: 960px) {
+    .service-hero-grid,
+    .service-detail-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .workflow-stepper {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 520px) {
+    .service-meta-card,
+    .workflow-stepper {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

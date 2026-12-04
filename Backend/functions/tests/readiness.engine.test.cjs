@@ -647,3 +647,322 @@ test("failed current-version guards and metadata changes block disclosure",
     );
   }
 );
+
+const {
+  createSyntheticReadinessSelector,
+  makeSyntheticReadinessFixture
+} = require("../lib/readiness/syntheticLiveReadiness");
+
+const liveEnvironment = () => ({
+  HARIMAGA_LIVE_READINESS: "true",
+  HARIMAGA_LIVE_READINESS_UID: OWNER,
+  GEMINI_API_KEY: "synthetic-unit-test-key"
+});
+
+const makeLiveStored = async (
+  type,
+  conflicting = false
+) => {
+  const {prepared} =
+    await makeSyntheticReadinessFixture(
+      type,
+      conflicting
+    );
+
+  const now = Date.now();
+
+  const series = initializeDocumentSeries(
+    randomUUID(),
+    OWNER,
+    {
+      serviceId: "passport_service",
+      categoryId: "new_passport",
+      documentTypeId: type,
+      declaredDocumentType: type,
+      configurationVersion: "prototype-v1"
+    },
+    now
+  );
+
+  const allocation = allocateDocumentVersion(
+    series,
+    randomUUID(),
+    prepared.metadata,
+    now
+  );
+
+  return {
+    metadata: buildReadyDocumentCandidate(
+      allocation.pending,
+      {
+        generation: "123456789",
+        sizeBytes: prepared.metadata.sizeBytes,
+        mimeType: "image/jpeg"
+      },
+      now
+    ),
+    content: prepared.content
+  };
+};
+
+const livePair = async (
+  conflicting = false
+) => Promise.all([
+  makeLiveStored(NIC),
+  makeLiveStored(BIRTH, conflicting)
+]);
+
+const forbiddenTransport = () => {
+  throw new Error("Unexpected transport construction");
+};
+
+// 17
+
+test("live readiness is disabled by default and scoped to one account",
+  async () => {
+    const off = createSyntheticReadinessSelector(
+      {},
+      forbiddenTransport
+    );
+
+    assert.equal(
+      await off(OWNER, pair()),
+      null
+    );
+
+    const scoped = createSyntheticReadinessSelector(
+      liveEnvironment(),
+      forbiddenTransport
+    );
+
+    assert.equal(
+      await scoped("foreign-owner", pair()),
+      null
+    );
+  }
+);
+
+// 18
+
+test("live readiness rejects CI and missing credentials",
+  async () => {
+    for (const override of [
+      {CI: "true"},
+      {GITHUB_ACTIONS: "true"},
+      {GEMINI_API_KEY: ""},
+      {HARIMAGA_LIVE_READINESS_UID: ""}
+    ]) {
+      const select = createSyntheticReadinessSelector(
+        {...liveEnvironment(), ...override},
+        forbiddenTransport
+      );
+
+      await assert.rejects(
+        select(OWNER, pair()),
+        {code: "failed-precondition"}
+      );
+    }
+  }
+);
+
+// 19
+
+test("nonfixture documents are rejected before transport construction",
+  async () => {
+    const select = createSyntheticReadinessSelector(
+      liveEnvironment(),
+      forbiddenTransport
+    );
+
+    await assert.rejects(
+      select(OWNER, pair()),
+      {code: "failed-precondition"}
+    );
+  }
+);
+
+// 20
+
+test("live fixture bytes and request budget are enforced",
+  async () => {
+    const records = await livePair();
+
+    const env = liveEnvironment();
+
+    let calls = 0;
+
+    const select = createSyntheticReadinessSelector(
+      env,
+      () => ({
+        async generateContent() {
+          calls++;
+          return {
+            text: JSON.stringify({
+              detectedDocumentType: NIC,
+              isReadable: true,
+              fullName: "SYNTHETIC TEST PERSON",
+              dateOfBirth: "2000-02-29"
+            }),
+            candidates: [{finishReason: "STOP"}]
+          };
+        }
+      })
+    );
+
+    const metadata = records.map(
+      item => item.metadata
+    );
+
+    const extract = await select(OWNER, metadata);
+
+    await assert.rejects(
+      extract(Buffer.from("foreign content"), NIC),
+      {code: "failed-precondition"}
+    );
+
+    assert.equal(calls, 0);
+
+    await extract(records[0].content, NIC);
+
+    assert.equal(calls, 1);
+
+    await assert.rejects(
+      extract(records[0].content, NIC),
+      {code: "failed-precondition"}
+    );
+
+    const second = await select(OWNER, metadata);
+
+    env.HARIMAGA_LIVE_READINESS = "false";
+
+    await assert.rejects(
+      second(records[0].content, NIC),
+      {code: "failed-precondition"}
+    );
+
+    env.HARIMAGA_LIVE_READINESS = "true";
+
+    await assert.rejects(
+      select(OWNER, metadata),
+      {code: "resource-exhausted"}
+    );
+
+    assert.equal(calls, 1);
+  }
+);
+
+// 21
+
+test("guarded inference produces advisory readiness and correction findings",
+  async () => {
+    for (const conflicting of [false, true]) {
+      const records = await livePair(conflicting);
+
+      const byId = new Map(
+        records.map(item => [
+          item.metadata.documentId,
+          item
+        ])
+      );
+
+      let calls = 0;
+
+      const select = createSyntheticReadinessSelector(
+        liveEnvironment(),
+        () => ({
+          async generateContent(modelRequest) {
+            calls++;
+
+            const bytes = Buffer.from(
+              modelRequest.contents[0].inlineData.data,
+              "base64"
+            );
+
+            const matched = records.find(
+              item => item.content.equals(bytes)
+            );
+
+            assert.ok(matched);
+
+            const type =
+              matched.metadata.declaredDocumentType;
+
+            return {
+              text: JSON.stringify({
+                detectedDocumentType: type,
+                isReadable: true,
+                fullName: "SYNTHETIC TEST PERSON",
+                dateOfBirth:
+                  conflicting && type === BIRTH ?
+                    "2000-03-01" :
+                    "2000-02-29"
+              }),
+              candidates: [{finishReason: "STOP"}]
+            };
+          }
+        })
+      );
+
+      const guards = [];
+
+      const assess = createStoredReadiness(
+        {
+          readOwnDocument: async (_, id) => {
+            const item = byId.get(id);
+            assert.ok(item);
+            return item;
+          }
+        },
+        async (_, uid, snapshot) => {
+          assert.equal(uid, OWNER);
+          guards.push(snapshot.length);
+        },
+        select
+      );
+
+      const result = await assess(
+        request,
+        input(records.map(ref))
+      );
+
+      assert.equal(
+        result.status,
+        conflicting ?
+          "requires_correction" :
+          "prepared_for_review"
+      );
+
+      assert.equal(
+        result.consistency.mode,
+        "advisory"
+      );
+
+      assert.equal(
+        result.manualVerificationRequired,
+        true
+      );
+
+      assert.deepEqual(guards, [0, 2, 2]);
+      assert.equal(calls, 2);
+
+      if (conflicting) {
+        assert.ok(result.nextActions.some(
+          item =>
+            item.code === "review_birth_date_difference"
+        ));
+      }
+
+      for (const value of [
+        "SYNTHETIC TEST PERSON",
+        "2000-02-29",
+        "2000-03-01",
+        "synthetic-unit-test-key"
+      ]) {
+        assert.equal(
+          JSON.stringify(result).includes(value),
+          false
+        );
+      }
+    }
+  }
+);

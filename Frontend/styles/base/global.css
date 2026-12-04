@@ -1,0 +1,215 @@
+/* =========================================================
+   HARI MAGA | RIGHT PATH
+   GLOBAL LAYOUT, CONTAINERS & ACCESSIBILITY BASE
+   File: styles/base/global.css
+   ========================================================= */
+
+.container {
+    width: min(var(--container-width), calc(100% - 2rem));
+    margin-inline: auto;
+}
+
+.page-shell {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.page-main {
+    flex: 1 0 auto;
+}
+
+.section {
+    padding-block: var(--section-spacing);
+}
+
+.section-sm {
+    padding-block: 3rem;
+}
+
+.section-surface {
+    background-color: var(--hm-surface);
+}
+
+.section-subtle,
+.section-light {
+    background-color: var(--hm-bg-subtle);
+}
+
+.section-header,
+.section-heading {
+    margin-bottom: 2.25rem;
+}
+
+.section-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.3rem 0.75rem;
+    margin-bottom: 0.75rem;
+    border-radius: var(--radius-full);
+    background-color: var(--hm-blue-light);
+    color: var(--hm-blue);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-bold);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.section-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+}
+
+.section-heading h2 {
+    margin-bottom: 0.5rem;
+}
+
+.section-heading p {
+    max-width: 66ch;
+}
+
+.view-all {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--hm-blue);
+    font-weight: var(--font-weight-semibold);
+    font-size: var(--font-size-sm);
+    white-space: nowrap;
+}
+
+.view-all:hover {
+    color: var(--hm-blue-hover);
+    text-decoration: underline;
+}
+
+/* Status Notice Pill */
+.portal-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 0.85rem;
+    border-radius: var(--radius-full);
+    background-color: var(--hm-blue-light);
+    border: 1px solid rgba(49, 87, 213, 0.2);
+    color: var(--hm-navy);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
+}
+
+/* Skip Link */
+.skip-link {
+    position: fixed;
+    top: -100px;
+    left: 1rem;
+    z-index: 5000;
+    padding: 0.75rem 1.25rem;
+    background-color: var(--hm-navy);
+    color: #FFFFFF;
+    border-radius: var(--radius-md);
+    font-weight: var(--font-weight-semibold);
+    box-shadow: var(--shadow-lg);
+    transition: top var(--transition-fast);
+}
+
+.skip-link:focus {
+    top: 1rem;
+    outline: 3px solid var(--hm-gold);
+    outline-offset: 2px;
+}
+
+/* Accessible Focus Ring */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+    outline: var(--focus-outline);
+    outline-offset: 2px;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+::selection {
+    background-color: var(--hm-blue);
+    color: #FFFFFF;
+}
+
+/* Empty & Error States */
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 3rem 1.5rem;
+    background-color: var(--hm-surface);
+    border: 1px dashed var(--hm-border-strong);
+    border-radius: var(--radius-lg);
+    gap: 0.75rem;
+}
+
+.empty-state-icon {
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: var(--radius-full);
+    background-color: var(--hm-blue-light);
+    color: var(--hm-blue);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.35rem;
+}
+
+.empty-state h3 {
+    color: var(--hm-text-primary);
+}
+
+.empty-state p {
+    max-width: 46ch;
+    font-size: var(--font-size-sm);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--hm-bg-subtle);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--hm-border-strong);
+    border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--hm-blue);
+}
+
+@media (max-width: 768px) {
+    :root {
+        --section-spacing: 3rem;
+    }
+
+    .container {
+        width: min(var(--container-width), calc(100% - 1.5rem));
+    }
+}

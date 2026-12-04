@@ -1,0 +1,307 @@
+/* =========================================================
+   HARI MAGA - LOADING COMPONENTS
+   File: styles/components/loaders.css
+========================================================= */
+
+
+/* =========================================================
+   01. BASE LOADER
+========================================================= */
+
+.loader {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+/* =========================================================
+   02. SPINNER
+========================================================= */
+
+.spinner {
+    width: 32px;
+    height: 32px;
+
+    border: 3px solid var(--border-color);
+    border-top-color: var(--primary-color);
+
+    border-radius: 50%;
+
+    animation: loader-spin 0.8s linear infinite;
+}
+
+
+/* Small Spinner */
+
+.spinner-sm {
+    width: 18px;
+    height: 18px;
+
+    border-width: 2px;
+}
+
+
+/* Large Spinner */
+
+.spinner-lg {
+    width: 48px;
+    height: 48px;
+
+    border-width: 4px;
+}
+
+
+/* Spinner Animation */
+
+@keyframes loader-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* =========================================================
+   03. PAGE LOADER
+========================================================= */
+
+.page-loader {
+    position: fixed;
+    inset: 0;
+
+    z-index: 9999;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 16px;
+
+    background: var(--bg-primary);
+}
+
+.page-loader .loader-text {
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+
+/* =========================================================
+   04. OVERLAY LOADER
+========================================================= */
+
+.overlay-loader {
+    position: absolute;
+    inset: 0;
+
+    z-index: 10;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(255, 255, 255, 0.75);
+
+    backdrop-filter: blur(2px);
+}
+
+
+/* =========================================================
+   05. SKELETON LOADER
+========================================================= */
+
+.skeleton {
+    position: relative;
+
+    overflow: hidden;
+
+    background: var(--bg-secondary);
+
+    border-radius: var(--radius-md);
+}
+
+.skeleton::after {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    transform: translateX(-100%);
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.55),
+        transparent
+    );
+
+    animation: skeleton-loading 1.5s infinite;
+}
+
+@keyframes skeleton-loading {
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+
+/* Skeleton Variations */
+
+.skeleton-text {
+    width: 100%;
+    height: 14px;
+
+    margin-bottom: 10px;
+}
+
+.skeleton-title {
+    width: 60%;
+    height: 22px;
+
+    margin-bottom: 16px;
+}
+
+.skeleton-circle {
+    width: 48px;
+    height: 48px;
+
+    border-radius: 50%;
+}
+
+.skeleton-card {
+    width: 100%;
+    height: 160px;
+}
+
+
+/* =========================================================
+   06. PROGRESS LOADER
+========================================================= */
+
+.progress-loader {
+    width: 100%;
+    height: 5px;
+
+    overflow: hidden;
+
+    background: var(--bg-secondary);
+
+    border-radius: var(--radius-full);
+}
+
+.progress-loader-bar {
+    width: 35%;
+    height: 100%;
+
+    background: var(--primary-color);
+
+    border-radius: inherit;
+
+    animation: progress-loading 1.5s ease-in-out infinite;
+}
+
+@keyframes progress-loading {
+    0% {
+        transform: translateX(-100%);
+    }
+
+    100% {
+        transform: translateX(300%);
+    }
+}
+
+
+/* =========================================================
+   07. BUTTON LOADER
+========================================================= */
+
+.button-loader {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+}
+
+.button-loader .spinner {
+    width: 16px;
+    height: 16px;
+
+    border-width: 2px;
+
+    border-color: rgba(255, 255, 255, 0.35);
+    border-top-color: #ffffff;
+}
+
+
+/* =========================================================
+   08. LOADING DOTS
+========================================================= */
+
+.loading-dots {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 5px;
+}
+
+.loading-dots span {
+    width: 7px;
+    height: 7px;
+
+    background: var(--primary-color);
+
+    border-radius: 50%;
+
+    animation: dots-loading 1.2s infinite ease-in-out;
+}
+
+.loading-dots span:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.loading-dots span:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+@keyframes dots-loading {
+    0%, 80%, 100% {
+        transform: scale(0.6);
+        opacity: 0.4;
+    }
+
+    40% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+
+/* =========================================================
+   09. LOADING TEXT
+========================================================= */
+
+.loading-text {
+    font-size: 14px;
+
+    color: var(--text-secondary);
+
+    text-align: center;
+}
+
+
+/* =========================================================
+   10. ACCESSIBILITY
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .spinner,
+    .skeleton::after,
+    .progress-loader-bar,
+    .loading-dots span {
+        animation: none !important;
+    }
+
+}

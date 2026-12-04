@@ -1,0 +1,312 @@
+/* =========================================================
+   HARI MAGA | DROPDOWN COMPONENTS
+   File: styles/components/dropdowns.css
+   Description: Dropdown menus and interactive dropdowns
+   ========================================================= */
+
+
+/* ---------------------------------------------------------
+   01. DROPDOWN CONTAINER
+   --------------------------------------------------------- */
+
+.dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+
+/* ---------------------------------------------------------
+   02. DROPDOWN TRIGGER
+   --------------------------------------------------------- */
+
+.dropdown-trigger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    font-family: inherit;
+    cursor: pointer;
+}
+
+
+/* ---------------------------------------------------------
+   03. DROPDOWN ICON
+   --------------------------------------------------------- */
+
+.dropdown-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 14px;
+
+    transition: transform 0.2s ease;
+}
+
+.dropdown.is-open .dropdown-icon {
+    transform: rotate(180deg);
+}
+
+
+/* ---------------------------------------------------------
+   04. DROPDOWN MENU
+   --------------------------------------------------------- */
+
+.dropdown-menu {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 0;
+
+    z-index: 900;
+
+    min-width: 220px;
+    max-width: min(320px, calc(100vw - 32px));
+
+    padding: 8px;
+
+    background: var(--color-white);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+
+    box-shadow: var(--shadow-lg);
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transform: translateY(8px);
+
+    transition:
+        opacity 0.2s ease,
+        visibility 0.2s ease,
+        transform 0.2s ease;
+}
+
+
+/* ---------------------------------------------------------
+   05. OPEN DROPDOWN
+   --------------------------------------------------------- */
+
+.dropdown.is-open .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+
+    transform: translateY(0);
+}
+
+
+/* ---------------------------------------------------------
+   06. DROPDOWN ALIGNMENT
+   --------------------------------------------------------- */
+
+.dropdown-menu.align-right {
+    left: auto;
+    right: 0;
+}
+
+.dropdown-menu.align-center {
+    left: 50%;
+    transform: translate(-50%, 8px);
+}
+
+.dropdown.is-open .dropdown-menu.align-center {
+    transform: translate(-50%, 0);
+}
+
+
+/* ---------------------------------------------------------
+   07. DROPDOWN ITEMS
+   --------------------------------------------------------- */
+
+.dropdown-item {
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 10px 12px;
+
+    font-family: inherit;
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+
+    text-align: left;
+    text-decoration: none;
+
+    color: var(--color-text-secondary);
+    background: transparent;
+
+    border: none;
+    border-radius: var(--radius-sm);
+
+    cursor: pointer;
+
+    transition:
+        color 0.2s ease,
+        background-color 0.2s ease;
+}
+
+
+/* ---------------------------------------------------------
+   08. DROPDOWN ITEM HOVER
+   --------------------------------------------------------- */
+
+.dropdown-item:hover {
+    color: var(--color-primary);
+    background: var(--color-primary-light);
+}
+
+
+/* ---------------------------------------------------------
+   09. ACTIVE & DISABLED ITEMS
+   --------------------------------------------------------- */
+
+.dropdown-item.is-active {
+    color: var(--color-primary);
+    background: var(--color-primary-light);
+    font-weight: var(--font-weight-semibold);
+}
+
+.dropdown-item:disabled,
+.dropdown-item.is-disabled {
+    color: var(--color-text-muted);
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+
+/* ---------------------------------------------------------
+   10. DROPDOWN DIVIDER
+   --------------------------------------------------------- */
+
+.dropdown-divider {
+    height: 1px;
+    margin: 8px 0;
+
+    background: var(--color-border);
+    border: none;
+}
+
+
+/* ---------------------------------------------------------
+   11. DROPDOWN HEADER
+   --------------------------------------------------------- */
+
+.dropdown-header {
+    padding: 8px 12px;
+
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
+
+    color: var(--color-text-muted);
+}
+
+
+/* ---------------------------------------------------------
+   12. DROPDOWN ICON
+   --------------------------------------------------------- */
+
+.dropdown-item-icon {
+    width: 20px;
+    height: 20px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+}
+
+
+/* ---------------------------------------------------------
+   13. DROPDOWN BADGE
+   --------------------------------------------------------- */
+
+.dropdown-item-badge {
+    margin-left: auto;
+}
+
+
+/* ---------------------------------------------------------
+   14. DROPDOWN SEARCH
+   --------------------------------------------------------- */
+
+.dropdown-search {
+    padding: 8px;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.dropdown-search input {
+    width: 100%;
+    padding: 9px 12px;
+
+    font-family: inherit;
+    font-size: var(--font-size-sm);
+
+    color: var(--color-text-primary);
+    background: var(--color-background);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+
+    outline: none;
+}
+
+.dropdown-search input:focus {
+    border-color: var(--color-primary);
+}
+
+
+/* ---------------------------------------------------------
+   15. DROPDOWN FOOTER
+   --------------------------------------------------------- */
+
+.dropdown-footer {
+    padding: 10px 12px;
+
+    border-top: 1px solid var(--color-border);
+
+    font-size: var(--font-size-xs);
+    color: var(--color-text-muted);
+}
+
+
+/* ---------------------------------------------------------
+   16. ACCESSIBILITY
+   --------------------------------------------------------- */
+
+.dropdown-trigger:focus-visible,
+.dropdown-item:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+
+/* ---------------------------------------------------------
+   17. RESPONSIVE DESIGN
+   --------------------------------------------------------- */
+
+@media (max-width: 768px) {
+
+    .dropdown-menu {
+        min-width: 200px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .dropdown-menu {
+        min-width: 180px;
+        max-width: calc(100vw - 24px);
+    }
+
+    .dropdown-item {
+        padding: 11px 12px;
+    }
+
+}

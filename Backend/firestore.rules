@@ -2,39 +2,8 @@ rules_version = '2';
 
 service cloud.firestore {
   match /databases/{database}/documents {
-
-    // Publicly registered citizens have no privileged staff records.
-    function isCitizen() {
-      return request.auth != null
-        && request.auth.token.get('role', 'citizen') == 'citizen'
-        && !('authorizationVersion' in request.auth.token)
-        && !exists(
-          /databases/$(database)/documents/officers/$(request.auth.uid)
-        )
-        && !exists(
-          /databases/$(database)/documents/administrators/$(request.auth.uid)
-        );
-    }
-
-    // Citizens may read only their own assessments.
-    match /users/{userId}/assessments/{assessmentId} {
-      allow read: if request.auth != null
-        && request.auth.uid == userId
-        && isCitizen();
-
-      allow create, update, delete: if false;
-    }
-
-    // Staff authorization records are server-controlled.
-    match /officers/{uid} {
-      allow read, write: if false;
-    }
-
-    match /administrators/{uid} {
-      allow read, write: if false;
-    }
-
-    // Deny every other operation by default.
+    // All application data access is mediated by trusted backend services.
+    // Firebase Admin SDK bypasses rules; enforce gateway admission and service authorization there.
     match /{document=**} {
       allow read, write: if false;
     }

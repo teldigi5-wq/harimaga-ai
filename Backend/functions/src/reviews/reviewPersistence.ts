@@ -1,3 +1,4 @@
+import {isServiceOperationAllowed} from "../registry/serviceSafetyPolicy";
 import {randomUUID} from "node:crypto";
 import {isDeepStrictEqual} from "node:util";
 import {HttpsError} from "firebase-functions/v2/https";
@@ -18,8 +19,8 @@ import {
   requireOfficerDepartment,
 } from "../security/authorizationGuards";
 import {
-  assertLocalDocumentStorageEnvironment,
-} from "../storage/storageEnvironment";
+  assertRuntimeDocumentEnvironment,
+} from "../storage/runtimeDocumentDatabase";
 import {
   isDocumentUuid,
   isDocumentOwnerUid,
@@ -94,7 +95,7 @@ export const authorizeReviewOfficer = async (
   request: CallableRequest,
   transaction: Transaction
 ) => {
-  assertLocalDocumentStorageEnvironment();
+  assertRuntimeDocumentEnvironment();
 
   const identity =
     await verifyDemoCallableIdentity(request);
@@ -173,6 +174,14 @@ export const readApplication = async (
       parsed
     );
   } catch {
+    return corrupted();
+  }
+
+  if (!isServiceOperationAllowed(
+    record.serviceId,
+    record.categoryId,
+    "internal_officer_review"
+  )) {
     return corrupted();
   }
 
@@ -287,7 +296,7 @@ const readVerifiedBinary = async (
   storage: PrivateDocumentStorage,
   record: ReadyDocumentVersion
 ): Promise<Buffer> => {
-  assertLocalDocumentStorageEnvironment();
+  assertRuntimeDocumentEnvironment();
 
   if (!isRetrievableDocumentVersion(record, Date.now())) {
     return unavailable();
@@ -327,7 +336,7 @@ const writeTransition = (
     prototype: true,
   };
 
-  assertLocalDocumentStorageEnvironment();
+  assertRuntimeDocumentEnvironment();
 
   if (previous) {
     transaction.set(reference, next);
@@ -527,7 +536,7 @@ export const readStoredReviewEvidence = async (
     return unavailable();
   }
 
-  assertLocalDocumentStorageEnvironment();
+  assertRuntimeDocumentEnvironment();
 
   return Object.freeze({
     applicationId,

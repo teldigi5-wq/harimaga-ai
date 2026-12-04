@@ -1,0 +1,164 @@
+export type PrototypeOperation =
+  | "guidance"
+  | "readiness_assessment"
+  | "request_demo_appointment"
+  | "manage_demo_queue"
+  | "submit_for_internal_review"
+  | "internal_officer_review";
+
+export type ServiceRisk =
+  | "identity_high_assurance"
+  | "regulated_service"
+  | "official_record";
+
+export interface ServiceSafetyPolicy {
+  readonly serviceId: string;
+  readonly categoryId: string;
+  readonly risk: ServiceRisk;
+  readonly allowedOperations: readonly PrototypeOperation[];
+  readonly mandatoryOfficialVerification: true;
+  readonly requiresOfficialIdentityInspection: boolean;
+  readonly statutoryRequirementsVerified: false;
+  readonly officialApprovalAllowed: false;
+  readonly officialIssuanceAllowed: false;
+  readonly prototype: true;
+}
+
+const createPolicy = (
+  serviceId: string,
+  categoryId: string,
+  risk: ServiceRisk,
+  inspection: boolean,
+  operations: readonly PrototypeOperation[]
+): ServiceSafetyPolicy => Object.freeze({
+  serviceId,
+  categoryId,
+  risk,
+  allowedOperations: Object.freeze([...operations]),
+  mandatoryOfficialVerification: true,
+  requiresOfficialIdentityInspection: inspection,
+  statutoryRequirementsVerified: false,
+  officialApprovalAllowed: false,
+  officialIssuanceAllowed: false,
+  prototype: true,
+});
+
+const POLICIES: readonly ServiceSafetyPolicy[] =
+  Object.freeze([
+    createPolicy(
+      "passport_service",
+      "new_passport",
+      "identity_high_assurance",
+      true,
+      [
+        "guidance",
+        "readiness_assessment",
+        "request_demo_appointment",
+        "manage_demo_queue",
+        "submit_for_internal_review",
+        "internal_officer_review",
+      ]
+    ),
+    createPolicy(
+      "passport_service",
+      "passport_renewal",
+      "identity_high_assurance",
+      true,
+      ["guidance"]
+    ),
+    createPolicy(
+      "national_identity_card_service",
+      "first_time_nic",
+      "identity_high_assurance",
+      true,
+      ["guidance"]
+    ),
+    createPolicy(
+      "national_identity_card_service",
+      "nic_replacement",
+      "identity_high_assurance",
+      true,
+      ["guidance"]
+    ),
+    createPolicy(
+      "birth_certificate_service",
+      "certified_birth_certificate_copy",
+      "official_record",
+      false,
+      ["guidance"]
+    ),
+    createPolicy(
+      "birth_certificate_service",
+      "historical_birth_record_search",
+      "official_record",
+      false,
+      ["guidance"]
+    ),
+    createPolicy(
+      "vehicle_licence_service",
+      "general_guidance",
+      "regulated_service",
+      false,
+      ["guidance"]
+    ),
+    createPolicy(
+      "driving_licence_service",
+      "first_time_driving_licence",
+      "regulated_service",
+      true,
+      ["guidance"]
+    ),
+    createPolicy(
+      "driving_licence_service",
+      "driving_licence_renewal",
+      "regulated_service",
+      true,
+      ["guidance"]
+    ),
+  ]);
+
+// Guidance-only identifiers do not register new
+// transactional government services.
+//
+// This policy is an upper bound on allowed prototype
+// operations, not proof that an API is implemented.
+
+export const getServiceSafetyPolicy = (
+  serviceId: unknown,
+  categoryId: unknown
+): ServiceSafetyPolicy | null => {
+  if (
+    typeof serviceId !== "string" ||
+    typeof categoryId !== "string"
+  ) {
+    return null;
+  }
+
+  return POLICIES.find((entry) =>
+    entry.serviceId === serviceId &&
+    entry.categoryId === categoryId
+  ) ?? null;
+};
+
+export const isServiceOperationAllowed = (
+  serviceId: unknown,
+  categoryId: unknown,
+  operation: unknown
+): boolean => {
+  if (typeof operation !== "string") {
+    return false;
+  }
+
+  const entry = getServiceSafetyPolicy(
+    serviceId,
+    categoryId
+  );
+
+  return entry !== null &&
+    entry.allowedOperations.some(
+      (allowed) => allowed === operation
+    );
+};
+
+export const listServiceSafetyPolicies = ():
+  readonly ServiceSafetyPolicy[] => POLICIES;

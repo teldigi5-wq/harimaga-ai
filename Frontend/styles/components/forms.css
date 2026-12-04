@@ -1,0 +1,291 @@
+/* =========================================================
+   HARI MAGA | FORM COMPONENTS
+   File: styles/components/forms.css
+   Description: Global form styles for the website
+   ========================================================= */
+
+
+/* ---------------------------------------------------------
+   01. FORM CONTAINER
+   --------------------------------------------------------- */
+
+.form {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.form-container {
+    width: 100%;
+    padding: 32px;
+    background: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+}
+
+
+/* ---------------------------------------------------------
+   02. FORM GROUP
+   --------------------------------------------------------- */
+
+.form-group {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+
+/* ---------------------------------------------------------
+   03. FORM LABELS
+   --------------------------------------------------------- */
+
+.form-label {
+    display: inline-block;
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-primary);
+    line-height: 1.5;
+}
+
+.form-label.required::after {
+    content: "*";
+    margin-left: 4px;
+    color: var(--color-danger);
+}
+
+
+/* ---------------------------------------------------------
+   04. INPUT FIELDS
+   --------------------------------------------------------- */
+
+.form-input,
+.form-textarea,
+.form-select {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 16px;
+
+    font-family: inherit;
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-regular);
+    color: var(--color-text-primary);
+
+    background-color: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+
+    outline: none;
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        background-color 0.2s ease;
+}
+
+
+/* ---------------------------------------------------------
+   05. PLACEHOLDER
+   --------------------------------------------------------- */
+
+.form-input::placeholder,
+.form-textarea::placeholder {
+    color: var(--color-text-muted);
+    opacity: 1;
+}
+
+
+/* ---------------------------------------------------------
+   06. INPUT FOCUS
+   --------------------------------------------------------- */
+
+.form-input:focus,
+.form-textarea:focus,
+.form-select:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px var(--color-primary-light);
+}
+
+
+/* ---------------------------------------------------------
+   07. TEXTAREA
+   --------------------------------------------------------- */
+
+.form-textarea {
+    min-height: 120px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+
+/* ---------------------------------------------------------
+   08. SELECT DROPDOWN
+   --------------------------------------------------------- */
+
+.form-select {
+    cursor: pointer;
+}
+
+.form-select:disabled {
+    background-color: var(--color-background);
+    color: var(--color-text-muted);
+    cursor: not-allowed;
+}
+
+
+/* ---------------------------------------------------------
+   09. CHECKBOX & RADIO
+   --------------------------------------------------------- */
+
+.form-checkbox,
+.form-radio {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--color-primary);
+    cursor: pointer;
+}
+
+.form-check-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.form-check-label {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+    cursor: pointer;
+}
+
+
+/* ---------------------------------------------------------
+   10. FORM HELPER TEXT
+   --------------------------------------------------------- */
+
+.form-hint {
+    font-size: var(--font-size-xs);
+    color: var(--color-text-muted);
+    line-height: 1.5;
+}
+
+.form-error {
+    font-size: var(--font-size-xs);
+    color: var(--color-danger);
+    line-height: 1.5;
+}
+
+.form-success {
+    font-size: var(--font-size-xs);
+    color: var(--color-success);
+    line-height: 1.5;
+}
+
+
+/* ---------------------------------------------------------
+   11. VALIDATION STATES
+   --------------------------------------------------------- */
+
+.form-input.is-error,
+.form-textarea.is-error,
+.form-select.is-error {
+    border-color: var(--color-danger);
+}
+
+.form-input.is-success,
+.form-textarea.is-success,
+.form-select.is-success {
+    border-color: var(--color-success);
+}
+
+
+/* ---------------------------------------------------------
+   12. DISABLED INPUTS
+   --------------------------------------------------------- */
+
+.form-input:disabled,
+.form-textarea:disabled {
+    background-color: var(--color-background);
+    color: var(--color-text-muted);
+    cursor: not-allowed;
+}
+
+
+/* ---------------------------------------------------------
+   13. FILE INPUT
+   --------------------------------------------------------- */
+
+.form-file {
+    width: 100%;
+    padding: 14px;
+    font-family: inherit;
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+
+    background-color: var(--color-background);
+    border: 1px dashed var(--color-border);
+    border-radius: var(--radius-md);
+
+    cursor: pointer;
+}
+
+
+/* ---------------------------------------------------------
+   14. FORM ACTIONS
+   --------------------------------------------------------- */
+
+.form-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+
+/* ---------------------------------------------------------
+   15. RESPONSIVE DESIGN
+   --------------------------------------------------------- */
+
+@media (max-width: 768px) {
+
+    .form-container {
+        padding: 24px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .form-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .form-container {
+        padding: 18px;
+        border-radius: var(--radius-md);
+    }
+
+    .form {
+        gap: 20px;
+    }
+
+    .form-input,
+    .form-textarea,
+    .form-select {
+        font-size: 16px;
+    }
+
+}

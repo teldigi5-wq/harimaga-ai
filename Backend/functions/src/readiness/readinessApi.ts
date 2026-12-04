@@ -19,11 +19,10 @@ import {
   isDocumentOwnerUid,
 } from "../storage/documentStorageValidation";
 import {
-  assertLocalDocumentStorageEnvironment,
-} from "../storage/storageEnvironment";
-import {
-  openPrivateDocumentDatabase,
-} from "../storage/openPrivateDocumentDatabase";
+  assertRuntimeDocumentEnvironment,
+  openRuntimeDocumentDatabase,
+} from "../storage/runtimeDocumentDatabase";
+
 import {
   createCitizenDocumentAccess,
 } from "../storage/citizenDocumentAccess";
@@ -46,7 +45,7 @@ const authorizeAndLimit = async (
   const identity =
     await verifyDemoCallableIdentity(request);
 
-  assertLocalDocumentStorageEnvironment();
+  assertRuntimeDocumentEnvironment();
 
   if (!isDocumentOwnerUid(identity.uid)) {
     throw new HttpsError(
@@ -56,7 +55,7 @@ const authorizeAndLimit = async (
   }
 
   await db.runTransaction(async (transaction) => {
-    assertLocalDocumentStorageEnvironment();
+    assertRuntimeDocumentEnvironment();
 
     const grant = await readAuthorizationGrant(
       identity.uid,
@@ -117,7 +116,7 @@ const authorizeAndLimit = async (
       );
     }
 
-    assertLocalDocumentStorageEnvironment();
+    assertRuntimeDocumentEnvironment();
 
     transaction.set(reference, {
       windowStartMs,
@@ -141,7 +140,7 @@ export const assessApplicationReadiness = onCall(
 
     const input = parseReadinessRequest(request.data);
 
-    assertLocalDocumentStorageEnvironment();
+    assertRuntimeDocumentEnvironment();
 
     if (request.auth?.uid !== ownerUid) {
       throw new HttpsError(
@@ -150,7 +149,7 @@ export const assessApplicationReadiness = onCall(
       );
     }
 
-    const connection = openPrivateDocumentDatabase();
+    const connection = openRuntimeDocumentDatabase();
 
     try {
       const access = createCitizenDocumentAccess(
@@ -164,7 +163,7 @@ export const assessApplicationReadiness = onCall(
 
       const result = await assess(request, input);
 
-      assertLocalDocumentStorageEnvironment();
+      assertRuntimeDocumentEnvironment();
 
       request.rawRequest.res?.setHeader(
         "Cache-Control",

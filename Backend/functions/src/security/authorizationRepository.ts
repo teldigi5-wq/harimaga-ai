@@ -6,6 +6,20 @@ import {
   AuthorizationGrant,
   resolveAuthorizationGrant,
 } from "./authorizationGuards";
+import {
+  assertCompetitionAccount,
+  COMPETITION_ACCOUNTS,
+} from "./hostedCompetition";
+import {
+  isCompetitionUid,
+  requireHostedRuntime,
+  resolveApplicationRuntimeMode,
+} from "./runtimeMode";
+
+import {
+  publicCallableMode,
+  readPublicCallableGrant,
+} from "./hostedCallableAccess";
 
 export const OFFICER_COLLECTION = "officers";
 export const ADMIN_COLLECTION = "administrators";
@@ -98,18 +112,40 @@ export async function readAuthorizationGrant(
     );
   }
 
+  const hosted = resolveApplicationRuntimeMode(process.env) === "hosted";
+  if (hosted) {
+    requireHostedRuntime();
+    if (publicCallableMode()) {
+      return readPublicCallableGrant(
+        uid, claimedRole, claimedVersion, transaction
+      );
+    }
+    if (!isCompetitionUid(uid) || parseClaimedRole(claimedRole) === "admin") {
+      throw new HttpsError("permission-denied", "Competition access denied.");
+    }
+  }
+
   let officerRecord: unknown;
   let adminRecord: unknown;
+  let competitionRecord: unknown = null;
 
   try {
     const officerRef = db.collection(OFFICER_COLLECTION).doc(uid);
     const adminRef = db.collection(ADMIN_COLLECTION).doc(uid);
 
+    const references = [officerRef, adminRef];
+    if (hosted) {
+      references.push(db.collection(COMPETITION_ACCOUNTS).doc(uid));
+    }
     const snapshots = transaction ?
-      await transaction.getAll(officerRef, adminRef) :
-      await db.getAll(officerRef, adminRef);
+      await transaction.getAll(...references) :
+      await db.getAll(...references);
 
-    const [officerSnapshot, adminSnapshot] = snapshots;
+    const [officerSnapshot, adminSnapshot, accountSnapshot] = snapshots;
+    if (hosted) {
+      competitionRecord = accountSnapshot.exists ?
+        accountSnapshot.data() : null;
+    }
 
     officerRecord = officerSnapshot.exists ?
       officerSnapshot.data() : null;
@@ -123,10 +159,16 @@ export async function readAuthorizationGrant(
     );
   }
 
-  return resolveStoredAuthorizationGrant(
+  const grant = resolveStoredAuthorizationGrant(
     claimedRole,
     claimedVersion,
     officerRecord,
     adminRecord
   );
+  if (hosted) {
+    assertCompetitionAccount(
+      uid, grant.role, competitionRecord, requireHostedRuntime()
+    );
+  }
+  return grant;
 }

@@ -1,3 +1,4 @@
+import {isServiceOperationAllowed} from "../registry/serviceSafetyPolicy";
 import {HttpsError} from "firebase-functions/v2/https";
 import {
   resolveDepartmentRoute,
@@ -57,6 +58,11 @@ export const buildApplicationSubmission = (
   });
 
   if (
+    !isServiceOperationAllowed(
+      request.serviceId,
+      request.categoryId,
+      "submit_for_internal_review"
+    ) ||
     !route.ok ||
     route.serviceId !== "passport_service" ||
     route.categoryId !== "new_passport" ||

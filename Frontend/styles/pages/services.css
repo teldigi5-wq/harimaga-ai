@@ -1,0 +1,262 @@
+/* =========================================================
+   HARI MAGA | RIGHT PATH
+   SERVICES DISCOVERY, ONLINE WORKFLOW & PHYSICAL MAP STYLES
+   File: styles/pages/services.css
+   ========================================================= */
+
+.svc-page-banner {
+    background: linear-gradient(135deg, #092B55 0%, #17469E 65%, #3157D5 100%);
+    color: #FFFFFF;
+    padding-block: 2.75rem;
+}
+
+.svc-page-banner h1 {
+    color: #FFFFFF;
+    margin-bottom: 0.5rem;
+}
+
+.svc-page-banner p {
+    color: #DCE8FF;
+    max-width: 64ch;
+}
+
+.svc-toolbar {
+    background-color: var(--hm-surface);
+    border: 1px solid var(--hm-border);
+    border-radius: var(--radius-lg);
+    padding: 1.25rem;
+    box-shadow: var(--shadow-sm);
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr auto;
+    gap: 0.85rem;
+    align-items: center;
+    margin-bottom: 1.75rem;
+}
+
+.svc-catalog-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+}
+
+.svc-card {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--hm-surface);
+    border: 1px solid var(--hm-border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
+}
+
+.svc-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--hm-blue);
+}
+
+.svc-card-img {
+    aspect-ratio: 16 / 9;
+    background-color: var(--hm-blue-pale);
+    overflow: hidden;
+}
+
+.svc-card-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.svc-card-body {
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    flex: 1;
+}
+
+.svc-badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+}
+
+.svc-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: var(--radius-full);
+    font-size: 0.72rem;
+    font-weight: var(--font-weight-semibold);
+    background-color: var(--hm-blue-light);
+    color: var(--hm-blue);
+}
+
+.svc-pill.is-popular {
+    background-color: var(--hm-gold-light);
+    color: #8A5A00;
+}
+
+.svc-card-body h3 {
+    font-size: var(--font-size-md);
+}
+
+.svc-card-body p {
+    font-size: var(--font-size-xs);
+    flex: 1;
+}
+
+.svc-card-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding-top: 0.65rem;
+    border-top: 1px solid var(--hm-border-subtle);
+    font-size: var(--font-size-xs);
+    color: var(--hm-text-secondary);
+}
+
+.svc-card-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+}
+
+/* Physical Office Locator & Leaflet Map */
+.locator-shell {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+    gap: 1.5rem;
+    align-items: start;
+}
+
+.office-list-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    max-height: 540px;
+    overflow-y: auto;
+    padding-right: 0.25rem;
+}
+
+.office-card {
+    text-align: left;
+    width: 100%;
+    background-color: var(--hm-surface);
+    border: 1.5px solid var(--hm-border);
+    border-radius: var(--radius-lg);
+    padding: 1.1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    transition: border-color var(--transition-fast), background-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.office-card:hover,
+.office-card.is-selected {
+    border-color: var(--hm-blue);
+    background-color: var(--hm-blue-pale);
+    box-shadow: var(--shadow-sm);
+}
+
+.office-card strong {
+    color: var(--hm-navy);
+    font-size: var(--font-size-sm);
+}
+
+.office-card small {
+    color: var(--hm-text-secondary);
+    font-size: var(--font-size-xs);
+}
+
+.map-column {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.hm-leaflet-map {
+    width: 100%;
+    height: 380px;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--hm-border);
+    background-color: var(--hm-blue-pale);
+    overflow: hidden;
+    z-index: 1;
+}
+
+.selected-office-box {
+    background-color: var(--hm-surface);
+    border: 1px solid var(--hm-border);
+    border-radius: var(--radius-lg);
+    padding: 1.25rem;
+    box-shadow: var(--shadow-sm);
+}
+
+/* Receipt Card */
+.receipt-box {
+    background-color: var(--hm-bg-subtle);
+    border: 1.5px dashed var(--hm-blue);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+}
+
+.receipt-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 0.55rem;
+    border-bottom: 1px solid var(--hm-border);
+    font-size: var(--font-size-sm);
+}
+
+.receipt-row:last-child {
+    border-bottom: none;
+}
+
+.file-chip-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+}
+
+.file-chip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.65rem 0.9rem;
+    background-color: var(--hm-bg-subtle);
+    border: 1px solid var(--hm-border);
+    border-radius: var(--radius-md);
+    font-size: var(--font-size-xs);
+}
+
+@media (max-width: 1024px) {
+    .svc-toolbar {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .svc-catalog-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .locator-shell {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 640px) {
+    .svc-toolbar,
+    .svc-catalog-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .hm-leaflet-map {
+        height: 300px;
+    }
+}

@@ -1,3 +1,4 @@
+import {isServiceOperationAllowed} from "../registry/serviceSafetyPolicy";
 import {randomUUID} from "node:crypto";
 import {HttpsError} from "firebase-functions/v2/https";
 import type {
@@ -17,8 +18,8 @@ import {
   requireCitizenOwnership,
 } from "../security/resourceAuthorization";
 import {
-  assertLocalDocumentStorageEnvironment,
-} from "../storage/storageEnvironment";
+  assertRuntimeDocumentEnvironment,
+} from "../storage/runtimeDocumentDatabase";
 import {
   isDocumentUuid,
   isDocumentSha256,
@@ -141,6 +142,11 @@ export const validateStoredApplication = (
     record.applicationId !== applicationId ||
     record.ownerUid !== ownerUid ||
     record.requestFingerprint !== fingerprint ||
+    !isServiceOperationAllowed(
+      record.serviceId,
+      record.categoryId,
+      "submit_for_internal_review"
+    ) ||
     record.serviceId !== request.serviceId ||
     record.categoryId !== request.categoryId ||
     record.departmentId !==
@@ -219,7 +225,7 @@ export const verifySubmissionCitizen = async (
   ownerUid: string,
   transaction: Transaction
 ): Promise<void> => {
-  assertLocalDocumentStorageEnvironment();
+  assertRuntimeDocumentEnvironment();
 
   const identity =
     await verifyDemoCallableIdentity(request);
@@ -247,7 +253,7 @@ export const verifySubmissionCitizen = async (
     ownerUid
   );
 
-  assertLocalDocumentStorageEnvironment();
+  assertRuntimeDocumentEnvironment();
 };
 
 const lookupSubmission = async (
@@ -342,7 +348,7 @@ const lookupSubmission = async (
 export const createApplicationPersistence = (
   access: CitizenDocumentAccess
 ) => {
-  assertLocalDocumentStorageEnvironment();
+  assertRuntimeDocumentEnvironment();
 
   const repository =
     createDocumentMetadataRepository(db);
@@ -352,7 +358,7 @@ export const createApplicationPersistence = (
     ownerUid: string,
     input: unknown
   ): Promise<ApplicationSubmissionRecord> => {
-    assertLocalDocumentStorageEnvironment();
+    assertRuntimeDocumentEnvironment();
 
     if (
       !isDocumentOwnerUid(ownerUid) ||
@@ -508,7 +514,7 @@ export const createApplicationPersistence = (
 
       const user = db.collection("users").doc(ownerUid);
 
-      assertLocalDocumentStorageEnvironment();
+      assertRuntimeDocumentEnvironment();
 
       transaction.create(
         db.collection("applications").doc(applicationId),

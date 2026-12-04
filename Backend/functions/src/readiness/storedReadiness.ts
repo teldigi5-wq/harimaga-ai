@@ -1,3 +1,4 @@
+import {resolveApplicationRuntimeMode} from "../security/runtimeMode";
 import type {
   CallableRequest,
 } from "firebase-functions/v2/https";
@@ -17,14 +18,14 @@ import {
   verifyDocumentIntegrity,
 } from "../storage/documentIntegrity";
 import {
-  assertLocalDocumentStorageEnvironment,
-} from "../storage/storageEnvironment";
+  assertRuntimeDocumentEnvironment,
+} from "../storage/runtimeDocumentDatabase";
 import {
   createStoredDocumentConsistency,
 } from "../consistency/storedDocumentConsistency";
 import {
-  createGeminiConsistencyExtractor,
-} from "../consistency/geminiConsistencyExtractor";
+  createRuntimeSimulatedConsistencyExtractor,
+} from "../consistency/runtimeSimulatedExtractor";
 import {
   parseReadinessRequest,
 } from "./readinessRequest";
@@ -32,6 +33,9 @@ import {
   buildReadinessReport,
   sameReadyMetadata,
 } from "./readinessEngine";
+import {
+  selectSyntheticLiveReadiness,
+} from "./syntheticLiveReadiness";
 import type {
   ReadinessReport,
   ReadinessConsistencySignal,
@@ -52,15 +56,16 @@ const unavailable = (): never => {
 
 export const createStoredReadiness = (
   access: CitizenDocumentAccess,
-  confirmCurrent: ReadinessSnapshotGuard
+  confirmCurrent: ReadinessSnapshotGuard,
+  selectLive = selectSyntheticLiveReadiness
 ) => {
-  assertLocalDocumentStorageEnvironment();
+  assertRuntimeDocumentEnvironment();
 
   return async (
     request: CallableRequest,
     input: unknown
   ): Promise<ReadinessReport> => {
-    assertLocalDocumentStorageEnvironment();
+    assertRuntimeDocumentEnvironment();
 
     const ownerUid = request.auth?.uid;
 
@@ -172,19 +177,10 @@ export const createStoredReadiness = (
     };
 
     if (records.length === 2) {
-      // Simulation only. No real Gemini connection.
+      const live = resolveApplicationRuntimeMode(process.env) === "hosted" ?
+        null : await selectLive(ownerUid, records);
 
-      const extract = createGeminiConsistencyExtractor({
-        generateContent: async () => ({
-          text: JSON.stringify({
-            detectedDocumentType: "unknown",
-            isReadable: null,
-            fullName: null,
-            dateOfBirth: null,
-          }),
-          candidates: [{finishReason: "STOP"}],
-        }),
-      });
+      const extract = live ?? createRuntimeSimulatedConsistencyExtractor();
 
       const verify = createStoredDocumentConsistency(
         trackedAccess,
@@ -197,21 +193,44 @@ export const createStoredReadiness = (
         parsed.documents[1]
       );
 
-      if (
-        result.consistency.overallStatus !==
-          "insufficient_evidence" ||
-        result.extraction.length !== 2 ||
-        result.extraction.some((item) =>
-          item.status !== "inconclusive"
-        )
-      ) {
-        throw new HttpsError(
-          "internal",
-          "Unexpected simulated verification result."
+      if (live) {
+        const fullName = result.consistency.findings.find(
+          (item) => item.field === "fullName"
         );
-      }
 
-      signal = {mode: "simulated"};
+        const dateOfBirth = result.consistency.findings.find(
+          (item) => item.field === "dateOfBirth"
+        );
+
+        if (!fullName || !dateOfBirth) {
+          throw new HttpsError(
+            "internal",
+            "Incomplete advisory evidence."
+          );
+        }
+
+        signal = {
+          mode: "advisory",
+          fullName: fullName.status,
+          dateOfBirth: dateOfBirth.status,
+        };
+      } else {
+        if (
+          result.consistency.overallStatus !==
+            "insufficient_evidence" ||
+          result.extraction.length !== 2 ||
+          result.extraction.some((item) =>
+            item.status !== "inconclusive"
+          )
+        ) {
+          throw new HttpsError(
+            "internal",
+            "Unexpected simulated verification result."
+          );
+        }
+
+        signal = {mode: "simulated"};
+      }
     }
 
     // Re-read selected documents before final disclosure.
@@ -230,7 +249,7 @@ export const createStoredReadiness = (
       records
     );
 
-    assertLocalDocumentStorageEnvironment();
+    assertRuntimeDocumentEnvironment();
 
     return buildReadinessReport(
       ownerUid,

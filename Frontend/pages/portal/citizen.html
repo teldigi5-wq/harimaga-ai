@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Citizen portal | HARIMAGA AI</title>
+    <link rel="stylesheet" href="../../css/portal.css">
+    <script type="module" src="../../js/integration/role-navigation.mjs"></script>
+</head>
+<body>
+    <main>
+        <header>
+            <img src="../../assets/images/logo/header.png" alt="HARIMAGA AI">
+            <button id="portalSignOut" type="button" disabled>Sign out</button>
+        </header>
+        <section class="panel" aria-label="Session status">
+            <p class="eyebrow">INDEPENDENT STUDENT PROTOTYPE — SYNTHETIC DATA ONLY</p>
+            <p id="portalStatus" role="status" aria-live="polite">Checking your local session...</p>
+            <a id="portalLogin" class="action" href="../authentication/signin.html">Return to sign in</a>
+        </section>
+        <section class="panel" id="portalContent" data-role="citizen" hidden>
+            <h1>Citizen portal</h1>
+            <p>Independent student prototype. No official transactions or real personal data.</p><p><a href="../services/index.html">Return to service discovery</a></p>
+            <div class="cards">
+                <article>
+                    <h2>Prototype service catalog</h2>
+                    <p>English prototype guidance. Official requirements are not verified.</p>
+                    <button id="catalogLoad" type="button" disabled>Load services</button>
+                    <p id="catalogStatus" role="status" aria-live="polite">Load the catalog after sign-in.</p>
+                    <label for="catalogService">Service</label>
+                    <select id="catalogService" disabled></select>
+                    <p id="catalogDetails"></p>
+                    <label for="catalogCategory">Category</label>
+                    <select id="catalogCategory" disabled></select>
+                    <ul id="catalogRequirements"></ul>
+                    <fieldset>
+                        <legend>Declare documents already in your possession</legend>
+                        <p>Use synthetic declarations only. No document upload or authenticity check here.</p>
+                        <div id="checklistFields"></div>
+                        <button id="checklistEvaluate" type="button" disabled>Evaluate checklist</button>
+                        <p id="checklistResult" role="status" aria-live="polite"></p>
+                    </fieldset>
+                </article>
+                <article>
+                    <h2>Document readiness and digital wallet</h2>
+                    <p>Synthetic upload test only. No real documents or personal information. Supported identity types only; stored image does not establish authenticity.</p>
+                    <label for="walletDocument">Document type</label>
+                    <select id="walletDocument" disabled></select>
+                    <button id="walletUpload" type="button" disabled>Upload synthetic test image</button>
+                    <button id="walletReplace" type="button" disabled>Replace with synthetic test image</button>
+                    <button id="walletRetrieve" type="button" disabled>Preview confirmed synthetic version</button>
+                    <button id="walletHide" type="button" disabled>Clear preview</button>
+                    <div id="walletPreview"></div>
+                    <p id="walletStatus" role="status" aria-live="polite">Select a service category first.</p>
+                    <ul id="walletRecords"></ul>
+                    <p>Current page and category only. Replacement updates the current reference. Preview retrieves only the last confirmed version. Persistent wallet listing is not connected yet.</p>
+                </article>
+                <article>
+                    <h2>Document consistency</h2>
+                    <p>Passport prototype only. Both stored synthetic document versions are required. This is simulated extraction, not live AI, authenticity verification or eligibility approval.</p>
+                    <button id="consistencyCheck" type="button" disabled>Check synthetic document consistency</button>
+                    <p id="consistencyStatus" role="status" aria-live="polite">Requires two confirmed passport document versions; simulated extraction only.</p>
+                    <p id="consistencyResult" role="status" aria-live="polite"></p>
+                </article>
+                <article>
+                    <h2>Application readiness</h2>
+                    <p>New ordinary passport prototype only. Assess confirmed stored synthetic documents. A report is not an official eligibility or approval decision.</p>
+                    <button id="readinessCheck" type="button" disabled>Assess synthetic application readiness</button>
+                    <p id="readinessStatus" role="status" aria-live="polite">New ordinary passport only. Assessment uses confirmed synthetic documents, not checklist declarations.</p>
+                    <p id="readinessResult" role="status" aria-live="polite"></p>
+                </article>
+                <article>
+                    <h2>Internal application submission</h2>
+                    <p>New ordinary passport prototype only. Use synthetic evidence. This creates an internal review record, not a government application. One submission attempt per page session; retry the same request if unconfirmed.</p>
+                    <label><input id="submissionAck" type="checkbox" disabled> I understand this is an internal prototype submission requiring human verification, not an official government transaction.</label>
+                    <button id="submissionSend" type="button" disabled>Submit synthetic application for internal review</button>
+                    <p id="submissionStatus" role="status" aria-live="polite">Requires a current two-document readiness report and acknowledgement.</p>
+                    <p id="submissionResult" role="status" aria-live="polite"></p>
+                </article>
+                <article>
+                    <h2>Application tracking and notifications</h2>
+                    <p>Read-only internal prototype history. No official approval or push notifications.</p>
+                    <button id="trackingLoad" type="button" disabled>Load my applications</button>
+                    <button id="trackingNext" type="button" disabled>Next page</button>
+                    <label for="trackingSelect">Application</label>
+                    <select id="trackingSelect" disabled></select>
+                    <button id="trackingDetail" type="button" disabled>View application status</button>
+                    <p id="trackingStatus" role="status" aria-live="polite">Load applications after signing in.</p>
+                    <p id="trackingResult" role="status" aria-live="polite"></p>
+                    <label for="trackingLanguage">Notification language</label>
+                    <select id="trackingLanguage" disabled><option value="en">English</option><option value="si">සිංහල</option><option value="ta">தமிழ்</option></select>
+                    <button id="trackingNotify" type="button" disabled>Load milestone notifications</button>
+                    <p id="trackingNotices" role="status" aria-live="polite"></p>
+                </article>
+                <article>
+                    <h2>LifePath AI — AI Assistance</h2>
+                    <p>Controlled live Gemini prototype. Fictional situations only. Do not enter names, identification numbers, addresses, contact details or real citizen information. Text is sent to Gemini when enabled.</p>
+                    <label for="lifePathLanguage">Guidance language</label>
+                    <select id="lifePathLanguage" disabled><option value="en">English</option><option value="si">සිංහල</option><option value="ta">தமிழ்</option></select>
+                    <label for="lifePathText">Describe a fictional government-service situation</label>
+                    <textarea id="lifePathText" maxlength="480" rows="4" autocomplete="off" disabled></textarea>
+                    <label><input id="lifePathAck" type="checkbox" disabled> I confirm this is fictional text with no personal data and consent to processing by Gemini.</label>
+                    <button id="lifePathSend" type="button" disabled>Plan my suggested journey</button>
+                    <p id="lifePathStatus" role="status" aria-live="polite">Live AI requires a designated synthetic account and server opt-in.</p>
+                    <div id="lifePathResult" role="status" aria-live="polite" style="white-space: pre-wrap; overflow-wrap: anywhere;"></div>
+                </article>
+                <article>
+                    <h2>Smart Access — Demo appointments</h2>
+                    <p>New ordinary passport prototype only. Select an owned submitted application. These are synthetic appointment slots, not government office hours or official bookings.</p>
+                    <button id="smartLoad" type="button" disabled>Load my applications and demo slots</button>
+                    <button id="smartRead" type="button" disabled>Read my appointment</button>
+                    <label for="smartApplications">Submitted application</label>
+                    <select id="smartApplications" disabled></select>
+                    <button id="smartNext" type="button" disabled>Next application page</button>
+                    <label for="smartSlots">Available demo slot (Sri Lanka time)</label>
+                    <select id="smartSlots" disabled></select>
+                    <label><input id="smartAck" type="checkbox" disabled> I understand this is a synthetic reservation, not an official appointment or approval.</label>
+                    <button id="smartReserve" type="button" disabled>Reserve demo appointment</button>
+                    <p id="smartBooking" role="status" aria-live="polite"></p>
+                    <label><input id="smartCancelAck" type="checkbox" disabled> Confirm cancellation of this demo appointment.</label>
+                    <button id="smartCancel" type="button" disabled>Cancel demo appointment</button>
+                    <button id="smartQueue" type="button" disabled>Read my demo queue</button>
+                    <p id="smartQueueResult" role="status" aria-live="polite"></p>
+                    <p id="smartStatus" role="status" aria-live="polite">Load your appointment and available slots first.</p>
+                </article>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

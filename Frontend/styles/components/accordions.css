@@ -1,0 +1,291 @@
+/* =========================================================
+   HARI MAGA | ACCORDION COMPONENTS
+   File: styles/components/accordions.css
+   Description: Expandable and collapsible content sections
+   ========================================================= */
+
+
+/* ---------------------------------------------------------
+   01. ACCORDION CONTAINER
+   --------------------------------------------------------- */
+
+.accordion {
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+
+    overflow: hidden;
+}
+
+
+/* ---------------------------------------------------------
+   02. ACCORDION ITEM
+   --------------------------------------------------------- */
+
+.accordion-item {
+    width: 100%;
+
+    background: var(--color-white);
+
+    border-bottom: 1px solid var(--color-border);
+}
+
+.accordion-item:last-child {
+    border-bottom: none;
+}
+
+
+/* ---------------------------------------------------------
+   03. ACCORDION HEADER
+   --------------------------------------------------------- */
+
+.accordion-header {
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 16px;
+
+    padding: 20px 24px;
+
+    font-family: inherit;
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-semibold);
+
+    text-align: left;
+
+    color: var(--color-text-primary);
+    background: transparent;
+
+    border: none;
+
+    cursor: pointer;
+
+    transition:
+        color 0.2s ease,
+        background-color 0.2s ease;
+}
+
+
+/* ---------------------------------------------------------
+   04. ACCORDION HEADER HOVER
+   --------------------------------------------------------- */
+
+.accordion-header:hover {
+    color: var(--color-primary);
+    background: var(--color-background);
+}
+
+
+/* ---------------------------------------------------------
+   05. ACCORDION TITLE
+   --------------------------------------------------------- */
+
+.accordion-title {
+    flex: 1;
+    min-width: 0;
+
+    line-height: 1.5;
+}
+
+
+/* ---------------------------------------------------------
+   06. ACCORDION ICON
+   --------------------------------------------------------- */
+
+.accordion-icon {
+    width: 32px;
+    height: 32px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    font-size: 20px;
+
+    color: var(--color-text-secondary);
+    background: var(--color-background);
+
+    border-radius: var(--radius-full);
+
+    transition:
+        transform 0.25s ease,
+        color 0.2s ease,
+        background-color 0.2s ease;
+}
+
+
+/* ---------------------------------------------------------
+   07. ACTIVE ACCORDION
+   --------------------------------------------------------- */
+
+.accordion-item.is-active .accordion-header {
+    color: var(--color-primary);
+    background: var(--color-primary-light);
+}
+
+.accordion-item.is-active .accordion-icon {
+    color: var(--color-primary);
+    background: var(--color-white);
+    transform: rotate(180deg);
+}
+
+
+/* ---------------------------------------------------------
+   08. ACCORDION CONTENT
+   --------------------------------------------------------- */
+
+.accordion-content {
+    display: grid;
+    grid-template-rows: 0fr;
+
+    transition: grid-template-rows 0.3s ease;
+}
+
+.accordion-item.is-active .accordion-content {
+    grid-template-rows: 1fr;
+}
+
+.accordion-content-inner {
+    min-height: 0;
+    overflow: hidden;
+
+    padding: 0 24px;
+
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-sm);
+    line-height: 1.8;
+
+    transition: padding 0.3s ease;
+}
+
+.accordion-item.is-active .accordion-content-inner {
+    padding: 0 24px 22px;
+}
+
+
+/* ---------------------------------------------------------
+   09. ACCORDION CONTENT ELEMENTS
+   --------------------------------------------------------- */
+
+.accordion-content-inner p {
+    margin: 0 0 12px;
+}
+
+.accordion-content-inner p:last-child {
+    margin-bottom: 0;
+}
+
+.accordion-content-inner ul,
+.accordion-content-inner ol {
+    margin: 12px 0;
+    padding-left: 24px;
+}
+
+.accordion-content-inner li {
+    margin-bottom: 8px;
+}
+
+
+/* ---------------------------------------------------------
+   10. ACCORDION VARIANTS
+   --------------------------------------------------------- */
+
+/* Separated Accordion */
+
+.accordion-separated {
+    gap: 12px;
+
+    border: none;
+    border-radius: 0;
+
+    overflow: visible;
+}
+
+.accordion-separated .accordion-item {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+
+    overflow: hidden;
+}
+
+
+/* Borderless Accordion */
+
+.accordion-borderless {
+    border: none;
+    border-radius: 0;
+}
+
+.accordion-borderless .accordion-item {
+    border-bottom: 1px solid var(--color-border);
+}
+
+
+/* ---------------------------------------------------------
+   11. ACCESSIBILITY
+   --------------------------------------------------------- */
+
+.accordion-header:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: -3px;
+}
+
+.accordion-header:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+
+/* ---------------------------------------------------------
+   12. RESPONSIVE DESIGN
+   --------------------------------------------------------- */
+
+@media (max-width: 768px) {
+
+    .accordion-header {
+        padding: 17px 18px;
+        font-size: var(--font-size-sm);
+    }
+
+    .accordion-content-inner {
+        padding: 0 18px;
+    }
+
+    .accordion-item.is-active .accordion-content-inner {
+        padding: 0 18px 18px;
+    }
+
+}
+
+
+@media (max-width: 480px) {
+
+    .accordion-header {
+        gap: 12px;
+        padding: 15px;
+    }
+
+    .accordion-icon {
+        width: 28px;
+        height: 28px;
+        font-size: 18px;
+    }
+
+    .accordion-content-inner {
+        font-size: var(--font-size-xs);
+    }
+
+    .accordion-item.is-active .accordion-content-inner {
+        padding: 0 15px 16px;
+    }
+
+}

@@ -1,0 +1,18 @@
+<aside id="hmNotifDrawer" class="notification-drawer" role="dialog" aria-modal="false" aria-labelledby="hmNotifTitle" hidden>
+    <div class="notification-drawer-header">
+        <h2 id="hmNotifTitle" class="notification-drawer-title">
+            <i class="fa-regular fa-bell" aria-hidden="true"></i>
+            <span data-i18n="menu.notifications">Notifications</span>
+        </h2>
+        <div class="notification-drawer-actions">
+            <button type="button" id="hmNotifMarkRead" class="btn btn-sm btn-outline" data-i18n="notifications.markAll">Mark all read</button>
+            <button type="button" id="hmNotifClose" class="icon-btn" aria-label="Close notifications">
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+        </div>
+    </div>
+    <div id="hmNotifList" class="notification-list"></div>
+    <div class="p-3 border-t">
+        <a href="pages/notifications/index.html" data-hm-href="pages/notifications/index.html" class="btn btn-primary btn-sm w-full" data-i18n="notifications.openCenter">Open Notification Center</a>
+    </div>
+</aside>
