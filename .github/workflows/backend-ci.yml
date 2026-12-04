@@ -67,6 +67,10 @@ jobs:
         working-directory: Backend/functions
         run: npm audit
 
+      - name: Test hosted App Check boundary (mock verifier only)
+        working-directory: Backend/functions
+        run: node --test tests/hosted-app-check.test.cjs
+
       - name: Run Firebase security and API tests
         working-directory: Backend
         run: |
