@@ -5,7 +5,6 @@ const path = require("node:path");
 
 const {
   initializeTestEnvironment,
-  assertSucceeds,
   assertFails,
 } = require("@firebase/rules-unit-testing");
 
@@ -53,9 +52,9 @@ after(async () => {
   }
 });
 
-test("User A can read their own assessment", async () => {
+test("User A cannot directly read their own assessment", async () => {
   const alice = testEnv.authenticatedContext("alice");
-  await assertSucceeds(
+  await assertFails(
     getDoc(doc(alice.firestore(), assessmentPath))
   );
 });
@@ -101,12 +100,12 @@ test("Clients cannot delete assessments", async () => {
   );
 });
 
-test("RBAC Rules: explicit citizen role can read own assessment", async () => {
+test("RBAC Rules: explicit citizen role cannot directly read own assessment", async () => {
   const client = testEnv.authenticatedContext("alice", {
     role: "citizen",
   });
 
-  await assertSucceeds(
+  await assertFails(
     getDoc(doc(client.firestore(), assessmentPath))
   );
 });
