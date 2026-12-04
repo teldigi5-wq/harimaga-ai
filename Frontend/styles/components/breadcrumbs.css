@@ -1,0 +1,208 @@
+/* =========================================================
+   HARI MAGA | BREADCRUMB COMPONENTS
+   File: styles/components/breadcrumbs.css
+   Description: Page hierarchy and navigation breadcrumbs
+   ========================================================= */
+
+
+/* ---------------------------------------------------------
+   01. BREADCRUMB CONTAINER
+   --------------------------------------------------------- */
+
+.breadcrumb {
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    margin: 0;
+    padding: 16px 0;
+
+    font-size: var(--font-size-sm);
+    line-height: 1.5;
+
+    color: var(--color-text-secondary);
+}
+
+
+/* ---------------------------------------------------------
+   02. BREADCRUMB LIST
+   --------------------------------------------------------- */
+
+.breadcrumb-list {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    margin: 0;
+    padding: 0;
+
+    list-style: none;
+}
+
+
+/* ---------------------------------------------------------
+   03. BREADCRUMB ITEM
+   --------------------------------------------------------- */
+
+.breadcrumb-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    min-width: 0;
+}
+
+
+/* ---------------------------------------------------------
+   04. BREADCRUMB LINKS
+   --------------------------------------------------------- */
+
+.breadcrumb-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    color: var(--color-text-secondary);
+    text-decoration: none;
+
+    transition: color 0.2s ease;
+}
+
+.breadcrumb-link:hover {
+    color: var(--color-primary);
+}
+
+
+/* ---------------------------------------------------------
+   05. BREADCRUMB SEPARATOR
+   --------------------------------------------------------- */
+
+.breadcrumb-separator {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    color: var(--color-text-muted);
+
+    font-size: 12px;
+    user-select: none;
+}
+
+
+/* ---------------------------------------------------------
+   06. CURRENT PAGE
+   --------------------------------------------------------- */
+
+.breadcrumb-current {
+    color: var(--color-text-primary);
+    font-weight: var(--font-weight-semibold);
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ---------------------------------------------------------
+   07. HOME ICON
+   --------------------------------------------------------- */
+
+.breadcrumb-home {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: var(--font-size-base);
+}
+
+
+/* ---------------------------------------------------------
+   08. BREADCRUMB VARIANTS
+   --------------------------------------------------------- */
+
+.breadcrumb-compact {
+    padding: 10px 0;
+    font-size: var(--font-size-xs);
+}
+
+.breadcrumb-large {
+    padding: 20px 0;
+    font-size: var(--font-size-base);
+}
+
+
+/* ---------------------------------------------------------
+   09. BREADCRUMB BACKGROUND
+   --------------------------------------------------------- */
+
+.breadcrumb-wrapper {
+    width: 100%;
+    background: var(--color-background);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.breadcrumb-wrapper .breadcrumb {
+    max-width: var(--container-width);
+    margin: 0 auto;
+    padding: 14px 24px;
+}
+
+
+/* ---------------------------------------------------------
+   10. ACCESSIBILITY
+   --------------------------------------------------------- */
+
+.breadcrumb-link:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 4px;
+    border-radius: 3px;
+}
+
+
+/* ---------------------------------------------------------
+   11. RESPONSIVE DESIGN
+   --------------------------------------------------------- */
+
+@media (max-width: 768px) {
+
+    .breadcrumb {
+        font-size: var(--font-size-xs);
+        gap: 6px;
+    }
+
+    .breadcrumb-list {
+        gap: 6px;
+    }
+
+    .breadcrumb-item {
+        gap: 6px;
+    }
+
+    .breadcrumb-wrapper .breadcrumb {
+        padding: 12px 20px;
+    }
+
+}
+
+
+@media (max-width: 480px) {
+
+    .breadcrumb {
+        padding: 12px 0;
+    }
+
+    .breadcrumb-wrapper .breadcrumb {
+        padding: 10px 16px;
+    }
+
+    .breadcrumb-list {
+        gap: 5px;
+    }
+
+    .breadcrumb-item {
+        gap: 5px;
+    }
+
+}

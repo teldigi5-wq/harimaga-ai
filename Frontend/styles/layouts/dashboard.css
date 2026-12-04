@@ -1,0 +1,201 @@
+/* =========================================================
+   HARI MAGA | RIGHT PATH
+   SHARED DASHBOARD SHELL (DIGITAL WALLET & DIGITAL PROFILE)
+   File: styles/layouts/dashboard.css
+   ========================================================= */
+
+.dash-shell {
+    display: grid;
+    grid-template-columns: 270px minmax(0, 1fr);
+    gap: 1.75rem;
+    padding-block: 1.75rem 3rem;
+    align-items: start;
+}
+
+.dash-sidebar {
+    position: sticky;
+    top: calc(var(--header-height) + 1rem);
+    background-color: var(--hm-surface);
+    border: 1px solid var(--hm-border);
+    border-radius: var(--radius-xl);
+    padding: 1.25rem;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.dash-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.dash-nav-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+    padding: 0.7rem 0.9rem;
+    border-radius: var(--radius-md);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+    color: var(--hm-text-secondary);
+    text-align: left;
+    transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.dash-nav-btn:hover,
+.dash-nav-btn.is-active {
+    background-color: var(--hm-blue-light);
+    color: var(--hm-blue);
+}
+
+.dash-nav-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+}
+
+.dash-main {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.dash-hero-bar {
+    background: linear-gradient(135deg, #092B55 0%, #17469E 65%, #3157D5 100%);
+    color: #FFFFFF;
+    border-radius: var(--radius-xl);
+    padding: 1.5rem 1.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.dash-hero-bar h1 {
+    color: #FFFFFF;
+    font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+    margin-bottom: 0.25rem;
+}
+
+.dash-hero-bar p {
+    color: #DCE8FF;
+    font-size: var(--font-size-sm);
+}
+
+.dash-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.dash-kpi-card {
+    background-color: var(--hm-surface);
+    border: 1px solid var(--hm-border);
+    border-radius: var(--radius-lg);
+    padding: 1.15rem;
+    box-shadow: var(--shadow-xs);
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.dash-kpi-card small {
+    font-size: var(--font-size-xs);
+    color: var(--hm-text-secondary);
+}
+
+.dash-kpi-card strong {
+    font-size: 1.4rem;
+    color: var(--hm-navy);
+}
+
+.dash-panel {
+    background-color: var(--hm-surface);
+    border: 1px solid var(--hm-border);
+    border-radius: var(--radius-xl);
+    padding: 1.5rem;
+    box-shadow: var(--shadow-sm);
+}
+
+.dash-panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 1.15rem;
+    padding-bottom: 0.85rem;
+    border-bottom: 1px solid var(--hm-border-subtle);
+}
+
+.dash-panel-title {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: var(--font-size-lg);
+    color: var(--hm-navy);
+}
+
+.dash-panel-title i {
+    color: var(--hm-blue);
+}
+
+.dash-table-wrap {
+    overflow-x: auto;
+}
+
+.dash-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--font-size-sm);
+}
+
+.dash-table th,
+.dash-table td {
+    padding: 0.85rem 0.75rem;
+    text-align: left;
+    border-bottom: 1px solid var(--hm-border-subtle);
+}
+
+.dash-table th {
+    font-size: var(--font-size-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--hm-text-secondary);
+    background-color: var(--hm-bg-subtle);
+}
+
+@media (max-width: 1024px) {
+    .dash-shell {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .dash-sidebar {
+        position: static;
+    }
+
+    .dash-nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .dash-nav-btn {
+        width: auto;
+    }
+
+    .dash-kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 560px) {
+    .dash-kpi-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

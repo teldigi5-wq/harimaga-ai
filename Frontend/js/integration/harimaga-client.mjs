@@ -1,3 +1,4 @@
+import { pageMode } from "./page-environment.mjs";
 const PROJECT_ID = "demo-harimaga-ai";
 const REGION = "asia-south1";
 const APP_NAME = "harimaga-local-integration";
@@ -86,9 +87,9 @@ function assertLocalOrigin(origin) {
     }
 
     if (
-        url.protocol !== "http:" ||
-        !["localhost", "127.0.0.1"].includes(url.hostname) ||
-        url.origin !== origin
+        pageMode(origin) !== "local" ||
+        (typeof globalThis.location?.origin === "string" &&
+            globalThis.location.origin !== origin)
     ) {
         throw failure(
             "client/environment-denied",

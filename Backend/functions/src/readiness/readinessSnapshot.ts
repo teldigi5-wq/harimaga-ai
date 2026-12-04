@@ -17,8 +17,8 @@ import {
   isDocumentOwnerUid,
 } from "../storage/documentStorageValidation";
 import {
-  assertLocalDocumentStorageEnvironment,
-} from "../storage/storageEnvironment";
+  assertRuntimeDocumentEnvironment,
+} from "../storage/runtimeDocumentDatabase";
 import {
   sameReadyMetadata,
 } from "./readinessEngine";
@@ -39,7 +39,7 @@ export const verifyReadinessCurrentSnapshot:
     ownerUid,
     records
   ): Promise<void> => {
-    assertLocalDocumentStorageEnvironment();
+    assertRuntimeDocumentEnvironment();
 
     if (
       !isDocumentOwnerUid(ownerUid) ||
@@ -121,5 +121,5 @@ export const verifyReadinessCurrentSnapshot:
       return unavailable();
     }
 
-    assertLocalDocumentStorageEnvironment();
+    assertRuntimeDocumentEnvironment();
   };

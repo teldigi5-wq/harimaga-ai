@@ -28,8 +28,8 @@ import {
   isDocumentOwnerUid,
 } from "../storage/documentStorageValidation";
 import {
-  assertLocalDocumentStorageEnvironment,
-} from "../storage/storageEnvironment";
+  assertRuntimeDocumentEnvironment,
+} from "../storage/runtimeDocumentDatabase";
 import {
   parseTrackingPage,
   parseTrackingApplicationId,
@@ -72,7 +72,7 @@ const authorize = async (
   scope: TrackingScope,
   transaction: Transaction
 ): Promise<TrackingActor> => {
-  assertLocalDocumentStorageEnvironment();
+  assertRuntimeDocumentEnvironment();
 
   if (scope === "officer") {
     return authorizeReviewOfficer(
@@ -178,7 +178,7 @@ const authorizeAndLimit = async (
       );
     }
 
-    assertLocalDocumentStorageEnvironment();
+    assertRuntimeDocumentEnvironment();
 
     transaction.set(reference, {
       windowStartMs,
@@ -227,7 +227,7 @@ const runTracking = async <T>(
     requireSameActor(initial, current);
   });
 
-  assertLocalDocumentStorageEnvironment();
+  assertRuntimeDocumentEnvironment();
 
   request.rawRequest.res?.setHeader(
     "Cache-Control",

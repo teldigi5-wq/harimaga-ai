@@ -17,8 +17,9 @@ import {
   requireCitizenOwnership,
 } from "../security/resourceAuthorization";
 import {
-  assertLocalDocumentStorageEnvironment,
-} from "../storage/storageEnvironment";
+  assertRuntimeDocumentEnvironment,
+  openRuntimeDocumentDatabase,
+} from "../storage/runtimeDocumentDatabase";
 import {
   isDocumentOwnerUid,
   isRetrievableDocumentVersion,
@@ -32,15 +33,13 @@ import {
 import {
   createDocumentMetadataRepository,
 } from "../storage/documentMetadataRepository";
-import {
-  openPrivateDocumentDatabase,
-} from "../storage/openPrivateDocumentDatabase";
+
 import type {
   ReadyDocumentVersion,
 } from "../storage/documentStorageTypes";
 import {
-  createGeminiConsistencyExtractor,
-} from "./geminiConsistencyExtractor";
+  createRuntimeSimulatedConsistencyExtractor,
+} from "./runtimeSimulatedExtractor";
 import {
   createStoredDocumentConsistency,
 } from "./storedDocumentConsistency";
@@ -125,7 +124,7 @@ const authorizeAndLimit = async (
 ): Promise<string> => {
   const identity = await verifyDemoCallableIdentity(request);
 
-  assertLocalDocumentStorageEnvironment();
+  assertRuntimeDocumentEnvironment();
 
   if (!isDocumentOwnerUid(identity.uid)) {
     throw new HttpsError(
@@ -135,7 +134,7 @@ const authorizeAndLimit = async (
   }
 
   await db.runTransaction(async (transaction) => {
-    assertLocalDocumentStorageEnvironment();
+    assertRuntimeDocumentEnvironment();
 
     const grant = await readAuthorizationGrant(
       identity.uid,
@@ -196,7 +195,7 @@ const authorizeAndLimit = async (
       );
     }
 
-    assertLocalDocumentStorageEnvironment();
+    assertRuntimeDocumentEnvironment();
 
     transaction.set(reference, {
       windowStartMs,
@@ -225,7 +224,7 @@ const verifyPairSnapshot = async (
   ownerUid: string,
   records: readonly ReadyDocumentVersion[]
 ): Promise<void> => {
-  assertLocalDocumentStorageEnvironment();
+  assertRuntimeDocumentEnvironment();
 
   if (records.length !== 2) {
     throw new HttpsError(
@@ -318,9 +317,9 @@ export const verifyDocumentConsistency = onCall(
 
     const input = parseConsistencyRequest(request.data);
 
-    assertLocalDocumentStorageEnvironment();
+    assertRuntimeDocumentEnvironment();
 
-    const connection = openPrivateDocumentDatabase();
+    const connection = openRuntimeDocumentDatabase();
 
     try {
       const access = createCitizenDocumentAccess(
@@ -353,17 +352,7 @@ export const verifyDocumentConsistency = onCall(
       // No external model calls are permitted in this endpoint.
       // Simulated extraction must never fabricate positive evidence.
 
-      const extract = createGeminiConsistencyExtractor({
-        generateContent: async () => ({
-          text: JSON.stringify({
-            detectedDocumentType: "unknown",
-            isReadable: null,
-            fullName: null,
-            dateOfBirth: null,
-          }),
-          candidates: [{finishReason: "STOP"}],
-        }),
-      });
+      const extract = createRuntimeSimulatedConsistencyExtractor();
 
       const verify = createStoredDocumentConsistency(
         trackedAccess,
@@ -382,7 +371,7 @@ export const verifyDocumentConsistency = onCall(
         Array.from(snapshots.values())
       );
 
-      assertLocalDocumentStorageEnvironment();
+      assertRuntimeDocumentEnvironment();
 
       request.rawRequest.res?.setHeader(
         "Cache-Control",

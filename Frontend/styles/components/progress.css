@@ -1,0 +1,400 @@
+/* =========================================
+   HARI MAGA - PROGRESS COMPONENTS
+   ========================================= */
+
+
+/* =========================================
+   1. PROGRESS CONTAINER
+   ========================================= */
+
+.progress {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+
+/* =========================================
+   2. PROGRESS HEADER
+   ========================================= */
+
+.progress-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.progress-label {
+    color: var(--color-text-primary);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+}
+
+.progress-value {
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+}
+
+
+/* =========================================
+   3. PROGRESS TRACK
+   ========================================= */
+
+.progress-track {
+    width: 100%;
+    height: 8px;
+    overflow: hidden;
+    background-color: var(--color-border);
+    border-radius: var(--radius-full);
+}
+
+
+/* =========================================
+   4. PROGRESS BAR
+   ========================================= */
+
+.progress-bar {
+    width: 0;
+    height: 100%;
+    display: block;
+    background-color: var(--color-primary);
+    border-radius: var(--radius-full);
+    transition: width 0.4s ease;
+}
+
+
+/* =========================================
+   5. PROGRESS SIZES
+   ========================================= */
+
+.progress-sm .progress-track {
+    height: 4px;
+}
+
+.progress-md .progress-track {
+    height: 8px;
+}
+
+.progress-lg .progress-track {
+    height: 12px;
+}
+
+
+/* =========================================
+   6. PROGRESS COLORS
+   ========================================= */
+
+/* Primary */
+
+.progress-primary .progress-bar {
+    background-color: var(--color-primary);
+}
+
+/* Success */
+
+.progress-success .progress-bar {
+    background-color: var(--color-success);
+}
+
+/* Warning */
+
+.progress-warning .progress-bar {
+    background-color: var(--color-warning);
+}
+
+/* Danger */
+
+.progress-danger .progress-bar {
+    background-color: var(--color-danger);
+}
+
+/* Info */
+
+.progress-info .progress-bar {
+    background-color: var(--color-info);
+}
+
+
+/* =========================================
+   7. STRIPED PROGRESS
+   ========================================= */
+
+.progress-striped .progress-bar {
+    background-image: linear-gradient(
+        45deg,
+        rgba(255, 255, 255, 0.2) 25%,
+        transparent 25%,
+        transparent 50%,
+        rgba(255, 255, 255, 0.2) 50%,
+        rgba(255, 255, 255, 0.2) 75%,
+        transparent 75%,
+        transparent
+    );
+
+    background-size: 20px 20px;
+}
+
+
+/* =========================================
+   8. ANIMATED PROGRESS
+   ========================================= */
+
+@keyframes progress-stripes {
+    from {
+        background-position: 20px 0;
+    }
+
+    to {
+        background-position: 0 0;
+    }
+}
+
+.progress-animated .progress-bar {
+    animation: progress-stripes 1s linear infinite;
+}
+
+
+/* =========================================
+   9. INDETERMINATE PROGRESS
+   ========================================= */
+
+.progress-indeterminate .progress-track {
+    position: relative;
+}
+
+.progress-indeterminate .progress-bar {
+    width: 35%;
+    position: absolute;
+    animation: progress-indeterminate 1.5s ease-in-out infinite;
+}
+
+@keyframes progress-indeterminate {
+    0% {
+        left: -35%;
+    }
+
+    100% {
+        left: 100%;
+    }
+}
+
+
+/* =========================================
+   10. MULTI-STEP PROGRESS
+   ========================================= */
+
+.step-progress {
+    width: 100%;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.step-progress-item {
+    flex: 1;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    text-align: center;
+}
+
+.step-progress-number {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-text-secondary);
+    background-color: var(--color-background);
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius-full);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+    z-index: 1;
+}
+
+.step-progress-label {
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-medium);
+}
+
+
+/* Completed Step */
+
+.step-progress-item.completed .step-progress-number {
+    color: var(--color-white);
+    background-color: var(--color-success);
+    border-color: var(--color-success);
+}
+
+.step-progress-item.completed .step-progress-label {
+    color: var(--color-success);
+}
+
+
+/* Active Step */
+
+.step-progress-item.active .step-progress-number {
+    color: var(--color-white);
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+}
+
+.step-progress-item.active .step-progress-label {
+    color: var(--color-primary);
+    font-weight: var(--font-weight-semibold);
+}
+
+
+/* =========================================
+   11. STEP PROGRESS CONNECTOR
+   ========================================= */
+
+.step-progress-item:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 15px;
+    left: calc(50% + 20px);
+    width: calc(100% - 28px);
+    height: 2px;
+    background-color: var(--color-border);
+}
+
+.step-progress-item.completed:not(:last-child)::after {
+    background-color: var(--color-success);
+}
+
+
+/* =========================================
+   12. CIRCULAR PROGRESS
+   ========================================= */
+
+.circular-progress {
+    --progress-value: 0%;
+
+    width: 100px;
+    height: 100px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: conic-gradient(
+        var(--color-primary) var(--progress-value),
+        var(--color-border) var(--progress-value)
+    );
+
+    border-radius: 50%;
+}
+
+.circular-progress::before {
+    content: "";
+    position: absolute;
+    width: 78px;
+    height: 78px;
+    background-color: var(--color-white);
+    border-radius: 50%;
+}
+
+.circular-progress-value {
+    position: relative;
+    z-index: 1;
+    color: var(--color-text-primary);
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
+}
+
+
+/* =========================================
+   13. CIRCULAR PROGRESS SIZES
+   ========================================= */
+
+.circular-progress-sm {
+    width: 64px;
+    height: 64px;
+}
+
+.circular-progress-sm::before {
+    width: 50px;
+    height: 50px;
+}
+
+.circular-progress-lg {
+    width: 140px;
+    height: 140px;
+}
+
+.circular-progress-lg::before {
+    width: 112px;
+    height: 112px;
+}
+
+
+/* =========================================
+   14. PROGRESS FOOTER
+   ========================================= */
+
+.progress-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-xs);
+}
+
+
+/* =========================================
+   15. RESPONSIVE DESIGN
+   ========================================= */
+
+@media (max-width: 576px) {
+
+    .step-progress {
+        gap: 4px;
+    }
+
+    .step-progress-number {
+        width: 28px;
+        height: 28px;
+        font-size: var(--font-size-xs);
+    }
+
+    .step-progress-item:not(:last-child)::after {
+        top: 13px;
+        left: calc(50% + 17px);
+        width: calc(100% - 22px);
+    }
+
+    .step-progress-label {
+        font-size: 10px;
+    }
+
+    .progress-header {
+        gap: 8px;
+    }
+
+}
+
+
+/* =========================================
+   16. ACCESSIBILITY
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .progress-bar,
+    .progress-animated .progress-bar,
+    .progress-indeterminate .progress-bar {
+        animation: none;
+        transition: none;
+    }
+
+}

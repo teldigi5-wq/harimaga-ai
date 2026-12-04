@@ -41,8 +41,8 @@ import {
   verifyDocumentIntegrity,
 } from "./documentIntegrity";
 import {
-  assertLocalDocumentStorageEnvironment,
-} from "./storageEnvironment";
+  assertRuntimeDocumentEnvironment,
+} from "./runtimeDocumentDatabase";
 
 export interface CitizenDocumentAccess {
   readonly persistOwnDocument: (
@@ -85,7 +85,7 @@ const verifyCitizen = async (
   const identity =
     await verifyDemoCallableIdentity(request);
 
-  assertLocalDocumentStorageEnvironment();
+  assertRuntimeDocumentEnvironment();
 
   if (
     !isDocumentOwnerUid(identity.uid) ||
@@ -110,7 +110,7 @@ const verifyCitizen = async (
     expectedUid ?? identity.uid
   );
 
-  assertLocalDocumentStorageEnvironment();
+  assertRuntimeDocumentEnvironment();
 
   return identity.uid;
 };
@@ -119,7 +119,7 @@ export const createCitizenDocumentAccess = (
   storage: PrivateDocumentStorage,
   recordReservation?: DocumentReservationRecorder
 ): CitizenDocumentAccess => {
-  assertLocalDocumentStorageEnvironment();
+  assertRuntimeDocumentEnvironment();
 
   const repository =
     createDocumentMetadataRepository(db);
@@ -267,7 +267,7 @@ export const createCitizenDocumentAccess = (
       return unavailable();
     }
 
-    assertLocalDocumentStorageEnvironment();
+    assertRuntimeDocumentEnvironment();
 
     return Object.freeze({
       metadata: current,

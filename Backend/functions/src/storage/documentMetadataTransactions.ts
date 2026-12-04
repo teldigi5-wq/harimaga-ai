@@ -1,3 +1,4 @@
+import {assertRuntimeVersionLimit} from "./hostedEvidencePolicy";
 import type {
   Firestore,
   Transaction,
@@ -30,8 +31,8 @@ import type {
   StoredDocumentObject,
 } from "./privateDocumentStorage";
 import {
-  assertLocalDocumentStorageEnvironment,
-} from "./storageEnvironment";
+  assertRuntimeDocumentEnvironment,
+} from "./runtimeDocumentDatabase";
 
 export type DocumentOwnerGuard = (
   ownerUid: string,
@@ -108,7 +109,7 @@ export const createDocumentMetadataTransactions = (
   authorizeOwner?: DocumentOwnerGuard,
   recordReservation?: DocumentReservationRecorder
 ): DocumentMetadataTransactions => {
-  assertLocalDocumentStorageEnvironment();
+  assertRuntimeDocumentEnvironment();
 
   const repository =
     createDocumentMetadataRepository(database);
@@ -140,7 +141,7 @@ export const createDocumentMetadataTransactions = (
     reservationId: string,
     mode: DocumentReservationMode
   ): Promise<DocumentVersionReservation> => {
-    assertLocalDocumentStorageEnvironment();
+    assertRuntimeDocumentEnvironment();
 
     if (mode !== "create" && mode !== "append") {
       return invalidTransition();
@@ -160,7 +161,7 @@ export const createDocumentMetadataTransactions = (
     );
 
     return database.runTransaction(async (transaction) => {
-      assertLocalDocumentStorageEnvironment();
+      assertRuntimeDocumentEnvironment();
 
       await authorizeOwner?.(ownerUid, transaction);
 
@@ -206,6 +207,8 @@ export const createDocumentMetadataTransactions = (
         series = existing;
       }
 
+      assertRuntimeVersionLimit(series.nextVersion);
+
       const reservation = allocateDocumentVersion(
         series,
         reservationId,
@@ -219,7 +222,7 @@ export const createDocumentMetadataTransactions = (
         reservation.pending.version
       );
 
-      assertLocalDocumentStorageEnvironment();
+      assertRuntimeDocumentEnvironment();
 
       // All reads precede transaction writes.
       // No SQLite or other external side effects occur here.
@@ -250,7 +253,7 @@ export const createDocumentMetadataTransactions = (
     expectedPending: PendingDocumentVersion,
     verifiedObject: StoredDocumentObject
   ): Promise<ReadyDocumentVersion> => {
-    assertLocalDocumentStorageEnvironment();
+    assertRuntimeDocumentEnvironment();
 
     if (
       !isDocumentVersion(expectedPending) ||
@@ -273,7 +276,7 @@ export const createDocumentMetadataTransactions = (
     // this function. Provider metadata alone is not proof.
 
     return database.runTransaction(async (transaction) => {
-      assertLocalDocumentStorageEnvironment();
+      assertRuntimeDocumentEnvironment();
 
       await authorizeOwner?.(
         expected.ownerUid,
@@ -394,7 +397,7 @@ export const createDocumentMetadataTransactions = (
         ready.version
       );
 
-      assertLocalDocumentStorageEnvironment();
+      assertRuntimeDocumentEnvironment();
 
       transaction.set(versionRef, ready);
       transaction.set(seriesRef, updatedSeries);

@@ -33,8 +33,8 @@ import {
   isDocumentUuid,
 } from "../storage/documentStorageValidation";
 import {
-  assertLocalDocumentStorageEnvironment,
-} from "../storage/storageEnvironment";
+  assertRuntimeDocumentEnvironment,
+} from "../storage/runtimeDocumentDatabase";
 import {
   readApplication,
   readReview,
@@ -121,7 +121,7 @@ const authorize = async (
   transaction: Transaction,
   scope: AppointmentScope
 ): Promise<string> => {
-  assertLocalDocumentStorageEnvironment();
+  assertRuntimeDocumentEnvironment();
 
   if (!isServiceOperationAllowed(
     APPOINTMENT_SERVICE,

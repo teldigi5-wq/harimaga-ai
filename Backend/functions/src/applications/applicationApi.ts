@@ -13,11 +13,10 @@ import {
   isDocumentOwnerUid,
 } from "../storage/documentStorageValidation";
 import {
-  assertLocalDocumentStorageEnvironment,
-} from "../storage/storageEnvironment";
-import {
-  openPrivateDocumentDatabase,
-} from "../storage/openPrivateDocumentDatabase";
+  assertRuntimeDocumentEnvironment,
+  openRuntimeDocumentDatabase,
+} from "../storage/runtimeDocumentDatabase";
+
 import {
   createCitizenDocumentAccess,
 } from "../storage/citizenDocumentAccess";
@@ -39,7 +38,7 @@ const authorizeAndLimit = async (
   const identity =
     await verifyDemoCallableIdentity(request);
 
-  assertLocalDocumentStorageEnvironment();
+  assertRuntimeDocumentEnvironment();
 
   if (!isDocumentOwnerUid(identity.uid)) {
     throw new HttpsError(
@@ -101,7 +100,7 @@ const authorizeAndLimit = async (
       );
     }
 
-    assertLocalDocumentStorageEnvironment();
+    assertRuntimeDocumentEnvironment();
 
     transaction.set(reference, {
       windowStartMs,
@@ -125,9 +124,9 @@ export const submitApplication = onCall(
 
     const input = parseApplicationSubmission(request.data);
 
-    assertLocalDocumentStorageEnvironment();
+    assertRuntimeDocumentEnvironment();
 
-    const connection = openPrivateDocumentDatabase();
+    const connection = openRuntimeDocumentDatabase();
 
     try {
       const access = createCitizenDocumentAccess(
@@ -153,7 +152,7 @@ export const submitApplication = onCall(
         );
       });
 
-      assertLocalDocumentStorageEnvironment();
+      assertRuntimeDocumentEnvironment();
 
       request.rawRequest.res?.setHeader(
         "Cache-Control",

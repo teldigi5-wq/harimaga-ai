@@ -1,0 +1,142 @@
+/* =========================================================
+   HARI MAGA | RIGHT PATH
+   NOTIFICATIONS & TOAST FEEDBACK COMPONENT
+   File: styles/components/notifications.css
+   ========================================================= */
+
+.notification-drawer {
+    position: fixed;
+    top: calc(var(--header-height) + 0.5rem);
+    right: 1rem;
+    width: min(390px, calc(100vw - 2rem));
+    max-height: calc(100vh - 110px);
+    background-color: var(--hm-surface);
+    border: 1px solid var(--hm-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    z-index: var(--z-modal);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.notification-drawer-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--hm-border);
+    background-color: var(--hm-bg-subtle);
+}
+
+.notification-drawer-title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: var(--font-size-md);
+    font-weight: var(--font-weight-bold);
+    color: var(--hm-navy);
+}
+
+.notification-drawer-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.notification-list {
+    overflow-y: auto;
+    padding: 0.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.notification-item {
+    display: flex;
+    gap: 0.75rem;
+    padding: 0.85rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--hm-border-subtle);
+    background-color: var(--hm-surface);
+    transition: background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.notification-item.is-unread {
+    background-color: var(--hm-blue-light);
+    border-color: rgba(49, 87, 213, 0.25);
+}
+
+.notification-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-md);
+    background-color: var(--hm-blue-pale);
+    color: var(--hm-blue);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.notification-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.notification-body strong {
+    display: block;
+    font-size: var(--font-size-sm);
+    color: var(--hm-text-primary);
+    margin-bottom: 0.2rem;
+}
+
+.notification-body p {
+    font-size: var(--font-size-xs);
+    color: var(--hm-text-secondary);
+    line-height: 1.5;
+}
+
+.notification-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 0.4rem;
+    font-size: 0.72rem;
+    color: var(--hm-text-muted);
+}
+
+/* Global Toast Container */
+.hm-toast-stack {
+    position: fixed;
+    bottom: 1.5rem;
+    left: 1.5rem;
+    z-index: var(--z-toast);
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    max-width: min(380px, calc(100vw - 2rem));
+}
+
+.hm-toast {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.85rem 1rem;
+    border-radius: var(--radius-md);
+    background-color: var(--hm-navy);
+    color: #FFFFFF;
+    border-left: 4px solid var(--hm-blue-secondary);
+    box-shadow: var(--shadow-lg);
+    font-size: var(--font-size-sm);
+    animation: hmToastIn 200ms ease forwards;
+}
+
+.hm-toast.is-success { border-left-color: #10B981; }
+.hm-toast.is-warning { border-left-color: #F59E0B; }
+.hm-toast.is-error { border-left-color: #EF4444; }
+
+@keyframes hmToastIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}

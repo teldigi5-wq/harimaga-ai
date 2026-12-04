@@ -1,64 +1,47 @@
 <!doctype html>
-<html lang="en">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Officer portal | HARIMAGA AI</title>
-    <link rel="stylesheet" href="../../css/portal.css">
-    <script type="module" src="../../js/integration/role-navigation.mjs"></script>
-</head>
-<body>
-    <main>
-        <header>
-            <img src="../../assets/images/logo/header.jpeg" alt="HARIMAGA AI">
-            <button id="portalSignOut" type="button" disabled>Sign out</button>
-        </header>
-        <section class="panel" aria-label="Session status">
-            <p class="eyebrow">LOCAL SYNTHETIC PROTOTYPE</p>
-            <p id="portalStatus" role="status" aria-live="polite">Checking your local session...</p>
-            <a id="portalLogin" class="action" href="../authentication/signin.html">Return to sign in</a>
-        </section>
-        <section class="panel" id="portalContent" data-role="officer" hidden>
-            <h1>Officer portal</h1>
-            <p>Local internal review prototype. No official transactions or real personal data.</p>
-            <div class="cards">
-                <article>
-                    <h2>Department applications</h2>
-                    <p>Only applications authorized for your department are returned. Review leases last five minutes and cannot be renewed by refreshing.</p>
-                    <button id="reviewLoad" type="button" disabled>Load department applications</button>
-                    <button id="reviewNext" type="button" disabled>Next page</button>
-                    <label for="reviewSelect">Application</label>
-                    <select id="reviewSelect" disabled></select>
-                    <button id="reviewClaim" type="button" disabled>Claim or resume review</button>
-                </article>
-                <article>
-                    <h2>Evidence and internal review</h2>
-                    <p>Inspect both submitted synthetic document versions. No official approval or document authentication is granted.</p>
-                    <label for="reviewDocument">Bound evidence</label>
-                    <select id="reviewDocument" disabled></select>
-                    <button id="reviewRead" type="button" disabled>Inspect selected evidence</button>
-                    <div id="reviewPreview" aria-label="Synthetic evidence preview"></div>
-                    <label for="reviewOutcome">Internal review outcome</label>
-                    <select id="reviewOutcome" disabled><option value="">Select outcome</option><option value="review_completed">Internal review completed</option><option value="correction_requested">Correction requested</option></select>
-                    <label><input id="reviewAck" type="checkbox" disabled> I inspected both bound synthetic document versions and confirm this internal review outcome, not government approval.</label>
-                    <button id="reviewComplete" type="button" disabled>Record internal review outcome</button>
-                    <p id="reviewStatus" role="status" aria-live="polite">Load department applications after signing in.</p>
-                    <p id="reviewResult" role="status" aria-live="polite"></p>
-                </article>
-                <article>
-                    <h2>Smart Access — Officer counter</h2>
-                    <p>Immigration and Emigration synthetic schedule only. Select a slot in Sri Lanka time, then retrieve the authoritative queue. Counter calls do not establish inspection or approval.</p>
-                    <button id="counterSchedule" type="button" disabled>Refresh demo schedule</button>
-                    <label for="counterSlot">Demo appointment slot</label>
-                    <select id="counterSlot" disabled></select>
-                    <button id="counterRead" type="button" disabled>Read selected queue</button>
-                    <p id="counterResult" role="status" aria-live="polite"></p>
-                    <label><input id="counterAck" type="checkbox" disabled> I confirm calling the next demo ticket, not completing inspection or granting approval.</label>
-                    <button id="counterAdvance" type="button" disabled>Call next demo ticket</button>
-                    <p id="counterStatus" role="status" aria-live="polite">Requires an authorized immigration officer session.</p>
-                </article>
-            </div>
-        </section>
-    </main>
-</body>
-</html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><meta name="description" content="Independent student prototype; no official government transactions."><title>Department officer workspace | HARIMAGA AI</title><link rel="stylesheet" href="../../styles/main.css"><link rel="stylesheet" href="../../styles/layouts/dashboard.css"><style>[hidden]{display:none!important}</style><script type="module" src="../../js/integration/role-navigation.mjs"></script></head>
+<body><main class="container dash-shell"><aside class="dash-sidebar"><a href="../../index.html">HARIMAGA AI — Home</a><nav class="dash-nav" aria-label="Account navigation"><a class="dash-nav-btn" href="../authentication/signin.html">Project account sign in</a></nav><button class="btn btn-primary" disabled="" id="portalSignOut" style="margin-block:.35rem;white-space:normal;" type="button">Sign out</button></aside><div class="dash-main"><header class="dash-hero-bar"><div><h1>Department officer workspace</h1><p>Server-authorized internal review and synthetic queue operations.</p></div></header><section class="dash-panel"><h2>Independent student prototype</h2><p>Not an official government website or transaction service. Do not enter real citizen identity records or government credentials. Staff grants apply only to this project.</p><p lang="si">මෙය ස්වාධීන ශිෂ්‍ය ව්‍යාපෘතියකි. සැබෑ පෞද්ගලික තොරතුරු ඇතුළත් නොකරන්න.</p><p lang="ta">இது ஒரு சுயாதீன மாணவர் முன்மாதிரி. உண்மையான தனிப்பட்ட தகவல்களை உள்ளிட வேண்டாம்.</p></section><section aria-label="Session status" class="dash-panel">
+<p class="eyebrow">INDEPENDENT STUDENT PROTOTYPE</p>
+<p aria-live="polite" id="portalStatus" role="status" style="white-space:pre-wrap;overflow-wrap:anywhere;margin-block:.75rem;">Checking your local session...</p>
+<a class="action" href="../authentication/signin.html" id="portalLogin">Return to sign in</a>
+</section><section class="dash-main" data-role="officer" hidden="" id="portalContent">
+<h1>Department workflows</h1>
+<p>Internal prototype review only. Fictional records only. No official transactions or approvals.</p>
+<div class="dash-main">
+<article class="dash-panel">
+<h2 class="dash-panel-title">Department applications</h2>
+<p>Only applications authorized for your department are returned. Review leases last five minutes and cannot be renewed by refreshing.</p>
+<button class="btn btn-primary" disabled="" id="reviewLoad" style="margin-block:.35rem;white-space:normal;" type="button">Load department applications</button>
+<button class="btn btn-primary" disabled="" id="reviewNext" style="margin-block:.35rem;white-space:normal;" type="button">Next page</button>
+<label for="reviewSelect" style="display:block;margin-top:.75rem;overflow-wrap:anywhere;">Application</label>
+<select class="form-input" disabled="" id="reviewSelect" style="max-width:100%;"></select>
+<button class="btn btn-primary" disabled="" id="reviewClaim" style="margin-block:.35rem;white-space:normal;" type="button">Claim or resume review</button>
+</article>
+<article class="dash-panel">
+<h2 class="dash-panel-title">Evidence and internal review</h2>
+<p>Inspect both submitted synthetic document versions. No official approval or document authentication is granted.</p>
+<label for="reviewDocument" style="display:block;margin-top:.75rem;overflow-wrap:anywhere;">Bound evidence</label>
+<select class="form-input" disabled="" id="reviewDocument" style="max-width:100%;"></select>
+<button class="btn btn-primary" disabled="" id="reviewRead" style="margin-block:.35rem;white-space:normal;" type="button">Inspect selected evidence</button>
+<div aria-label="Synthetic evidence preview" id="reviewPreview"></div>
+<label for="reviewOutcome" style="display:block;margin-top:.75rem;overflow-wrap:anywhere;">Internal review outcome</label>
+<select class="form-input" disabled="" id="reviewOutcome" style="max-width:100%;"><option value="">Select outcome</option><option value="review_completed">Internal review completed</option><option value="correction_requested">Correction requested</option></select>
+<label style="display:block;margin-top:.75rem;overflow-wrap:anywhere;"><input disabled="" id="reviewAck" type="checkbox"/> I inspected both bound synthetic document versions and confirm this internal review outcome, not government approval.</label>
+<button class="btn btn-primary" disabled="" id="reviewComplete" style="margin-block:.35rem;white-space:normal;" type="button">Record internal review outcome</button>
+<p aria-live="polite" id="reviewStatus" role="status" style="white-space:pre-wrap;overflow-wrap:anywhere;margin-block:.75rem;">Load department applications after signing in.</p>
+<p aria-live="polite" id="reviewResult" role="status" style="white-space:pre-wrap;overflow-wrap:anywhere;margin-block:.75rem;"></p>
+</article>
+<article class="dash-panel">
+<h2 class="dash-panel-title">Smart Access — Officer counter</h2>
+<p>Immigration and Emigration synthetic schedule only. Select a slot in Sri Lanka time, then retrieve the authoritative queue. Counter calls do not establish inspection or approval.</p>
+<button class="btn btn-primary" disabled="" id="counterSchedule" style="margin-block:.35rem;white-space:normal;" type="button">Refresh demo schedule</button>
+<label for="counterSlot" style="display:block;margin-top:.75rem;overflow-wrap:anywhere;">Demo appointment slot</label>
+<select class="form-input" disabled="" id="counterSlot" style="max-width:100%;"></select>
+<button class="btn btn-primary" disabled="" id="counterRead" style="margin-block:.35rem;white-space:normal;" type="button">Read selected queue</button>
+<p aria-live="polite" id="counterResult" role="status" style="white-space:pre-wrap;overflow-wrap:anywhere;margin-block:.75rem;"></p>
+<label style="display:block;margin-top:.75rem;overflow-wrap:anywhere;"><input disabled="" id="counterAck" type="checkbox"/> I confirm calling the next demo ticket, not completing inspection or granting approval.</label>
+<button class="btn btn-primary" disabled="" id="counterAdvance" style="margin-block:.35rem;white-space:normal;" type="button">Call next demo ticket</button>
+<p aria-live="polite" id="counterStatus" role="status" style="white-space:pre-wrap;overflow-wrap:anywhere;margin-block:.75rem;">Requires an authorized immigration officer session.</p>
+</article>
+</div>
+</section></div></main></body></html>

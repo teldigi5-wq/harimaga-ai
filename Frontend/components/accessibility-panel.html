@@ -1,0 +1,59 @@
+<div id="hmA11yBackdrop" class="a11y-modal-backdrop" hidden>
+    <section id="hmA11yModal" class="a11y-modal" role="dialog" aria-modal="true" aria-labelledby="hmA11yTitle">
+        <div class="a11y-modal-header">
+            <h2 id="hmA11yTitle" class="a11y-modal-title">
+                <i class="fa-solid fa-universal-access" aria-hidden="true"></i>
+                <span data-i18n="a11y.title">Theme &amp; Accessibility</span>
+            </h2>
+            <button type="button" id="hmA11yClose" class="icon-btn" aria-label="Close accessibility settings">
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+        </div>
+
+        <div class="a11y-control-group">
+            <div class="a11y-row">
+                <div class="a11y-row-info">
+                    <strong data-i18n="a11y.themeLabel">Color Theme</strong>
+                    <small data-i18n="a11y.themeDesc">Switch between Light and Dark mode</small>
+                </div>
+                <div class="a11y-segmented" role="group" aria-label="Color Theme">
+                    <button type="button" class="a11y-seg-btn" data-theme-choice="light" data-i18n="a11y.light">Light</button>
+                    <button type="button" class="a11y-seg-btn" data-theme-choice="dark" data-i18n="a11y.dark">Dark</button>
+                </div>
+            </div>
+
+            <div class="a11y-row">
+                <div class="a11y-row-info">
+                    <strong data-i18n="a11y.textSizeLabel">Text Size</strong>
+                    <small data-i18n="a11y.textSizeDesc">Adjust base reading scale</small>
+                </div>
+                <div class="a11y-segmented" role="group" aria-label="Text Size">
+                    <button type="button" class="a11y-seg-btn" data-textsize-choice="normal">A</button>
+                    <button type="button" class="a11y-seg-btn" data-textsize-choice="large">A+</button>
+                    <button type="button" class="a11y-seg-btn" data-textsize-choice="xl">A++</button>
+                </div>
+            </div>
+
+            <div class="a11y-row">
+                <div class="a11y-row-info">
+                    <strong data-i18n="a11y.contrastLabel">High Contrast</strong>
+                    <small data-i18n="a11y.contrastDesc">Stronger borders and text contrast</small>
+                </div>
+                <button type="button" id="hmContrastSwitch" class="a11y-switch" role="switch" aria-checked="false" aria-label="Toggle high contrast"></button>
+            </div>
+
+            <div class="a11y-row">
+                <div class="a11y-row-info">
+                    <strong data-i18n="a11y.motionLabel">Reduced Motion</strong>
+                    <small data-i18n="a11y.motionDesc">Minimize transitions and animations</small>
+                </div>
+                <button type="button" id="hmMotionSwitch" class="a11y-switch" role="switch" aria-checked="false" aria-label="Toggle reduced motion"></button>
+            </div>
+        </div>
+
+        <div class="a11y-modal-footer">
+            <button type="button" id="hmA11yReset" class="btn btn-outline btn-sm" data-i18n="a11y.reset">Reset Defaults</button>
+            <button type="button" id="hmA11yDone" class="btn btn-primary btn-sm" data-i18n="a11y.done">Done</button>
+        </div>
+    </section>
+</div>

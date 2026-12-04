@@ -1,3 +1,4 @@
+import {resolveApplicationRuntimeMode} from "../security/runtimeMode";
 import type {
   CallableRequest,
 } from "firebase-functions/v2/https";
@@ -17,14 +18,14 @@ import {
   verifyDocumentIntegrity,
 } from "../storage/documentIntegrity";
 import {
-  assertLocalDocumentStorageEnvironment,
-} from "../storage/storageEnvironment";
+  assertRuntimeDocumentEnvironment,
+} from "../storage/runtimeDocumentDatabase";
 import {
   createStoredDocumentConsistency,
 } from "../consistency/storedDocumentConsistency";
 import {
-  createGeminiConsistencyExtractor,
-} from "../consistency/geminiConsistencyExtractor";
+  createRuntimeSimulatedConsistencyExtractor,
+} from "../consistency/runtimeSimulatedExtractor";
 import {
   parseReadinessRequest,
 } from "./readinessRequest";
@@ -58,13 +59,13 @@ export const createStoredReadiness = (
   confirmCurrent: ReadinessSnapshotGuard,
   selectLive = selectSyntheticLiveReadiness
 ) => {
-  assertLocalDocumentStorageEnvironment();
+  assertRuntimeDocumentEnvironment();
 
   return async (
     request: CallableRequest,
     input: unknown
   ): Promise<ReadinessReport> => {
-    assertLocalDocumentStorageEnvironment();
+    assertRuntimeDocumentEnvironment();
 
     const ownerUid = request.auth?.uid;
 
@@ -176,19 +177,10 @@ export const createStoredReadiness = (
     };
 
     if (records.length === 2) {
-      const live = await selectLive(ownerUid, records);
+      const live = resolveApplicationRuntimeMode(process.env) === "hosted" ?
+        null : await selectLive(ownerUid, records);
 
-      const extract = live ?? createGeminiConsistencyExtractor({
-        generateContent: async () => ({
-          text: JSON.stringify({
-            detectedDocumentType: "unknown",
-            isReadable: null,
-            fullName: null,
-            dateOfBirth: null,
-          }),
-          candidates: [{finishReason: "STOP"}],
-        }),
-      });
+      const extract = live ?? createRuntimeSimulatedConsistencyExtractor();
 
       const verify = createStoredDocumentConsistency(
         trackedAccess,
@@ -257,7 +249,7 @@ export const createStoredReadiness = (
       records
     );
 
-    assertLocalDocumentStorageEnvironment();
+    assertRuntimeDocumentEnvironment();
 
     return buildReadinessReport(
       ownerUid,

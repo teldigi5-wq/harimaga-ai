@@ -17,7 +17,8 @@ export type DocumentObjectDeletionResult =
 export interface PrivateDocumentStorage {
   readonly providerId:
     | "firebase_storage_emulator"
-    | "sqlite_local";
+    | "sqlite_local"
+    | "firestore_hosted";
 
   readonly createObject: (
     version: PendingDocumentVersion,

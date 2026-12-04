@@ -1,4 +1,6 @@
 // Local prototype navigation only. Server-side authorization remains authoritative.
+import {pageMode} from "./page-environment.mjs";
+import {mountHostedLifePath} from "./hosted-lifepath-ui.mjs";
 import {mountCatalog} from "./service-catalog.mjs";
 import {mountTracking} from "./application-tracking.mjs";
 import {mountLifePath} from "./lifepath-ui.mjs";
@@ -37,6 +39,8 @@ export async function mountPortal({
     const back = doc.getElementById("portalLogin");
     if (!content || !status || !logout || !back) return;
     const role = content.dataset.role;
+    const mode = pageMode(origin);
+    const hosted = mode === "hosted";
     let client;
     let session = null;
     let busy = true;
@@ -61,7 +65,7 @@ export async function mountPortal({
         status.textContent = message;
     }
 
-    lock("Checking your local session...");
+    lock(hosted ? "Checking your hosted session..." : "Checking your local session...");
     events.addEventListener?.("pagehide", () => {
         disposed = true;
         session = null;
@@ -89,11 +93,8 @@ export async function mountPortal({
     });
 
     try {
-        const url = new URL(origin);
-        if (url.protocol !== "http:" || url.origin !== origin ||
-            !["localhost", "127.0.0.1"].includes(url.hostname) ||
-            !["citizen", "officer"].includes(role)) {
-            throw new Error("Local role route required");
+        if (!mode || !["citizen", "officer"].includes(role)) {
+            throw new Error("Unsupported role route");
         }
         client = await loadClient();
         const restored = await client.restoreSession();
@@ -112,7 +113,7 @@ export async function mountPortal({
         }
         session = current;
         busy = false;
-        status.textContent = "Verified local " + role + " session.";
+        status.textContent = (hosted ? "Verified hosted " : "Verified local ") + role + " session.";
         back.hidden = true;
         content.hidden = false;
         logout.disabled = false;
@@ -121,7 +122,7 @@ export async function mountPortal({
                 !disposed && !busy && sameSession(session, client.getSession())});
             stopTracking = mountTracking({doc, client, isActive: () =>
                 !disposed && !busy && sameSession(session, client.getSession())});
-            stopLifePath = mountLifePath({doc, client, isActive: () =>
+            stopLifePath = (hosted ? mountHostedLifePath : mountLifePath)({doc, client, isActive: () =>
                 !disposed && !busy && sameSession(session, client.getSession())});
             stopSmartAccess = mountSmartAccess({doc, client, isActive: () =>
                 !disposed && !busy && sameSession(session, client.getSession())});
@@ -133,7 +134,7 @@ export async function mountPortal({
                 !disposed && !busy && sameSession(session, client.getSession())});
         }
     } catch {
-        if (!disposed) lock("Local session verification failed. Reload or return to sign in.");
+        if (!disposed) lock(hosted ? "Hosted session verification failed. Reload or return to sign in." : "Local session verification failed. Reload or return to sign in.");
     }
 }
 

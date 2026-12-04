@@ -1,0 +1,240 @@
+/* =========================================================
+   HARI MAGA | PAGINATION COMPONENTS
+   File: styles/components/pagination.css
+   Description: Page navigation and pagination styles
+   ========================================================= */
+
+
+/* ---------------------------------------------------------
+   01. PAGINATION CONTAINER
+   --------------------------------------------------------- */
+
+.pagination {
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+    margin: 32px 0;
+}
+
+
+/* ---------------------------------------------------------
+   02. PAGINATION BUTTON
+   --------------------------------------------------------- */
+
+.pagination-item {
+    min-width: 40px;
+    height: 40px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0 12px;
+
+    font-family: inherit;
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+
+    color: var(--color-text-secondary);
+
+    background: var(--color-white);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+
+    text-decoration: none;
+    cursor: pointer;
+
+    transition:
+        color 0.2s ease,
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+
+/* ---------------------------------------------------------
+   03. HOVER STATE
+   --------------------------------------------------------- */
+
+.pagination-item:hover:not(.is-active):not(.is-disabled) {
+    color: var(--color-primary);
+    background: var(--color-primary-light);
+    border-color: var(--color-primary);
+}
+
+
+/* ---------------------------------------------------------
+   04. ACTIVE PAGE
+   --------------------------------------------------------- */
+
+.pagination-item.is-active {
+    color: var(--color-white);
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+
+    font-weight: var(--font-weight-semibold);
+
+    cursor: default;
+}
+
+
+/* ---------------------------------------------------------
+   05. DISABLED STATE
+   --------------------------------------------------------- */
+
+.pagination-item.is-disabled {
+    color: var(--color-text-muted);
+    background: var(--color-background);
+
+    border-color: var(--color-border);
+
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+
+/* ---------------------------------------------------------
+   06. PREVIOUS / NEXT BUTTONS
+   --------------------------------------------------------- */
+
+.pagination-prev,
+.pagination-next {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.pagination-prev {
+    margin-right: 8px;
+}
+
+.pagination-next {
+    margin-left: 8px;
+}
+
+
+/* ---------------------------------------------------------
+   07. ELLIPSIS
+   --------------------------------------------------------- */
+
+.pagination-ellipsis {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 24px;
+
+    color: var(--color-text-muted);
+
+    user-select: none;
+}
+
+
+/* ---------------------------------------------------------
+   08. PAGINATION INFO
+   --------------------------------------------------------- */
+
+.pagination-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: 16px;
+
+    margin-top: 20px;
+
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+}
+
+
+/* ---------------------------------------------------------
+   09. PAGINATION SIZES
+   --------------------------------------------------------- */
+
+.pagination-sm .pagination-item {
+    min-width: 32px;
+    height: 32px;
+
+    padding: 0 9px;
+
+    font-size: var(--font-size-xs);
+}
+
+.pagination-lg .pagination-item {
+    min-width: 48px;
+    height: 48px;
+
+    padding: 0 16px;
+}
+
+
+/* ---------------------------------------------------------
+   10. FOCUS ACCESSIBILITY
+   --------------------------------------------------------- */
+
+.pagination-item:focus-visible {
+    outline: 3px solid var(--color-primary-light);
+    outline-offset: 3px;
+    border-color: var(--color-primary);
+}
+
+
+/* ---------------------------------------------------------
+   11. RESPONSIVE DESIGN
+   --------------------------------------------------------- */
+
+@media (max-width: 768px) {
+
+    .pagination {
+        gap: 6px;
+    }
+
+    .pagination-item {
+        min-width: 36px;
+        height: 36px;
+
+        padding: 0 9px;
+    }
+
+    .pagination-prev,
+    .pagination-next {
+        margin: 0;
+    }
+
+    .pagination-info {
+        justify-content: center;
+        text-align: center;
+    }
+
+}
+
+
+@media (max-width: 480px) {
+
+    .pagination {
+        gap: 5px;
+    }
+
+    .pagination-item {
+        min-width: 34px;
+        height: 34px;
+
+        padding: 0 7px;
+
+        font-size: var(--font-size-xs);
+    }
+
+    .pagination-ellipsis {
+        min-width: 16px;
+    }
+
+}

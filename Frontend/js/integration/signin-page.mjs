@@ -1,4 +1,6 @@
 // Local synthetic prototype only. The shared client owns authentication.
+import {mountAccountActions} from "./account-actions.mjs";
+import {pageMode} from "./page-environment.mjs";
 import {portalPathFor, sameSession} from "./role-navigation.mjs";
 export async function mountSignIn({
     doc = document,
@@ -15,16 +17,34 @@ export async function mountSignIn({
     const submit = doc.getElementById("loginSubmit");
     const logout = doc.getElementById("loginSignOut");
     const continuation = doc.getElementById("loginContinue");
+    const invitation = doc.getElementById("loginStaffInvitation");
     if (![email, password, feedback, submit, logout].every(Boolean)) {
         form.addEventListener("submit", event => event.preventDefault());
         return;
     }
 
+    const mode = pageMode(origin);
+    const hosted = mode === "hosted";
+    const pathFor = s => hosted && s?.authenticated === true && s.role === "admin" && typeof s.uid === "string" && s.uid.trim() && s.departmentId === null ? "../portal/staff.html" : portalPathFor(s);
     let client = null;
     let ready = false;
     let busy = true;
     let session = null;
     let disposed = false;
+    let accountActions;
+    const canAct = () => !disposed && ready && !busy && !session && !client?.getSession();
+    async function runAccountAction(action) {
+        if (!canAct()) return;
+        busy = true;
+        render();
+        try { await action(client); }
+        finally {
+            if (client?.getSession()) { ready = false; session = null; }
+            busy = false;
+            render();
+        }
+    }
+    accountActions = mountAccountActions({doc, hosted, canAct, run: runAccountAction});
 
     function message(value, kind = "") {
         feedback.textContent = value;
@@ -41,13 +61,21 @@ export async function mountSignIn({
         if (continuation) {
             const current = client?.getSession();
             const path = !disposed && ready && !busy && sameSession(session, current)
-                ? portalPathFor(current) : null;
+                ? pathFor(current) : null;
             continuation.hidden = !path;
             continuation.style.display = path ? "" : "none";
             if (path) continuation.setAttribute("href", path);
             else continuation.removeAttribute("href");
         }
+        if (invitation) {
+            const allowed = hosted && !disposed && ready && !busy && session?.role === "citizen" && sameSession(session, client?.getSession());
+            invitation.hidden = !allowed;
+            invitation.style.display = allowed ? "" : "none";
+            if (allowed) invitation.setAttribute("href", "../portal/staff.html");
+            else invitation.removeAttribute("href");
+        }
         form.setAttribute("aria-busy", String(busy));
+        accountActions?.sync();
     }
 
     function verifiedSession(candidate) {
@@ -63,13 +91,14 @@ export async function mountSignIn({
     }
 
     function showSession() {
-        message("Verified local " + session.role + " session. " +
-            (portalPathFor(session) ? "Continue to your local portal." :
+        message((hosted ? "Verified hosted " : "Verified local ") + session.role + " session. " +
+            (pathFor(session) ? hosted ? "Continue to your portal." : "Continue to your local portal." :
                 "No portal is available for this account."), "is-success");
     }
 
     events.addEventListener?.("pagehide", () => {
         disposed = true;
+        accountActions?.dispose();
         session = null;
         render();
     });
@@ -78,13 +107,17 @@ export async function mountSignIn({
     });
     continuation?.addEventListener("click", event => {
         if (disposed || !ready || busy || !sameSession(session, client?.getSession()) ||
-            !portalPathFor(session)) {
+            !pathFor(session)) {
             event.preventDefault();
             ready = false;
             session = null;
             message("Session verification failed. Reload the page.", "is-error");
             render();
         }
+    });
+
+    invitation?.addEventListener("click", event => {
+        if (!hosted || disposed || !ready || busy || session?.role !== "citizen" || !sameSession(session, client?.getSession())) event.preventDefault();
     });
 
     form.addEventListener("submit", async event => {
@@ -97,7 +130,7 @@ export async function mountSignIn({
         password.value = "";
         busy = true;
         render();
-        message("Verifying local account...");
+        message(hosted ? "Verifying account..." : "Verifying local account...");
         try {
             const verified = verifiedSession(await client.signIn(identity, secret));
             if (disposed) return;
@@ -109,7 +142,7 @@ export async function mountSignIn({
                 ready = false;
                 message("Session verification failed. Reload the page.", "is-error");
             } else {
-                message("Sign-in failed. Check your synthetic account or local emulator.", "is-error");
+                message(hosted ? (error?.code === "client/email-unverified" ? "Verify your email before signing in." : "Sign-in failed. Check your account and try again.") : "Sign-in failed. Check your synthetic account or local emulator.", "is-error");
             }
         } finally {
             busy = false;
@@ -139,12 +172,12 @@ export async function mountSignIn({
     });
 
     render();
-    message("Checking local session...");
+    message(hosted ? "Checking hosted session..." : "Checking local session...");
     try {
-        const url = new URL(origin);
-        if (url.protocol !== "http:" || url.origin !== origin ||
-            !["localhost", "127.0.0.1"].includes(url.hostname)) {
-            throw new Error("Local origin required");
+        if (!mode) throw new Error("Unsupported origin");
+        if (hosted) {
+            const label = doc.querySelector?.('label[for="loginIdentity"]');
+            if (label) label.textContent = "Verified email address";
         }
         client = await loadClient();
         const restored = await client.restoreSession();
@@ -154,12 +187,12 @@ export async function mountSignIn({
             showSession();
         } else {
             if (client.getSession()) throw new Error("Unexpected session");
-            message("Local prototype only. Use a provisioned synthetic account.");
+            message(hosted ? "Sign in with a verified email. Staff access requires independent approval." : "Local prototype only. Use a provisioned synthetic account.");
         }
         ready = true;
     } catch {
         session = null;
-        message("Local authentication unavailable. Check the emulator and reload.", "is-error");
+        message(hosted ? "Hosted authentication unavailable. Reload after configuration is enabled." : "Local authentication unavailable. Check the emulator and reload.", "is-error");
     } finally {
         busy = false;
         render();

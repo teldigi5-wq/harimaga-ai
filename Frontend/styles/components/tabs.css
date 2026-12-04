@@ -1,0 +1,293 @@
+/* =========================================================
+   HARI MAGA | TAB COMPONENTS
+   File: styles/components/tabs.css
+   Description: Tab navigation and content styles
+   ========================================================= */
+
+
+/* ---------------------------------------------------------
+   01. TAB CONTAINER
+   --------------------------------------------------------- */
+
+.tabs {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* ---------------------------------------------------------
+   02. TAB NAVIGATION
+   --------------------------------------------------------- */
+
+.tabs-nav {
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+
+    gap: 4px;
+
+    border-bottom: 1px solid var(--color-border);
+
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.tabs-nav::-webkit-scrollbar {
+    display: none;
+}
+
+
+/* ---------------------------------------------------------
+   03. TAB BUTTON
+   --------------------------------------------------------- */
+
+.tab-button {
+    position: relative;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    padding: 14px 20px;
+
+    font-family: inherit;
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+
+    color: var(--color-text-secondary);
+
+    background: transparent;
+    border: none;
+
+    cursor: pointer;
+
+    white-space: nowrap;
+
+    transition:
+        color 0.2s ease,
+        background-color 0.2s ease;
+}
+
+
+/* ---------------------------------------------------------
+   04. TAB HOVER
+   --------------------------------------------------------- */
+
+.tab-button:hover:not(.is-active) {
+    color: var(--color-primary);
+    background: var(--color-primary-light);
+}
+
+
+/* ---------------------------------------------------------
+   05. ACTIVE TAB
+   --------------------------------------------------------- */
+
+.tab-button.is-active {
+    color: var(--color-primary);
+    font-weight: var(--font-weight-semibold);
+}
+
+.tab-button.is-active::after {
+    content: "";
+
+    position: absolute;
+
+    bottom: 0;
+    left: 0;
+
+    width: 100%;
+    height: 3px;
+
+    background: var(--color-primary);
+    border-radius: 3px 3px 0 0;
+}
+
+
+/* ---------------------------------------------------------
+   06. TAB ICON
+   --------------------------------------------------------- */
+
+.tab-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-right: 8px;
+
+    font-size: 16px;
+}
+
+
+/* ---------------------------------------------------------
+   07. TAB BADGE
+   --------------------------------------------------------- */
+
+.tab-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 20px;
+    height: 20px;
+
+    margin-left: 8px;
+    padding: 0 6px;
+
+    font-size: 10px;
+    font-weight: var(--font-weight-semibold);
+
+    color: var(--color-white);
+    background: var(--color-primary);
+
+    border-radius: var(--radius-full);
+}
+
+
+/* ---------------------------------------------------------
+   08. TAB CONTENT
+   --------------------------------------------------------- */
+
+.tab-content {
+    width: 100%;
+    padding: 24px 0;
+}
+
+.tab-panel {
+    display: none;
+
+    width: 100%;
+
+    animation: tab-fade-in 0.2s ease;
+}
+
+.tab-panel.is-active {
+    display: block;
+}
+
+
+/* ---------------------------------------------------------
+   09. TAB ANIMATION
+   --------------------------------------------------------- */
+
+@keyframes tab-fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ---------------------------------------------------------
+   10. TAB VARIANTS
+   --------------------------------------------------------- */
+
+/* Pills */
+
+.tabs-pills .tabs-nav {
+    gap: 8px;
+    border-bottom: none;
+}
+
+.tabs-pills .tab-button {
+    border-radius: var(--radius-md);
+}
+
+.tabs-pills .tab-button.is-active {
+    color: var(--color-primary);
+    background: var(--color-primary-light);
+}
+
+.tabs-pills .tab-button.is-active::after {
+    display: none;
+}
+
+
+/* Boxed Tabs */
+
+.tabs-boxed .tabs-nav {
+    padding: 5px;
+    background: var(--color-background);
+    border: none;
+    border-radius: var(--radius-md);
+}
+
+.tabs-boxed .tab-button {
+    flex: 1;
+    border-radius: var(--radius-sm);
+}
+
+.tabs-boxed .tab-button.is-active {
+    color: var(--color-primary);
+    background: var(--color-white);
+    box-shadow: var(--shadow-sm);
+}
+
+.tabs-boxed .tab-button.is-active::after {
+    display: none;
+}
+
+
+/* ---------------------------------------------------------
+   11. ACCESSIBILITY
+   --------------------------------------------------------- */
+
+.tab-button:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: -3px;
+    border-radius: var(--radius-sm);
+}
+
+.tab-button:disabled {
+    color: var(--color-text-muted);
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+
+/* ---------------------------------------------------------
+   12. RESPONSIVE DESIGN
+   --------------------------------------------------------- */
+
+@media (max-width: 768px) {
+
+    .tab-button {
+        padding: 12px 16px;
+        font-size: var(--font-size-xs);
+    }
+
+    .tab-content {
+        padding: 20px 0;
+    }
+
+}
+
+
+@media (max-width: 480px) {
+
+    .tabs-nav {
+        gap: 2px;
+    }
+
+    .tab-button {
+        padding: 12px 13px;
+    }
+
+    .tab-icon {
+        margin-right: 5px;
+    }
+
+    .tab-content {
+        padding: 16px 0;
+    }
+
+}

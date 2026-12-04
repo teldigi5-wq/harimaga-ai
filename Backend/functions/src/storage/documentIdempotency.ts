@@ -28,8 +28,8 @@ import {
   isDocumentUuid,
 } from "./documentStorageValidation";
 import {
-  assertLocalDocumentStorageEnvironment,
-} from "./storageEnvironment";
+  assertRuntimeDocumentEnvironment,
+} from "./runtimeDocumentDatabase";
 
 interface OperationReceipt {
   readonly schemaVersion: 1;
@@ -87,7 +87,7 @@ export const createDocumentOperation = (
   input: ParsedDocumentWriteRequest,
   mode: DocumentApiWriteMode
 ): DocumentOperation => {
-  assertLocalDocumentStorageEnvironment();
+  assertRuntimeDocumentEnvironment();
 
   if (
     !isDocumentOwnerUid(ownerUid) ||
@@ -115,7 +115,7 @@ export const createDocumentOperation = (
     pending,
     transaction
   ) => {
-    assertLocalDocumentStorageEnvironment();
+    assertRuntimeDocumentEnvironment();
 
     if (
       pending.ownerUid !== ownerUid ||
@@ -144,7 +144,7 @@ export const createDocumentOperation = (
     request: CallableRequest,
     access: CitizenDocumentAccess
   ): Promise<PublicDocumentMetadata | null> => {
-    assertLocalDocumentStorageEnvironment();
+    assertRuntimeDocumentEnvironment();
 
     const snapshot = await reference.get();
 

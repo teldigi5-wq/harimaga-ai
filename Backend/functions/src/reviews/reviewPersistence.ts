@@ -19,8 +19,8 @@ import {
   requireOfficerDepartment,
 } from "../security/authorizationGuards";
 import {
-  assertLocalDocumentStorageEnvironment,
-} from "../storage/storageEnvironment";
+  assertRuntimeDocumentEnvironment,
+} from "../storage/runtimeDocumentDatabase";
 import {
   isDocumentUuid,
   isDocumentOwnerUid,
@@ -95,7 +95,7 @@ export const authorizeReviewOfficer = async (
   request: CallableRequest,
   transaction: Transaction
 ) => {
-  assertLocalDocumentStorageEnvironment();
+  assertRuntimeDocumentEnvironment();
 
   const identity =
     await verifyDemoCallableIdentity(request);
@@ -296,7 +296,7 @@ const readVerifiedBinary = async (
   storage: PrivateDocumentStorage,
   record: ReadyDocumentVersion
 ): Promise<Buffer> => {
-  assertLocalDocumentStorageEnvironment();
+  assertRuntimeDocumentEnvironment();
 
   if (!isRetrievableDocumentVersion(record, Date.now())) {
     return unavailable();
@@ -336,7 +336,7 @@ const writeTransition = (
     prototype: true,
   };
 
-  assertLocalDocumentStorageEnvironment();
+  assertRuntimeDocumentEnvironment();
 
   if (previous) {
     transaction.set(reference, next);
@@ -536,7 +536,7 @@ export const readStoredReviewEvidence = async (
     return unavailable();
   }
 
-  assertLocalDocumentStorageEnvironment();
+  assertRuntimeDocumentEnvironment();
 
   return Object.freeze({
     applicationId,
