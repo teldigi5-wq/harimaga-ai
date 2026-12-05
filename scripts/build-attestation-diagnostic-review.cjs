@@ -3,7 +3,7 @@
 const fs=require("node:fs"),path=require("node:path"),os=require("node:os");
 const {createHash}=require("node:crypto");
 const {validatePublicConfig}=require("../Frontend/js/integration/page-environment.mjs");
-const {validateSettings,MAX_WINDOW_MS,ROUTE}=require("./attestation-diagnostic.cjs");
+const {validateSettings,MAX_WINDOW_MS}=require("./attestation-diagnostic.cjs");
 const BASELINE="dpl_E2ihpnRNG6ZxZYPAij55CnTmrYng";
 const VERIFY="googlea7e27f9bd4436667.html";
 // Byte-exact public remediation content retrieved from BASELINE.
@@ -25,7 +25,6 @@ function buildDiagnosticReview(settings,clock=Date.now){
     put(output,"config.json",json({version:3,routes:[
       {src:"^/(?:index\\.html|googlea7e27f9bd4436667\\.html)?$",headers:BASE_HEADERS,continue:true},
       {src:"^/$",dest:"/index.html"},
-      {src:"^"+ROUTE+"$",dest:ROUTE},
       {handle:"filesystem"},
       {src:"^/.*$",status:404}
     ]}));

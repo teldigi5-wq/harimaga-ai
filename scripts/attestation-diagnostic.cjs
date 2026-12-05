@@ -13,9 +13,9 @@ function denied(){return new Response("Not found.",{status:404,headers:{...BASE_
 function csp(nonce){return "default-src 'none'; script-src 'nonce-"+nonce+"' https://www.gstatic.com/firebasejs/13.4.0/ https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/; style-src 'unsafe-inline'; img-src data: https://www.gstatic.com/recaptcha/ https://www.google.com/recaptcha/; connect-src https://firebaseappcheck.googleapis.com https://www.google.com/recaptcha/; frame-src https://www.google.com/recaptcha/ https://recaptcha.google.com/recaptcha/; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; worker-src 'none'";}
 // Shared with browser. No transport or persistence supplied by this code.
 function createSession(sdk,config,expiresAtMs,clock=Date.now){
-  let started=false,pair=null,state="ready";
+  let started=false,closed=false,pair=null,state="ready";
   const shape=t=>typeof t==="string"&&t.length<=16384&&/^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(t);
-  const live=()=>clock()<expiresAtMs;
+  const live=()=>!closed&&clock()<expiresAtMs;
   async function start(){
     if(started||!live())return false;
     started=true;state="running";
@@ -28,10 +28,10 @@ function createSession(sdk,config,expiresAtMs,clock=Date.now){
       const limitedToken=(await sdk.getLimitedUseToken(checker))?.token;
       if(!live()||!shape(limitedToken)||standardToken===limitedToken)throw Error();
       pair={standardToken,limitedToken};state="complete";return true;
-    }catch{pair=null;state="failed";return false;}
+    }catch{pair=null;if(!closed)state="failed";return false;}
   }
-  function take(){if(!live()){pair=null;state="expired";return null;}const value=pair;pair=null;if(value)state="transferred";return value;}
-  function clear(){started=true;pair=null;state="closed";}
+  function take(){if(!live()){pair=null;if(!closed)state="expired";return null;}const value=pair;pair=null;if(value)state="transferred";return value;}
+  function clear(){closed=true;started=true;pair=null;state="closed";}
   return Object.freeze({start,take,clear,status:()=>state});
 }
 function render(config,expiresAtMs,nonce){
