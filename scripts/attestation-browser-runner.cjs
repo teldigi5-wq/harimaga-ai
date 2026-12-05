@@ -10,6 +10,17 @@ const MAX_FRAME=1024*1024;
 const MAX_RUN_MS=5*60*1000;
 const EXPECTED={status:"PASS",standardVerification:true,standardRepeat:true,limitedFirstUse:true,replayRejected:true,providerConfirmedConsumed:true};
 const hex=s=>typeof s==="string"&&/^[a-f0-9]{64}$/.test(s);
+const PROBE_CODES=new Set(["PROBE_STANDARD_VERIFY","PROBE_STANDARD_REPEAT","PROBE_LIMITED_FIRST_USE","PROBE_REPLAY_NOT_CONFIRMED","PROBE_CREDENTIAL","PROBE_INPUT","PROBE_SETUP_OR_CLEANUP"]);
+const PAGE_CODES=new Set(["DEBUG_PROVIDER","SDK_INITIALIZATION","STANDARD_TOKEN_ACQUISITION","LIMITED_TOKEN_ACQUISITION"]);
+const RUN_CODES=new Set(["PREFLIGHT","BROWSER_START","DOCUMENT_NAVIGATION","DOCUMENT_REQUEST","DOCUMENT_RESPONSE","PAGE_INITIALIZATION","USER_ACTION_TIMEOUT","TOKEN_ACQUISITION_TIMEOUT","PAGE_ACQUISITION","PAGE_CLOSED_OR_EXPIRED","TOKEN_TRANSFER","LOCAL_VERIFICATION","BROWSER_CLEANUP",...PROBE_CODES,...PAGE_CODES]);
+function fixedFailure(code){return Error(RUN_CODES.has(code)?code:"PREFLIGHT");}
+function runnerFailureCode(error,fallback="PREFLIGHT"){return RUN_CODES.has(error?.message)?error.message:(RUN_CODES.has(fallback)?fallback:"PREFLIGHT");}
+function probeResultCode(stderr){
+ const value=typeof stderr==="string"?stderr.trim():"";
+ const match=/^FAIL_CODE: ([A-Z_]+)$/.exec(value);
+ return match&&PROBE_CODES.has(match[1])?match[1]:"LOCAL_VERIFICATION";
+}
+function pageFailureCode(value){return PAGE_CODES.has(value)?value:"PAGE_ACQUISITION";}
 function browserArgs(profile){return ["--remote-debugging-pipe","--user-data-dir="+profile,"--no-first-run","--no-default-browser-check","--disable-extensions","about:blank"];}
 function cleanEnv(source){
  const env={...source};
@@ -68,8 +79,8 @@ function createPipe(input,output,timeoutMs=15000){
 }
 function verifyLocally(input,credential){
  const pair=checkInput(input);
- const result=spawnSync(process.execPath,[path.resolve(__dirname,"../Backend/functions/tools/app-check-live-probe.cjs"),credential],{input:JSON.stringify(pair),encoding:"utf8",env:cleanEnv(process.env),timeout:60000,maxBuffer:65536,stdio:["pipe","pipe","ignore"],windowsHide:true});
- if(result.error||result.status!==0)throw Error("Live verifier failed");
+ const result=spawnSync(process.execPath,[path.resolve(__dirname,"../Backend/functions/tools/app-check-live-probe.cjs"),credential],{input:JSON.stringify(pair),encoding:"utf8",env:cleanEnv(process.env),timeout:60000,maxBuffer:65536,stdio:["pipe","pipe","pipe"],windowsHide:true});
+ if(result.error||result.status!==0)throw fixedFailure(probeResultCode(result.stderr));
  return validateReport(JSON.parse(result.stdout.trim()));
 }
 function browserExited(child){return !!child&&(child.exitCode!==null||child.signalCode!==null);}
@@ -79,6 +90,7 @@ async function runBrowser({browser,credential,access,smoke=false}){
  if(!/^(?:chrome|msedge|chromium)(?:\.exe)?$/i.test(path.basename(browser)))throw Error("Unsupported browser executable");
  const profile=fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()),"harimaga-attestation-browser-"));
  let child,pipe,session,exit,report;let failed=false,issued=false,documentAccepted=false;
+ let phase="BROWSER_START",eventFailure=null,lastState=null;
  try{
   child=spawn(browser,browserArgs(profile),{stdio:["ignore","ignore","ignore","pipe","pipe"],env:cleanEnv(process.env),windowsHide:false});
   exit=new Promise(resolve=>{child.once("exit",resolve);child.once("error",()=>{failed=true;resolve();});});
@@ -89,14 +101,17 @@ async function runBrowser({browser,credential,access,smoke=false}){
   ({sessionId:session}=await pipe.send("Target.attachToTarget",{targetId,flatten:true}));
   await send("Page.enable");
   await send("Runtime.enable");
+  await pipe.send("Target.activateTarget",{targetId});
   if(smoke){const result=await send("Runtime.evaluate",{expression:"location.href",returnByValue:true});if(result.result?.value!=="about:blank"||result.exceptionDetails)throw Error("Unexpected smoke document");return {status:"PASS",browserPipe:true,isolatedBlankPage:true};}
+  phase="DOCUMENT_NAVIGATION";
   const {frameTree}=await send("Page.getFrameTree");
   const topFrame=frameTree.frame.id;
   pipe.onEvent(msg=>{
    if(msg.sessionId!==session)return;
-   if(msg.method==="Page.frameNavigated"&&msg.params?.frame?.id===topFrame&&msg.params.frame.url!==URL&&msg.params.frame.url!=="about:blank")failed=true;
+   if(msg.method==="Page.frameNavigated"&&msg.params?.frame?.id===topFrame&&msg.params.frame.url!==URL&&msg.params.frame.url!=="about:blank"){failed=true;eventFailure="DOCUMENT_NAVIGATION";}
    if(msg.method!=="Fetch.requestPaused")return;
    const e=msg.params;
+   const eventPhase=e.responseStatusCode!==undefined||e.responseErrorReason!==undefined?"DOCUMENT_RESPONSE":"DOCUMENT_REQUEST";
    void (async()=>{
     try{
      if(e.frameId!==topFrame)throw Error("Unexpected frame");
@@ -108,11 +123,12 @@ async function runBrowser({browser,credential,access,smoke=false}){
       const headers=requestHeaders(e,access);issued=true;
       await send("Fetch.continueRequest",{requestId:e.requestId,headers,interceptResponse:true});
      }
-    }catch{failed=true;try{await send("Fetch.failRequest",{requestId:e.requestId,errorReason:"Aborted"});}catch{}}
+    }catch{failed=true;eventFailure=eventPhase;try{await send("Fetch.failRequest",{requestId:e.requestId,errorReason:"Aborted"});}catch{}}
    })();
   });
   await send("Fetch.enable",{patterns:[{urlPattern:URL,resourceType:"Document",requestStage:"Request"}]});
   const nav=await send("Page.navigate",{url:URL});if(nav.errorText||nav.frameId!==topFrame)throw Error("Navigation failed");
+  phase="PAGE_INITIALIZATION";
   const deadline=Date.now()+MAX_RUN_MS;
   const evaluate=async expression=>{
    const result=await send("Runtime.evaluate",{expression,returnByValue:true,awaitPromise:false});
@@ -123,22 +139,29 @@ async function runBrowser({browser,credential,access,smoke=false}){
   while(Date.now()<deadline&&!failed){
    if(documentAccepted){
     const state=await evaluate("location.href==="+literal+" && document.title==='HARIMAGA — App Check diagnostic' && typeof window.harimagaDiagnosticStatus==='function' ? window.harimagaDiagnosticStatus() : null");
-    if(["failed","expired","closed","transferred"].includes(state))throw Error("Diagnostic acquisition failed");
+    if(state!==lastState&&["ready","running","complete"].includes(state)){console.log("DIAGNOSTIC_STAGE: "+({ready:"PAGE_READY",running:"ACQUISITION_STARTED",complete:"ACQUISITION_COMPLETE"}[state]));lastState=state;}
+    if(state==="failed"){
+     const code=await evaluate("location.href==="+literal+" && typeof window.harimagaDiagnosticFailure==='function' ? window.harimagaDiagnosticFailure() : null");
+     throw fixedFailure(pageFailureCode(code));
+    }
+    if(["expired","closed","transferred"].includes(state))throw fixedFailure("PAGE_CLOSED_OR_EXPIRED");
     if(state==="complete"){
      if(failed)throw Error("Navigation changed");
+     phase="TOKEN_TRANSFER";
      const pair=await evaluate("location.href==="+literal+" && document.title==='HARIMAGA — App Check diagnostic' && typeof window.harimagaDiagnosticTake==='function' ? window.harimagaDiagnosticTake() : null");
      if(failed)throw Error("Navigation changed");
+     phase="LOCAL_VERIFICATION";
      report=verifyLocally(pair,credential);break;
     }
    }
    await sleep(300);
   }
-  if(!report)throw Error("Diagnostic did not complete");
- }finally{
+  if(!report)throw fixedFailure(eventFailure||(!documentAccepted?"DOCUMENT_RESPONSE":lastState==="ready"?"USER_ACTION_TIMEOUT":lastState==="running"?"TOKEN_ACQUISITION_TIMEOUT":"PAGE_INITIALIZATION"));
+ }catch(error){throw fixedFailure(eventFailure||runnerFailureCode(error,phase));}finally{
   if(pipe){try{await Promise.race([pipe.send("Browser.close").catch(()=>{}),sleep(2000)]);}catch{}pipe.stop();}
   if(child&&child.pid&&!browserExited(child)){await Promise.race([exit,sleep(5000)]);if(!browserExited(child)){child.kill();await Promise.race([exit,sleep(5000)]);}}
-  if(child&&child.pid&&!browserExited(child))throw Error("Browser cleanup incomplete");
-  fs.rmSync(profile,{recursive:true,force:true,maxRetries:5,retryDelay:300});
+  if(child&&child.pid&&!browserExited(child))throw fixedFailure("BROWSER_CLEANUP");
+  try{fs.rmSync(profile,{recursive:true,force:true,maxRetries:5,retryDelay:300});}catch{throw fixedFailure("BROWSER_CLEANUP");}
  }
  return report;
 }
@@ -152,5 +175,5 @@ async function cli(){
  const report=await runBrowser({browser:process.argv[2],credential:process.argv[3],access});
  console.log(JSON.stringify(report));console.log("PASS: disposable browser profile removed.");
 }
-module.exports={browserArgs,cleanEnv,requestHeaders,checkResponse,validateReport,createPipe,browserExited,URL};
-if(require.main===module)cli().catch(()=>{console.error("FAIL: diagnostic runner did not establish acceptance or cleanup. Do not bypass browser protections. No token or credential details displayed.");process.exitCode=1;});
+module.exports={browserArgs,cleanEnv,requestHeaders,checkResponse,validateReport,createPipe,browserExited,URL,runnerFailureCode,probeResultCode,pageFailureCode};
+if(require.main===module)cli().catch(error=>{console.error("FAIL_CODE: "+runnerFailureCode(error));console.error("Do not bypass browser protections. No token or credential details displayed.");process.exitCode=1;});

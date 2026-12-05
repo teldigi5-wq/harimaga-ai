@@ -52,5 +52,17 @@ async function cli(){
     console.log(JSON.stringify(result));
   }finally{await deleteApp(app);}
 }
-module.exports={runProbe,checkInput};
-if(require.main===module)cli().catch(()=>{console.error("FAIL: live attestation probe did not establish all required checks. No token or credential details displayed.");process.exitCode=1;});
+// Only fixed labels are emitted, never an SDK error, JWT, credential or stack.
+function probeFailureCode(error){
+ const codes=new Map([
+ ["Standard verification failed","PROBE_STANDARD_VERIFY"],
+ ["Standard repeat failed","PROBE_STANDARD_REPEAT"],
+ ["Limited first use failed","PROBE_LIMITED_FIRST_USE"],
+ ["Replay not independently confirmed","PROBE_REPLAY_NOT_CONFIRMED"],
+ ["Unexpected credential identity","PROBE_CREDENTIAL"],
+ ["Invalid probe input","PROBE_INPUT"]
+ ]);
+ return codes.get(error?.message)||"PROBE_SETUP_OR_CLEANUP";
+}
+module.exports={runProbe,checkInput,probeFailureCode};
+if(require.main===module)cli().catch(error=>{console.error("FAIL_CODE: "+probeFailureCode(error));process.exitCode=1;});

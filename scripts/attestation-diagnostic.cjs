@@ -13,7 +13,7 @@ function denied(){return new Response("Not found.",{status:404,headers:{...BASE_
 function csp(nonce){return "default-src 'none'; script-src 'nonce-"+nonce+"' https://www.gstatic.com/firebasejs/13.4.0/ https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/; style-src 'unsafe-inline'; img-src data: https://www.gstatic.com/recaptcha/ https://www.google.com/recaptcha/; connect-src https://firebaseappcheck.googleapis.com https://www.google.com/recaptcha/; frame-src https://www.google.com/recaptcha/ https://recaptcha.google.com/recaptcha/; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; worker-src 'none'";}
 // Shared with browser. No transport or persistence supplied by this code.
 function createSession(sdk,config,expiresAtMs,clock=Date.now){
-  let started=false,closed=false,pair=null,state="ready";
+  let started=false,closed=false,pair=null,state="ready",stage="DEBUG_PROVIDER",failure=null;
   const shape=t=>typeof t==="string"&&t.length<=16384&&/^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(t);
   const live=()=>!closed&&clock()<expiresAtMs;
   async function start(){
@@ -21,18 +21,21 @@ function createSession(sdk,config,expiresAtMs,clock=Date.now){
     started=true;state="running";
     try{
       if(globalThis.FIREBASE_APPCHECK_DEBUG_TOKEN!==undefined&&globalThis.FIREBASE_APPCHECK_DEBUG_TOKEN!==false)throw Error();
+      stage="SDK_INITIALIZATION";
       const app=sdk.initializeApp(config.firebaseConfig,"harimaga-attestation-diagnostic");
       const checker=sdk.initializeAppCheck(app,{provider:new sdk.ReCaptchaEnterpriseProvider(config.appCheckSiteKey),isTokenAutoRefreshEnabled:false});
+      stage="STANDARD_TOKEN_ACQUISITION";
       const standardToken=(await sdk.getToken(checker,false))?.token;
       if(!live()||!shape(standardToken))throw Error();
+      stage="LIMITED_TOKEN_ACQUISITION";
       const limitedToken=(await sdk.getLimitedUseToken(checker))?.token;
       if(!live()||!shape(limitedToken)||standardToken===limitedToken)throw Error();
       pair={standardToken,limitedToken};state="complete";return true;
-    }catch{pair=null;if(!closed)state="failed";return false;}
+    }catch{pair=null;if(!closed){state="failed";failure=stage;}return false;}
   }
   function take(){if(!live()){pair=null;if(!closed)state="expired";return null;}const value=pair;pair=null;if(value)state="transferred";return value;}
   function clear(){closed=true;started=true;pair=null;state="closed";}
-  return Object.freeze({start,take,clear,status:()=>state});
+  return Object.freeze({start,take,clear,status:()=>state,failure:()=>state==="failed"?failure:null});
 }
 function render(config,expiresAtMs,nonce){
   const data=JSON.stringify(config).replace(/</g,"\\u003c");
@@ -45,6 +48,7 @@ function render(config,expiresAtMs,nonce){
     'const button=document.getElementById("run"), status=document.getElementById("status");',
     'Object.defineProperty(window,"harimagaDiagnosticTake",{value:()=>session.take(),writable:false,configurable:false});',
     'Object.defineProperty(window,"harimagaDiagnosticStatus",{value:()=>session.status(),writable:false,configurable:false});',
+    'Object.defineProperty(window,"harimagaDiagnosticFailure",{value:()=>session.failure(),writable:false,configurable:false});',
     'window.addEventListener("pagehide",()=>session.clear(),{once:true});',
     'button.disabled=false;',
     'button.addEventListener("click",async event=>{if(!event.isTrusted)return;button.disabled=true;status.textContent="Running one attestation check.";const ok=await session.start();status.textContent=ok?"Tokens ready for the local operator verifier.":"Attestation unavailable. Close this page.";});'
