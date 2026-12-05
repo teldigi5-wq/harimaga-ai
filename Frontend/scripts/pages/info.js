@@ -95,27 +95,35 @@ function renderFaqs(filterText = "") {
 
     filtered.forEach((item, idx) => {
         const panelId = `faq-panel-${idx}`;
+        const accItem = createEl("div", { className: "accordion-item" });
+
         const btn = createEl("button", {
             type: "button",
-            className: "accordion-trigger",
+            className: "accordion-header",
             "aria-expanded": "false",
             "aria-controls": panelId
         }, [
-            createEl("span", {}, [item.q]),
-            createEl("i", { className: "fa-solid fa-chevron-down", "aria-hidden": "true" })
+            createEl("span", { className: "accordion-title" }, [item.q]),
+            createEl("span", { className: "accordion-icon", "aria-hidden": "true" }, [
+                createEl("i", { className: "fa-solid fa-chevron-down" })
+            ])
         ]);
 
-        const body = createEl("div", { id: panelId, className: "accordion-content", hidden: true }, [
-            createEl("p", { className: "text-sm p-3" }, [item.a])
+        const body = createEl("div", { id: panelId, className: "accordion-content", role: "region" }, [
+            createEl("div", { className: "accordion-content-inner" }, [
+                createEl("p", {}, [item.a])
+            ])
         ]);
 
         btn.addEventListener("click", () => {
             const expanded = btn.getAttribute("aria-expanded") === "true";
             btn.setAttribute("aria-expanded", String(!expanded));
-            body.hidden = expanded;
+            accItem.classList.toggle("is-active", !expanded);
         });
 
-        container.appendChild(createEl("div", { className: "accordion-item" }, [btn, body]));
+        accItem.appendChild(btn);
+        accItem.appendChild(body);
+        container.appendChild(accItem);
     });
 }
 

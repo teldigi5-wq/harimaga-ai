@@ -6,6 +6,7 @@
 
 import { bootPlatform } from "../core/app.js";
 import { fetchJson, resolveRootUrl } from "../core/config.js";
+import { getCurrentLanguage, t } from "../core/i18n.js";
 import { createEl } from "../utils/dom.js";
 import { showToast } from "../components/notifications.js";
 
@@ -13,6 +14,9 @@ let servicesCatalog = [];
 let conversations = [];
 let activeConvId = null;
 let ttsEnabled = false;
+let activeRecognition = null;
+let isRecording = false;
+let userEditedVoiceLang = false;
 
 function nowTimeLabel() {
     return new Intl.DateTimeFormat("en-LK", { hour: "2-digit", minute: "2-digit" }).format(new Date());
@@ -161,11 +165,106 @@ function submitQuery(rawText) {
     renderMessages();
 }
 
+function showVoiceNotice(message) {
+    const notice = document.getElementById("aiVoiceNotice");
+    const noticeText = document.getElementById("aiVoiceNoticeText");
+    if (notice && noticeText) {
+        noticeText.textContent = message;
+        notice.hidden = false;
+    }
+}
+
+function hideVoiceNotice() {
+    const notice = document.getElementById("aiVoiceNotice");
+    if (notice) notice.hidden = true;
+}
+
+function setRecordingUI(active, langCode = "en-US", interimText = "") {
+    const micBtn = document.getElementById("aiComposerMicBtn");
+    const statusBar = document.getElementById("aiVoiceStatusBar");
+    const statusText = document.getElementById("aiVoiceStatusText");
+    const interimEl = document.getElementById("aiVoiceInterimText");
+
+    if (micBtn) {
+        micBtn.classList.toggle("is-recording", active);
+        micBtn.setAttribute("aria-pressed", String(active));
+        micBtn.setAttribute(
+            "aria-label",
+            active ? t("ai.voiceStopLabel", "Stop voice recording") : t("ai.voiceStart", "Start voice input")
+        );
+        const icon = micBtn.querySelector("i");
+        if (icon) {
+            icon.className = active ? "fa-solid fa-stop" : "fa-solid fa-microphone";
+        }
+    }
+
+    if (statusBar) {
+        statusBar.hidden = !active;
+    }
+
+    if (active && statusText) {
+        statusText.textContent = `${t("ai.voiceListening", "Listening")} (${langCode})...`;
+    }
+
+    if (interimEl) {
+        interimEl.textContent = interimText || t("ai.voiceSpeakPrompt", "Speak clearly into your microphone. Edit or tap Send when ready.");
+    }
+}
+
+function stopVoiceRecognition() {
+    if (activeRecognition) {
+        try {
+            activeRecognition.stop();
+        } catch {
+            // Ignore already-stopped instance
+        }
+    }
+    isRecording = false;
+    setRecordingUI(false);
+}
+
+function mapSpeechError(errorCode) {
+    switch (errorCode) {
+        case "not-allowed":
+        case "service-not-allowed":
+            return "Microphone permission was denied. Allow microphone access in your browser settings to use voice-to-text input.";
+        case "audio-capture":
+            return "No microphone was detected on this device. Connect a microphone and try again.";
+        case "no-speech":
+            return "No speech was detected. Tap the microphone button and speak clearly.";
+        case "network":
+            return "Browser speech recognition service could not be reached. Check your connection or type your query directly.";
+        case "language-not-supported":
+            return "The selected voice language is not supported by your browser speech engine. Try English (en-US) or type your query.";
+        default:
+            return "Voice recognition could not complete. You can continue typing your question in the input box.";
+    }
+}
+
+function syncVoiceLanguageToPortal() {
+    if (userEditedVoiceLang) return;
+    const langSelect = document.getElementById("aiVoiceLangSelect");
+    if (!langSelect) return;
+    const map = { en: "en-US", si: "si-LK", ta: "ta-IN" };
+    const target = map[getCurrentLanguage()];
+    if (target) langSelect.value = target;
+}
+
 function bindVoiceControls() {
-    const voiceBtn = document.getElementById("aiVoiceInputBtn");
+    const micBtn = document.getElementById("aiComposerMicBtn");
+    const stopBtn = document.getElementById("aiVoiceStopBtn");
+    const noticeClose = document.getElementById("aiVoiceNoticeClose");
     const input = document.getElementById("aiChatInput");
     const langSelect = document.getElementById("aiVoiceLangSelect");
     const ttsBtn = document.getElementById("aiTtsToggleBtn");
+
+    syncVoiceLanguageToPortal();
+    langSelect?.addEventListener("change", () => {
+        userEditedVoiceLang = true;
+    });
+    window.addEventListener("hm:languagechange", syncVoiceLanguageToPortal);
+
+    noticeClose?.addEventListener("click", hideVoiceNotice);
 
     ttsBtn?.addEventListener("click", () => {
         if (!("speechSynthesis" in window)) {
@@ -179,28 +278,118 @@ function bindVoiceControls() {
     });
 
     const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (!voiceBtn) return;
+    if (!micBtn) return;
 
     if (!SpeechRec) {
-        voiceBtn.addEventListener("click", () => {
-            showToast("Browser speech recognition is unavailable; type your search query instead.", "warning");
+        micBtn.classList.add("is-unsupported");
+        micBtn.setAttribute("title", "Voice input is unsupported in this browser");
+        micBtn.addEventListener("click", () => {
+            const msg = "Voice-to-text input is not supported in this browser (Web Speech API unavailable). Please type your query directly.";
+            showVoiceNotice(msg);
+            showToast("Browser speech recognition unavailable.", "warning");
+            input?.focus();
         });
         return;
     }
 
-    voiceBtn.addEventListener("click", () => {
+    stopBtn?.addEventListener("click", () => {
+        stopVoiceRecognition();
+        input?.focus();
+    });
+
+    micBtn.addEventListener("click", () => {
+        hideVoiceNotice();
+
+        if (isRecording && activeRecognition) {
+            stopVoiceRecognition();
+            input?.focus();
+            return;
+        }
+
         const recognition = new SpeechRec();
-        recognition.lang = langSelect?.value || "en-US";
-        showToast(`Listening (${recognition.lang})...`, "info", 2200);
+        const selectedLang = langSelect?.value || "en-US";
+        recognition.lang = selectedLang;
+        recognition.interimResults = true;
+        recognition.continuous = false;
+        recognition.maxAlternatives = 1;
+
+        let committedBase = input?.value.trim() || "";
+        let manuallyAborted = false;
+
+        recognition.onstart = () => {
+            isRecording = true;
+            setRecordingUI(true, selectedLang);
+        };
+
         recognition.onresult = (event) => {
-            const transcript = event.results?.[0]?.[0]?.transcript || "";
-            if (transcript && input) {
-                input.value = transcript;
+            let finalText = "";
+            let interimText = "";
+
+            for (let i = event.resultIndex; i < event.results.length; i += 1) {
+                const res = event.results[i];
+                const transcript = res?.[0]?.transcript || "";
+                if (res.isFinal) {
+                    finalText += transcript;
+                } else {
+                    interimText += transcript;
+                }
+            }
+
+            const combined = [committedBase, finalText.trim(), interimText.trim()]
+                .filter(Boolean)
+                .join(" ")
+                .replace(/\s+/g, " ")
+                .trim();
+
+            if (input) {
+                input.value = combined;
+            }
+
+            if (finalText.trim()) {
+                committedBase = [committedBase, finalText.trim()].filter(Boolean).join(" ").trim();
+            }
+
+            setRecordingUI(true, selectedLang, interimText.trim() || finalText.trim());
+        };
+
+        recognition.onerror = (event) => {
+            const code = event?.error || "unknown";
+            if (code === "aborted" && manuallyAborted) return;
+            const friendly = mapSpeechError(code);
+            showVoiceNotice(friendly);
+            showToast(friendly, "warning", 4200);
+        };
+
+        recognition.onend = () => {
+            if (activeRecognition === recognition) {
+                activeRecognition = null;
+            }
+            isRecording = false;
+            setRecordingUI(false);
+            if (input && input.value.trim()) {
                 input.focus();
             }
         };
-        recognition.onerror = () => showToast("Voice capture did not complete.", "warning");
-        recognition.start();
+
+        const originalStop = recognition.stop.bind(recognition);
+        recognition.stop = () => {
+            manuallyAborted = true;
+            originalStop();
+        };
+
+        try {
+            activeRecognition = recognition;
+            recognition.start();
+        } catch (error) {
+            activeRecognition = null;
+            isRecording = false;
+            setRecordingUI(false);
+            const msg = error?.name === "NotAllowedError"
+                ? mapSpeechError("not-allowed")
+                : "Could not start voice recognition. Check microphone permissions and try again.";
+            showVoiceNotice(msg);
+            showToast(msg, "warning");
+        }
     });
 }
 
@@ -236,6 +425,7 @@ async function initAiPage() {
 
     form?.addEventListener("submit", (e) => {
         e.preventDefault();
+        if (isRecording) stopVoiceRecognition();
         if (!input?.value.trim()) return;
         submitQuery(input.value);
         input.value = "";

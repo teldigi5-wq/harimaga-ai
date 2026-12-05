@@ -312,6 +312,7 @@ function bindWorkflowEvents() {
 
     document.getElementById("wfClearDraftBtn")?.addEventListener("click", () => {
         step1Form?.reset();
+        step1Form?.querySelectorAll("input, select").forEach((el) => setFieldError(el));
         clearSessionDraft();
         showToast("Session draft cleared.", "info");
     });
@@ -373,8 +374,12 @@ function bindWorkflowEvents() {
     document.getElementById("wfFileInput")?.addEventListener("change", (e) => {
         const picked = [...(e.target.files || [])];
         picked.forEach((f) => {
-            workflowState.files.push({ name: f.name, sizeLabel: formatFileSize(f.size) });
+            const exists = workflowState.files.some((item) => item.name === f.name && item.size === f.size);
+            if (!exists) {
+                workflowState.files.push({ name: f.name, size: f.size, sizeLabel: formatFileSize(f.size) });
+            }
         });
+        e.target.value = "";
         renderAttachedFiles();
     });
 

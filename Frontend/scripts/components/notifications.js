@@ -28,11 +28,17 @@ export function showToast(message, variant = "info", durationMs = 3400) {
     };
     const toast = createEl("div", { className: `hm-toast is-${variant}`, role: "status" }, [
         createEl("i", { className: `fa-solid ${iconMap[variant] || iconMap.info}`, "aria-hidden": "true" }),
-        createEl("span", {}, [message])
+        createEl("span", {}, [message]),
+        createEl("button", {
+            type: "button",
+            className: "hm-toast-close",
+            "aria-label": "Dismiss notification",
+            onClick: () => toast.remove()
+        }, [createEl("i", { className: "fa-solid fa-xmark", "aria-hidden": "true" })])
     ]);
     stack.appendChild(toast);
     window.setTimeout(() => {
-        toast.remove();
+        if (toast.isConnected) toast.remove();
     }, durationMs);
 }
 
@@ -104,8 +110,13 @@ export function toggleNotifications(forceOpen = null) {
     }
 }
 
+let notificationsBound = false;
+
 export async function initNotifications() {
     updateBadge();
+
+    if (notificationsBound) return;
+    notificationsBound = true;
 
     document.getElementById("hmNotifBtn")?.addEventListener("click", (e) => {
         e.stopPropagation();

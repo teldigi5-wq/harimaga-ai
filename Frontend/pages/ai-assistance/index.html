@@ -3,6 +3,11 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#092B55" />
+    <script src="../../scripts/core/prepaint.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=DM+Sans:wght@500;600;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" />
     <meta name="description" content="Hari AI Government Assistant — Natural language search interface, trilingual voice controls, knowledge base citations, context awareness, and guided application links." />
     <title>Hari AI Government Assistant | Hari Maga</title>
 
@@ -74,10 +79,6 @@
                             <option value="si-LK">සිංහල Voice</option>
                             <option value="ta-IN">தமிழ் Voice</option>
                         </select>
-                        <button type="button" id="aiVoiceInputBtn" class="btn btn-outline btn-sm" title="Voice input">
-                            <i class="fa-solid fa-microphone" aria-hidden="true"></i>
-                            <span>Voice Input</span>
-                        </button>
                         <button type="button" id="aiTtsToggleBtn" class="btn btn-outline btn-sm" aria-pressed="false" title="Text-to-Speech UI preference">
                             <i class="fa-solid fa-volume-high" aria-hidden="true"></i>
                             <span>TTS: Off</span>
@@ -86,22 +87,40 @@
                     </div>
                 </div>
 
-                <div class="alert alert-warning text-xs m-3 mb-0" role="note">
-                    <div class="alert-icon"><i class="fa-solid fa-plug-circle-xmark" aria-hidden="true"></i></div>
-                    <div class="alert-content">
-                        <strong>AI Backend Not Connected:</strong> This frontend provides the Hari AI interaction workspace, trilingual voice input UI, and service matching without generating simulated AI answers or fabricated official guidance.
-                    </div>
-                </div>
-
                 <div id="aiMessages" class="ai-messages" aria-live="polite"></div>
 
                 <!-- Service Recommendations & AI Guided Applications Strip -->
-                <div class="p-3 border-t" style="background:var(--hm-bg-subtle);">
+                <div class="ai-recommendations-strip">
                     <div class="flex justify-between items-center flex-wrap gap-2 mb-2">
                         <strong class="text-xs">AI Guided Applications &amp; Service Recommendations</strong>
                         <a href="../services/index.html" class="text-xs text-primary-brand">Browse All Services</a>
                     </div>
                     <div id="aiRecommendedServices" class="flex flex-wrap gap-2"></div>
+                </div>
+
+                <!-- Voice Input Status & Permission/Error Feedback -->
+                <div id="aiVoiceStatusBar" class="ai-voice-status-bar" role="status" aria-live="polite" hidden>
+                    <div class="ai-voice-status-left">
+                        <span class="ai-voice-wave" aria-hidden="true">
+                            <span></span><span></span><span></span><span></span>
+                        </span>
+                        <div class="ai-voice-status-copy">
+                            <strong id="aiVoiceStatusText">Listening...</strong>
+                            <small id="aiVoiceInterimText" class="text-muted">Speak clearly into your microphone.</small>
+                        </div>
+                    </div>
+                    <button type="button" id="aiVoiceStopBtn" class="btn btn-danger btn-sm">
+                        <i class="fa-solid fa-stop" aria-hidden="true"></i>
+                        <span data-i18n="ai.voiceStop">Stop</span>
+                    </button>
+                </div>
+
+                <div id="aiVoiceNotice" class="alert alert-warning text-xs ai-voice-notice" role="alert" hidden>
+                    <div class="alert-icon"><i class="fa-solid fa-microphone-slash" aria-hidden="true"></i></div>
+                    <div class="alert-content" id="aiVoiceNoticeText"></div>
+                    <button type="button" id="aiVoiceNoticeClose" class="alert-close" aria-label="Dismiss voice notice">
+                        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                    </button>
                 </div>
 
                 <form id="aiChatForm" class="ai-input-form">
@@ -114,7 +133,18 @@
                         placeholder="Ask about Sri Lankan government services, documents, or procedures..."
                         data-i18n-placeholder="ai.inputPlaceholder"
                     />
-                    <button type="submit" class="btn btn-primary" data-i18n="ai.send">Send</button>
+                    <button
+                        type="button"
+                        id="aiComposerMicBtn"
+                        class="ai-mic-btn"
+                        aria-label="Start voice input"
+                        data-i18n-aria="ai.voiceStart"
+                        aria-pressed="false"
+                        title="Voice input (Speech-to-Text)"
+                    >
+                        <i class="fa-solid fa-microphone" aria-hidden="true"></i>
+                    </button>
+                    <button type="submit" id="aiSendBtn" class="btn btn-primary" data-i18n="ai.send">Send</button>
                 </form>
             </section>
         </div>

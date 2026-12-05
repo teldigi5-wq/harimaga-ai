@@ -7,6 +7,7 @@
 import { APP_CONFIG, fetchJson } from "./config.js";
 import { PrefStorage } from "../utils/storage.js";
 
+const LOCALE_CACHE_PREFIX = "hm_locale_v2_";
 const localeCache = new Map();
 let activeLanguage = APP_CONFIG.defaultLanguage;
 let activeMessages = {};
@@ -33,15 +34,32 @@ export function getCurrentLanguage() {
 }
 
 /**
- * Loads and caches a locale JSON file.
+ * Loads and caches a locale JSON file in memory and sessionStorage.
  */
 async function loadLocale(lang) {
     const safeLang = APP_CONFIG.supportedLanguages.includes(lang) ? lang : APP_CONFIG.defaultLanguage;
     if (localeCache.has(safeLang)) {
         return localeCache.get(safeLang);
     }
+
+    try {
+        const cachedRaw = window.sessionStorage.getItem(LOCALE_CACHE_PREFIX + safeLang);
+        if (cachedRaw) {
+            const parsed = JSON.parse(cachedRaw);
+            localeCache.set(safeLang, parsed);
+            return parsed;
+        }
+    } catch {
+        // Ignore sessionStorage restrictions
+    }
+
     const messages = await fetchJson(`locales/${safeLang}.json`);
     localeCache.set(safeLang, messages);
+    try {
+        window.sessionStorage.setItem(LOCALE_CACHE_PREFIX + safeLang, JSON.stringify(messages));
+    } catch {
+        // Ignore quota restrictions
+    }
     return messages;
 }
 
@@ -99,6 +117,7 @@ export async function setLanguage(lang) {
     }
 
     applyTranslations(document);
+    document.documentElement.classList.remove("hm-i18n-pending");
     window.dispatchEvent(new CustomEvent("hm:languagechange", { detail: { language: safeLang } }));
     return safeLang;
 }

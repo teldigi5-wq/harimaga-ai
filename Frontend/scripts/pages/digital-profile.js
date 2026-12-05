@@ -5,7 +5,7 @@
  */
 
 import { bootPlatform } from "../core/app.js";
-import { createEl } from "../utils/dom.js";
+import { createEl, trapFocus } from "../utils/dom.js";
 import { isValidEmail, isValidSriLankanPhone } from "../utils/validation.js";
 import { showToast } from "../components/notifications.js";
 
@@ -57,7 +57,8 @@ function renderProfile() {
         personalGrid.appendChild(makeFieldBox("Full Legal Name", state.personal.fullName, "Verification Unavailable"));
         personalGrid.appendChild(makeFieldBox("National Identity Card (NIC)", state.personal.nic, "Not Verified"));
         personalGrid.appendChild(makeFieldBox("Date of Birth", state.personal.dob, "Not Verified"));
-        personalGrid.appendChild(makeFieldBox("Nationality & Gender", state.personal.nationality || "", "Not Verified"));
+        const natGender = [state.personal.nationality, state.personal.gender].filter(Boolean).join(" • ");
+        personalGrid.appendChild(makeFieldBox("Nationality & Gender", natGender, "Not Verified"));
         personalGrid.appendChild(makeFieldBox("Preferred Language", state.personal.preferredLanguage, "User-Provided"));
     }
 
@@ -117,12 +118,29 @@ function renderProfile() {
     }
 }
 
+let releaseModalTrap = null;
+let lastModalTrigger = null;
+let avatarObjectUrl = null;
+
+function closeProfileModal() {
+    const backdrop = document.getElementById("profModalBackdrop");
+    if (!backdrop || backdrop.hidden) return;
+    backdrop.hidden = true;
+    releaseModalTrap?.();
+    releaseModalTrap = null;
+    if (lastModalTrigger instanceof HTMLElement) {
+        lastModalTrigger.focus();
+    }
+}
+
 function openFormModal(title, fields, onSave) {
     const backdrop = document.getElementById("profModalBackdrop");
+    const modal = backdrop?.querySelector(".a11y-modal");
     const titleEl = document.getElementById("profModalTitle");
     const form = document.getElementById("profModalForm");
     if (!backdrop || !titleEl || !form) return;
 
+    lastModalTrigger = document.activeElement;
     titleEl.textContent = title;
     form.innerHTML = "";
 
@@ -152,7 +170,7 @@ function openFormModal(title, fields, onSave) {
         createEl("button", {
             type: "button",
             className: "btn btn-outline",
-            onClick: () => { backdrop.hidden = true; }
+            onClick: closeProfileModal
         }, ["Cancel"]),
         createEl("button", { type: "submit", className: "btn btn-primary" }, ["Save to Session"])
     ]);
@@ -162,20 +180,32 @@ function openFormModal(title, fields, onSave) {
         e.preventDefault();
         const data = Object.fromEntries(new FormData(form).entries());
         if (onSave(data) !== false) {
-            backdrop.hidden = true;
+            closeProfileModal();
             renderProfile();
         }
     };
 
     backdrop.hidden = false;
+    if (modal) {
+        releaseModalTrap = trapFocus(modal);
+    }
+    form.querySelector("input")?.focus();
 }
 
 function bindEvents() {
+    document.querySelectorAll(".dash-nav a[href^='#']").forEach((link) => {
+        link.addEventListener("click", () => {
+            document.querySelectorAll(".dash-nav a[href^='#']").forEach((l) => l.classList.toggle("is-active", l === link));
+        });
+    });
+
     document.getElementById("profPhotoUpload")?.addEventListener("change", (e) => {
         const file = e.target.files?.[0];
         if (!file) return;
         const imgEl = document.getElementById("profAvatarImg");
-        if (imgEl) imgEl.src = URL.createObjectURL(file);
+        if (avatarObjectUrl) URL.revokeObjectURL(avatarObjectUrl);
+        avatarObjectUrl = URL.createObjectURL(file);
+        if (imgEl) imgEl.src = avatarObjectUrl;
         showToast("Profile photo updated for current browser session only.", "info");
     });
 
@@ -265,8 +295,12 @@ function bindEvents() {
         showToast("Session profile entries cleared.", "info");
     });
 
-    document.getElementById("profModalClose")?.addEventListener("click", () => {
-        document.getElementById("profModalBackdrop").hidden = true;
+    document.getElementById("profModalClose")?.addEventListener("click", closeProfileModal);
+    document.getElementById("profModalBackdrop")?.addEventListener("click", (e) => {
+        if (e.target.id === "profModalBackdrop") closeProfileModal();
+    });
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeProfileModal();
     });
 }
 

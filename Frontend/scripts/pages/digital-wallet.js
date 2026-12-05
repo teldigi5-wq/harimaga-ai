@@ -5,7 +5,7 @@
  */
 
 import { bootPlatform } from "../core/app.js";
-import { createEl } from "../utils/dom.js";
+import { createEl, trapFocus } from "../utils/dom.js";
 import { formatFileSize } from "../utils/formatters.js";
 import { setFieldError } from "../utils/validation.js";
 import { showToast } from "../components/notifications.js";
@@ -168,7 +168,17 @@ function bindEvents() {
     document.querySelectorAll("#walletOfficialCats [data-official-cat]").forEach((btn) => {
         btn.addEventListener("click", () => {
             sessionWallet.officialCat = btn.dataset.officialCat;
-            document.querySelectorAll("#walletOfficialCats [data-official-cat]").forEach((b) => b.classList.toggle("is-active", b === btn));
+            document.querySelectorAll("#walletOfficialCats [data-official-cat]").forEach((b) => {
+                const isActive = b === btn;
+                b.classList.toggle("is-active", isActive);
+                b.setAttribute("aria-selected", String(isActive));
+            });
+            const officialHeading = document.querySelector("#walletOfficialContent h3");
+            if (officialHeading) {
+                officialHeading.textContent = btn.dataset.officialCat === "all"
+                    ? "No Officially Issued Documents Available"
+                    : `No Officially Issued ${btn.textContent.trim()} Available`;
+            }
         });
     });
 
@@ -178,18 +188,44 @@ function bindEvents() {
     });
 
     const uploadBackdrop = document.getElementById("walletUploadBackdrop");
-    const closeUpload = () => { if (uploadBackdrop) uploadBackdrop.hidden = true; };
-    document.getElementById("walletOpenUploadBtn")?.addEventListener("click", () => { if (uploadBackdrop) uploadBackdrop.hidden = false; });
+    const uploadModal = uploadBackdrop?.querySelector(".a11y-modal");
+    let releaseUploadTrap = null;
+    let lastUploadFocus = null;
+    const closeUpload = () => {
+        if (!uploadBackdrop || uploadBackdrop.hidden) return;
+        uploadBackdrop.hidden = true;
+        releaseUploadTrap?.();
+        releaseUploadTrap = null;
+        if (lastUploadFocus instanceof HTMLElement) lastUploadFocus.focus();
+    };
+    document.getElementById("walletOpenUploadBtn")?.addEventListener("click", () => {
+        if (!uploadBackdrop) return;
+        lastUploadFocus = document.activeElement;
+        uploadBackdrop.hidden = false;
+        if (uploadModal) releaseUploadTrap = trapFocus(uploadModal);
+        document.getElementById("upDocTitle")?.focus();
+    });
     document.getElementById("walletUploadClose")?.addEventListener("click", closeUpload);
     document.getElementById("walletUploadCancel")?.addEventListener("click", closeUpload);
+    uploadBackdrop?.addEventListener("click", (e) => {
+        if (e.target === uploadBackdrop) closeUpload();
+    });
 
     document.getElementById("walletUploadForm")?.addEventListener("submit", (e) => {
         e.preventDefault();
-        const title = document.getElementById("upDocTitle").value.trim();
-        const category = document.getElementById("upDocCat").value;
-        const expiryDate = document.getElementById("upDocExpiry").value;
-        const file = document.getElementById("upDocFile").files?.[0];
-        if (!title || !file) return;
+        const titleEl = document.getElementById("upDocTitle");
+        const categoryEl = document.getElementById("upDocCat");
+        const expiryEl = document.getElementById("upDocExpiry");
+        const fileEl = document.getElementById("upDocFile");
+        const title = titleEl.value.trim();
+        const category = categoryEl.value;
+        const expiryDate = expiryEl.value;
+        const file = fileEl.files?.[0];
+        let ok = true;
+
+        if (!title) { setFieldError(titleEl, "Enter a document title."); ok = false; } else setFieldError(titleEl);
+        if (!file) { setFieldError(fileEl, "Select a PDF, PNG, or JPG file."); ok = false; } else setFieldError(fileEl);
+        if (!ok) return;
 
         const objectUrl = URL.createObjectURL(file);
         sessionWallet.userDocuments.unshift({
@@ -239,6 +275,13 @@ function bindEvents() {
     document.getElementById("walletPreviewClose")?.addEventListener("click", closePreview);
     document.getElementById("walletPreviewDone")?.addEventListener("click", closePreview);
     previewBackdrop?.addEventListener("click", (e) => { if (e.target === previewBackdrop) closePreview(); });
+
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+            closeUpload();
+            closePreview();
+        }
+    });
 }
 
 async function initWalletPage() {

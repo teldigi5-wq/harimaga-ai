@@ -4,15 +4,40 @@
  * File: scripts/components/header.js
  */
 
-import { setLanguage, getCurrentLanguage } from "../core/i18n.js";
+import { setLanguage, getCurrentLanguage, t } from "../core/i18n.js";
 import { toggleTheme } from "../core/theme.js";
 import { openAccessibilityPanel } from "../core/accessibility.js";
 import { toggleNotifications, showToast } from "./notifications.js";
+import { trapFocus } from "../utils/dom.js";
+
+function normalizePathname(href) {
+    try {
+        return new URL(href, window.location.href).pathname.replace(/\/+$/, "");
+    } catch {
+        return "";
+    }
+}
 
 function setActiveNav(activePage) {
-    if (!activePage) return;
-    document.querySelectorAll("[data-nav-id]").forEach((link) => {
-        const isCurrent = link.dataset.navId === activePage;
+    const currentPath = window.location.pathname.replace(/\/+$/, "");
+    const isSubMode = document.body.dataset.catalogMode === "physical";
+
+    document.querySelectorAll(".site-nav [data-nav-id]").forEach((link) => {
+        const isCurrent = Boolean(activePage) && link.dataset.navId === activePage;
+        link.classList.toggle("is-active", isCurrent);
+        if (isCurrent) {
+            link.setAttribute("aria-current", "page");
+        } else {
+            link.removeAttribute("aria-current");
+        }
+    });
+
+    // Highlight exact route match in More Menu and Mobile Drawer (avoiding duplicate active items)
+    document.querySelectorAll("#hmMoreMenuDropdown a[href], #hmMobileDrawer a[href]").forEach((link) => {
+        const linkPath = normalizePathname(link.getAttribute("href"));
+        const matchesPath = Boolean(linkPath && currentPath && linkPath === currentPath);
+        const matchesFallback = !matchesPath && !isSubMode && Boolean(activePage) && link.dataset.navId === activePage;
+        const isCurrent = matchesPath || matchesFallback;
         link.classList.toggle("is-active", isCurrent);
         if (isCurrent) {
             link.setAttribute("aria-current", "page");
@@ -21,6 +46,8 @@ function setActiveNav(activePage) {
         }
     });
 }
+
+let headerBound = false;
 
 export function initHeader(activePage = "home") {
     const header = document.getElementById("siteHeader");
@@ -35,6 +62,13 @@ export function initHeader(activePage = "home") {
 
     setActiveNav(activePage);
 
+    if (headerBound || header?.dataset.hmHeaderInit === "true") {
+        if (langSelect) langSelect.value = getCurrentLanguage();
+        return;
+    }
+    headerBound = true;
+    if (header) header.dataset.hmHeaderInit = "true";
+
     if (langSelect) {
         langSelect.value = getCurrentLanguage();
         langSelect.addEventListener("change", (e) => {
@@ -44,7 +78,10 @@ export function initHeader(activePage = "home") {
 
     themeBtn?.addEventListener("click", () => {
         const next = toggleTheme();
-        showToast(`Switched to ${next === "dark" ? "Dark" : "Light"} mode.`, "info", 2000);
+        const label = next === "dark"
+            ? t("a11y.dark", "Dark")
+            : t("a11y.light", "Light");
+        showToast(`${label} theme active.`, "info", 2000);
     });
 
     if (header) {
@@ -61,6 +98,7 @@ export function initHeader(activePage = "home") {
 
     moreBtn?.addEventListener("click", (e) => {
         e.stopPropagation();
+        toggleNotifications(false);
         const nextOpen = moreDropdown.hidden;
         moreDropdown.hidden = !nextOpen;
         moreBtn.setAttribute("aria-expanded", String(nextOpen));
@@ -85,15 +123,20 @@ export function initHeader(activePage = "home") {
         }
     });
 
+    let releaseDrawerFocus = null;
     const setDrawerOpen = (open) => {
         if (!mobileDrawer || !mobileBackdrop) return;
+        if (open) closeMoreMenu();
         mobileDrawer.hidden = !open;
         mobileBackdrop.hidden = !open;
         mobileBtn?.setAttribute("aria-expanded", String(open));
         document.body.style.overflow = open ? "hidden" : "";
         if (open) {
+            releaseDrawerFocus = trapFocus(mobileDrawer);
             mobileClose?.focus();
         } else {
+            releaseDrawerFocus?.();
+            releaseDrawerFocus = null;
             mobileBtn?.focus();
         }
     };
@@ -103,7 +146,13 @@ export function initHeader(activePage = "home") {
     mobileBackdrop?.addEventListener("click", () => setDrawerOpen(false));
 
     mobileDrawer?.querySelectorAll("a").forEach((link) => {
-        link.addEventListener("click", () => setDrawerOpen(false));
+        link.addEventListener("click", () => {
+            mobileDrawer.hidden = true;
+            mobileBackdrop.hidden = true;
+            document.body.style.overflow = "";
+            releaseDrawerFocus?.();
+            releaseDrawerFocus = null;
+        });
     });
 
     document.addEventListener("keydown", (e) => {

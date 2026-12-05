@@ -1,17 +1,29 @@
 /* =========================================================
    HARI MAGA | RIGHT PATH
-   GLOBAL FOOTER COMPONENT
+   PREMIUM GLOBAL FOOTER
    File: styles/components/footer.css
    ========================================================= */
 
+
+/* ---------------------------------------------------------
+   01. MAIN FOOTER
+   --------------------------------------------------------- */
+
 .site-footer {
-    background-color: #092B55;
+    position: relative;
+    background: #092B55;
     color: #E2ECFF;
     padding-top: 4rem;
-    padding-bottom: 2rem;
-    border-top: 4px solid #3157D5;
+    padding-bottom: 1.5rem;
+    border-top: 3px solid #3157D5;
     margin-top: auto;
+    overflow: hidden;
 }
+
+
+/* ---------------------------------------------------------
+   02. FOOTER GRID
+   --------------------------------------------------------- */
 
 .footer-grid {
     display: grid;
@@ -21,11 +33,17 @@
     border-bottom: 1px solid rgba(255, 255, 255, 0.12);
 }
 
+
+/* ---------------------------------------------------------
+   03. BRAND
+   --------------------------------------------------------- */
+
 .footer-brand {
     display: inline-flex;
     align-items: center;
     gap: 0.75rem;
     margin-bottom: 1rem;
+    text-decoration: none;
 }
 
 .footer-brand img {
@@ -37,25 +55,30 @@
 }
 
 .footer-brand-title {
+    display: block;
     font-size: 1.15rem;
     font-weight: 800;
     color: #FFFFFF;
-    display: block;
 }
 
 .footer-brand-tagline {
+    display: block;
     font-size: 0.78rem;
     color: #93B4FF;
-    display: block;
 }
 
 .footer-about {
-    color: #CBD8F6;
-    font-size: var(--font-size-sm);
-    line-height: 1.7;
     max-width: 36ch;
     margin-bottom: 1rem;
+    color: #CBD8F6;
+    font-size: var(--font-size-sm);
+    line-height: 1.8;
 }
+
+
+/* ---------------------------------------------------------
+   04. FOOTER COLUMNS
+   --------------------------------------------------------- */
 
 .footer-col h3 {
     color: #FFFFFF;
@@ -63,13 +86,13 @@
     font-weight: var(--font-weight-bold);
     letter-spacing: 0.04em;
     text-transform: uppercase;
-    margin-bottom: 1rem;
+    margin-bottom: 1.15rem;
 }
 
 .footer-links {
     display: flex;
     flex-direction: column;
-    gap: 0.65rem;
+    gap: 0.75rem;
 }
 
 .footer-links a,
@@ -77,31 +100,110 @@
     color: #CBD8F6;
     font-size: var(--font-size-sm);
     text-align: left;
-    transition: color var(--transition-fast), transform var(--transition-fast);
+    transition:
+        color 0.25s ease,
+        transform 0.25s ease;
 }
 
 .footer-links a:hover,
 .footer-links button:hover {
     color: #FFFFFF;
-    transform: translateX(3px);
+    transform: translateX(4px);
 }
+
+
+/* ---------------------------------------------------------
+   05. FULL WIDTH LANDSCAPE BANNER
+   --------------------------------------------------------- */
+
+.footer-landscape {
+    position: relative;
+    width: 100%;
+    height: clamp(180px, 20vw, 310px);
+    margin-top: 1.5rem;
+    overflow: hidden;
+    isolation: isolate;
+    background: #071D39;
+}
+
+.footer-landscape-image {
+    position: absolute;
+    inset: 0;
+
+    display: block;
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center 55%;
+
+    filter: brightness(0.85) saturate(1.12);
+
+    transform: scale(1.001);
+    transition: transform 1.2s ease;
+}
+
+/* Cinematic Gradient Overlay */
+
+.footer-landscape-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+
+    background:
+        linear-gradient(
+            to bottom,
+            #092B55 0%,
+            rgba(9, 43, 85, 0.48) 12%,
+            transparent 35%,
+            transparent 72%,
+            rgba(9, 43, 85, 0.35) 88%,
+            #092B55 100%
+        );
+}
+
+/* Optional subtle image enhancement */
+
+@media (hover: hover) {
+    .footer-landscape:hover .footer-landscape-image {
+        transform: scale(1.025);
+    }
+}
+
+
+/* ---------------------------------------------------------
+   06. COPYRIGHT AREA
+   --------------------------------------------------------- */
 
 .footer-bottom {
     display: flex;
     align-items: center;
     justify-content: space-between;
     flex-wrap: wrap;
+
     gap: 1rem;
-    padding-top: 1.5rem;
+    padding-top: 1.25rem;
+
     font-size: var(--font-size-xs);
     color: #A9B8CF;
+}
+
+.footer-bottom p {
+    margin: 0;
+    line-height: 1.7;
 }
 
 .footer-bottom-links {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
-    gap: 1.25rem;
+    gap: 1.5rem;
+}
+
+.footer-bottom-links a {
+    color: #A9B8CF;
+    transition: color 0.25s ease;
 }
 
 .footer-bottom-links a:hover {
@@ -109,25 +211,39 @@
     text-decoration: underline;
 }
 
-/* Back to top */
+
+/* ---------------------------------------------------------
+   07. BACK TO TOP
+   --------------------------------------------------------- */
+
 .back-to-top-btn {
     position: fixed;
     right: 1.5rem;
     bottom: 1.5rem;
     z-index: var(--z-sticky);
+
     width: 44px;
     height: 44px;
+
     border-radius: var(--radius-full);
     background-color: var(--hm-blue);
     color: #FFFFFF;
+
     box-shadow: var(--shadow-md);
+
     display: inline-flex;
     align-items: center;
     justify-content: center;
+
     opacity: 0;
     visibility: hidden;
     transform: translateY(10px);
-    transition: opacity var(--transition-fast), visibility var(--transition-fast), transform var(--transition-fast), background-color var(--transition-fast);
+
+    transition:
+        opacity 0.25s ease,
+        visibility 0.25s ease,
+        transform 0.25s ease,
+        background-color 0.25s ease;
 }
 
 .back-to-top-btn.is-visible {
@@ -140,15 +256,82 @@
     background-color: var(--hm-navy);
 }
 
+
+/* ---------------------------------------------------------
+   08. TABLET RESPONSIVE
+   --------------------------------------------------------- */
+
 @media (max-width: 992px) {
+
     .footer-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 2.5rem;
     }
+
+    .footer-landscape {
+        height: 220px;
+    }
+
 }
 
+
+/* ---------------------------------------------------------
+   09. MOBILE RESPONSIVE
+   --------------------------------------------------------- */
+
 @media (max-width: 600px) {
+
+    .site-footer {
+        padding-top: 2.75rem;
+        padding-bottom: 1.25rem;
+    }
+
     .footer-grid {
         grid-template-columns: minmax(0, 1fr);
         gap: 2rem;
+        padding-bottom: 2rem;
     }
+
+    .footer-about {
+        max-width: 48ch;
+    }
+
+    .footer-landscape {
+        height: 155px;
+        margin-top: 1rem;
+    }
+
+    .footer-landscape-image {
+        object-position: center center;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+        padding-top: 1rem;
+    }
+
+    .footer-bottom-links {
+        gap: 1rem;
+        row-gap: 0.75rem;
+    }
+
+}
+
+
+/* ---------------------------------------------------------
+   10. SMALL MOBILE DEVICES
+   --------------------------------------------------------- */
+
+@media (max-width: 380px) {
+
+    .footer-landscape {
+        height: 125px;
+    }
+
+    .footer-bottom-links {
+        gap: 0.75rem;
+    }
+
 }

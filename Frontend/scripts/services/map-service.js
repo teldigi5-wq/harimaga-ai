@@ -5,7 +5,7 @@
  */
 
 import { resolveRootUrl } from "../core/config.js";
-import { createEl } from "../utils/dom.js";
+import { createEl, escapeHtml } from "../utils/dom.js";
 import { haversineKm } from "../utils/formatters.js";
 
 export class OfficeMapController {
@@ -75,7 +75,9 @@ export class OfficeMapController {
             const bounds = [];
             offices.forEach((office) => {
                 const marker = window.L.marker([office.lat, office.lng]).addTo(this.map);
-                marker.bindPopup(`<strong>${office.name}</strong><br>${office.address}<br><small>${office.district} • ${office.postalCode || ""}</small>`);
+                marker.bindPopup(
+                    `<strong>${escapeHtml(office.name)}</strong><br>${escapeHtml(office.address)}<br><small>${escapeHtml(office.district)} • ${escapeHtml(office.postalCode || "")}</small>`
+                );
                 marker.on("click", () => this.selectOffice(office.id, false));
                 this.markers.set(office.id, marker);
                 bounds.push([office.lat, office.lng]);
@@ -84,6 +86,7 @@ export class OfficeMapController {
             if (bounds.length > 0) {
                 this.map.fitBounds(bounds, { padding: [32, 32], maxZoom: 13 });
             }
+            window.setTimeout(() => this.map?.invalidateSize?.(), 150);
         }
 
         this.renderOfficeList();

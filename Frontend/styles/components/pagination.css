@@ -75,7 +75,7 @@
    --------------------------------------------------------- */
 
 .pagination-item.is-active {
-    color: var(--color-white);
+    color: #FFFFFF;
     background: var(--color-primary);
     border-color: var(--color-primary);
 

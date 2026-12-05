@@ -83,7 +83,17 @@ function bindEvents() {
 
     document.querySelectorAll("#ncCategoryTabs [data-nc-cat]").forEach((btn) => {
         btn.addEventListener("click", () => {
-            document.querySelectorAll("#ncCategoryTabs [data-nc-cat]").forEach((b) => b.classList.toggle("is-active", b === btn));
+            document.querySelectorAll("#ncCategoryTabs [data-nc-cat]").forEach((b) => {
+                const active = b === btn;
+                b.classList.toggle("is-active", active);
+                b.setAttribute("aria-selected", String(active));
+            });
+            const heading = document.querySelector("#ncListContainer h3");
+            if (heading) {
+                heading.textContent = btn.dataset.ncCat === "all"
+                    ? "No Notifications in Selected Category"
+                    : `No ${btn.textContent.trim()} Recorded`;
+            }
         });
     });
 

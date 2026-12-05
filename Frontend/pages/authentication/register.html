@@ -3,9 +3,13 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Register for a Hari Maga citizen account with Email and Mobile OTP verification interfaces." />
-    <title>Citizen Registration | Hari Maga</title>
-
+    <meta name="theme-color" content="#092B55" />
+    <script src="../../scripts/core/prepaint.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=DM+Sans:wght@500;600;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" />
+    <meta name="description" content="Create a Hari Maga citizen account and verify your email address." />
+    <title>Citizen Registration</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
     <link rel="stylesheet" href="../../styles/main.css" />
     <link rel="stylesheet" href="../../styles/pages/authentication.css" />
@@ -15,45 +19,51 @@
     <div id="site-header"></div>
 
     <main id="main-content" class="page-main auth-stage container">
-        <section class="auth-card" style="width:min(540px,100%);" aria-labelledby="registerHeading">
+        <section class="auth-card hm-registration-card" aria-labelledby="registerHeading">
             <div class="auth-card-header">
                 <div class="auth-badge-icon" aria-hidden="true"><i class="fa-solid fa-user-plus"></i></div>
                 <h1 id="registerHeading">Citizen Registration</h1>
                 <p>Account creation, password strength check, and verification steps</p>
             </div>
 
-            <div class="hm-tab-bar" role="tablist" aria-label="Registration and Verification Steps">
-                <button type="button" class="hm-tab-btn is-active" data-auth-tab="reg-details" role="tab" aria-selected="true">1. Account Details</button>
-                <button type="button" class="hm-tab-btn" data-auth-tab="reg-email-verify" role="tab" aria-selected="false">2. Email Verification</button>
-                <button type="button" class="hm-tab-btn" data-auth-tab="reg-otp-verify" role="tab" aria-selected="false">3. Mobile OTP</button>
+            <div class="hm-registration-steps" aria-label="Registration progress">
+                <button type="button" class="hm-step is-active" data-register-step="details" aria-current="step">
+                    <span class="hm-step-number">1.</span> Account Details
+                </button>
+                <button type="button" class="hm-step" data-register-step="email" disabled>
+                    <span class="hm-step-number">2.</span> Email Verification
+                </button>
+                <button type="button" class="hm-step" data-register-step="mobile" disabled>
+                    <span class="hm-step-number">3.</span> Mobile OTP <span class="hm-optional-label">(Optional)</span>
+                </button>
             </div>
 
-            <!-- TAB 1: REGISTRATION -->
-            <div id="authTab-reg-details">
+            <!-- STEP 1: ACCOUNT DETAILS -->
+            <section id="registerStep-details" class="hm-register-panel" aria-labelledby="detailsTitle">
+
                 <form id="hmRegisterForm" class="form" novalidate>
                     <div class="form-group">
-                        <label for="regFullName" class="form-label required">Full Name</label>
-                        <input type="text" id="regFullName" class="form-input" placeholder="Enter your legal full name" required />
+                        <label for="regFullName" class="form-label required">Full Legal Name</label>
+                        <input type="text" id="regFullName" name="fullName" class="form-input" autocomplete="name" placeholder="Enter your legal full name" required />
                     </div>
+
                     <div class="form-row">
                         <div class="form-group">
                             <label for="regNic" class="form-label required">NIC Number</label>
-                            <input type="text" id="regNic" class="form-input" placeholder="12-digit or 9-digit + V/X" required />
+                            <input type="text" id="regNic" name="nic" class="form-input" autocomplete="off" placeholder="12 digits or 9 digits + V/X" maxlength="12" required />
+                            <small class="hm-field-hint">New: 12 digits · Old: 9 digits followed by V or X</small>
                         </div>
                         <div class="form-group">
                             <label for="regPhone" class="form-label required">Mobile Number</label>
-                            <input type="tel" id="regPhone" class="form-input" placeholder="+94 7X XXX XXXX" required />
+                            <input type="tel" id="regPhone" name="mobile" class="form-input" autocomplete="tel" placeholder="+94 7X XXX XXXX" required />
                         </div>
                     </div>
-                    <div class="form-group">
-                        <label for="regEmail" class="form-label required">Email Address</label>
-                        <input type="email" id="regEmail" class="form-input" placeholder="name@example.lk" required />
-                    </div>
+
                     <div class="form-group">
                         <label for="regPassword" class="form-label required">Password</label>
                         <div class="password-wrap">
-                            <input type="password" id="regPassword" class="form-input" placeholder="Minimum 8 characters" required />
-                            <button type="button" class="password-toggle-btn" data-toggle-password="regPassword" aria-label="Toggle password visibility">
+                            <input type="password" id="regPassword" name="password" class="form-input" autocomplete="new-password" placeholder="Create a strong password" required />
+                            <button type="button" class="password-toggle-btn" data-toggle-password="regPassword" aria-label="Show password" aria-pressed="false">
                                 <i class="fa-regular fa-eye" aria-hidden="true"></i>
                             </button>
                         </div>
@@ -63,56 +73,212 @@
                                 <strong id="pwStrengthLabel">Not entered</strong>
                             </div>
                             <div class="pw-strength-bar"><div id="pwStrengthFill" class="pw-strength-fill"></div></div>
-                            <ul class="pw-checklist">
+                            <ul class="pw-checklist hm-password-rules">
                                 <li id="pwRuleLength"><i class="fa-regular fa-circle" aria-hidden="true"></i> 8+ characters</li>
-                                <li id="pwRuleUpper"><i class="fa-regular fa-circle" aria-hidden="true"></i> Uppercase letter</li>
-                                <li id="pwRuleNumber"><i class="fa-regular fa-circle" aria-hidden="true"></i> Number (0–9)</li>
-                                <li id="pwRuleSymbol"><i class="fa-regular fa-circle" aria-hidden="true"></i> Special symbol</li>
+                                <li id="pwRuleCase"><i class="fa-regular fa-circle" aria-hidden="true"></i> Uppercase and lowercase letters</li>
+                                <li id="pwRuleNumber"><i class="fa-regular fa-circle" aria-hidden="true"></i> At least one number (0–9)</li>
+                                <li id="pwRuleSymbol"><i class="fa-regular fa-circle" aria-hidden="true"></i> At least one special symbol</li>
+                                <li id="pwRuleCommon"><i class="fa-regular fa-circle" aria-hidden="true"></i> Not a commonly used password</li>
                             </ul>
                         </div>
                     </div>
-                    <div id="registerStatusBox" class="alert alert-warning text-xs" hidden role="status"></div>
-                    <button type="submit" class="btn btn-primary w-full">Validate Registration Form</button>
-                </form>
-            </div>
 
-            <!-- TAB 2: EMAIL VERIFICATION -->
-            <div id="authTab-reg-email-verify" hidden>
-                <div class="alert alert-info mb-4 text-xs" role="note">
-                    <strong>Email Verification Interface:</strong> Once an email verification service is connected, citizens enter the verification token sent to their registered email.
-                </div>
+                    <div class="form-group">
+                        <label for="regConfirmPassword" class="form-label required">Confirm Password</label>
+                        <div class="password-wrap">
+                            <input type="password" id="regConfirmPassword" name="confirmPassword" class="form-input" autocomplete="new-password" placeholder="Enter your password again to confirm it" required />
+                            <button type="button" class="password-toggle-btn" data-toggle-password="regConfirmPassword" aria-label="Show confirm password" aria-pressed="false">
+                                <i class="fa-regular fa-eye" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                        <small class="hm-field-hint">Enter your password again to confirm it.</small>
+                        <small id="passwordMatchStatus" class="hm-match-status" aria-live="polite"></small>
+                    </div>
+
+<fieldset class="hm-consent-fieldset">
+
+    <legend>Terms &amp; Privacy Consent</legend>
+
+    <div class="hm-consent-list">
+
+        <label class="hm-consent-option">
+            <input
+                type="checkbox"
+                id="consentTerms"
+                name="consentTerms"
+                required
+            >
+
+            <span>
+                I agree to the
+                <a
+                    href="../info/terms-and-conditions.html"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    Terms &amp; Conditions
+                </a>.
+            </span>
+        </label>
+
+
+        <label class="hm-consent-option">
+            <input
+                type="checkbox"
+                id="consentPrivacy"
+                name="consentPrivacy"
+                required
+            >
+
+            <span>
+                I acknowledge the
+                <a
+                    href="../info/privacy-policy.html"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    Privacy Policy
+                </a>.
+            </span>
+        </label>
+
+
+        <label class="hm-consent-option">
+            <input
+                type="checkbox"
+                id="consentProcessing"
+                name="consentProcessing"
+                required
+            >
+
+            <span>
+                I consent to the processing of my personal
+                information for the purposes described in the
+                Privacy Policy.
+            </span>
+        </label>
+
+    </div>
+
+    <p class="hm-consent-note">
+        Please review and accept all required acknowledgements
+        before continuing with registration.
+    </p>
+
+    <small
+        id="consentError"
+        class="hm-field-error"
+        role="alert"
+        hidden
+    >
+        Please accept all required acknowledgements.
+    </small>
+
+</fieldset>
+
+                    <div id="registerStatusBox" class="alert alert-warning text-xs" hidden role="status"></div>
+                    <button type="submit" class="btn btn-primary w-full hm-next-button">
+                        Next <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                    </button>
+                </form>
+            </section>
+
+            <!-- STEP 2: EMAIL VERIFICATION -->
+            <section id="registerStep-email" class="hm-register-panel" hidden aria-labelledby="emailTitle">
+                                
+                   <div class="hm-email-instructions">
+
+        <!-- Introduction -->
+        <p class="hm-email-intro">
+            Enter the email address you want to associate with your
+            Hari Maga citizen account, then click the
+            <strong>Verify Now</strong> button to receive a secure
+            verification link.
+        </p>
+
+        <!-- Instructions -->
+        <div class="hm-email-steps">
+
+            <h3>After submitting your email address:</h3>
+
+            <ol>
+                <li>
+                    Open your email inbox.
+                </li>
+
+                <li>
+                    Find the verification email sent by Hari Maga.
+                </li>
+
+                <li>
+                    Open the email and click the
+                    <strong>Verify Email Address</strong> link.
+                </li>
+
+                <li>
+                    Once your email has been successfully verified,
+                    return to the Hari Maga website.
+                </li>
+
+                <li>
+                    Sign in to your account using your registered credentials.
+                </li>
+            </ol>
+
+        </div>
+
+    </div>
+
                 <form id="hmEmailVerifyForm" class="form" novalidate>
                     <div class="form-group">
                         <label for="verifyEmailAddr" class="form-label required">Email Address</label>
-                        <input type="email" id="verifyEmailAddr" class="form-input" placeholder="name@example.lk" required />
+                        <input type="email" id="verifyEmailAddr" name="email" class="form-input" autocomplete="email" placeholder="name@example.lk" required />
                     </div>
-                    <div class="form-group">
-                        <label for="verifyEmailCode" class="form-label required">6-Digit Verification Code</label>
-                        <input type="text" id="verifyEmailCode" class="form-input" inputmode="numeric" maxlength="6" placeholder="000000" required />
-                    </div>
-                    <div id="emailVerifyStatus" class="alert alert-warning text-xs" hidden role="status"></div>
-                    <button type="submit" class="btn btn-primary w-full">Verify Email Token</button>
+                    <div id="emailVerifyStatus" class="hm-inline-status" role="status" aria-live="polite" hidden></div>
+                    <button type="submit" id="sendVerificationButton" class="btn btn-primary w-full">
+                        <i class="fa-regular fa-envelope" aria-hidden="true"></i> Verify Now
+                    </button>
                 </form>
-            </div>
 
-            <!-- TAB 3: MOBILE OTP VERIFICATION -->
-            <div id="authTab-reg-otp-verify" hidden>
-                <div class="alert alert-info mb-4 text-xs" role="note">
-                    <strong>Mobile OTP Interface:</strong> SMS gateway integration is required to dispatch and verify one-time passcodes.
+                <div id="emailSentNotice" class="hm-verification-notice" hidden>
+                    <div class="hm-notice-icon"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></div>
+                    <div>
+                        <h3>Check your email to complete verification</h3>
+                        <p>For your security, open the verification email on the same device you are using for Hari Maga registration. Select the verification link in that email to confirm your address.</p>
+                        <p class="hm-notice-small">If you do not see the email, check your spam or junk folder. You can request a new verification email if needed.</p>
+                    </div>
                 </div>
+
+                <div id="emailVerifiedPanel" class="hm-email-verified" hidden>
+                    <div class="hm-verified-icon"><i class="fa-solid fa-circle-check" aria-hidden="true"></i></div>
+                    <h3>Email address verified</h3>
+                    <p>Your email address has been successfully verified. You can now continue to sign in.</p>
+                    <a href="signin.html" class="btn btn-primary w-full">Go to Login <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                </div>
+
+                <div class="hm-step-actions">
+                    <button type="button" class="btn btn-outline" data-register-back="details"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back</button>
+                    <button type="button" class="btn btn-outline" data-register-step="mobile">Mobile OTP (Optional)</button>
+                </div>
+            </section>
+
+            <!-- STEP 3: OPTIONAL MOBILE VERIFICATION -->
+            <section id="registerStep-mobile" class="hm-register-panel" hidden aria-labelledby="mobileTitle">
+                <h2 id="mobileTitle" class="hm-step-title">Mobile OTP <span class="hm-optional-label">(Optional)</span></h2>
+                <p class="hm-step-description">Mobile verification is optional at registration. You can skip this step and verify your mobile number later from Account Security.</p>
                 <form id="hmMobileOtpForm" class="form" novalidate>
                     <div class="form-group">
-                        <label for="otpMobileNumber" class="form-label required">Sri Lankan Mobile Number</label>
-                        <input type="tel" id="otpMobileNumber" class="form-input" placeholder="+94 7X XXX XXXX" required />
+                        <label for="otpMobileNumber" class="form-label">Mobile Number</label>
+                        <input type="tel" id="otpMobileNumber" class="form-input" autocomplete="tel" placeholder="+94 7X XXX XXXX" />
                     </div>
-                    <div class="form-group">
-                        <label for="otpCodeInput" class="form-label required">6-Digit Mobile OTP</label>
-                        <input type="text" id="otpCodeInput" class="form-input" inputmode="numeric" maxlength="6" placeholder="000000" required />
-                    </div>
-                    <div id="mobileOtpStatus" class="alert alert-warning text-xs" hidden role="status"></div>
-                    <button type="submit" class="btn btn-primary w-full">Verify Mobile OTP</button>
+                    <div id="mobileOtpStatus" class="hm-inline-status" role="status" aria-live="polite" hidden></div>
+                    <button type="submit" class="btn btn-primary w-full">Request Mobile Verification</button>
                 </form>
-            </div>
+                <div class="hm-step-actions">
+                    <button type="button" class="btn btn-outline" data-register-back="email"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to Email</button>
+                    <span class="hm-field-hint">Complete email verification before signing in.</span>
+                </div>
+            </section>
 
             <div class="auth-footer-links">
                 <span>Already registered?</span>

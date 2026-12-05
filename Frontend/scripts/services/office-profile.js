@@ -6,7 +6,7 @@
 
 import { bootPlatform } from "../core/app.js";
 import { fetchJson, resolveRootUrl } from "../core/config.js";
-import { createEl } from "../utils/dom.js";
+import { createEl, escapeHtml } from "../utils/dom.js";
 import { haversineKm } from "../utils/formatters.js";
 import { showToast } from "../components/notifications.js";
 
@@ -103,10 +103,19 @@ async function initOfficeProfile() {
                 maxZoom: 18,
                 attribution: "&copy; OpenStreetMap contributors"
             }).addTo(map);
-            window.L.marker([office.lat, office.lng]).addTo(map).bindPopup(`<strong>${office.name}</strong>`).openPopup();
+            window.L.marker([office.lat, office.lng]).addTo(map).bindPopup(`<strong>${escapeHtml(office.name)}</strong>`).openPopup();
+            window.setTimeout(() => map.invalidateSize(), 150);
         } catch {
             mapEl.textContent = "Map preview unavailable.";
         }
+    } else if (mapEl) {
+        mapEl.innerHTML = "";
+        mapEl.appendChild(
+            createEl("div", { className: "empty-state", style: "height:100%;border:none;" }, [
+                createEl("i", { className: "fa-solid fa-map-location-dot fa-2x text-primary-brand", "aria-hidden": "true" }),
+                createEl("p", { className: "text-xs text-muted" }, ["Interactive map unavailable offline. Use the OpenStreetMap or Google Maps direction buttons."])
+            ])
+        );
     }
 
     document.getElementById("opCalcDistanceBtn")?.addEventListener("click", () => {

@@ -32,21 +32,21 @@
 
 #passport-page {
 
-    --passport-primary: #092B55;
-    --passport-secondary: #0B2D50;
+    --passport-primary: var(--hm-navy);
+    --passport-secondary: var(--hm-navy);
 
-    --passport-accent: #2563EB;
-    --passport-accent-light: #EFF6FF;
+    --passport-accent: var(--hm-blue);
+    --passport-accent-light: var(--hm-blue-light);
 
     --passport-dark: #071D38;
 
-    --passport-background: #F5F8FC;
-    --passport-white: #FFFFFF;
+    --passport-background: var(--hm-bg-subtle);
+    --passport-white: var(--hm-surface);
 
-    --passport-text: #1E293B;
-    --passport-muted: #64748B;
+    --passport-text: var(--hm-text-primary);
+    --passport-muted: var(--hm-text-secondary);
 
-    --passport-border: #E2E8F0;
+    --passport-border: var(--hm-border);
 
     --passport-success: #16A34A;
     --passport-warning: #F59E0B;
@@ -4730,4 +4730,246 @@
 
     }
 
+}
+
+
+/* =========================================================
+   DARK MODE SUPPORT FOR PHYSICAL PASSPORT GUIDE
+   ========================================================= */
+
+html[data-theme="dark"] #passport-page {
+    background: var(--hm-bg);
+    color: var(--hm-text-primary);
+}
+
+html[data-theme="dark"] #passport-page .passport-breadcrumb-section {
+    background: var(--hm-bg-subtle);
+    border-color: var(--hm-border);
+}
+
+html[data-theme="dark"] #passport-page .passport-hero {
+    background:
+        radial-gradient(circle at 80% 25%, rgba(96, 142, 255, 0.22), transparent 36%),
+        linear-gradient(120deg, #071326 0%, #0D1E38 55%, #112647 100%);
+}
+
+html[data-theme="dark"] #passport-page .passport-hero-badge {
+    background: rgba(19, 34, 59, 0.88);
+    border-color: var(--hm-border);
+    color: var(--hm-navy);
+}
+
+html[data-theme="dark"] #passport-page .passport-visual-card {
+    background: rgba(19, 34, 59, 0.92);
+    border-color: var(--hm-border-strong);
+}
+
+html[data-theme="dark"] #passport-page .passport-services,
+html[data-theme="dark"] #passport-page .passport-documents,
+html[data-theme="dark"] #passport-page .passport-locations,
+html[data-theme="dark"] #passport-page .passport-notices {
+    background: var(--hm-bg);
+}
+
+html[data-theme="dark"] #passport-page .passport-quick-info,
+html[data-theme="dark"] #passport-page .passport-process,
+html[data-theme="dark"] #passport-page .passport-fees,
+html[data-theme="dark"] #passport-page .passport-before-visit,
+html[data-theme="dark"] #passport-page .passport-faq,
+html[data-theme="dark"] #passport-page .passport-disclaimer {
+    background: var(--hm-bg-subtle);
+}
+
+html[data-theme="dark"] #passport-page .hero-floating-card,
+html[data-theme="dark"] #passport-page .passport-quick-grid,
+html[data-theme="dark"] #passport-page .passport-service-card,
+html[data-theme="dark"] #passport-page .timeline-content,
+html[data-theme="dark"] #passport-page .document-sidebar,
+html[data-theme="dark"] #passport-page .document-main,
+html[data-theme="dark"] #passport-page #document-service-select,
+html[data-theme="dark"] #passport-page .document-check-item,
+html[data-theme="dark"] #passport-page .fee-card,
+html[data-theme="dark"] #passport-page .payment-guidance,
+html[data-theme="dark"] #passport-page .location-card,
+html[data-theme="dark"] #passport-page .visit-preparation-card,
+html[data-theme="dark"] #passport-page .faq-item,
+html[data-theme="dark"] #passport-page .faq-question,
+html[data-theme="dark"] #passport-page .passport-modal-dialog {
+    background: var(--hm-surface);
+    border-color: var(--hm-border);
+    color: var(--hm-text-primary);
+}
+
+html[data-theme="dark"] #passport-page .service-card-info,
+html[data-theme="dark"] #passport-page .service-details-btn,
+html[data-theme="dark"] #passport-page .timeline-tip,
+html[data-theme="dark"] #passport-page .process-disclaimer,
+html[data-theme="dark"] #passport-page .document-sidebar-note,
+html[data-theme="dark"] #passport-page .document-count,
+html[data-theme="dark"] #passport-page .document-item-tag,
+html[data-theme="dark"] #passport-page .fee-highlight,
+html[data-theme="dark"] #passport-page .location-information-banner,
+html[data-theme="dark"] #passport-page .notice-bottom,
+html[data-theme="dark"] #passport-page .passport-modal-header,
+html[data-theme="dark"] #passport-page .modal-information-block,
+html[data-theme="dark"] #passport-page .modal-notice,
+html[data-theme="dark"] #passport-page .passport-modal-footer {
+    background: var(--hm-surface-elevated);
+    border-color: var(--hm-border);
+    color: var(--hm-text-secondary);
+}
+
+html[data-theme="dark"] #passport-page .service-details-btn:hover {
+    background: var(--hm-blue);
+    color: #FFFFFF;
+}
+
+html[data-theme="dark"] #passport-page .document-check-item:hover {
+    background: var(--hm-surface-elevated);
+    border-color: var(--hm-blue);
+}
+
+html[data-theme="dark"] #passport-page .document-check-item.is-checked {
+    background: var(--hm-success-light);
+    border-color: var(--hm-success);
+}
+
+html[data-theme="dark"] #passport-page .document-completion-message {
+    background: var(--hm-success-light);
+    color: var(--hm-success);
+    border-color: var(--hm-success);
+}
+
+html[data-theme="dark"] #passport-page .document-reset-btn {
+    background: var(--hm-danger-light);
+    color: var(--hm-danger);
+    border-color: var(--hm-danger);
+}
+
+html[data-theme="dark"] #passport-page .document-warning,
+html[data-theme="dark"] #passport-page .location-status {
+    background: var(--hm-warning-light);
+    color: var(--hm-warning);
+    border-color: var(--hm-warning);
+}
+
+html[data-theme="dark"] #passport-page .notice-info {
+    background: var(--hm-info-light);
+    border-color: var(--hm-info);
+}
+
+html[data-theme="dark"] #passport-page .notice-warning {
+    background: var(--hm-warning-light);
+    border-color: var(--hm-warning);
+}
+
+html[data-theme="dark"] #passport-page .notice-danger {
+    background: var(--hm-danger-light);
+    border-color: var(--hm-danger);
+}
+
+html[data-theme="dark"] #passport-page .notice-success {
+    background: var(--hm-success-light);
+    border-color: var(--hm-success);
+}
+
+html[data-theme="dark"] #passport-page .passport-emblem,
+html[data-theme="dark"] #passport-page .floating-icon,
+html[data-theme="dark"] #passport-page .quick-info-icon,
+html[data-theme="dark"] #passport-page .document-sidebar-icon,
+html[data-theme="dark"] #passport-page .fee-icon,
+html[data-theme="dark"] #passport-page .payment-guidance-icon,
+html[data-theme="dark"] #passport-page .location-icon,
+html[data-theme="dark"] #passport-page .visit-icon,
+html[data-theme="dark"] #passport-page .modal-heading-icon,
+html[data-theme="dark"] #passport-page .service-icon-blue {
+    background: var(--hm-blue-light);
+    color: var(--hm-blue);
+}
+
+html[data-theme="dark"] #passport-page .service-icon-purple,
+html[data-theme="dark"] #passport-page .fee-icon-purple,
+html[data-theme="dark"] #passport-page .location-icon-purple {
+    background: var(--purple-light);
+    color: var(--purple);
+}
+
+html[data-theme="dark"] #passport-page .service-icon-orange,
+html[data-theme="dark"] #passport-page .fee-icon-orange,
+html[data-theme="dark"] #passport-page .notice-warning .notice-icon {
+    background: var(--hm-warning-light);
+    color: var(--hm-warning);
+}
+
+html[data-theme="dark"] #passport-page .service-icon-red,
+html[data-theme="dark"] #passport-page .notice-danger .notice-icon {
+    background: var(--hm-danger-light);
+    color: var(--hm-danger);
+}
+
+html[data-theme="dark"] #passport-page .service-icon-green,
+html[data-theme="dark"] #passport-page .fee-icon-green,
+html[data-theme="dark"] #passport-page .notice-success .notice-icon {
+    background: var(--hm-success-light);
+    color: var(--hm-success);
+}
+
+html[data-theme="dark"] #passport-page .service-icon-cyan,
+html[data-theme="dark"] #passport-page .location-icon-blue,
+html[data-theme="dark"] #passport-page .notice-info .notice-icon {
+    background: var(--cyan-light);
+    color: var(--cyan);
+}
+
+html[data-theme="dark"] #passport-page .document-progress-track {
+    background: var(--hm-surface-muted);
+}
+
+html[data-theme="dark"] #passport-page .passport-btn-outline {
+    background: var(--hm-surface);
+    color: var(--hm-navy);
+    border-color: var(--hm-border-strong);
+}
+
+html[data-theme="dark"] #passport-page .passport-btn-outline:hover {
+    background: var(--hm-blue);
+    color: #FFFFFF;
+    border-color: var(--hm-blue);
+}
+
+html[data-theme="dark"] #passport-page .passport-btn-primary,
+html[data-theme="dark"] #passport-page .passport-btn-modal {
+    background: var(--hm-btn-primary-bg);
+    color: #FFFFFF;
+}
+
+html[data-theme="dark"] #passport-page .passport-btn-primary:hover,
+html[data-theme="dark"] #passport-page .passport-btn-modal:hover {
+    background: var(--hm-btn-primary-hover);
+}
+
+html[data-theme="dark"] #passport-page .final-cta-primary {
+    background: #FFFFFF;
+    color: #092B55;
+}
+
+html[data-theme="dark"] #passport-page .passport-modal-close {
+    background: var(--hm-surface-muted);
+    color: var(--hm-text-primary);
+}
+
+html[data-theme="dark"] #passport-page h1,
+html[data-theme="dark"] #passport-page h2,
+html[data-theme="dark"] #passport-page h3,
+html[data-theme="dark"] #passport-page h4,
+html[data-theme="dark"] #passport-page strong {
+    color: var(--hm-navy);
+}
+
+html[data-theme="dark"] #passport-page .passport-final-cta h2,
+html[data-theme="dark"] #passport-page .passport-final-cta p,
+html[data-theme="dark"] #passport-page .passport-final-cta strong,
+html[data-theme="dark"] #passport-page .faq-intro h2,
+html[data-theme="dark"] #passport-page .faq-intro p {
+    color: #FFFFFF;
 }

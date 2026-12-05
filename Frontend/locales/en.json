@@ -139,10 +139,15 @@
     "newChat": "New Conversation",
     "clearChat": "Clear Thread",
     "inputPlaceholder": "Ask about Sri Lankan government services, documents, or procedures...",
-    "send": "Send"
+    "send": "Send",
+    "voiceStart": "Start voice input",
+    "voiceStop": "Stop",
+    "voiceStopLabel": "Stop voice recording",
+    "voiceListening": "Listening",
+    "voiceSpeakPrompt": "Speak clearly into your microphone. Edit or tap Send when ready."
   },
   "footer": {
-    "about": "Hari Maga (හරි මඟ | Right Path) is a unified Sri Lankan digital citizen services frontend designed for accessibility, clarity, and trilingual support in English, Sinhala, and Tamil.",
+    "about": "හරි Maga AI is a unified Sri Lankan digital citizen services frontend designed for accessibility, clarity, and trilingual support in English, Sinhala, and Tamil.",
     "servicesTitle": "Services & Access",
     "citizenTitle": "Citizen Portal",
     "supportTitle": "Transparency & Help"

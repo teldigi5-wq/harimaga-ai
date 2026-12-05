@@ -96,7 +96,7 @@
 
 .svc-pill.is-popular {
     background-color: var(--hm-gold-light);
-    color: #8A5A00;
+    color: var(--hm-gold-text);
 }
 
 .svc-card-body h3 {
