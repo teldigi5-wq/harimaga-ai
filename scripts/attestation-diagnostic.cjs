@@ -11,9 +11,46 @@ const hash=s=>createHash("sha256").update(s,"utf8").digest("hex");
 const BASE_HEADERS={"Cache-Control":"private, no-store, max-age=0","X-Content-Type-Options":"nosniff","X-Frame-Options":"DENY","Referrer-Policy":"no-referrer","X-Robots-Tag":"noindex, nofollow, noarchive","Permissions-Policy":"camera=(), microphone=(), geolocation=(), payment=()","Cross-Origin-Resource-Policy":"same-origin"};
 function denied(){return new Response("Not found.",{status:404,headers:{...BASE_HEADERS,"Content-Type":"text/plain; charset=utf-8","Content-Security-Policy":"default-src 'none'; frame-ancestors 'none'"}});}
 function csp(nonce){return "default-src 'none'; script-src 'nonce-"+nonce+"' https://www.gstatic.com/firebasejs/13.4.0/ https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/; style-src 'unsafe-inline'; img-src data: https://www.gstatic.com/recaptcha/ https://www.google.com/recaptcha/; connect-src https://firebaseappcheck.googleapis.com https://content-firebaseappcheck.googleapis.com https://www.google.com/recaptcha/; frame-src https://www.google.com/recaptcha/ https://recaptcha.google.com/recaptcha/; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; worker-src 'none'";}
+// Fixed diagnostic labels only. Never return an SDK error message, raw URL, request or response.
+function classifySdkFailure(error){
+  try{
+    switch(error?.code){
+      case "appCheck/recaptcha-error": return "SDK_RECAPTCHA";
+      case "appCheck/recaptcha-initialization-error": return "SDK_RECAPTCHA_INITIALIZATION";
+      case "appCheck/fetch-network-error": return "SDK_NETWORK";
+      case "appCheck/fetch-parse-error": return "SDK_PARSE";
+      case "appCheck/throttled": case "appCheck/initial-throttle": return "SDK_THROTTLED";
+      case "appCheck/fetch-status-error": {
+        const status=error.customData?.httpStatus;
+        if(status===400)return "SDK_HTTP_BAD_REQUEST";
+        if(status===401)return "SDK_HTTP_UNAUTHORIZED";
+        if(status===403)return "SDK_HTTP_FORBIDDEN";
+        if(status===404)return "SDK_HTTP_NOT_FOUND";
+        if(status===429)return "SDK_HTTP_RATE_LIMIT";
+        if(Number.isInteger(status)&&status>=500&&status<=599)return "SDK_HTTP_SERVER_ERROR";
+        return "SDK_HTTP_OTHER";
+      }
+      default:return "SDK_UNCLASSIFIED";
+    }
+  }catch{return "SDK_UNCLASSIFIED";}
+}
+function classifyCspViolation(event){
+  try{
+    if(event?.disposition!=="enforce")return null;
+    const directive=event.effectiveDirective;
+    let origin=null;try{origin=new URL(event.blockedURI).origin;}catch{}
+    const appCheck=origin==="https://content-firebaseappcheck.googleapis.com"||origin==="https://firebaseappcheck.googleapis.com";
+    const recaptcha=["https://www.google.com","https://www.gstatic.com","https://recaptcha.google.com","https://www.recaptcha.net"].includes(origin);
+    if(directive==="connect-src"&&appCheck)return "CSP_CONNECT_APPCHECK";
+    if(directive==="connect-src"&&recaptcha)return "CSP_CONNECT_RECAPTCHA";
+    if((directive==="script-src"||directive==="script-src-elem")&&recaptcha)return "CSP_SCRIPT_RECAPTCHA_OR_GSTATIC";
+    if((directive==="frame-src"||directive==="child-src")&&recaptcha)return "CSP_FRAME_RECAPTCHA";
+    return "CSP_OTHER";
+  }catch{return "CSP_OTHER";}
+}
 // Shared with browser. No transport or persistence supplied by this code.
 function createSession(sdk,config,expiresAtMs,clock=Date.now){
-  let started=false,closed=false,pair=null,state="ready",stage="DEBUG_PROVIDER",failure=null;
+  let started=false,closed=false,pair=null,state="ready",stage="DEBUG_PROVIDER",failure=null,detail=null;
   const shape=t=>typeof t==="string"&&t.length<=16384&&/^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(t);
   const live=()=>!closed&&clock()<expiresAtMs;
   async function start(){
@@ -26,22 +63,27 @@ function createSession(sdk,config,expiresAtMs,clock=Date.now){
       const checker=sdk.initializeAppCheck(app,{provider:new sdk.ReCaptchaEnterpriseProvider(config.appCheckSiteKey),isTokenAutoRefreshEnabled:false});
       stage="STANDARD_TOKEN_ACQUISITION";
       const standardToken=(await sdk.getToken(checker,false))?.token;
-      if(!live()||!shape(standardToken))throw Error();
+      if(!live()){detail="SDK_EXPIRED";throw Error();}
+      if(!shape(standardToken)){detail="SDK_TOKEN_INVALID";throw Error();}
       stage="LIMITED_TOKEN_ACQUISITION";
       const limitedToken=(await sdk.getLimitedUseToken(checker))?.token;
-      if(!live()||!shape(limitedToken)||standardToken===limitedToken)throw Error();
+      if(!live()){detail="SDK_EXPIRED";throw Error();}
+      if(!shape(limitedToken)){detail="SDK_TOKEN_INVALID";throw Error();}
+      if(standardToken===limitedToken){detail="SDK_TOKEN_IDENTICAL";throw Error();}
       pair={standardToken,limitedToken};state="complete";return true;
-    }catch{pair=null;if(!closed){state="failed";failure=stage;}return false;}
+    }catch(error){pair=null;if(!closed){state="failed";failure=stage;detail=detail||classifySdkFailure(error);}return false;}
   }
   function take(){if(!live()){pair=null;if(!closed)state="expired";return null;}const value=pair;pair=null;if(value)state="transferred";return value;}
   function clear(){closed=true;started=true;pair=null;state="closed";}
-  return Object.freeze({start,take,clear,status:()=>state,failure:()=>state==="failed"?failure:null});
+  return Object.freeze({start,take,clear,status:()=>state,failure:()=>state==="failed"?failure:null,detail:()=>state==="failed"?detail:null});
 }
 function render(config,expiresAtMs,nonce){
   const data=JSON.stringify(config).replace(/</g,"\\u003c");
   const source=[
     'import {initializeApp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";',
     'import {initializeAppCheck,ReCaptchaEnterpriseProvider,getToken,getLimitedUseToken} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app-check.js";',
+    classifySdkFailure.toString(),
+    classifyCspViolation.toString(),
     createSession.toString(),
     'const config='+data+';',
     'const session=createSession({initializeApp,initializeAppCheck,ReCaptchaEnterpriseProvider,getToken,getLimitedUseToken},config,'+expiresAtMs+');',
@@ -49,6 +91,9 @@ function render(config,expiresAtMs,nonce){
     'Object.defineProperty(window,"harimagaDiagnosticTake",{value:()=>session.take(),writable:false,configurable:false});',
     'Object.defineProperty(window,"harimagaDiagnosticStatus",{value:()=>session.status(),writable:false,configurable:false});',
     'Object.defineProperty(window,"harimagaDiagnosticFailure",{value:()=>session.failure(),writable:false,configurable:false});',
+    'const cspEvidence=new Set();',
+    'window.addEventListener("securitypolicyviolation",event=>{const code=classifyCspViolation(event);if(code)cspEvidence.add(code);});',
+    'Object.defineProperty(window,"harimagaDiagnosticEvidence",{value:()=>session.status()==="failed"?{detail:session.detail(),csp:Array.from(cspEvidence).sort()}:null,writable:false,configurable:false});',
     'window.addEventListener("pagehide",()=>session.clear(),{once:true});',
     'button.disabled=false;',
     'button.addEventListener("click",async event=>{if(!event.isTrusted)return;button.disabled=true;status.textContent="Running one attestation check.";const ok=await session.start();status.textContent=ok?"Tokens ready for the local operator verifier.":"Attestation unavailable. Close this page.";});'
@@ -75,4 +120,4 @@ function createDiagnosticHandler(settings,validatePublicConfig,clock=Date.now){
     }catch{return denied();}
   };
 }
-module.exports={ORIGIN,ROUTE,ACCESS_HEADER,MAX_WINDOW_MS,createDiagnosticHandler,createSession,validateSettings,hash};
+module.exports={ORIGIN,ROUTE,ACCESS_HEADER,MAX_WINDOW_MS,createDiagnosticHandler,createSession,validateSettings,hash,classifySdkFailure,classifyCspViolation};

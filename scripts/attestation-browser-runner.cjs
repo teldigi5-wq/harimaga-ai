@@ -21,6 +21,14 @@ function probeResultCode(stderr){
  return match&&PROBE_CODES.has(match[1])?match[1]:"LOCAL_VERIFICATION";
 }
 function pageFailureCode(value){return PAGE_CODES.has(value)?value:"PAGE_ACQUISITION";}
+const SDK_DETAILS=new Set(["SDK_RECAPTCHA","SDK_RECAPTCHA_INITIALIZATION","SDK_NETWORK","SDK_PARSE","SDK_THROTTLED","SDK_HTTP_BAD_REQUEST","SDK_HTTP_UNAUTHORIZED","SDK_HTTP_FORBIDDEN","SDK_HTTP_NOT_FOUND","SDK_HTTP_RATE_LIMIT","SDK_HTTP_SERVER_ERROR","SDK_HTTP_OTHER","SDK_UNCLASSIFIED","SDK_EXPIRED","SDK_TOKEN_INVALID","SDK_TOKEN_IDENTICAL"]);
+const CSP_DETAILS=new Set(["CSP_CONNECT_APPCHECK","CSP_CONNECT_RECAPTCHA","CSP_SCRIPT_RECAPTCHA_OR_GSTATIC","CSP_FRAME_RECAPTCHA","CSP_OTHER"]);
+function diagnosticEvidence(value){
+ if(!value||typeof value!=="object")return [];
+ const detail=SDK_DETAILS.has(value.detail)?value.detail:"SDK_UNCLASSIFIED";
+ const csp=Array.isArray(value.csp)&&value.csp.length<=CSP_DETAILS.size?[...new Set(value.csp.filter(x=>CSP_DETAILS.has(x)))].sort():[];
+ return [detail,...csp];
+}
 function browserArgs(profile){return ["--remote-debugging-pipe","--user-data-dir="+profile,"--no-first-run","--no-default-browser-check","--disable-extensions","about:blank"];}
 function cleanEnv(source){
  const env={...source};
@@ -142,6 +150,8 @@ async function runBrowser({browser,credential,access,smoke=false}){
     if(state!==lastState&&["ready","running","complete"].includes(state)){console.log("DIAGNOSTIC_STAGE: "+({ready:"PAGE_READY",running:"ACQUISITION_STARTED",complete:"ACQUISITION_COMPLETE"}[state]));lastState=state;}
     if(state==="failed"){
      const code=await evaluate("location.href==="+literal+" && typeof window.harimagaDiagnosticFailure==='function' ? window.harimagaDiagnosticFailure() : null");
+     const evidence=await evaluate("location.href==="+literal+" && document.title==='HARIMAGA — App Check diagnostic' && typeof window.harimagaDiagnosticEvidence==='function' ? window.harimagaDiagnosticEvidence() : null");
+     for(const label of diagnosticEvidence(evidence))console.log("DIAGNOSTIC_EVIDENCE: "+label);
      throw fixedFailure(pageFailureCode(code));
     }
     if(["expired","closed","transferred"].includes(state))throw fixedFailure("PAGE_CLOSED_OR_EXPIRED");
@@ -175,5 +185,5 @@ async function cli(){
  const report=await runBrowser({browser:process.argv[2],credential:process.argv[3],access});
  console.log(JSON.stringify(report));console.log("PASS: disposable browser profile removed.");
 }
-module.exports={browserArgs,cleanEnv,requestHeaders,checkResponse,validateReport,createPipe,browserExited,URL,runnerFailureCode,probeResultCode,pageFailureCode};
+module.exports={browserArgs,cleanEnv,requestHeaders,checkResponse,validateReport,createPipe,browserExited,URL,runnerFailureCode,probeResultCode,pageFailureCode,diagnosticEvidence};
 if(require.main===module)cli().catch(error=>{console.error("FAIL_CODE: "+runnerFailureCode(error));console.error("Do not bypass browser protections. No token or credential details displayed.");process.exitCode=1;});
