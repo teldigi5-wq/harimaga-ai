@@ -88,6 +88,9 @@ jobs:
       - name: Verify hosted public configuration contract (synthetic keys only)
         run: node --test scripts/hosted-public-config.test.cjs
 
+      - name: Test local attestation browser runner (synthetic only)
+        run: node --test scripts/attestation-browser-runner.test.cjs
+
       - name: Verify restricted attestation diagnostic layout (synthetic only)
         run: node --test scripts/attestation-diagnostic.test.cjs
 

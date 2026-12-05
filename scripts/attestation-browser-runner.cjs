@@ -1,0 +1,152 @@
+"use strict";
+// Operator-only browser runner. No deployment, remote debug port, or security bypass.
+const fs=require("node:fs"),path=require("node:path"),os=require("node:os");
+const {spawn,spawnSync}=require("node:child_process");
+const {setTimeout:sleep}=require("node:timers/promises");
+const {ORIGIN,ROUTE,ACCESS_HEADER}=require("./attestation-diagnostic.cjs");
+const {checkInput}=require("../Backend/functions/tools/app-check-live-probe.cjs");
+const URL=ORIGIN+ROUTE;
+const MAX_FRAME=1024*1024;
+const MAX_RUN_MS=5*60*1000;
+const EXPECTED={status:"PASS",standardVerification:true,standardRepeat:true,limitedFirstUse:true,replayRejected:true,providerConfirmedConsumed:true};
+const hex=s=>typeof s==="string"&&/^[a-f0-9]{64}$/.test(s);
+function browserArgs(profile){return ["--remote-debugging-pipe","--user-data-dir="+profile,"--no-first-run","--no-default-browser-check","--disable-extensions","about:blank"];}
+function cleanEnv(source){
+ const env={...source};
+ for(const k of Object.keys(env))if(/^(?:HARIMAGA_|FIREBASE_|GOOGLE_|GCLOUD_|GEMINI_|VERCEL_|NODE_OPTIONS$|NODE_DEBUG(?:_NATIVE)?$|SSLKEYLOGFILE$|CHROME_LOG_FILE$|CHROME_HEADLESS$|DEBUG$)/i.test(k))delete env[k];
+ return env;
+}
+function requestHeaders(event,access){
+ if(!hex(access)||event?.request?.url!==URL||event.request.method!=="GET"||event.resourceType!=="Document"||event.redirectedRequestId||event.responseStatusCode!==undefined||event.responseErrorReason!==undefined)throw Error("Unexpected diagnostic request");
+ const h=Object.entries(event.request.headers||{}).filter(([k])=>![ACCESS_HEADER,"cookie","authorization","proxy-authorization"].includes(k.toLowerCase())).map(([name,value])=>({name,value:String(value)}));
+ h.push({name:ACCESS_HEADER,value:access});return h;
+}
+function checkResponse(event){
+ if(event?.request?.url!==URL||event.responseStatusCode!==200||event.responseErrorReason)throw Error("Diagnostic document unavailable");
+ const headers=new Map();
+ for(const {name,value} of event.responseHeaders||[]){const key=name.toLowerCase();if(headers.has(key)&&["content-type","content-security-policy","cache-control","x-robots-tag"].includes(key))throw Error("Duplicate diagnostic response policy");headers.set(key,value);}
+ const csp=headers.get("content-security-policy")||"";
+ if(!/^text\/html(?:;|$)/i.test(headers.get("content-type")||"")||!/(?:^|[,\s])no-store(?:$|[,\s])/i.test(headers.get("cache-control")||"")||!/\bnoindex\b/i.test(headers.get("x-robots-tag")||"")||!csp.includes("default-src 'none'")||!csp.includes("frame-ancestors 'none'")||!/'nonce-[A-Za-z0-9+/=]+'/.test(csp)||csp.includes("'unsafe-eval'")||!csp.includes("https://www.gstatic.com/firebasejs/13.4.0/"))throw Error("Unexpected diagnostic response policy");
+}
+function validateReport(value){
+ if(!value||Object.getPrototypeOf(value)!==Object.prototype||Object.keys(value).length!==Object.keys(EXPECTED).length||!Object.entries(EXPECTED).every(([k,v])=>value[k]===v))throw Error("Verification report rejected");
+ return {...EXPECTED};
+}
+// NUL-delimited CDP pipe. Never write protocol messages to logs.
+function createPipe(input,output,timeoutMs=15000){
+ let seq=0,buffer=Buffer.alloc(0),closed=false,listener=()=>{};
+ const pending=new Map();
+ function stop(){if(closed)return;closed=true;for(const x of pending.values()){clearTimeout(x.timer);x.reject(Error("Browser protocol closed"));}pending.clear();}
+ function send(method,params={},sessionId){
+  if(closed)return Promise.reject(Error("Browser protocol closed"));
+  const id=++seq;
+  return new Promise((resolve,reject)=>{
+   const timer=setTimeout(()=>{pending.delete(id);reject(Error("Browser protocol timeout"));},timeoutMs);
+   pending.set(id,{resolve,reject,timer});
+   const message={id,method,params,...(sessionId?{sessionId}:{})};
+   input.write(JSON.stringify(message)+"\0",e=>{if(e)stop();});
+  });
+ }
+ output.on("data",chunk=>{
+  if(closed)return;
+  try{
+   buffer=Buffer.concat([buffer,chunk]);
+   let i;
+   while((i=buffer.indexOf(0))>=0){
+    if(i>MAX_FRAME)throw Error("Oversized browser frame");
+    const msg=JSON.parse(buffer.subarray(0,i).toString("utf8"));buffer=buffer.subarray(i+1);
+    if(Number.isInteger(msg.id)){
+     const item=pending.get(msg.id);if(!item)continue;pending.delete(msg.id);clearTimeout(item.timer);
+     if(msg.error)item.reject(Error("Browser protocol command rejected"));else item.resolve(msg.result||{});
+    }else if(typeof msg.method==="string")listener(msg);
+   }
+   if(buffer.length>MAX_FRAME)throw Error("Oversized browser buffer");
+  }catch{stop();}
+ });
+ input.on("error",stop);output.on("error",stop);output.on("end",stop);
+ return {send,stop,onEvent:fn=>{listener=fn;}};
+}
+function verifyLocally(input,credential){
+ const pair=checkInput(input);
+ const result=spawnSync(process.execPath,[path.resolve(__dirname,"../Backend/functions/tools/app-check-live-probe.cjs"),credential],{input:JSON.stringify(pair),encoding:"utf8",env:cleanEnv(process.env),timeout:60000,maxBuffer:65536,stdio:["pipe","pipe","ignore"],windowsHide:true});
+ if(result.error||result.status!==0)throw Error("Live verifier failed");
+ return validateReport(JSON.parse(result.stdout.trim()));
+}
+async function runBrowser({browser,credential,access}){
+ if(!hex(access))throw Error("Invalid access value");
+ for(const file of [browser,credential])if(!path.isAbsolute(file)||!fs.statSync(file).isFile())throw Error("Expected local absolute file path");
+ if(!/^(?:chrome|msedge|chromium)(?:\.exe)?$/i.test(path.basename(browser)))throw Error("Unsupported browser executable");
+ const profile=fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()),"harimaga-attestation-browser-"));
+ let child,pipe,session,exit,report;let failed=false,issued=false,documentAccepted=false;
+ try{
+  child=spawn(browser,browserArgs(profile),{stdio:["ignore","ignore","ignore","pipe","pipe"],env:cleanEnv(process.env),windowsHide:false});
+  exit=new Promise(resolve=>{child.once("exit",resolve);child.once("error",()=>{failed=true;resolve();});});
+  pipe=createPipe(child.stdio[3],child.stdio[4]);
+  const send=(m,p={})=>pipe.send(m,p,session);
+  await pipe.send("Browser.getVersion");
+  const {targetId}=await pipe.send("Target.createTarget",{url:"about:blank"});
+  ({sessionId:session}=await pipe.send("Target.attachToTarget",{targetId,flatten:true}));
+  await send("Page.enable");
+  await send("Runtime.enable");
+  const {frameTree}=await send("Page.getFrameTree");
+  const topFrame=frameTree.frame.id;
+  pipe.onEvent(msg=>{
+   if(msg.sessionId!==session)return;
+   if(msg.method==="Page.frameNavigated"&&msg.params?.frame?.id===topFrame&&msg.params.frame.url!==URL&&msg.params.frame.url!=="about:blank")failed=true;
+   if(msg.method!=="Fetch.requestPaused")return;
+   const e=msg.params;
+   void (async()=>{
+    try{
+     if(e.frameId!==topFrame)throw Error("Unexpected frame");
+     if(e.responseStatusCode!==undefined||e.responseErrorReason!==undefined){
+      if(!issued||documentAccepted)throw Error("Unexpected response");
+      checkResponse(e);await send("Fetch.continueResponse",{requestId:e.requestId});documentAccepted=true;
+     }else{
+      if(issued)throw Error("Repeated diagnostic navigation");
+      const headers=requestHeaders(e,access);issued=true;
+      await send("Fetch.continueRequest",{requestId:e.requestId,headers,interceptResponse:true});
+     }
+    }catch{failed=true;try{await send("Fetch.failRequest",{requestId:e.requestId,errorReason:"Aborted"});}catch{}}
+   })();
+  });
+  await send("Fetch.enable",{patterns:[{urlPattern:URL,resourceType:"Document",requestStage:"Request"}]});
+  const nav=await send("Page.navigate",{url:URL});if(nav.errorText||nav.frameId!==topFrame)throw Error("Navigation failed");
+  const deadline=Date.now()+MAX_RUN_MS;
+  const evaluate=async expression=>{
+   const result=await send("Runtime.evaluate",{expression,returnByValue:true,awaitPromise:false});
+   if(result.exceptionDetails)throw Error("Diagnostic execution unavailable");return result.result?.value;
+  };
+  const literal=JSON.stringify(URL);
+  console.log("Open the diagnostic tab in the new browser window. Click Run one attestation check once. Stop if Chrome displays a security warning.");
+  while(Date.now()<deadline&&!failed){
+   if(documentAccepted){
+    const state=await evaluate("location.href==="+literal+" && document.title==='HARIMAGA — App Check diagnostic' && typeof window.harimagaDiagnosticStatus==='function' ? window.harimagaDiagnosticStatus() : null");
+    if(["failed","expired","closed","transferred"].includes(state))throw Error("Diagnostic acquisition failed");
+    if(state==="complete"){
+     if(failed)throw Error("Navigation changed");
+     const pair=await evaluate("location.href==="+literal+" && document.title==='HARIMAGA — App Check diagnostic' && typeof window.harimagaDiagnosticTake==='function' ? window.harimagaDiagnosticTake() : null");
+     if(failed)throw Error("Navigation changed");
+     report=verifyLocally(pair,credential);break;
+    }
+   }
+   await sleep(300);
+  }
+  if(!report)throw Error("Diagnostic did not complete");
+ }finally{
+  if(pipe){try{await Promise.race([pipe.send("Browser.close").catch(()=>{}),sleep(2000)]);}catch{}pipe.stop();}
+  if(child&&child.exitCode===null){await Promise.race([exit,sleep(5000)]);if(child.exitCode===null){child.kill();await Promise.race([exit,sleep(5000)]);}}
+  if(child&&child.exitCode===null)throw Error("Browser cleanup incomplete");
+  fs.rmSync(profile,{recursive:true,force:true,maxRetries:5,retryDelay:300});
+ }
+ return report;
+}
+async function cli(){
+ if(process.argv.length!==4||process.versions.node.split(".")[0]!=="24")throw Error("Node 24 and two local paths required");
+ const chunks=[];let n=0;
+ for await(const c of process.stdin){const b=Buffer.from(c);if((n+=b.length)>100)throw Error("Access input too large");chunks.push(b);}
+ const access=Buffer.concat(chunks).toString("utf8").trim();
+ const report=await runBrowser({browser:process.argv[2],credential:process.argv[3],access});
+ console.log(JSON.stringify(report));console.log("PASS: disposable browser profile removed.");
+}
+module.exports={browserArgs,cleanEnv,requestHeaders,checkResponse,validateReport,createPipe,URL};
+if(require.main===module)cli().catch(()=>{console.error("FAIL: diagnostic runner did not establish acceptance or cleanup. Do not bypass browser protections. No token or credential details displayed.");process.exitCode=1;});
