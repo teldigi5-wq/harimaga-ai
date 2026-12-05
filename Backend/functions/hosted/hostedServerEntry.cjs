@@ -1,7 +1,7 @@
 "use strict";
 
-// Deployment candidate only. A reviewed platform routing configuration must
-// explicitly bind this server-only handler to /api/call/* and /api/staff/*.
-// Constructing the fetch adapter does not initialize Firebase or enable access.
+// Deployment candidate only. Bind this server-only fetch handler exclusively
+// to /api/gateway through reviewed platform routing. No SDK initialization on import.
 const {createProductionHttpEntry}=require("./hostedHttpEntry.cjs");
-module.exports=Object.freeze({fetch:createProductionHttpEntry()});
+const {createHostedGatewayAdapter}=require("./hostedGatewayAdapter.cjs");
+module.exports=Object.freeze({fetch:createHostedGatewayAdapter(createProductionHttpEntry())});
