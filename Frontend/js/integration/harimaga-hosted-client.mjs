@@ -4,6 +4,9 @@ import { pageMode } from './page-environment.mjs';
 const PROJECT = 'harimaga-ai-2026';
 const APP = 'harimaga-hosted-integration';
 const APP_ID = '1:264621065156:web:1c87e71e5b25a9246f9a91';
+// Only routine citizen discovery and context reads use reusable tokens.
+const REUSABLE_PATHS = new Set(["/api/call/verifyBackendAccess","/api/call/getAccessContext","/api/call/listServices","/api/call/getServiceCategories","/api/call/getServiceRequirements","/api/call/listAppointmentSlots"]);
+export function requiresLimitedUseToken(path){return !REUSABLE_PATHS.has(path);}
 const MARKER = 'harimaga:hosted-restore-permitted:v1';
 const CITIZEN = new Set(['verifyBackendAccess','getAccessContext','createAssessment','listServices','getServiceCategories','getServiceRequirements','evaluateServiceRequirements','uploadDocument','replaceDocument','getDocument','verifyDocumentConsistency','assessApplicationReadiness','submitApplication','listMyApplications','getMyApplicationStatus','getMyApplicationNotifications','listAppointmentSlots','reserveAppointment','getMyAppointment','cancelAppointment','getMyAppointmentQueue','planLifePath','acceptStaffInvitation']);
 const OFFICER = new Set(['getAccessContext','claimApplicationReview','getApplicationReviewEvidence','completeApplicationReview','listDepartmentApplications','getDepartmentAppointmentQueue','advanceAppointmentQueue']);
@@ -59,7 +62,7 @@ export function createHostedHarimagaClient({appSdk,authSdk,appCheckSdk,appCheckS
     if(tab){try{storage=tabStorage??globalThis.sessionStorage;if(!['getItem','setItem','removeItem'].every(k=>typeof storage?.[k]==='function'))throw Error();storage.getItem(MARKER);}catch{fail('client/session-storage-unavailable');}}
     // Never accept a debug provider or debug token in the hosted environment.
     if(typeof appCheckSiteKey!=='string'||!/^[A-Za-z0-9_-]{20,200}$/.test(appCheckSiteKey)||
-        !['initializeAppCheck','ReCaptchaEnterpriseProvider','getToken'].every(k=>typeof appCheckSdk?.[k]==='function')||
+        !['initializeAppCheck','ReCaptchaEnterpriseProvider','getToken','getLimitedUseToken'].every(k=>typeof appCheckSdk?.[k]==='function')||
         (globalThis.FIREBASE_APPCHECK_DEBUG_TOKEN!==undefined&&globalThis.FIREBASE_APPCHECK_DEBUG_TOKEN!==false)) fail('client/app-check-unavailable');
     const app=appSdk.initializeApp(config,APP);
     let appCheck;
@@ -67,8 +70,8 @@ export function createHostedHarimagaClient({appSdk,authSdk,appCheckSdk,appCheckS
     catch {fail('client/app-check-unavailable');}
     if(!appCheck)fail('client/app-check-unavailable');
     const auth=authSdk.initializeAuth(app,{persistence});
-    async function attestation(){
-        let response;try{response=await appCheckSdk.getToken(appCheck,false);}catch{fail('client/app-check-unavailable');}
+    async function attestation(operationPath){
+        let response;try{response=requiresLimitedUseToken(operationPath)?await appCheckSdk.getLimitedUseToken(appCheck):await appCheckSdk.getToken(appCheck,false);}catch{fail('client/app-check-unavailable');}
         const token=response?.token;
         if(typeof token!=='string'||token.length>16384||!(/^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/).test(token))fail('client/app-check-unavailable');
         return token;
@@ -91,7 +94,7 @@ export function createHostedHarimagaClient({appSdk,authSdk,appCheckSdk,appCheckS
         const operationPath=route(role,endpoint),target=origin+'/api/gateway',controller=new AbortController();requests.add(controller);let timer,abort;
         try{
             const deadline=new Promise((_,reject)=>{abort=()=>reject(error('client/session-changed'));controller.signal.addEventListener('abort',abort,{once:true});timer=setTimeout(()=>{reject(error('client/deadline-exceeded'));controller.abort();},timeoutMs);});
-            const operation=(async()=>{const jwt=token??await user.getIdToken();assertUser(user,g);if(controller.signal.aborted)fail('client/session-changed');if(typeof jwt!=='string'||jwt.length>16377||!/^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(jwt))fail('client/unauthenticated');const appToken=await attestation();assertUser(user,g);if(controller.signal.aborted)fail('client/session-changed');const response=await fetchImpl(target,{method:'POST',mode:'same-origin',credentials:'omit',redirect:'error',cache:'no-store',referrerPolicy:'no-referrer',headers:{'Content-Type':'application/json',Authorization:'Bearer '+jwt,'X-Harimaga-Operation':operationPath,'X-Firebase-AppCheck':appToken},body,signal:controller.signal});return readResponse(response,target);})();
+            const operation=(async()=>{const jwt=token??await user.getIdToken();assertUser(user,g);if(controller.signal.aborted)fail('client/session-changed');if(typeof jwt!=='string'||jwt.length>16377||!/^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(jwt))fail('client/unauthenticated');const appToken=await attestation(operationPath);assertUser(user,g);if(controller.signal.aborted)fail('client/session-changed');const response=await fetchImpl(target,{method:'POST',mode:'same-origin',credentials:'omit',redirect:'error',cache:'no-store',referrerPolicy:'no-referrer',headers:{'Content-Type':'application/json',Authorization:'Bearer '+jwt,'X-Harimaga-Operation':operationPath,'X-Firebase-AppCheck':appToken},body,signal:controller.signal});return readResponse(response,target);})();
             const result=await Promise.race([deadline,operation]);assertUser(user,g);return result;
         } finally {clearTimeout(timer);controller.signal.removeEventListener('abort',abort);controller.abort();requests.delete(controller);}
     }

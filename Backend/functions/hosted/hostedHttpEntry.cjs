@@ -6,7 +6,7 @@ const {ENDPOINTS:CITIZEN}=require("./hostedPublicCitizenGateway.cjs");
 const {ENDPOINTS:STAFF}=require("./hostedPrivilegedStaffGateway.cjs");
 const {AI_PATH,MAX_AI_BODY_BYTES,isHostedAiEnabled}=require("./hostedLifePathRoute.cjs");
 const {MAX_REQUEST_BYTES,MAX_RESPONSE_BYTES}=require("./hostedGateway.cjs");
-const {readAppCheckToken,verifyHostedAppCheck}=require("./hostedAppCheck.cjs");
+const {readAppCheckToken,verifyHostedAppCheck,requiresLimitedUseToken}=require("./hostedAppCheck.cjs");
 const PROJECT="harimaga-ai-2026";
 const MAX_IN_FLIGHT=4;
 const BODY_DEADLINE_MS=5000;
@@ -89,7 +89,7 @@ function createHostedHttpEntry({configuration,enabled,initialize,verifyAppCheck,
       const bytes=await boundedBody(request,length,bodyDeadlineMs,maxBytes);
       check(c);if(request.signal.aborted)throw fault(400);
       const dispatch=await runtime(c);check(c);if(request.signal.aborted)throw fault(400);
-      if(await verifyAppCheck(appCheckToken)!==true)throw fault(403);
+      if(await verifyAppCheck(appCheckToken,requiresLimitedUseToken(new URL(request.url).pathname))!==true)throw fault(403);
       check(c);if(request.signal.aborted)throw fault(400);
       // Reconstruct only validated transport fields. Never forward cookies,
       // forwarding headers, injected identity headers or untrusted host values.
@@ -127,7 +127,7 @@ function parseCredential(raw){
 }
 function createProductionHttpEntry(){
   const enabled=()=>process.env.HARIMAGA_HOSTED_PUBLIC_ACCESS==="true";
-  return createHostedHttpEntry({enabled,verifyAppCheck:token=>verifyHostedAppCheck(token,t=>require("firebase-admin/app-check").getAppCheck().verifyToken(t)),aiEnabled:()=>isHostedAiEnabled(process.env),configuration(){
+  return createHostedHttpEntry({enabled,verifyAppCheck:(token,consume)=>verifyHostedAppCheck(token,(t,options)=>require("firebase-admin/app-check").getAppCheck().verifyToken(t,options),Date.now,consume),aiEnabled:()=>isHostedAiEnabled(process.env),configuration(){
     const {resolveHostedConfiguration}=require("../lib/security/hostedCompetition.js");
     return {...resolveHostedConfiguration(process.env),deploymentFingerprint:deploymentSettings(process.env).deploymentFingerprint};
   },initialize(c){

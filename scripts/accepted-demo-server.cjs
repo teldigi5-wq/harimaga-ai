@@ -23,7 +23,7 @@ const FILES = Object.freeze({
   "js/integration/account-actions.mjs": "1b85e0ae64c508698011a378ee3ea2f96457cb12b194d71b0dd358343449a78a",
   "js/integration/application-tracking.mjs": "3de0093d60d471d7c14734d1575484407cfed83a9ce9e9854d4513a1e61b49dc",
   "js/integration/harimaga-client.mjs": "bdcc23fe29cac4d09ea8df2c261d5b19d63cae2efd428f834ed663e3c10733ce",
-  "js/integration/harimaga-hosted-client.mjs": "0129b200b1e6947e71f20e7db5e16d318caa1ec7b62bf582c2c56eef9aed0670",
+  "js/integration/harimaga-hosted-client.mjs": "b2eec894133e89a5731b1925f1aab01131def15afcf897d8663556d811ff3b44",
   "js/integration/hosted-lifepath-ui.mjs": "c8c5eec397184e0235de0ba83a1094aa01358856345581baf849ffae17c9b9a4",
   "js/integration/lifepath-ui.mjs": "d4209636a3bd7f0ff4eb9bed04c1442a951f9c8f02e591c784a46f42a30623ba",
   "js/integration/officer-queue.mjs": "06e6df7da5d60330179f233a9f82dd8d61ef504439d19a2e475d54dd8a8dc3e3",
