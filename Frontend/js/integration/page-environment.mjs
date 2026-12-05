@@ -9,10 +9,10 @@ export function pageMode(origin) {
 }
 const exact = (v,keys) => v !== null && typeof v === 'object' && Object.getPrototypeOf(v) === Object.prototype && Object.keys(v).length === keys.length && keys.every(k=>Object.hasOwn(v,k));
 export function validatePublicConfig(raw, origin) {
-    if (pageMode(origin)!=='hosted' || !exact(raw,['schemaVersion','origin','firebaseConfig']) || raw.schemaVersion!==1 || raw.origin!==origin) throw Error('Hosted configuration unavailable.');
+    if (pageMode(origin)!=='hosted' || !exact(raw,['schemaVersion','origin','firebaseConfig','appCheckSiteKey']) || raw.schemaVersion!==2 || raw.origin!==origin) throw Error('Hosted configuration unavailable.');
     const c=raw.firebaseConfig;
-    if(!exact(c,['apiKey','projectId','authDomain','appId']) || c.projectId!=='harimaga-ai-2026' || c.authDomain!=='harimaga-ai-2026.firebaseapp.com' || typeof c.apiKey!=='string' || !/^[A-Za-z0-9_-]{20,200}$/.test(c.apiKey) || typeof c.appId!=='string' || !/^1:\d+:web:[a-f0-9]+$/i.test(c.appId)) throw Error('Hosted configuration unavailable.');
-    return Object.freeze({...c});
+    if(!exact(c,['apiKey','projectId','authDomain','appId']) || c.projectId!=='harimaga-ai-2026' || c.authDomain!=='harimaga-ai-2026.firebaseapp.com' || typeof c.apiKey!=='string' || !/^[A-Za-z0-9_-]{20,200}$/.test(c.apiKey) || c.appId!=='1:264621065156:web:1c87e71e5b25a9246f9a91' || typeof raw.appCheckSiteKey!=='string' || !/^[A-Za-z0-9_-]{20,200}$/.test(raw.appCheckSiteKey)) throw Error('Hosted configuration unavailable.');
+    return Object.freeze({firebaseConfig:Object.freeze({...c}),appCheckSiteKey:raw.appCheckSiteKey});
 }
 export async function readPublicConfig(origin, fetchImpl=globalThis.fetch) {
     if(pageMode(origin)!=='hosted') throw Error('Hosted configuration unavailable.');

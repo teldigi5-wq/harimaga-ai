@@ -3,6 +3,7 @@ import { pageMode } from './page-environment.mjs';
 // Token claims select a route; only the server's verified context grants a session.
 const PROJECT = 'harimaga-ai-2026';
 const APP = 'harimaga-hosted-integration';
+const APP_ID = '1:264621065156:web:1c87e71e5b25a9246f9a91';
 const MARKER = 'harimaga:hosted-restore-permitted:v1';
 const CITIZEN = new Set(['verifyBackendAccess','getAccessContext','createAssessment','listServices','getServiceCategories','getServiceRequirements','evaluateServiceRequirements','uploadDocument','replaceDocument','getDocument','verifyDocumentConsistency','assessApplicationReadiness','submitApplication','listMyApplications','getMyApplicationStatus','getMyApplicationNotifications','listAppointmentSlots','reserveAppointment','getMyAppointment','cancelAppointment','getMyAppointmentQueue','planLifePath','acceptStaffInvitation']);
 const OFFICER = new Set(['getAccessContext','claimApplicationReview','getApplicationReviewEvidence','completeApplicationReview','listDepartmentApplications','getDepartmentAppointmentQueue','advanceAppointmentQueue']);
@@ -11,7 +12,7 @@ const DEPARTMENTS = new Set(['department_immigration_emigration','department_reg
 const FIXTURES = new Set(['en_nic_loss','en_birth_missing','en_ambiguous','si_nic_loss','ta_passport_renew','en_injection']);
 const ERRORS = new Map([['INVALID_ARGUMENT',[400,405,413]],['UNAUTHENTICATED',[401]],['PERMISSION_DENIED',[403]],['NOT_FOUND',[404]],['ALREADY_EXISTS',[409]],['ABORTED',[409]],['FAILED_PRECONDITION',[400,503]],['RESOURCE_EXHAUSTED',[429]],['DEADLINE_EXCEEDED',[408,504]],['UNAVAILABLE',[503]],['DATA_LOSS',[500]],['INTERNAL',[500]]]);
 const AUTH_CODES = new Set(['auth/invalid-credential','auth/wrong-password','auth/user-not-found','auth/user-disabled','auth/invalid-email','auth/email-already-in-use','auth/weak-password','auth/network-request-failed','auth/too-many-requests','auth/user-token-expired','auth/invalid-user-token']);
-const LOCAL_CODES = new Set(['client/environment-denied','client/invalid-config','client/invalid-persistence','client/already-initialized','client/session-storage-unavailable','client/auth-busy','client/session-not-ready','client/session-exists','client/invalid-credentials','client/email-unverified','client/invalid-context','client/session-changed','client/restore-already-attempted','client/unauthenticated','client/endpoint-denied','client/invalid-request','client/invalid-response','client/deadline-exceeded','client/request-failed']);
+const LOCAL_CODES = new Set(['client/environment-denied','client/invalid-config','client/invalid-persistence','client/already-initialized','client/session-storage-unavailable','client/auth-busy','client/session-not-ready','client/session-exists','client/invalid-credentials','client/email-unverified','client/invalid-context','client/session-changed','client/restore-already-attempted','client/unauthenticated','client/endpoint-denied','client/invalid-request','client/invalid-response','client/deadline-exceeded','client/request-failed','client/app-check-unavailable']);
 const error = code => Object.assign(new Error('The HARIMAGA request could not be completed.'), {code});
 const fail = code => { throw error(code); };
 const safe = e => error(AUTH_CODES.has(e?.code) || LOCAL_CODES.has(e?.code) || [...ERRORS.keys()].some(k=>e?.code==='functions/'+k.toLowerCase().replaceAll('_','-')) ? e.code : 'client/request-failed');
@@ -26,7 +27,7 @@ function checkOrigin(origin) {
     if(typeof globalThis.location?.origin==='string' && globalThis.location.origin!==origin) fail('client/environment-denied');
 }
 function configOf(config) {
-    if(!exact(config,['apiKey','projectId','authDomain','appId']) || config.projectId!==PROJECT || config.authDomain!==PROJECT+'.firebaseapp.com' || typeof config.apiKey!=='string' || !/^[A-Za-z0-9_-]{20,200}$/.test(config.apiKey) || typeof config.appId!=='string' || !/^1:\d+:web:[a-f0-9]+$/i.test(config.appId)) fail('client/invalid-config');
+    if(!exact(config,['apiKey','projectId','authDomain','appId']) || config.projectId!==PROJECT || config.authDomain!==PROJECT+'.firebaseapp.com' || typeof config.apiKey!=='string' || !/^[A-Za-z0-9_-]{20,200}$/.test(config.apiKey) || config.appId!==APP_ID) fail('client/invalid-config');
     return Object.freeze({...config});
 }
 function contextOf(raw,uid,hint,version) {
@@ -48,7 +49,7 @@ async function readResponse(response, target) {
         fail('client/invalid-response');
     } finally {if(!complete){try{void reader.cancel().catch(()=>{});}catch{}}try{reader.releaseLock();}catch{}}
 }
-export function createHostedHarimagaClient({appSdk,authSdk,firebaseConfig,origin=globalThis.location?.origin,sessionPersistence='memory',tabStorage,fetchImpl=globalThis.fetch,timeoutMs=60000}={}) {
+export function createHostedHarimagaClient({appSdk,authSdk,appCheckSdk,appCheckSiteKey,firebaseConfig,origin=globalThis.location?.origin,sessionPersistence='memory',tabStorage,fetchImpl=globalThis.fetch,timeoutMs=60000}={}) {
     checkOrigin(origin);const config=configOf(firebaseConfig);
     if(!['memory','tab'].includes(sessionPersistence)||typeof fetchImpl!=='function'||!Number.isSafeInteger(timeoutMs)||timeoutMs<1||timeoutMs>60000)fail('client/invalid-config');
     const tab=sessionPersistence==='tab';const persistence=tab?authSdk?.browserSessionPersistence:authSdk?.inMemoryPersistence;
@@ -56,7 +57,22 @@ export function createHostedHarimagaClient({appSdk,authSdk,firebaseConfig,origin
     if(appSdk.getApps().some(a=>a.name===APP))fail('client/already-initialized');
     let storage=null;
     if(tab){try{storage=tabStorage??globalThis.sessionStorage;if(!['getItem','setItem','removeItem'].every(k=>typeof storage?.[k]==='function'))throw Error();storage.getItem(MARKER);}catch{fail('client/session-storage-unavailable');}}
-    const app=appSdk.initializeApp(config,APP),auth=authSdk.initializeAuth(app,{persistence});
+    // Never accept a debug provider or debug token in the hosted environment.
+    if(typeof appCheckSiteKey!=='string'||!/^[A-Za-z0-9_-]{20,200}$/.test(appCheckSiteKey)||
+        !['initializeAppCheck','ReCaptchaEnterpriseProvider','getToken'].every(k=>typeof appCheckSdk?.[k]==='function')||
+        (globalThis.FIREBASE_APPCHECK_DEBUG_TOKEN!==undefined&&globalThis.FIREBASE_APPCHECK_DEBUG_TOKEN!==false)) fail('client/app-check-unavailable');
+    const app=appSdk.initializeApp(config,APP);
+    let appCheck;
+    try {appCheck=appCheckSdk.initializeAppCheck(app,{provider:new appCheckSdk.ReCaptchaEnterpriseProvider(appCheckSiteKey),isTokenAutoRefreshEnabled:true});}
+    catch {fail('client/app-check-unavailable');}
+    if(!appCheck)fail('client/app-check-unavailable');
+    const auth=authSdk.initializeAuth(app,{persistence});
+    async function attestation(){
+        let response;try{response=await appCheckSdk.getToken(appCheck,false);}catch{fail('client/app-check-unavailable');}
+        const token=response?.token;
+        if(typeof token!=='string'||token.length>16384||!(/^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/).test(token))fail('client/app-check-unavailable');
+        return token;
+    }
     let session=null,userRef=null,version=null,generation=0,busy=false,ready=!tab,restored=false;
     const requests=new Set();
     function clearSession(){session=null;userRef=null;version=null;generation++;for(const c of requests)c.abort();}
@@ -75,7 +91,7 @@ export function createHostedHarimagaClient({appSdk,authSdk,firebaseConfig,origin
         const operationPath=route(role,endpoint),target=origin+'/api/gateway',controller=new AbortController();requests.add(controller);let timer,abort;
         try{
             const deadline=new Promise((_,reject)=>{abort=()=>reject(error('client/session-changed'));controller.signal.addEventListener('abort',abort,{once:true});timer=setTimeout(()=>{reject(error('client/deadline-exceeded'));controller.abort();},timeoutMs);});
-            const operation=(async()=>{const jwt=token??await user.getIdToken();assertUser(user,g);if(controller.signal.aborted)fail('client/session-changed');if(typeof jwt!=='string'||jwt.length>16377||!/^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(jwt))fail('client/unauthenticated');const response=await fetchImpl(target,{method:'POST',mode:'same-origin',credentials:'omit',redirect:'error',cache:'no-store',referrerPolicy:'no-referrer',headers:{'Content-Type':'application/json',Authorization:'Bearer '+jwt,'X-Harimaga-Operation':operationPath},body,signal:controller.signal});return readResponse(response,target);})();
+            const operation=(async()=>{const jwt=token??await user.getIdToken();assertUser(user,g);if(controller.signal.aborted)fail('client/session-changed');if(typeof jwt!=='string'||jwt.length>16377||!/^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(jwt))fail('client/unauthenticated');const appToken=await attestation();assertUser(user,g);if(controller.signal.aborted)fail('client/session-changed');const response=await fetchImpl(target,{method:'POST',mode:'same-origin',credentials:'omit',redirect:'error',cache:'no-store',referrerPolicy:'no-referrer',headers:{'Content-Type':'application/json',Authorization:'Bearer '+jwt,'X-Harimaga-Operation':operationPath,'X-Firebase-AppCheck':appToken},body,signal:controller.signal});return readResponse(response,target);})();
             const result=await Promise.race([deadline,operation]);assertUser(user,g);return result;
         } finally {clearTimeout(timer);controller.signal.removeEventListener('abort',abort);controller.abort();requests.delete(controller);}
     }

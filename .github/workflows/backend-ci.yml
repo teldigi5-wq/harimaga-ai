@@ -71,6 +71,12 @@ jobs:
         working-directory: Backend/functions
         run: node --test tests/hosted-app-check.test.cjs
 
+      - name: Test hosted browser App Check contract (mock SDK only)
+        run: node --test Frontend/tests/hosted-app-check.test.mjs
+
+      - name: Test pinned local review server
+        run: node scripts/accepted-demo-server.test.cjs
+
       - name: Run Firebase security and API tests
         working-directory: Backend
         run: |
