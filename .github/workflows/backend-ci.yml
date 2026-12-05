@@ -81,6 +81,9 @@ jobs:
       - name: Test pinned local review server
         run: node scripts/accepted-demo-server.test.cjs
 
+      - name: Verify hosted public configuration contract (synthetic keys only)
+        run: node --test scripts/hosted-public-config.test.cjs
+
       - name: Verify isolated hosted build layout (no deployment)
         run: node --test scripts/build-hosted-review.test.cjs
 
