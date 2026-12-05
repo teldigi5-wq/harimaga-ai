@@ -29,6 +29,66 @@ function diagnosticEvidence(value){
  const csp=Array.isArray(value.csp)&&value.csp.length<=CSP_DETAILS.size?[...new Set(value.csp.filter(x=>CSP_DETAILS.has(x)))].sort():[];
  return [detail,...csp];
 }
+// Observe only fixed endpoint classes and coarse status/failure labels. No URL, query,
+// header, request body, response body, or browser console text is retained or emitted.
+function providerEndpoint(value){
+ try{
+  const u=new URLConstructor(value);
+  if(u.protocol!=="https:"||u.port||u.username||u.password)return null;
+  if(["www.google.com","recaptcha.google.com","www.recaptcha.net"].includes(u.hostname)){
+   const path=u.pathname;
+   if(path==="/recaptcha/enterprise.js")return "RECAPTCHA_SCRIPT";
+   const m=/^\/recaptcha\/enterprise\/(anchor|reload|clr|bframe|userverify)$/.exec(path);
+   if(m)return "RECAPTCHA_"+m[1].toUpperCase();
+   if(path.startsWith("/recaptcha/"))return "RECAPTCHA_OTHER";
+  }
+  if(u.hostname==="www.gstatic.com"&&u.pathname.startsWith("/recaptcha/"))return "RECAPTCHA_STATIC";
+  if(["content-firebaseappcheck.googleapis.com","firebaseappcheck.googleapis.com"].includes(u.hostname)&&/^\/v1\/projects\/[^/]+\/apps\/[^/]+:exchangeRecaptchaEnterpriseToken$/.test(u.pathname))return "APPCHECK_EXCHANGE";
+  return null;
+ }catch{return null;}
+}
+const URLConstructor=globalThis.URL;
+function providerHttp(status){
+ if(!Number.isInteger(status))return null;
+ if([400,401,403,404,429].includes(status))return "HTTP_"+status;
+ if(status>=200&&status<300)return "HTTP_2XX";
+ if(status>=300&&status<400)return "HTTP_3XX";
+ if(status>=400&&status<500)return "HTTP_OTHER_4XX";
+ if(status>=500&&status<600)return "HTTP_5XX";
+ return null;
+}
+function createProviderObserver(){
+ const pending=new Map(),labels=new Set();let limited=false,exchangeSeen=false;
+ const add=label=>{if(labels.size<96)labels.add(label);else limited=true;};
+ function observe(msg){
+  const e=msg?.params;
+  if(!e||typeof e.requestId!=="string"||e.requestId.length>256||typeof msg.sessionId!=="string"||msg.sessionId.length>256)return;
+  const id=msg.sessionId+"\u0000"+e.requestId;
+  if(msg.method==="Network.requestWillBeSent"){
+   const previous=pending.get(id),redirect=providerHttp(e.redirectResponse?.status);
+   if(previous&&redirect)add(previous+"_"+redirect);
+   pending.delete(id);
+   const endpoint=providerEndpoint(e.request?.url);
+   if(!endpoint)return;
+   if(endpoint==="APPCHECK_EXCHANGE")exchangeSeen=true;
+   add(endpoint+"_REQUEST");
+   if(pending.size>=256){limited=true;return;}
+   pending.set(id,endpoint);
+  }else if(msg.method==="Network.responseReceived"){
+   const endpoint=providerEndpoint(e.response?.url);
+   const status=providerHttp(e.response?.status);
+   if(endpoint&&status){if(endpoint==="APPCHECK_EXCHANGE")exchangeSeen=true;add(endpoint+"_"+status);}
+  }else if(msg.method==="Network.loadingFailed"){
+   const endpoint=pending.get(id);
+   if(endpoint){
+    const reason=e.blockedReason==="csp"?"BLOCKED_CSP":e.blockedReason?"BLOCKED_OTHER":e.canceled===true?"CANCELED":"LOAD_FAILED";
+    add(endpoint+"_"+reason);
+   }
+   pending.delete(id);
+  }else if(msg.method==="Network.loadingFinished")pending.delete(id);
+ }
+ return {observe,summary:()=>[...labels].sort().concat(exchangeSeen?"APPCHECK_EXCHANGE_OBSERVED":"APPCHECK_EXCHANGE_NOT_OBSERVED",limited?["NETWORK_OBSERVATION_LIMIT"]:[])};
+}
 function browserArgs(profile){return ["--remote-debugging-pipe","--user-data-dir="+profile,"--no-first-run","--no-default-browser-check","--disable-extensions","about:blank"];}
 function cleanEnv(source){
  const env={...source};
@@ -112,9 +172,23 @@ async function runBrowser({browser,credential,access,smoke=false}){
   await pipe.send("Target.activateTarget",{targetId});
   if(smoke){const result=await send("Runtime.evaluate",{expression:"location.href",returnByValue:true});if(result.result?.value!=="about:blank"||result.exceptionDetails)throw Error("Unexpected smoke document");return {status:"PASS",browserPipe:true,isolatedBlankPage:true};}
   phase="DOCUMENT_NAVIGATION";
+  const observer=createProviderObserver(),observedSessions=new Set([session]);
+  let coveragePartial=false;
+  const attachOptions={autoAttach:true,waitForDebuggerOnStart:false,flatten:true,filter:[{type:"iframe"},{exclude:true}]};
   const {frameTree}=await send("Page.getFrameTree");
   const topFrame=frameTree.frame.id;
   pipe.onEvent(msg=>{
+   if(observedSessions.has(msg.sessionId)){
+    if(msg.method==="Target.attachedToTarget"){
+     const id=msg.params?.sessionId;
+     if(msg.params?.targetInfo?.type==="iframe"&&typeof id==="string"&&id.length<=256&&observedSessions.size<32){
+      observedSessions.add(id);
+      void (async()=>{try{await pipe.send("Network.enable",{maxPostDataSize:0},id);await pipe.send("Target.setAutoAttach",attachOptions,id);}catch{coveragePartial=true;}})();
+     }else coveragePartial=true;
+    }
+    if(msg.method==="Target.detachedFromTarget")observedSessions.delete(msg.params?.sessionId);
+    if(msg.method.startsWith("Network."))observer.observe(msg);
+   }
    if(msg.sessionId!==session)return;
    if(msg.method==="Page.frameNavigated"&&msg.params?.frame?.id===topFrame&&msg.params.frame.url!==URL&&msg.params.frame.url!=="about:blank"){failed=true;eventFailure="DOCUMENT_NAVIGATION";}
    if(msg.method!=="Fetch.requestPaused")return;
@@ -134,6 +208,7 @@ async function runBrowser({browser,credential,access,smoke=false}){
     }catch{failed=true;eventFailure=eventPhase;try{await send("Fetch.failRequest",{requestId:e.requestId,errorReason:"Aborted"});}catch{}}
    })();
   });
+  try{await send("Network.enable",{maxPostDataSize:0});await send("Target.setAutoAttach",attachOptions);}catch{coveragePartial=true;}
   await send("Fetch.enable",{patterns:[{urlPattern:URL,resourceType:"Document",requestStage:"Request"}]});
   const nav=await send("Page.navigate",{url:URL});if(nav.errorText||nav.frameId!==topFrame)throw Error("Navigation failed");
   phase="PAGE_INITIALIZATION";
@@ -152,6 +227,8 @@ async function runBrowser({browser,credential,access,smoke=false}){
      const code=await evaluate("location.href==="+literal+" && typeof window.harimagaDiagnosticFailure==='function' ? window.harimagaDiagnosticFailure() : null");
      const evidence=await evaluate("location.href==="+literal+" && document.title==='HARIMAGA — App Check diagnostic' && typeof window.harimagaDiagnosticEvidence==='function' ? window.harimagaDiagnosticEvidence() : null");
      for(const label of diagnosticEvidence(evidence))console.log("DIAGNOSTIC_EVIDENCE: "+label);
+     for(const label of observer.summary())console.log("DIAGNOSTIC_EVIDENCE: NET_"+label);
+     console.log("DIAGNOSTIC_EVIDENCE: "+(coveragePartial?"NET_COVERAGE_PARTIAL":"NET_COVERAGE_BEST_EFFORT"));
      throw fixedFailure(pageFailureCode(code));
     }
     if(["expired","closed","transferred"].includes(state))throw fixedFailure("PAGE_CLOSED_OR_EXPIRED");
@@ -185,5 +262,5 @@ async function cli(){
  const report=await runBrowser({browser:process.argv[2],credential:process.argv[3],access});
  console.log(JSON.stringify(report));console.log("PASS: disposable browser profile removed.");
 }
-module.exports={browserArgs,cleanEnv,requestHeaders,checkResponse,validateReport,createPipe,browserExited,URL,runnerFailureCode,probeResultCode,pageFailureCode,diagnosticEvidence};
+module.exports={browserArgs,cleanEnv,requestHeaders,checkResponse,validateReport,createPipe,browserExited,URL,runnerFailureCode,probeResultCode,pageFailureCode,diagnosticEvidence,providerEndpoint,providerHttp,createProviderObserver};
 if(require.main===module)cli().catch(error=>{console.error("FAIL_CODE: "+runnerFailureCode(error));console.error("Do not bypass browser protections. No token or credential details displayed.");process.exitCode=1;});

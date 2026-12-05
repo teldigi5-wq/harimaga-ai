@@ -23,3 +23,29 @@ test("diagnostic output uses only allowlisted labels, suppressing arbitrary mess
 
 const {diagnosticEvidence}=require("./attestation-browser-runner.cjs");
 test("browser runner accepts only fixed evidence labels and bounds CSP observations",()=>{assert.deepEqual(diagnosticEvidence({detail:"SDK_HTTP_FORBIDDEN",csp:["CSP_CONNECT_APPCHECK","CSP_CONNECT_APPCHECK","private URL"]}),["SDK_HTTP_FORBIDDEN","CSP_CONNECT_APPCHECK"]);assert.deepEqual(diagnosticEvidence({detail:"private error",csp:["private token"]}),["SDK_UNCLASSIFIED"]);assert.deepEqual(diagnosticEvidence({detail:"SDK_NETWORK",csp:Array(6).fill("CSP_OTHER")}),["SDK_NETWORK"]);assert.deepEqual(diagnosticEvidence(null),[]);});
+
+const {providerEndpoint,providerHttp,createProviderObserver}=require("./attestation-browser-runner.cjs");
+test("network endpoint classification uses exact origins and fixed path categories",()=>{
+ assert.equal(providerEndpoint("https://www.google.com/recaptcha/enterprise/clr?k=private"),"RECAPTCHA_CLR");
+ assert.equal(providerEndpoint("https://www.google.com/recaptcha/enterprise/reload"),"RECAPTCHA_RELOAD");
+ assert.equal(providerEndpoint("https://content-firebaseappcheck.googleapis.com/v1/projects/p/apps/a:exchangeRecaptchaEnterpriseToken?key=private"),"APPCHECK_EXCHANGE");
+ for(const url of ["https://www.google.com.evil.test/recaptcha/enterprise/clr","http://www.google.com/recaptcha/enterprise/clr","https://u:p@www.google.com/recaptcha/enterprise/clr","https://www.google.com:444/recaptcha/enterprise/clr","https://www.google.com/search?q=private"])assert.equal(providerEndpoint(url),null);
+});
+test("network observer reports status and frame failures without retaining sensitive fields",()=>{
+ const o=createProviderObserver(),url="https://www.google.com/recaptcha/enterprise/clr?k=private";
+ const event=(method,params,sessionId="frame")=>o.observe({method,params,sessionId});
+ event("Network.requestWillBeSent",{requestId:"1",request:{url,headers:{authorization:"private"},postData:"private"}});
+ event("Network.responseReceived",{requestId:"1",response:{url,status:400,headers:{cookie:"private"}}});
+ event("Network.loadingFailed",{requestId:"1",blockedReason:"csp",errorText:"private"});
+ event("Network.requestWillBeSent",{requestId:"1",request:{url:"https://www.google.com/recaptcha/enterprise/reload"}});
+ event("Network.loadingFailed",{requestId:"1",errorText:"private"},"other");
+ assert.deepEqual(o.summary(),["RECAPTCHA_CLR_BLOCKED_CSP","RECAPTCHA_CLR_HTTP_400","RECAPTCHA_CLR_REQUEST","RECAPTCHA_RELOAD_REQUEST","APPCHECK_EXCHANGE_NOT_OBSERVED"]);
+ event("Network.responseReceived",{requestId:"2",response:{url:"https://firebaseappcheck.googleapis.com/v1/projects/p/apps/a:exchangeRecaptchaEnterpriseToken",status:200}});
+ assert.ok(o.summary().includes("APPCHECK_EXCHANGE_OBSERVED"));
+ assert.ok(!JSON.stringify(o.summary()).includes("private"));
+});
+test("network status and observation cardinality remain bounded",()=>{
+ assert.equal(providerHttp(418),"HTTP_OTHER_4XX");assert.equal(providerHttp(503),"HTTP_5XX");assert.equal(providerHttp("400"),null);
+ const o=createProviderObserver();for(let i=0;i<300;i++)o.observe({method:"Network.requestWillBeSent",sessionId:"frame",params:{requestId:String(i),request:{url:"https://www.google.com/recaptcha/enterprise/anchor"}}});
+ assert.ok(o.summary().includes("NETWORK_OBSERVATION_LIMIT"));
+});
