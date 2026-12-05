@@ -71,6 +71,10 @@ jobs:
         working-directory: Backend/functions
         run: node --test tests/hosted-app-check.test.cjs
 
+      - name: Test operator-only attestation probe (mock tokens only)
+        working-directory: Backend/functions
+        run: node --test tests/app-check-live-probe.test.cjs
+
       - name: Test hosted browser App Check contract (mock SDK only)
         run: node --test Frontend/tests/hosted-app-check.test.mjs
 
