@@ -1,7 +1,7 @@
 "use strict";
 const test=require("node:test"),assert=require("node:assert/strict");
 const {PassThrough}=require("node:stream");
-const {browserArgs,cleanEnv,requestHeaders,checkResponse,validateReport,createPipe,URL}=require("./attestation-browser-runner.cjs");
+const {browserArgs,cleanEnv,requestHeaders,checkResponse,validateReport,createPipe,browserExited,URL}=require("./attestation-browser-runner.cjs");
 const ACCESS="a".repeat(64),HEADER="x-harimaga-diagnostic-access";
 const request=()=>({request:{url:URL,method:"GET",headers:{Accept:"text/html",Cookie:"synthetic",Authorization:"synthetic",[HEADER]:"old"}},resourceType:"Document"});
 const response=()=>({request:{url:URL},responseStatusCode:200,responseHeaders:[{name:"Content-Type",value:"text/html; charset=utf-8"},{name:"Cache-Control",value:"private, no-store, max-age=0"},{name:"X-Robots-Tag",value:"noindex, nofollow"},{name:"Content-Security-Policy",value:"default-src 'none'; script-src 'nonce-YWJj' https://www.gstatic.com/firebasejs/13.4.0/; frame-ancestors 'none'"}]});
@@ -15,3 +15,5 @@ test("response must be genuine exact document with reviewed protections",()=>{as
 test("only exact boolean report accepted",()=>{const good={status:"PASS",standardVerification:true,standardRepeat:true,limitedFirstUse:true,replayRejected:true,providerConfirmedConsumed:true};assert.deepEqual(validateReport(good),good);for(const v of [{...good,token:"synthetic"},{...good,providerConfirmedConsumed:false},null])assert.throws(()=>validateReport(v));});
 test("pipe handles split frames and matching responses without logging",async()=>{const a=new PassThrough(),b=new PassThrough();const p=createPipe(a,b,1000);try{let sent; a.on("data",c=>sent=JSON.parse(c.toString().slice(0,-1)));const promise=p.send("Browser.getVersion");assert.equal(sent.method,"Browser.getVersion");const frame=JSON.stringify({id:sent.id,result:{ok:true}})+"\0";b.write(frame.slice(0,7));b.write(frame.slice(7));assert.deepEqual(await promise,{ok:true});}finally{p.stop();a.destroy();b.destroy();}});
 test("pipe errors are sanitized and pending calls closed",async()=>{const a=new PassThrough(),b=new PassThrough(),p=createPipe(a,b,1000);try{const first=p.send("X");b.write(JSON.stringify({id:1,error:{message:"secret token detail"}})+"\0");await assert.rejects(first,{message:"Browser protocol command rejected"});const second=p.send("Y");b.write("invalid-json\0");await assert.rejects(second,{message:"Browser protocol closed"});}finally{p.stop();a.destroy();b.destroy();}});
+
+test("cleanup recognizes both normal and signal exits",()=>{assert.equal(browserExited({exitCode:null,signalCode:null}),false);assert.equal(browserExited({exitCode:0,signalCode:null}),true);assert.equal(browserExited({exitCode:null,signalCode:"SIGTERM"}),true);});

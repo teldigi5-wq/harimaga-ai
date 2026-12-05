@@ -13,7 +13,7 @@ const hex=s=>typeof s==="string"&&/^[a-f0-9]{64}$/.test(s);
 function browserArgs(profile){return ["--remote-debugging-pipe","--user-data-dir="+profile,"--no-first-run","--no-default-browser-check","--disable-extensions","about:blank"];}
 function cleanEnv(source){
  const env={...source};
- for(const k of Object.keys(env))if(/^(?:HARIMAGA_|FIREBASE_|GOOGLE_|GCLOUD_|GEMINI_|VERCEL_|NODE_OPTIONS$|NODE_DEBUG(?:_NATIVE)?$|SSLKEYLOGFILE$|CHROME_LOG_FILE$|CHROME_HEADLESS$|DEBUG$)/i.test(k))delete env[k];
+ for(const k of Object.keys(env))if(/^(?:HARIMAGA_|FIREBASE_|GOOGLE_|GCLOUD_|GEMINI_|VERCEL_|NODE_OPTIONS$|NODE_TLS_REJECT_UNAUTHORIZED$|NODE_DEBUG(?:_NATIVE)?$|SSLKEYLOGFILE$|CHROME_LOG_FILE$|CHROME_HEADLESS$|DEBUG$)/i.test(k))delete env[k];
  return env;
 }
 function requestHeaders(event,access){
@@ -72,9 +72,10 @@ function verifyLocally(input,credential){
  if(result.error||result.status!==0)throw Error("Live verifier failed");
  return validateReport(JSON.parse(result.stdout.trim()));
 }
-async function runBrowser({browser,credential,access}){
- if(!hex(access))throw Error("Invalid access value");
- for(const file of [browser,credential])if(!path.isAbsolute(file)||!fs.statSync(file).isFile())throw Error("Expected local absolute file path");
+function browserExited(child){return !!child&&(child.exitCode!==null||child.signalCode!==null);}
+async function runBrowser({browser,credential,access,smoke=false}){
+ if(!smoke&&!hex(access))throw Error("Invalid access value");
+ for(const file of smoke?[browser]:[browser,credential])if(!path.isAbsolute(file)||!fs.statSync(file).isFile())throw Error("Expected local absolute file path");
  if(!/^(?:chrome|msedge|chromium)(?:\.exe)?$/i.test(path.basename(browser)))throw Error("Unsupported browser executable");
  const profile=fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()),"harimaga-attestation-browser-"));
  let child,pipe,session,exit,report;let failed=false,issued=false,documentAccepted=false;
@@ -88,6 +89,7 @@ async function runBrowser({browser,credential,access}){
   ({sessionId:session}=await pipe.send("Target.attachToTarget",{targetId,flatten:true}));
   await send("Page.enable");
   await send("Runtime.enable");
+  if(smoke){const result=await send("Runtime.evaluate",{expression:"location.href",returnByValue:true});if(result.result?.value!=="about:blank"||result.exceptionDetails)throw Error("Unexpected smoke document");return {status:"PASS",browserPipe:true,isolatedBlankPage:true};}
   const {frameTree}=await send("Page.getFrameTree");
   const topFrame=frameTree.frame.id;
   pipe.onEvent(msg=>{
@@ -134,19 +136,21 @@ async function runBrowser({browser,credential,access}){
   if(!report)throw Error("Diagnostic did not complete");
  }finally{
   if(pipe){try{await Promise.race([pipe.send("Browser.close").catch(()=>{}),sleep(2000)]);}catch{}pipe.stop();}
-  if(child&&child.exitCode===null){await Promise.race([exit,sleep(5000)]);if(child.exitCode===null){child.kill();await Promise.race([exit,sleep(5000)]);}}
-  if(child&&child.exitCode===null)throw Error("Browser cleanup incomplete");
+  if(child&&child.pid&&!browserExited(child)){await Promise.race([exit,sleep(5000)]);if(!browserExited(child)){child.kill();await Promise.race([exit,sleep(5000)]);}}
+  if(child&&child.pid&&!browserExited(child))throw Error("Browser cleanup incomplete");
   fs.rmSync(profile,{recursive:true,force:true,maxRetries:5,retryDelay:300});
  }
  return report;
 }
 async function cli(){
- if(process.argv.length!==4||process.versions.node.split(".")[0]!=="24")throw Error("Node 24 and two local paths required");
+ if(process.versions.node.split(".")[0]!=="24")throw Error("Node 24 required");
+ if(process.argv.length===4&&process.argv[2]==="--smoke"){const result=await runBrowser({browser:process.argv[3],smoke:true});console.log(JSON.stringify(result));console.log("PASS: disposable browser profile removed.");return;}
+ if(process.argv.length!==4)throw Error("Two local paths required");
  const chunks=[];let n=0;
  for await(const c of process.stdin){const b=Buffer.from(c);if((n+=b.length)>100)throw Error("Access input too large");chunks.push(b);}
  const access=Buffer.concat(chunks).toString("utf8").trim();
  const report=await runBrowser({browser:process.argv[2],credential:process.argv[3],access});
  console.log(JSON.stringify(report));console.log("PASS: disposable browser profile removed.");
 }
-module.exports={browserArgs,cleanEnv,requestHeaders,checkResponse,validateReport,createPipe,URL};
+module.exports={browserArgs,cleanEnv,requestHeaders,checkResponse,validateReport,createPipe,browserExited,URL};
 if(require.main===module)cli().catch(()=>{console.error("FAIL: diagnostic runner did not establish acceptance or cleanup. Do not bypass browser protections. No token or credential details displayed.");process.exitCode=1;});
