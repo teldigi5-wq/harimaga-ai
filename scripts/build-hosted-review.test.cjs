@@ -32,7 +32,9 @@ test("isolated hosted layout has exact static inventory and disabled gateway",{t
     const before=process.env.HARIMAGA_HOSTED_PUBLIC_ACCESS;
     try{
       delete process.env.HARIMAGA_HOSTED_PUBLIC_ACCESS;
-      const {default:handler}=await import(pathToFileURL(path.join(b.fn,fn.handler)).href);
+      const {default:entry}=await import(pathToFileURL(path.join(b.fn,fn.handler)).href);
+      assert.equal(typeof entry,"object");assert.ok(entry!==null);assert.deepEqual(Object.keys(entry),["fetch"]);assert.equal(typeof entry.fetch,"function");
+      const handler=request=>entry.fetch(request);
       const req=(url)=>new Request(url,{method:"POST",headers:{origin:ORIGIN,"x-harimaga-operation":"/api/call/getAccessContext","x-firebase-appcheck":"aaa.bbb.ccc",authorization:"Bearer aaa.bbb.ccc","content-type":"application/json"},body:'{"data":{}}'});
       assert.equal((await handler(req(ORIGIN+"/api/gateway"))).status,503);
       assert.equal((await handler(req(ORIGIN+"/api/call/getAccessContext"))).status,404);

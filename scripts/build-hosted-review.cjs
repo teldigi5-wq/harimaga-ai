@@ -56,7 +56,7 @@ function buildReview(){
     const headers={"Content-Security-Policy":CSP,"X-Content-Type-Options":"nosniff","X-Frame-Options":"DENY","Referrer-Policy":"no-referrer","Permissions-Policy":"camera=(), microphone=(), geolocation=(), payment=()","Cache-Control":"no-store","Cross-Origin-Resource-Policy":"same-origin"};
     json(path.join(output,"config.json"),{version:3,routes:[{src:"^/.*$",headers,continue:true},{src:"^/$",dest:"/index.html"},{handle:"filesystem"},{src:"^/api(?:/.*)?$",status:404},{src:"^/.*$",status:404}]});
     json(path.join(fn,".vc-config.json"),{handler:"api/gateway.mjs",runtime:"nodejs24.x",architecture:"x86_64",maxDuration:60,environment:{},shouldDisableAutomaticFetchInstrumentation:false,launcherType:"Nodejs",shouldAddHelpers:true,shouldAddSourcemapSupport:false,awsLambdaHandler:""});
-    put(fn,"api/gateway.mjs",'import entry from "../Backend/functions/hosted/hostedServerEntry.cjs";\nexport default entry.fetch;\n');
+    put(fn,"api/gateway.mjs",'import entry from "../Backend/functions/hosted/hostedServerEntry.cjs";\nexport default {fetch:entry.fetch};\n');
     for(const name of ["package.json","package-lock.json"])put(backend,name,readRegular(path.join(ROOT,"Backend","functions"),name));
     const source=path.join(ROOT,"Backend","functions");
     copyRegularTree(path.join(source,"hosted"),path.join(backend,"hosted"),n=>n.endsWith(".cjs"));

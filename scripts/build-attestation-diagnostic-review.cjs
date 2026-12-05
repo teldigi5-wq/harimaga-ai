@@ -32,7 +32,7 @@ function buildDiagnosticReview(settings,clock=Date.now){
     put(fn,"attestation-diagnostic.cjs",fs.readFileSync(path.join(__dirname,"attestation-diagnostic.cjs")));
     put(fn,"page-environment.mjs",fs.readFileSync(path.join(__dirname,"../Frontend/js/integration/page-environment.mjs")));
     put(fn,"settings.json",json({accessDigest:validated.accessDigest,expiresAtMs:validated.expiresAtMs,publicConfig:{schemaVersion:2,origin:settings.publicConfig.origin,...validated.config}}));
-    put(fn,"entry.mjs",'import fs from "node:fs";\nimport diag from "./attestation-diagnostic.cjs";\nimport {validatePublicConfig} from "./page-environment.mjs";\nconst settings=JSON.parse(fs.readFileSync(new URL("./settings.json",import.meta.url),"utf8"));\nexport default diag.createDiagnosticHandler(settings,validatePublicConfig);\n');
+    put(fn,"entry.mjs",'import fs from "node:fs";\nimport diag from "./attestation-diagnostic.cjs";\nimport {validatePublicConfig} from "./page-environment.mjs";\nconst settings=JSON.parse(fs.readFileSync(new URL("./settings.json",import.meta.url),"utf8"));\nconst handler=diag.createDiagnosticHandler(settings,validatePublicConfig);\nexport default {fetch:handler};\n');
     put(root,"review-manifest.json",json({scope:"review only; not deployment authorization",baseline:BASELINE,homepageSha256:sha(ORIGINAL_HOME),verificationSha256:sha(VERIFY_BYTES),expiresAtMs:validated.expiresAtMs,staticFiles:2,functions:1}));
     return {root,output,fn};
   }catch(e){fs.rmSync(root,{recursive:true,force:true});throw e;}
