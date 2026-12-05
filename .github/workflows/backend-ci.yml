@@ -81,6 +81,9 @@ jobs:
       - name: Test pinned local review server
         run: node scripts/accepted-demo-server.test.cjs
 
+      - name: Verify isolated hosted build layout (no deployment)
+        run: node --test scripts/build-hosted-review.test.cjs
+
       - name: Run Firebase security and API tests
         working-directory: Backend
         run: |
