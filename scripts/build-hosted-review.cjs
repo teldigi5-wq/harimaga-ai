@@ -14,7 +14,7 @@ const VERIFY_FILE="googlea7e27f9bd4436667.html";
 const VERIFY_BYTES="google-site-verification: "+VERIFY_FILE;
 const APP_ID="1:264621065156:web:1c87e71e5b25a9246f9a91";
 // Candidate policy: validate actual hosted browser behavior before activation.
-const CSP="default-src 'none'; script-src 'self' https://www.gstatic.com/firebasejs/13.4.0/ https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://www.gstatic.com/recaptcha/; font-src 'self'; connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firebaseappcheck.googleapis.com https://www.google.com/recaptcha/; frame-src https://www.google.com/recaptcha/ https://recaptcha.google.com/recaptcha/; media-src 'none'; object-src 'none'; worker-src 'none'; form-action 'none'; base-uri 'none'; frame-ancestors 'none'";
+const CSP="default-src 'none'; script-src 'self' https://www.gstatic.com/firebasejs/13.4.0/ https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://www.gstatic.com/recaptcha/; font-src 'self'; connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firebaseappcheck.googleapis.com https://content-firebaseappcheck.googleapis.com https://www.google.com/recaptcha/; frame-src https://www.google.com/recaptcha/ https://recaptcha.google.com/recaptcha/; media-src 'none'; object-src 'none'; worker-src 'none'; form-action 'none'; base-uri 'none'; frame-ancestors 'none'";
 const sha=b=>createHash("sha256").update(b).digest("hex");
 const json=(p,o)=>fs.writeFileSync(p,JSON.stringify(o,null,2)+"\n");
 function readRegular(root,relative){

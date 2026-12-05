@@ -15,3 +15,7 @@ The public config is deliberately absent. Do not deploy this layout. Actual prov
 The previous hosted deployment used Node 24 x64 and an api/gateway.mjs Web Request handler. This candidate removes its old transport in favor of hostedServerEntry.cjs, which now wraps hostedGatewayAdapter.cjs. Only /api/gateway is intended to be exposed. The local review server and competition archive are not changed.
 
 The CSP is a restrictive **candidate** based on Firebase Auth/App Check and reCAPTCHA endpoints. It is not certified against actual browser traffic. Do not loosen it indiscriminately if a browser fails.
+
+### 17C-6R pinned SDK compatibility
+
+The exact Firebase App Check browser SDK 13.4.0 retrieved by the operator contains https://content-firebaseappcheck.googleapis.com; the prior hosted candidate CSP omitted it. The candidate connect-src now adds that exact HTTPS origin, with all previous sources and other directives unchanged. A regression assertion pins the complete connection-source inventory. No public deployment or live token acceptance follows from this source correction alone.

@@ -43,3 +43,5 @@ test("isolated hosted layout has exact static inventory and disabled gateway",{t
     console.log(JSON.stringify({status:"PASS",staticFiles:Object.keys(FILES).length,verificationFiles:1,functions:1,publicConfig:false,scope:"isolated layout only; no Vercel deployment or live provider"}));
   }finally{fs.rmSync(b.root,{recursive:true,force:true});}
 });
+
+test("hosted candidate permits pinned SDK exchange origin without broadening other connection sources",()=>{const connect=CSP.split(";").map(s=>s.trim()).find(s=>s.startsWith("connect-src "));assert.deepEqual(connect.split(/\s+/).slice(1),["'self'","https://identitytoolkit.googleapis.com","https://securetoken.googleapis.com","https://firebaseappcheck.googleapis.com","https://content-firebaseappcheck.googleapis.com","https://www.google.com/recaptcha/"]);assert.ok(CSP.includes("default-src 'none'"));assert.ok(!CSP.includes("'unsafe-eval'"));});
