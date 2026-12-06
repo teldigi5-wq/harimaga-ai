@@ -935,7 +935,8 @@
       "baseline": "0c4a69e62421b053f5163e79fc314ce1fe67dea3",
       "incoming": "9a8fa71e885eba920f8c5d102e0261e150f41f85",
       "state": "different",
-      "decision": "defer-pending-review"
+      "decision": "adapt-auth-presentation-preserve-verified-contract",
+      "selectedBlob": "99cbe1bab223f671d46e4c8f52e6494098b0f118"
     },
     {
       "path": "Frontend/pages/authentication/reset-password.html",
@@ -956,7 +957,8 @@
       "baseline": "fb87153fdf31cb8f2e2d91a3531f5d8344c2f80e",
       "incoming": "1dba6a4b7bfd9061eb0499e4b118a7897c32aee7",
       "state": "different",
-      "decision": "defer-pending-review"
+      "decision": "adapt-auth-presentation-preserve-verified-contract",
+      "selectedBlob": "3d7b1018486a228ccf5fb68809e9b0466ad327d8"
     },
     {
       "path": "Frontend/pages/dashboard/index.html",
@@ -1599,7 +1601,8 @@
       "baseline": "89e8ad3711b28d8a72f9a2cbf52cac41511d535d",
       "incoming": "7868a78a30abeeafdc26ce7f333a85e1a97095fe",
       "state": "different",
-      "decision": "defer-pending-review"
+      "decision": "adapt-auth-presentation-preserve-verified-contract",
+      "selectedBlob": "e043575d8dd8f8b78ec29e05196b427a663afb88"
     },
     {
       "path": "Frontend/styles/pages/digital-profile.css",

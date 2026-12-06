@@ -81,3 +81,22 @@
 .auth-footer-links a:hover {
     text-decoration: underline;
 }
+
+/* Reviewed registration presentation patterns; no simulated verification state. */
+.hm-account-card {width:min(620px,100%);min-width:0}
+.hm-account-card .auth-badge-icon {font-weight:var(--font-weight-bold)}
+.hm-account-card .alert {display:block;overflow-wrap:anywhere}
+.hm-account-card .alert p + p {margin-top:.5rem}
+.hm-account-guide {margin:1rem 0;padding:1rem;border:1px solid var(--hm-border);border-radius:var(--radius-md);background:var(--hm-surface-muted);min-width:0}
+.hm-account-guide h2 {font-size:var(--font-size-md);margin-bottom:.5rem}
+.hm-account-guide p {font-size:var(--font-size-sm);line-height:1.6;margin:.5rem 0}
+.hm-account-steps {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;padding:0;list-style:none;margin:.85rem 0}
+.hm-account-steps li {padding:.65rem;border:1px solid var(--hm-border);border-radius:var(--radius-sm);background:var(--hm-surface);color:var(--hm-text-primary);font-size:var(--font-size-xs);overflow-wrap:anywhere}
+.hm-account-steps strong {display:block;color:var(--hm-blue);margin-bottom:.35rem}
+.hm-account-registration summary {cursor:pointer;font-weight:var(--font-weight-semibold);padding:.5rem 0}
+.hm-account-registration summary:focus-visible {outline:var(--focus-outline);outline-offset:3px}
+.hm-account-registration .form {margin-top:1rem}
+.hm-consent-option {display:flex;align-items:flex-start;gap:.65rem;font-size:var(--font-size-sm);line-height:1.5}
+.hm-consent-option input {flex:0 0 auto;width:1rem;height:1rem;margin-top:.2rem;accent-color:var(--hm-blue)}
+.hm-account-card .btn {white-space:normal}
+@media(max-width:520px){.hm-account-card{padding:1.15rem}.hm-account-steps{grid-template-columns:1fr}.hm-account-steps strong{display:inline;margin-right:.5rem}.auth-stage{padding-block:1.5rem}}
