@@ -123,6 +123,19 @@ async function main(){
   async function logout(){
    await go("/pages/authentication/signin.html");await wait(enabled("loginSignOut"),"verified sign-out available");await click("loginSignOut");await wait(enabled("loginSubmit"),"logout confirmed");
   }
+  stage="HOME_REMOTE_SERVICES";
+  await go("/");
+  await wait("Boolean(document.getElementById('hmRemoteServicesLink'))&&Boolean(document.getElementById('siteHeader'))","homepage ready");
+  check(await evaluate("!document.querySelector('#aiRobot,#hmLoad3dRobotBtn,script[type=importmap]')"),"3D companion removed");
+  for(const width of [1704,1280,390]){
+    await send("Emulation.setDeviceMetricsOverride",{width,height:900,deviceScaleFactor:1,mobile:false});
+    check(await evaluate("(()=>{const h=document.querySelector('.header-inner');return h.scrollWidth<=h.clientWidth+2&&Array.from(h.querySelectorAll('.header-controls a,.header-controls button,.header-controls select')).filter(e=>e.getClientRects().length&& !e.closest('[hidden]')).every(e=>e.getBoundingClientRect().right<=innerWidth+1)})()"),"header controls fit viewport");
+  }
+  await send("Emulation.setDeviceMetricsOverride",{width:1280,height:900,deviceScaleFactor:1,mobile:false});
+  await go("/pages/services/index.html?mode=remote");
+  await wait("document.querySelectorAll('#svcCatalogGrid .svc-card').length===8","remote-only catalogue");
+  check(await evaluate("!Array.from(document.querySelectorAll('#svcCatalogGrid h3')).some(e=>e.textContent==='Sri Lankan Passport'||e.textContent==='National Identity Card (NIC)')"),"hybrid excluded from remote route");
+  console.log("FUNCTIONAL_PASS: "+stage);
   stage="PUBLIC_SERVICE_GUIDES";
   const guideData=JSON.parse(fs.readFileSync(path.resolve(__dirname,"../Frontend/data/services.json"),"utf8"));
   check(guideData.services.length===16,"public guidance inventory");

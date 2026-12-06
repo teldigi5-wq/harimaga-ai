@@ -26,13 +26,13 @@ const FILES = Object.freeze({
   "assets/models/ai-robot.glb": "c38630156833d5708499626982eba39ad41c58ee",
   "components/accessibility-panel.html": "dfee1be63f02bc41ace4caaab844b5cf816cedcb",
   "components/footer.html": "25c8419aa30b1a4fe8a8f48d4bad2a148793b99a",
-  "components/header.html": "230526084b69359f1da92ac578a45bd0054f8c55",
+  "components/header.html": "8842ca927e7cc88be99ac8756d2b202b94e17587",
   "components/notification-panel.html": "92c89124f9848d7165dbf88fb3838c97e6304814",
   "data/documents.json": "323a9ad73410dd2704606b8c178a21d046f30a36",
   "data/offices.json": "91fc3dbf60a80712f7735bf43130800004cb3090",
-  "data/services.json": "9c802d841c30c75d0dab6163e04d4c2741bda79b",
+  "data/services.json": "1c204b08b66bd6546d01a2dc06efb25f34295c26",
   "home.html": "79037364700b1bfacefe97dbca2a7af068382651",
-  "index.html": "079cbe292df262dd09ac4493e84261aa3bc4183a",
+  "index.html": "816f28d23114e63282f4cc47ac771ae74346841c",
   "js/integration/account-actions.mjs": "6fe481c9a9ab2ea5b4ae00e07ae124b6c3bab1df",
   "js/integration/application-tracking.mjs": "37be226c844110307f2a8c542a184f5588446460",
   "js/integration/browser-bootstrap.mjs": "64dbbcdd48b288febb48330c29b12fe77f59322c",
@@ -73,7 +73,7 @@ const FILES = Object.freeze({
   "pages/payments/index.html": "4619b85d091a9cba1da17a4112b02302731e0013",
   "pages/portal/officer.html": "2b857fb3e9c75553884254a68516e4276086f586",
   "pages/portal/staff.html": "b3f8ccb26e5bbcfded7c4f60481c9117db3df05b",
-  "pages/services/index.html": "6a7d3b278177d193265fb10d8e68ed223f84810f",
+  "pages/services/index.html": "10d8dd4922a2e430127e75f784a4231deb338de1",
   "pages/services/online/detail.html": "2dde527165db79f062b852d3e60a90ac3268900a",
   "pages/services/online/index.html": "2d5e7d76d9e2f3650b6cb9bf842b710234138972",
   "pages/services/physical/detail.html": "f22efb56017e2b82f85f932bc0f9aba33ccae778",
@@ -100,7 +100,7 @@ const FILES = Object.freeze({
   "scripts/pages/digital-wallet.js": "68a3463d3450bab8805601d34a84c808497157aa",
   "scripts/pages/emergency.js": "bda86af6d0aada0cf4c79619acd7f1ee72b31a9f",
   "scripts/pages/feedback.js": "cc24d1859905ddc1b95a6ad572e992ad8a7688a4",
-  "scripts/pages/home.js": "8b57b0d0cdb628f131faede659bdfef3cd06fd1b",
+  "scripts/pages/home.js": "a7e87fa786a9a2bece4dc0ff2932f22731db7fa7",
   "scripts/pages/info.js": "7ad442fa292549bd57931800467353452f5a4fc0",
   "scripts/pages/legal.js": "70ac7d7bb36e6926abb307a9ef0f2c83da1fbe26",
   "scripts/pages/notifications.js": "ffa05dd075809fe25ac1353880b633a3ebc984aa",
@@ -108,10 +108,10 @@ const FILES = Object.freeze({
   "scripts/pages/signin.js": "e809083f1f8e7dd5ecbfc7ba7d95cad4768a53ef",
   "scripts/services/map-service.js": "71c9c5c42635df3bb5c893b5a35f40f3676a95c1",
   "scripts/services/office-profile.js": "b1dac4d29fe24ae61c86e191910f48acbe990f4f",
-  "scripts/services/online-service.js": "0c1938035b352c8d99481bdb8683188b4cd72237",
+  "scripts/services/online-service.js": "26b76c77c8103044a83e5de71806e9be3c8ba321",
   "scripts/services/physical-service.js": "5976a54159b19b454964b81a5f5616ab91c38b99",
   "scripts/services/physical/passport.js": "235f316273518135a953324edb9b7d1af1039871",
-  "scripts/services/services-catalog.js": "05b888019db107536a19e1edecdce409c34f2131",
+  "scripts/services/services-catalog.js": "9068a49f251b967dd2bc6c0c2a666caeefbab7ae",
   "scripts/utils/dom.js": "518376a8a2e1ac90e027540e7c15dc71e85cc721",
   "scripts/utils/formatters.js": "42cc3e8a545f6fdca18bef74356e7327a9e16179",
   "scripts/utils/storage.js": "e5ca58b3ae9d8c72c52feb2b10f10a2681a8ba5e",
@@ -131,7 +131,7 @@ const FILES = Object.freeze({
   "styles/components/dropdowns.css": "2867d0fa54e51dec5efa762340d2dbda0743b22d",
   "styles/components/footer.css": "2ce0d0ba2ac23b1ab9cd40e88cef3615c4b334b7",
   "styles/components/forms.css": "4001fceaa1938e19d7205768a56c55695fbf3538",
-  "styles/components/header.css": "cbdfe4cfcaaacf2ae7f138dcc274ad39b53979b9",
+  "styles/components/header.css": "f249788787fbb65984a803c77dcc60300e07a155",
   "styles/components/loaders.css": "0c8b36ddd731928ba8a78c2067a8a3eb5a073320",
   "styles/components/modals.css": "8b70325c6198bd1136811464f6c36906aa3a04b0",
   "styles/components/modules.css": "6a74fde3a4f5f0bba3e4cc3e4bb60d1de48d9948",
@@ -149,14 +149,14 @@ const FILES = Object.freeze({
   "styles/pages/authentication.css": "7868a78a30abeeafdc26ce7f333a85e1a97095fe",
   "styles/pages/digital-profile.css": "3b5484e29213d9b97a90ab8f446836bb7dd2cff1",
   "styles/pages/digital-wallet.css": "bb9c1bcf6e2bc6b73ed18c02c930023971cf8b1c",
-  "styles/pages/home.css": "a8e9423a042bd90c85320afc2f06ac89851bb8aa",
+  "styles/pages/home.css": "963a31c16db55e53a856c3e66b080b681f4ad2d1",
   "styles/pages/legal.css": "7a0dc0f751f290a865794c9ad0b69d35b1065daa",
   "styles/pages/services.css": "ef759a2ae0451bda142ed1527d3c84f2b335cc1b",
   "styles/pages/services/physical/passport.css": "742b59a3b9c3bd8ffcce203eadfd8efa41862875",
   "styles/themes/themes.css": "f7723806fa1aa7f395c85db3632fc347565436e7"
 });
 const MIME = Object.freeze({'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.json':'application/json; charset=utf-8','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.glb':'model/gltf-binary','.pdf':'application/pdf'});
-const CSP = "default-src 'none'; script-src 'self' https://www.gstatic.com/firebasejs/13.4.0/ https://cdn.jsdelivr.net/npm/three@0.180.0/; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/; img-src 'self' data: blob:; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/; connect-src 'self' http://127.0.0.1:9099 http://127.0.0.1:5001; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; form-action 'none'; base-uri 'none'; frame-ancestors 'none'";
+const CSP = "default-src 'none'; script-src 'self' https://www.gstatic.com/firebasejs/13.4.0/; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/; img-src 'self' data: blob:; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/; connect-src 'self' http://127.0.0.1:9099 http://127.0.0.1:5001; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; form-action 'none'; base-uri 'none'; frame-ancestors 'none'";
 const HEADERS = Object.freeze({'Content-Security-Policy':CSP,'X-Content-Type-Options':'nosniff','X-Frame-Options':'DENY','Referrer-Policy':'no-referrer','Permissions-Policy':'camera=(), microphone=(), geolocation=(), payment=()','Cache-Control':'no-store','Cross-Origin-Resource-Policy':'same-origin'});
 const sha = bytes => createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex');
 function loadFiles(root) {

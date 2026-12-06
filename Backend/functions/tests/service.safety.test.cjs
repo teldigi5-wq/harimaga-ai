@@ -214,6 +214,15 @@ test("expanded public guides remain non-transactional", () => {
     const url = new URL(g.officialUrl);
     assert.equal(url.protocol, "https:");
     assert.equal(url.username + url.password + url.port, "");
-    assert.ok(/^(?:[a-z0-9-]+\.)*gov\.lk$/.test(url.hostname) || url.hostname === "govpay.lk");
+    assert.ok(/^(?:[a-z0-9-]+\.)*gov\.lk$/.test(url.hostname) || url.hostname === "govpay.lk" || url.hostname === "eservices.police.lk");
   }
+});
+
+
+test("remote catalogue excludes hybrid and unconfirmed medical guidance", () => {
+  const fs = require("node:fs");
+  const path = require("node:path");
+  const data = JSON.parse(fs.readFileSync(path.resolve(__dirname, "../../../Frontend/data/services.json"), "utf8"));
+  assert.deepEqual(data.services.filter(s => s.guidance.remoteRoute).map(s => s.id).sort(), ["birth-certificate","death-certificate","land-deed-copy","marriage-certificate","police-clearance","tin-registration","traffic-fines","vehicle-revenue-licence"].sort());
+  assert.ok(data.services.every(s => typeof s.guidance.remoteRoute === "boolean" && (s.guidance.mode !== "hybrid" || !s.guidance.remoteRoute)));
 });

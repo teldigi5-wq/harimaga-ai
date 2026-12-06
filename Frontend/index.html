@@ -11,14 +11,7 @@
     <meta name="theme-color" content="#092B55" />
     <title>හරි මඟ | Hari Maga — Right Path</title>
 
-    <script type="importmap">
-    {
-        "imports": {
-            "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
-            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"
-        }
-    }
-    </script>
+    
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
     <link rel="stylesheet" href="styles/main.css" />
@@ -256,7 +249,7 @@
                     </article>
                 </div>
 
-                <!-- Hari AI Assistant Spotlight + Lazy-Loaded 3D Robot -->
+                <!-- Hari AI Assistant Spotlight and remote services -->
                 <div class="hm-ai-spotlight">
                     <div>
                         <span class="hm-hero-eyebrow">
@@ -264,7 +257,7 @@
                             <span>Hari AI • Trilingual Service Assistant</span>
                         </span>
                         <h2>Hari AI Government Assistant</h2>
-                        <p>Access natural-language government search, Sinhala/Tamil/English voice input controls, page-aware context guidance, and official citation panels.</p>
+                        <p>Explore fictional service journeys and multilingual preparation guidance. Live AI is available only when authorized and verified.</p>
                         <div class="hm-ai-prompts">
                             <a href="pages/ai-assistance/index.html?q=Passport+renewal+checklist" class="hm-ai-prompt-pill">Passport renewal checklist</a>
                             <a href="pages/ai-assistance/index.html?q=NIC+documents+required" class="hm-ai-prompt-pill">NIC document checklist</a>
@@ -276,14 +269,16 @@
                         </a>
                     </div>
 
-                    <div class="hm-robot-stage">
-                        <div id="aiRobot"></div>
-                        <div id="hmRobotFallback" class="hm-robot-fallback">
-                            <i class="fa-solid fa-robot fa-3x" aria-hidden="true"></i>
-                            <strong>Interactive 3D Hari AI Companion</strong>
-                            <p id="robotLoading">Click below to load the 3D WebGL visual model on demand.</p>
-                            <button type="button" id="hmLoad3dRobotBtn" class="btn hm-hero-btn-light btn-sm">Load 3D Companion</button>
+                    <div class="hm-remote-panel">
+                        <h3><i class="fa-solid fa-laptop" aria-hidden="true"></i> Services from home</h3>
+                        <p>Find services with an online route. No project account is needed to browse; official authorities process all requests.</p>
+                        <div class="hm-remote-links">
+                            <a class="hm-ai-prompt-pill" href="pages/services/online/detail.html?id=birth-certificate">Birth certificate copies</a>
+                            <a class="hm-ai-prompt-pill" href="pages/services/online/detail.html?id=land-deed-copy">Land deed &amp; extract copies</a>
+                            <a class="hm-ai-prompt-pill" href="pages/services/online/detail.html?id=tin-registration">TIN registration</a>
+                            <a class="hm-ai-prompt-pill" href="pages/services/online/detail.html?id=police-clearance">Police clearance</a>
                         </div>
+                        <a id="hmRemoteServicesLink" href="pages/services/index.html?mode=remote" class="btn hm-hero-btn-light">Explore remote services</a>
                     </div>
                 </div>
             </div>

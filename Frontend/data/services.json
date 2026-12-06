@@ -95,7 +95,8 @@
           "Check the official application instructions",
           "Prepare the originals and photograph arrangements required by the department",
           "Confirm appointment and biometric requirements"
-        ]
+        ],
+        "remoteRoute": false
       },
       "translations": {
         "si": {
@@ -163,7 +164,8 @@
           "Identify whether you need a first card, replacement or amendment",
           "Review DRP instructions and required certification",
           "Arrange originals and contact the authorized local official"
-        ]
+        ],
+        "remoteRoute": false
       },
       "translations": {
         "si": {
@@ -229,7 +231,8 @@
           "Review the official certificate-copy service",
           "Have the registration district and available reference ready for the official portal",
           "Check delivery options and official fees"
-        ]
+        ],
+        "remoteRoute": true
       },
       "translations": {
         "si": {
@@ -299,7 +302,8 @@
           "Check requirements for your licence category",
           "Arrange required medical examination and tests",
           "Use the official appointment service where available"
-        ]
+        ],
+        "remoteRoute": false
       },
       "translations": {
         "si": {
@@ -365,7 +369,8 @@
           "Review the official copy service",
           "Prepare the available registration reference for the official portal",
           "Check delivery options"
-        ]
+        ],
+        "remoteRoute": true
       },
       "translations": {
         "si": {
@@ -426,12 +431,13 @@
         "serviceId": "police_clearance_service",
         "categoryId": "clearance_guidance",
         "mode": "online",
-        "officialUrl": "https://www.gov.lk/government/eservices",
+        "officialUrl": "https://eservices.police.lk/ClearanceCertificate/apply",
         "checklist": [
           "Find police clearance in the official directory",
           "Read the authority’s requirements",
           "Submit information only through the official service"
-        ]
+        ],
+        "remoteRoute": true
       },
       "translations": {
         "si": {
@@ -493,12 +499,13 @@
         "serviceId": "tax_registration_service",
         "categoryId": "tin_guidance",
         "mode": "online",
-        "officialUrl": "https://www.gov.lk/government/eservices",
+        "officialUrl": "https://www.ird.gov.lk/en/eservices/sitepages/registration.aspx?menuid=1801",
         "checklist": [
           "Find Inland Revenue in the official directory",
           "Review registration requirements",
           "Enter tax details only on the official service"
-        ]
+        ],
+        "remoteRoute": true
       },
       "translations": {
         "si": {
@@ -565,7 +572,8 @@
           "Check vehicle and province eligibility",
           "Check insurance and emission requirements",
           "Confirm service availability before paying"
-        ]
+        ],
+        "remoteRoute": true
       },
       "translations": {
         "si": {
@@ -627,7 +635,8 @@
           "Contact the registrar about registration or correction",
           "Check required supporting records and certifications",
           "Arrange official attendance or review"
-        ]
+        ],
+        "remoteRoute": false
       },
       "translations": {
         "si": {
@@ -689,7 +698,8 @@
           "Check the official transfer instructions",
           "Confirm required originals and signatures",
           "Complete ownership verification through the official process"
-        ]
+        ],
+        "remoteRoute": false
       },
       "translations": {
         "si": {
@@ -751,7 +761,8 @@
           "Identify the relevant land or title authority",
           "Consult an authorized notary about the transaction",
           "Complete signing and registration through authorized channels"
-        ]
+        ],
+        "remoteRoute": false
       },
       "translations": {
         "si": {
@@ -812,7 +823,8 @@
           "Review the official certificate-copy service",
           "Have available registration details ready for the official portal",
           "Confirm delivery options and fees"
-        ]
+        ],
+        "remoteRoute": true
       },
       "translations": {
         "si": {
@@ -873,7 +885,8 @@
           "Identify the deed or extract copy you need",
           "Locate the registration reference for the official portal",
           "Review official delivery options"
-        ]
+        ],
+        "remoteRoute": true
       },
       "translations": {
         "si": {
@@ -929,12 +942,13 @@
         "serviceId": "traffic_fine_service",
         "categoryId": "payment_guidance",
         "mode": "online",
-        "officialUrl": "https://govpay.lk/en",
+        "officialUrl": "https://govpay.lk/en/spot-fine",
         "checklist": [
           "Check whether your fine and police division are supported",
           "Read official GovPay instructions",
           "Pay only via an authorized payment channel"
-        ]
+        ],
+        "remoteRoute": true
       },
       "translations": {
         "si": {
@@ -995,7 +1009,8 @@
           "Contact the hospital to confirm appointment options",
           "Check availability and booking conditions",
           "Use hospital channels for bookings and medical information"
-        ]
+        ],
+        "remoteRoute": false
       },
       "translations": {
         "si": {
@@ -1057,7 +1072,8 @@
           "Discuss the declaration with an authorized professional",
           "Check who may authenticate it",
           "Complete witnessing or attestation through authorized channels"
-        ]
+        ],
+        "remoteRoute": false
       },
       "translations": {
         "si": {
@@ -1098,7 +1114,9 @@
       "prepare": "Prepare & view official service",
       "start": "Start preparation",
       "count": "Showing {n} of {total} service guides",
-      "office": "Office guide"
+      "office": "Office guide",
+      "remote": "Remote route available (check eligibility)",
+      "remoteSummary": "Use the official online route where eligible. Exceptional cases or supporting checks may require a visit."
     },
     "si": {
       "hybrid": "නිල තහවුරු කිරීම අවශ්‍යයි",
@@ -1118,7 +1136,9 @@
       "prepare": "සූදානම් වී නිල සේවාව බලන්න",
       "start": "සූදානම අරඹන්න",
       "count": "සේවා මාර්ගෝපදේශ {total} න් {n} ක් පෙන්වයි",
-      "office": "කාර්යාල මාර්ගෝපදේශය"
+      "office": "කාර්යාල මාර්ගෝපදේශය",
+      "remote": "මාර්ගගත සේවාව ඇත (සුදුසුකම් බලන්න)",
+      "remoteSummary": "සුදුසු නම් නිල මාර්ගගත සේවාව භාවිත කරන්න. විශේෂ අවස්ථාවල පැමිණීම අවශ්‍ය විය හැක."
     },
     "ta": {
       "hybrid": "அதிகாரப்பூர்வ சரிபார்ப்பு தேவை",
@@ -1138,7 +1158,9 @@
       "prepare": "தயாராகி அதிகாரப்பூர்வ சேவையைப் பார்க்கவும்",
       "start": "தயாரிப்பைத் தொடங்கவும்",
       "count": "{total} சேவை வழிகாட்டிகளில் {n} காட்டப்படுகின்றன",
-      "office": "அலுவலக வழிகாட்டி"
+      "office": "அலுவலக வழிகாட்டி",
+      "remote": "இணையச் சேவை உள்ளது (தகுதியைச் சரிபார்க்கவும்)",
+      "remoteSummary": "தகுதி இருந்தால் அதிகாரப்பூர்வ இணையச் சேவையைப் பயன்படுத்தவும். சில சந்தர்ப்பங்களில் நேரில் வர வேண்டியிருக்கலாம்."
     }
   }
 }

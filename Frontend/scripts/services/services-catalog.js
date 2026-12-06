@@ -37,7 +37,7 @@ function renderCatalog() {
     const mode = modeFilter?.value || document.body.dataset.catalogMode || "all";
 
     const filtered = allServices.filter((svc) => {
-        const matchesMode = mode === "all" || (svc.modes || []).includes(mode);
+        const matchesMode = mode === "remote" ? svc.guidance?.remoteRoute===true : mode === "all" || (svc.modes || []).includes(mode);
         const matchesCat = category === "all" || svc.category === category;
         const haystack = `${svc.title} ${translatedTitle(svc)} ${svc.translations?.si?.title||""} ${svc.translations?.ta?.title||""} ${svc.categoryLabel} ${svc.department} ${svc.summary} ${(svc.keywords || []).join(" ")}`.toLowerCase();
         const matchesQuery = !query || haystack.includes(query);
@@ -78,6 +78,7 @@ function renderCatalog() {
     filtered.forEach((svc) => {
         const ui=guideUi?.[language()]||guideUi?.en;
         const hybrid=svc.guidance?.mode==="hybrid";
+        const remote=svc.guidance?.remoteRoute===true;
         const onlineHref = resolveRootUrl(`pages/services/online/detail.html?id=${encodeURIComponent(svc.id)}`);
         const physicalHref = svc.dedicatedPhysicalPage
             ? resolveRootUrl(svc.dedicatedPhysicalPage)
@@ -96,7 +97,7 @@ function renderCatalog() {
                 createEl("p", {}, [ui?(hybrid?ui.hybridSummary:ui.directSummary):svc.summary]),
                 createEl("div", { className: "svc-card-meta" }, [
                     createEl("span", {}, [svc.department]),
-                    createEl("span", {}, [ui?(hybrid?ui.hybrid:ui.direct):(hybrid?"Official verification required":"Official online guidance")])
+                    createEl("span", {}, [ui?(hybrid?ui.hybrid:remote?ui.remote:ui.direct):(hybrid?"Official verification required":remote?"Remote route available":"Official online guidance")])
                 ]),
                 createEl("div", { className: "svc-card-actions" }, [
                     createEl("a", { href: onlineHref, className: "btn btn-primary btn-sm", "aria-label": (ui?.prepare||"Prepare & view official service")+": "+translatedTitle(svc) }, [ui?.prepare||"Prepare & view official service"]),

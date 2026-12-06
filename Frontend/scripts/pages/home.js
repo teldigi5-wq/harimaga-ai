@@ -182,35 +182,9 @@ function initNaturalLanguageSearch() {
     });
 }
 
-function initAiRobotLoader() {
-    const triggerBtn = document.getElementById("hmLoad3dRobotBtn");
-    const fallback = document.getElementById("hmRobotFallback");
-    const loadingText = document.getElementById("robotLoading");
-    if (!triggerBtn) return;
-
-    triggerBtn.addEventListener("click", async () => {
-        triggerBtn.disabled = true;
-        if (loadingText) {
-            loadingText.textContent = "Loading 3D Companion...";
-            loadingText.hidden = false;
-        }
-        try {
-            await import(resolveRootUrl("scripts/modules/ai-assistance/robot-3d.js"));
-            if (fallback) fallback.hidden = true;
-        } catch (err) {
-            console.warn("3D robot preview unavailable:", err);
-            if (loadingText) {
-                loadingText.textContent = "3D preview unavailable in this environment. Open Hari AI Assistant instead.";
-            }
-            triggerBtn.disabled = false;
-        }
-    });
-}
-
 async function initHomePage() {
     await bootPlatform();
     initHeroSlideshow();
-    initAiRobotLoader();
 
     try {
         const data = await fetchJson("data/services.json");

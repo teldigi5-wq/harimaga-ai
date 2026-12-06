@@ -336,3 +336,26 @@
         display: none;
     }
 }
+
+/* Keep the identity disclaimer compact and controls inside the viewport. */
+.header-inner { gap: .65rem; }
+.site-brand-text { min-width: 0; }
+.site-brand-sub { max-width: 12rem; white-space: normal; }
+.site-brand-logo { flex-shrink: 0; }
+.site-nav { min-width: 0; gap: .15rem; }
+.site-nav-link { padding-inline: .55rem; }
+.header-controls { gap: .35rem; }
+@media (max-width: 1450px) {
+  .site-nav { display: none; }
+  .mobile-nav-toggle { display: inline-flex; }
+}
+@media (max-width: 640px) {
+  .header-inner { gap: .4rem; }
+  .site-brand { flex: 1 1 auto; min-width: 0; gap: .4rem; }
+  .site-brand-name { font-size: .95rem; }
+  .site-brand-logo { width: 34px; height: 34px; }
+  .header-controls { gap: .25rem; }
+  .header-controls .icon-btn { width: 34px; height: 38px; }
+  .header-controls .lang-select { max-width: 86px; padding-inline: .25rem; }
+  .header-controls #hmThemeQuickBtn, .header-controls #hmNotifBtn { display: none; }
+}

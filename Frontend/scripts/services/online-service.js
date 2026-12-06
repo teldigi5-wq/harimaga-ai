@@ -21,7 +21,7 @@ function update(){
  get("wfGoTo3").disabled=!active()||!get("walletRecords").children.length||get("readinessCheck").disabled;
  if(get("submissionResult").textContent.startsWith("Submitted for internal review.")){get("wfReceiptState").textContent="Submitted for internal review";if(step!==4)setStep(4);}
 }
-const officialHosts=new Set(["www.immigration.gov.lk","drp.gov.lk","online.ebmd.rgd.gov.lk","dmtappointments.dmt.gov.lk","www.gov.lk","web.erl2.gov.lk","www.rgd.gov.lk","www.dmt.gov.lk","rgd.gov.lk","online.land.rgd.gov.lk","govpay.lk","sjgh.health.gov.lk","moj.gov.lk"]);
+const officialHosts=new Set(["www.immigration.gov.lk","drp.gov.lk","online.ebmd.rgd.gov.lk","dmtappointments.dmt.gov.lk","www.gov.lk","web.erl2.gov.lk","www.rgd.gov.lk","www.dmt.gov.lk","rgd.gov.lk","online.land.rgd.gov.lk","govpay.lk","sjgh.health.gov.lk","moj.gov.lk","eservices.police.lk","www.ird.gov.lk"]);
 function officialLink(value){
  try{const u=new URL(value);return u.protocol==="https:"&&!u.username&&!u.password&&!u.port&&officialHosts.has(u.hostname)?u.href:null;}catch{return null;}
 }
@@ -40,8 +40,8 @@ async function showGuide(){
    const ui=data.guideUi[lang],translation=svc.translations?.[lang];
    const title=translation?.title||svc.title,steps=translation?.checklist||svc.guidance.checklist;
    const hybrid=svc.guidance.mode==="hybrid";
-   get("svcTitle").textContent=title;get("svcBreadcrumbTitle").textContent=title;get("svcSummary").textContent=hybrid?ui.hybridSummary:ui.directSummary;
-   get("svcDept").textContent=svc.department;get("svcCategory").textContent=hybrid?ui.hybrid:ui.direct;
+   get("svcTitle").textContent=title;get("svcBreadcrumbTitle").textContent=title;get("svcSummary").textContent=hybrid?ui.hybridSummary:svc.guidance.remoteRoute?ui.remoteSummary:ui.directSummary;
+   get("svcDept").textContent=svc.department;get("svcCategory").textContent=hybrid?ui.hybrid:svc.guidance.remoteRoute?ui.remote:ui.direct;
    get("svcFee").textContent=ui.source;get("svcTimeline").textContent=ui.source;
    list("svcEligibilityList",[ui.eligibility]);list("catalogRequirements",[ui.documents]);list("svcStepsList",steps);
    const status=createEl("p",{id:"guideProgress",className:"text-sm mt-3",role:"status","aria-live":"polite","aria-atomic":"true"});

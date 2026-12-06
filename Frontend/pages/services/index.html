@@ -30,9 +30,9 @@
                 <h1 data-i18n="services.pageTitle">All Government Services</h1>
                 <p data-i18n="services.pageSubtitle">Search and filter Sri Lankan public services across online application guides and physical office procedures.</p>
                 <div class="mt-4 flex flex-wrap gap-3">
-                    <a href="online/index.html" class="btn btn-sm hm-hero-btn-light">
+                    <a href="index.html?mode=remote" class="btn btn-sm hm-hero-btn-light">
                         <i class="fa-solid fa-laptop" aria-hidden="true"></i>
-                        <span data-i18n="nav.onlineServices">Online Forms</span>
+                        <span>Services from home</span>
                     </a>
                     <a href="physical/index.html" class="btn btn-sm hm-hero-btn-ghost">
                         <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
@@ -65,7 +65,8 @@
                         <label for="svcModeFilter" class="sr-only">Delivery Mode</label>
                         <select id="svcModeFilter" class="form-select">
                             <option value="all" data-i18n="services.allModes">All Modes</option>
-                            <option value="online" data-i18n="services.onlineOnly">Online Forms</option>
+                            <option value="remote">Remote services — online route available</option>
+                            <option value="online">Online preparation guides</option>
                             <option value="physical" data-i18n="services.physicalOnly">Physical Offices</option>
                         </select>
                     </div>
