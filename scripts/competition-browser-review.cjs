@@ -137,5 +137,5 @@ async function main(){
  }
  console.log(JSON.stringify({status:"PASS",checks,pages:routes.length,viewports:2,blockedExternalPageRequests:deniedExternal,scope:"Unauthenticated offline browser gate; no emulator, live provider or signed-in workflow acceptance"}));
 }
-module.exports={allowedRequest};
+module.exports={allowedRequest,createPipe};
 if(require.main===module)main().catch(()=>{process.exitCode=1;});

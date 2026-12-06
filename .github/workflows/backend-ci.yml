@@ -94,3 +94,17 @@ jobs:
             "$private_dir/documents.sqlite-wal" \
             "$private_dir/documents.sqlite-shm"
           rmdir -- "$private_dir"
+
+      - name: Verify signed-in competition browser workflows in fresh emulators
+        working-directory: Backend
+        run: |
+          umask 077
+          private_dir="$(mktemp -d)"
+          export HARIMAGA_PRIVATE_STORAGE_DIR="$private_dir"
+          trap 'rm -rf -- "$private_dir"' EXIT
+          browser="$(command -v google-chrome || command -v chromium || command -v chromium-browser)"
+          test -n "$browser"
+          firebase emulators:exec \
+            --project demo-harimaga-ai \
+            --only auth,firestore,functions,storage \
+            "node ../scripts/competition-browser-functional.cjs \"$browser\""
