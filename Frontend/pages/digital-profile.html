@@ -36,7 +36,7 @@
                 </nav>
 
                 <div class="more-menu-divider"></div>
-                <button type="button" id="profResetBtn" class="btn btn-outline btn-sm w-full">Clear Session Entries</button>
+                <button type="button" id="profResetBtn" class="btn btn-outline btn-sm w-full" disabled>Clear Session Entries</button>
                 <a href="digital-wallet.html" class="btn btn-primary btn-sm w-full">Open Digital Wallet</a>
             </aside>
 
@@ -68,7 +68,7 @@
                                 <label for="profPhotoUpload" class="btn btn-outline btn-sm" style="cursor:pointer;">
                                     <i class="fa-solid fa-camera" aria-hidden="true"></i> Preview Photo (Session)
                                 </label>
-                                <input type="file" id="profPhotoUpload" accept="image/*" hidden />
+                                <input type="file" id="profPhotoUpload" accept="image/*" hidden / disabled>
                                 <a href="authentication/signin.html" class="btn btn-primary btn-sm">Sign In Screen</a>
                             </div>
                         </div>
@@ -87,19 +87,19 @@
 
                     <div class="flex justify-between items-center mb-2 flex-wrap gap-2">
                         <h3 class="text-sm">Address &amp; Contact Information</h3>
-                        <button type="button" id="profEditContactBtn" class="btn btn-outline btn-sm">Edit Local Contact Draft</button>
+                        <button type="button" id="profEditContactBtn" class="btn btn-outline btn-sm" disabled>Edit Local Contact Draft</button>
                     </div>
                     <div id="profContactGrid" class="profile-field-grid mb-5"></div>
 
                     <div class="flex justify-between items-center mb-2 flex-wrap gap-2">
                         <h3 class="text-sm">Family Information</h3>
-                        <button type="button" id="profAddFamilyBtn" class="btn btn-outline btn-sm">+ Add Family Entry (Session)</button>
+                        <button type="button" id="profAddFamilyBtn" class="btn btn-outline btn-sm" disabled>+ Add Family Entry (Session)</button>
                     </div>
                     <div id="profFamilyList" class="flex flex-col gap-3 mb-5"></div>
 
                     <div class="flex justify-between items-center mb-2 flex-wrap gap-2">
                         <h3 class="text-sm">Employment &amp; Education Information</h3>
-                        <button type="button" id="profEditCareerBtn" class="btn btn-outline btn-sm">Edit Employment &amp; Education</button>
+                        <button type="button" id="profEditCareerBtn" class="btn btn-outline btn-sm" disabled>Edit Employment &amp; Education</button>
                     </div>
                     <div id="profCareerGrid" class="profile-field-grid"></div>
                 </section>
@@ -167,7 +167,7 @@
                                 <strong>Consent Management — Inter-Department Data Sharing</strong>
                                 <small>Grant or revoke consent for government departments to share verified documents (UI preview — requires consent server).</small>
                             </div>
-                            <button type="button" id="profConsentSwitch" class="a11y-switch" role="switch" aria-checked="false" aria-label="Toggle data sharing consent preview"></button>
+                            <button type="button" id="profConsentSwitch" class="a11y-switch" role="switch" aria-checked="false" aria-label="Toggle data sharing consent preview" disabled></button>
                         </div>
 
                         <div class="a11y-row">
@@ -175,7 +175,7 @@
                                 <strong>Privacy Settings — Restricted Directory Lookup</strong>
                                 <small>Control citizen profile visibility across authorized public counters (UI preview — requires privacy server).</small>
                             </div>
-                            <button type="button" id="profPrivacySwitch" class="a11y-switch" role="switch" aria-checked="true" aria-label="Toggle profile privacy preview"></button>
+                            <button type="button" id="profPrivacySwitch" class="a11y-switch" role="switch" aria-checked="true" aria-label="Toggle profile privacy preview" disabled></button>
                         </div>
 
                         <div class="a11y-row">

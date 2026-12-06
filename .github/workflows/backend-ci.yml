@@ -6,6 +6,7 @@ on:
     branches:
       - main
       - 'feature/**'
+      - 'integration/**'
 
   pull_request:
     branches:
@@ -20,7 +21,7 @@ jobs:
   backend-checks:
     name: Backend Security and Quality Checks
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 40
 
     env:
       HARIMAGA_TEST_PROJECT: demo-harimaga-ai
@@ -67,10 +68,30 @@ jobs:
         working-directory: Backend/functions
         run: npm audit
 
+      - name: Check frontend JavaScript syntax
+        shell: bash
+        run: |
+          set -euo pipefail
+          find Frontend/scripts Frontend/js/integration -type f \( -name '*.js' -o -name '*.mjs' \) -print0 | while IFS= read -r -d '' file; do
+            node --input-type=module --check < "$file"
+          done
+
       - name: Run Firebase security and API tests
         working-directory: Backend
         run: |
+          umask 077
+          private_dir="$(node -e 'const fs=require("node:fs");const path=require("node:path");const os=require("node:os");const crypto=require("node:crypto");const dir=path.join(fs.realpathSync(os.tmpdir()),"harimaga-private-"+crypto.randomBytes(16).toString("hex"));fs.mkdirSync(dir,{mode:0o700});process.stdout.write(dir);')"
+          export HARIMAGA_PRIVATE_STORAGE_DIR="$private_dir"
+          test -d "$private_dir"
+          test "$(stat -c %a "$private_dir")" = 700
           firebase emulators:exec \
             --project demo-harimaga-ai \
-            --only auth,firestore,functions \
+            --only auth,firestore,functions,storage \
             "npm --prefix functions run test:ci"
+          rm -f -- \
+            "$private_dir/documents.sqlite" \
+            "$private_dir/documents.sqlite-journal" \
+            "$private_dir/documents.sqlite-wal" \
+            "$private_dir/documents.sqlite-shm"
+          rmdir -- "$private_dir"
+

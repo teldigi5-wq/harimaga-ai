@@ -40,8 +40,8 @@
                         <p>Manage notifications across 7 citizen categories and 4 delivery channels (Email, SMS, Push, In-App).</p>
                     </div>
                     <div class="flex flex-wrap gap-2">
-                        <button type="button" id="ncMarkAllBtn" class="btn btn-sm hm-hero-btn-light">Mark All as Read</button>
-                        <button type="button" id="ncClearAllBtn" class="btn btn-sm hm-hero-btn-ghost">Delete All</button>
+                        <button type="button" id="ncMarkAllBtn" class="btn btn-sm hm-hero-btn-light" disabled>Mark All as Read</button>
+                        <button type="button" id="ncClearAllBtn" class="btn btn-sm hm-hero-btn-ghost" disabled>Delete All</button>
                     </div>
                 </header>
 
@@ -49,7 +49,7 @@
                 <section id="ncPanel-inbox" class="dash-panel">
                     <div class="dash-panel-header">
                         <h2 class="dash-panel-title"><i class="fa-regular fa-bell" aria-hidden="true"></i> Notification Categories</h2>
-                        <span id="ncCountBadge" class="unverified-pill">0 Notifications</span>
+                        <span id="ncCountBadge" class="unverified-pill">Not loaded</span>
                     </div>
 
                     <div id="ncCategoryTabs" class="wallet-filter-tabs" role="tablist" aria-label="Notification Categories">

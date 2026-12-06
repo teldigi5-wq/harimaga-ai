@@ -5,9 +5,7 @@
  */
 
 import { bootPlatform } from "../core/app.js";
-import { createEl, trapFocus } from "../utils/dom.js";
-import { isValidEmail, isValidSriLankanPhone } from "../utils/validation.js";
-import { showToast } from "../components/notifications.js";
+import { createEl } from "../utils/dom.js";
 
 function emptyProfileState() {
     return {
@@ -78,7 +76,7 @@ function renderProfile() {
         if (state.family.length === 0) {
             familyList.appendChild(
                 createEl("div", { className: "empty-state" }, [
-                    createEl("p", {}, ["No family members recorded. Add local session entries or connect to the civil registry."])
+                    createEl("p", {}, ["Family records are not connected."])
                 ])
             );
         } else {
@@ -118,196 +116,22 @@ function renderProfile() {
     }
 }
 
-let releaseModalTrap = null;
-let lastModalTrigger = null;
-let avatarObjectUrl = null;
-
-function closeProfileModal() {
-    const backdrop = document.getElementById("profModalBackdrop");
-    if (!backdrop || backdrop.hidden) return;
-    backdrop.hidden = true;
-    releaseModalTrap?.();
-    releaseModalTrap = null;
-    if (lastModalTrigger instanceof HTMLElement) {
-        lastModalTrigger.focus();
-    }
-}
-
-function openFormModal(title, fields, onSave) {
-    const backdrop = document.getElementById("profModalBackdrop");
-    const modal = backdrop?.querySelector(".a11y-modal");
-    const titleEl = document.getElementById("profModalTitle");
-    const form = document.getElementById("profModalForm");
-    if (!backdrop || !titleEl || !form) return;
-
-    lastModalTrigger = document.activeElement;
-    titleEl.textContent = title;
-    form.innerHTML = "";
-
-    fields.forEach((f) => {
-        const group = createEl("div", { className: "form-group" }, [
-            createEl("label", { for: `modal-${f.name}`, className: f.required ? "form-label required" : "form-label" }, [f.label]),
-            createEl("input", {
-                id: `modal-${f.name}`,
-                name: f.name,
-                type: f.type || "text",
-                className: "form-input",
-                value: f.value || "",
-                placeholder: f.placeholder || "",
-                required: f.required ? true : null
-            })
-        ]);
-        form.appendChild(group);
-    });
-
-    form.appendChild(
-        createEl("p", { className: "text-xs text-muted" }, [
-            "Entries remain in browser session memory only and are not saved to permanent storage or submitted to a server."
-        ])
-    );
-
-    const footer = createEl("div", { className: "flex justify-between gap-2 mt-2" }, [
-        createEl("button", {
-            type: "button",
-            className: "btn btn-outline",
-            onClick: closeProfileModal
-        }, ["Cancel"]),
-        createEl("button", { type: "submit", className: "btn btn-primary" }, ["Save to Session"])
-    ]);
-    form.appendChild(footer);
-
-    form.onsubmit = (e) => {
-        e.preventDefault();
-        const data = Object.fromEntries(new FormData(form).entries());
-        if (onSave(data) !== false) {
-            closeProfileModal();
-            renderProfile();
-        }
-    };
-
-    backdrop.hidden = false;
-    if (modal) {
-        releaseModalTrap = trapFocus(modal);
-    }
-    form.querySelector("input")?.focus();
-}
-
-function bindEvents() {
-    document.querySelectorAll(".dash-nav a[href^='#']").forEach((link) => {
-        link.addEventListener("click", () => {
-            document.querySelectorAll(".dash-nav a[href^='#']").forEach((l) => l.classList.toggle("is-active", l === link));
-        });
-    });
-
-    document.getElementById("profPhotoUpload")?.addEventListener("change", (e) => {
-        const file = e.target.files?.[0];
-        if (!file) return;
-        const imgEl = document.getElementById("profAvatarImg");
-        if (avatarObjectUrl) URL.revokeObjectURL(avatarObjectUrl);
-        avatarObjectUrl = URL.createObjectURL(file);
-        if (imgEl) imgEl.src = avatarObjectUrl;
-        showToast("Profile photo updated for current browser session only.", "info");
-    });
-
-    document.getElementById("profEditContactBtn")?.addEventListener("click", () => {
-        openFormModal("Edit Contact & Address (Session Draft)", [
-            { name: "mobile", label: "Mobile Number", type: "tel", value: state.contact.mobile, placeholder: "+94 7X XXX XXXX", required: true },
-            { name: "email", label: "Email Address", type: "email", value: state.contact.email, placeholder: "name@example.lk", required: true },
-            { name: "address", label: "Residential Address", value: state.contact.address, required: true },
-            { name: "district", label: "District", value: state.contact.district, required: true },
-            { name: "dsDivision", label: "DS Division", value: state.contact.dsDivision, required: false },
-            { name: "postalCode", label: "Postal Code", value: state.contact.postalCode, required: false }
-        ], (data) => {
-            if (!isValidSriLankanPhone(data.mobile)) {
-                showToast("Enter a valid Sri Lankan mobile number.", "error");
-                return false;
-            }
-            if (!isValidEmail(data.email)) {
-                showToast("Enter a valid email address.", "error");
-                return false;
-            }
-            state.contact = {
-                mobile: data.mobile.trim(),
-                email: data.email.trim(),
-                address: data.address.trim(),
-                district: data.district.trim(),
-                dsDivision: data.dsDivision.trim(),
-                postalCode: data.postalCode.trim()
-            };
-            showToast("Contact draft updated in session memory.", "success");
-            return true;
-        });
-    });
-
-    document.getElementById("profAddFamilyBtn")?.addEventListener("click", () => {
-        openFormModal("Add Family Member (Session Draft)", [
-            { name: "name", label: "Full Name", value: "", required: true },
-            { name: "relationship", label: "Relationship", value: "", placeholder: "e.g. Parent, Spouse, Child", required: true },
-            { name: "phone", label: "Contact Number", type: "tel", value: "", placeholder: "+94 7X XXX XXXX", required: true }
-        ], (data) => {
-            if (!isValidSriLankanPhone(data.phone)) {
-                showToast("Enter a valid Sri Lankan phone number.", "error");
-                return false;
-            }
-            state.family.push({
-                id: `fam-${Date.now()}`,
-                name: data.name.trim(),
-                relationship: data.relationship.trim(),
-                phone: data.phone.trim()
-            });
-            showToast("Family entry added to session draft.", "success");
-            return true;
-        });
-    });
-
-    document.getElementById("profEditCareerBtn")?.addEventListener("click", () => {
-        openFormModal("Edit Employment & Education (Session Draft)", [
-            { name: "occupation", label: "Occupation / Role", value: state.career.occupation, required: true },
-            { name: "sector", label: "Sector", value: state.career.sector, required: false },
-            { name: "employer", label: "Employer / Organization", value: state.career.employer, required: false },
-            { name: "highestQualification", label: "Highest Qualification", value: state.career.highestQualification, required: false },
-            { name: "institution", label: "Academic Institution", value: state.career.institution, required: false }
-        ], (data) => {
-            state.career = {
-                occupation: data.occupation.trim(),
-                sector: data.sector.trim(),
-                employer: data.employer.trim(),
-                highestQualification: data.highestQualification.trim(),
-                institution: data.institution.trim()
-            };
-            showToast("Employment & education draft updated in session.", "success");
-            return true;
-        });
-    });
-
-    ["profConsentSwitch", "profPrivacySwitch"].forEach((id) => {
-        const sw = document.getElementById(id);
-        sw?.addEventListener("click", () => {
-            const next = sw.getAttribute("aria-checked") !== "true";
-            sw.setAttribute("aria-checked", String(next));
-            showToast("UI toggle updated locally. Backend connection required to persist consent.", "info", 2400);
-        });
-    });
-
-    document.getElementById("profResetBtn")?.addEventListener("click", () => {
-        state = emptyProfileState();
-        renderProfile();
-        showToast("Session profile entries cleared.", "info");
-    });
-
-    document.getElementById("profModalClose")?.addEventListener("click", closeProfileModal);
-    document.getElementById("profModalBackdrop")?.addEventListener("click", (e) => {
-        if (e.target.id === "profModalBackdrop") closeProfileModal();
-    });
-    document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape") closeProfileModal();
-    });
-}
-
 async function initProfilePage() {
     await bootPlatform();
-    bindEvents();
     renderProfile();
+    const heading=document.getElementById("profOverviewHeading");
+    let ended=false;
+    addEventListener("pagehide",()=>{ended=true;heading.textContent="Session ended";});
+    addEventListener("pageshow",e=>{if(e.persisted)location.reload();});
+    try{
+      const {client}=await import("../../js/integration/page-bootstrap.mjs");
+      const {sameSession}=await import("../../js/integration/role-navigation.mjs");
+      const session=await client.restoreSession();
+      if(!ended&&session?.role==="citizen"&&sameSession(session,client.getSession())){
+       heading.textContent="Verified project account";
+       const grid=document.getElementById("profPersonalGrid");
+       grid.prepend(makeFieldBox("Account status","Signed in","Project account only"));
+      }
+    }catch{if(!ended)heading.textContent="Account service unavailable";}
 }
-
-initProfilePage();
+void initProfilePage();
