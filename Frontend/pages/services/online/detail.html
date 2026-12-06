@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
     <meta name="theme-color" content="#092B55" />
     <script src="../../../scripts/core/prepaint.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -68,7 +69,7 @@
 
                     <div class="detail-panel">
                         <h2 class="detail-panel-title"><i class="fa-solid fa-folder-open" aria-hidden="true"></i> Required Documents</h2>
-                        <ul id="svcDocsList" class="check-list"></ul>
+                        <ul id="catalogRequirements" class="check-list"></ul>
                     </div>
 
                     <div class="detail-panel">
@@ -81,19 +82,19 @@
                         <div class="flex justify-between items-center flex-wrap gap-2 mb-4">
                             <h2 class="detail-panel-title mb-0"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i> Multi-Step Application Form</h2>
                             <div class="flex items-center gap-2">
-                                <span id="wfDraftBadge" class="unverified-pill">Draft: Session Only</span>
-                                <button type="button" id="wfClearDraftBtn" class="btn btn-outline btn-sm">Clear Draft</button>
+                                <span id="wfDraftBadge" class="unverified-pill">Project application</span>
+                                <button type="button" id="catalogLoad" class="btn btn-outline btn-sm" disabled>Load services</button>
                             </div>
                         </div>
 
                         <div class="workflow-stepper" role="tablist" aria-label="Application Steps">
                             <div class="workflow-step is-active" data-step-indicator="1">
                                 <span class="workflow-step-num">1</span>
-                                <span>Applicant &amp; Service</span>
+                                <span>Choose service</span>
                             </div>
                             <div class="workflow-step" data-step-indicator="2">
                                 <span class="workflow-step-num">2</span>
-                                <span>Attachments &amp; Signature</span>
+                                <span>Prepare documents</span>
                             </div>
                             <div class="workflow-step" data-step-indicator="3">
                                 <span class="workflow-step-num">3</span>
@@ -106,114 +107,68 @@
                         </div>
 
                         <!-- STEP 1: DYNAMIC FORM -->
-                        <form id="wfStep1Form" novalidate>
+                        <form id="wfStep1Form" method="post">
+                            <p class="text-sm mb-4" role="note">Independent student prototype. No official transactions. Use only fictional records.</p>
                             <div class="form-row">
-                                <div class="form-group">
-                                    <label for="wfFullName" class="form-label required">Full Legal Name</label>
-                                    <input type="text" id="wfFullName" class="form-input" placeholder="Enter your full name" required />
-                                </div>
-                                <div class="form-group">
-                                    <label for="wfNic" class="form-label required">NIC Number</label>
-                                    <input type="text" id="wfNic" class="form-input" placeholder="12-digit or 9-digit + V/X" required />
-                                </div>
+                                <div class="form-group"><label for="catalogService" class="form-label">Service</label><select id="catalogService" class="form-select" disabled><option value="">Select service</option></select></div>
+                                <div class="form-group"><label for="catalogCategory" class="form-label">Application type</label><select id="catalogCategory" class="form-select" disabled><option value="">Select category</option></select></div>
                             </div>
-                            <div class="form-row mt-4">
-                                <div class="form-group">
-                                    <label for="wfEmail" class="form-label required">Email Address</label>
-                                    <input type="email" id="wfEmail" class="form-input" placeholder="name@example.lk" required />
-                                </div>
-                                <div class="form-group">
-                                    <label for="wfPhone" class="form-label required">Mobile Number</label>
-                                    <input type="tel" id="wfPhone" class="form-input" placeholder="+94 7X XXX XXXX" required />
-                                </div>
-                            </div>
-                            <div class="form-group mt-4">
-                                <label for="wfDistrict" class="form-label required">District</label>
-                                <select id="wfDistrict" class="form-select" required>
-                                    <option value="">Select District</option>
-                                    <option value="Colombo">Colombo</option>
-                                    <option value="Gampaha">Gampaha</option>
-                                    <option value="Kalutara">Kalutara</option>
-                                    <option value="Kandy">Kandy</option>
-                                    <option value="Matale">Matale</option>
-                                    <option value="Nuwara Eliya">Nuwara Eliya</option>
-                                    <option value="Galle">Galle</option>
-                                    <option value="Matara">Matara</option>
-                                    <option value="Hambantota">Hambantota</option>
-                                    <option value="Jaffna">Jaffna</option>
-                                    <option value="Kurunegala">Kurunegala</option>
-                                    <option value="Anuradhapura">Anuradhapura</option>
-                                    <option value="Badulla">Badulla</option>
-                                    <option value="Ratnapura">Ratnapura</option>
-                                </select>
-                            </div>
-
-                            <!-- Dynamic Service-Specific Fields -->
-                            <div id="wfDynamicFields" class="mt-4 flex flex-col gap-4"></div>
-
-                            <div class="mt-6 flex justify-between items-center flex-wrap gap-2">
-                                <span class="text-xs text-muted">Auto-saves within current browser session only (not persisted after tab close).</span>
-                                <button type="submit" class="btn btn-primary">Next: Attachments &amp; Signature</button>
-                            </div>
+                            <p id="catalogStatus" class="text-sm text-muted mt-4" role="status">Sign in to load services.</p>
+                            <div id="catalogDetails" class="text-sm mt-4"></div>
+                            <div class="form-group mt-4"><label class="form-label">Which documents do you have?</label><div id="checklistFields" class="flex flex-col gap-2"></div></div>
+                            <button type="button" id="checklistEvaluate" class="btn btn-outline" disabled>Check requirements</button>
+                            <p id="checklistResult" class="text-sm mt-3" role="status"></p>
+                            <div class="mt-6 flex justify-between items-center flex-wrap gap-2"><a class="btn btn-outline" href="../../authentication/signin.html">Sign in</a><button type="submit" id="wfNextStep" class="btn btn-primary" disabled>Next: Prepare documents</button></div>
                         </form>
 
                         <!-- STEP 2: ATTACHMENTS & DIGITAL SIGNATURE -->
                         <div id="wfStep2Panel" hidden>
-                            <div class="form-group mb-4">
-                                <label for="wfFileInput" class="form-label">Supporting Document Attachments (PDF, JPG, PNG)</label>
-                                <input type="file" id="wfFileInput" class="form-input" multiple accept=".pdf,.jpg,.jpeg,.png" />
+                            <p class="text-sm mb-4">Add the provided sample documents. Do not upload real identity documents.</p>
+                            <div class="form-group mb-4"><label for="walletDocument" class="form-label">Document type</label><select id="walletDocument" class="form-select" disabled><option value="">Select document type</option></select></div>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <button type="button" id="walletUpload" class="btn btn-primary" disabled>Add sample document</button>
+                                <button type="button" id="walletReplace" class="btn btn-outline" disabled>Replace sample</button>
+                                <button type="button" id="walletRetrieve" class="btn btn-outline" disabled>Preview document</button>
+                                <button type="button" id="walletHide" class="btn btn-outline" disabled>Close preview</button>
                             </div>
-                            <div id="wfFileList" class="file-chip-list mb-5"></div>
-
-                            <div class="form-group mb-4">
-                                <div class="flex justify-between items-center mb-2">
-                                    <label class="form-label mb-0">Applicant Digital Signature Pad</label>
-                                    <button type="button" id="wfClearSigBtn" class="btn btn-outline btn-sm">Clear Signature</button>
-                                </div>
-                                <div class="signature-pad-wrap">
-                                    <canvas id="wfSignatureCanvas" class="signature-canvas" width="600" height="160" aria-label="Digital signature drawing area"></canvas>
-                                </div>
-                                <small class="text-xs text-muted">Draw your signature using mouse or touch. Cryptographic timestamping requires backend signing authority.</small>
-                            </div>
-
-                            <div class="mt-6 flex justify-between gap-2">
-                                <button type="button" id="wfBackTo1" class="btn btn-outline">Back</button>
-                                <button type="button" id="wfGoTo3" class="btn btn-primary">Next: Application Preview</button>
-                            </div>
+                            <p id="walletStatus" class="text-sm text-muted" role="status"></p>
+                            <ul id="walletRecords" class="file-chip-list mb-5"></ul><div id="walletPreview" class="mb-4"></div>
+                            <button type="button" id="consistencyCheck" class="btn btn-outline" disabled>Check sample documents</button>
+                            <p id="consistencyStatus" class="text-sm mt-2" role="status"></p><p id="consistencyResult" class="text-sm"></p>
+                            <div class="mt-6 flex justify-between gap-2"><button type="button" id="wfBackTo1" class="btn btn-outline">Back</button><button type="button" id="wfGoTo3" class="btn btn-primary" disabled>Next: Application Preview</button></div>
                         </div>
 
                         <!-- STEP 3: APPLICATION PREVIEW -->
                         <div id="wfStep3Panel" hidden>
                             <h3 class="mb-3">Application Preview</h3>
-                            <div id="wfReviewSummary" class="surface-card mb-4"></div>
+                            <div id="wfReviewSummary" class="surface-card mb-4"><button type="button" id="readinessCheck" class="btn btn-primary" disabled>Check application readiness</button><p id="readinessStatus" class="text-sm mt-3" role="status"></p><p id="readinessResult" class="text-sm"></p></div>
 
                             <div class="alert alert-warning mb-4" role="note">
                                 <div class="alert-icon"><i class="fa-solid fa-plug-circle-xmark" aria-hidden="true"></i></div>
                                 <div class="alert-content">
-                                    <strong>Submission Gateway Not Connected</strong>
-                                    <p>In this frontend-only build, applications cannot be transmitted to a government department or generate an official reference number.</p>
+                                    <strong>Internal project review only</strong>
+                                    <p>Submitting sends sample records for project review, not to a government department.</p>
+                                    <label class="form-label"><input id="submissionAck" type="checkbox" disabled /> I confirm these are fictional records.</label>
                                 </div>
                             </div>
 
                             <div class="mt-6 flex justify-between gap-2 flex-wrap">
                                 <button type="button" id="wfBackTo2" class="btn btn-outline">Back</button>
                                 <div class="flex gap-2">
-                                    <button type="button" id="wfPrintSummaryBtn" class="btn btn-outline">
-                                        <i class="fa-solid fa-print" aria-hidden="true"></i> Print Prepared Summary
-                                    </button>
-                                    <button type="button" id="wfGoTo4Btn" class="btn btn-primary">View Submission Status</button>
+                                    <button type="button" id="submissionSend" class="btn btn-primary" disabled>Submit for review</button>
                                 </div>
                             </div>
                         </div>
 
+                        <p id="submissionStatus" class="text-sm mt-3" role="status"></p>
                         <!-- STEP 4: HONEST SUBMISSION STATUS -->
                         <div id="wfStep4Panel" hidden>
                             <div class="receipt-box">
-                                <h3 class="mb-2">Submission Interface — Connection Required</h3>
-                                <p class="text-sm mb-4">Your application form has been validated and previewed locally on the frontend, but has <strong>not</strong> been submitted because no official government backend API is connected.</p>
+                                <h3 class="mb-2">Application status</h3>
+                                <p id="submissionResult" class="text-sm mb-4" role="status"></p>
                                 <div class="receipt-row">
                                     <span class="text-muted">Submission Status</span>
-                                    <span class="unverified-pill">Not Submitted (Backend Unavailable)</span>
+                                    <span id="wfReceiptState" class="unverified-pill">Not submitted</span>
                                 </div>
                                 <div class="receipt-row">
                                     <span class="text-muted">Official Reference Number</span>

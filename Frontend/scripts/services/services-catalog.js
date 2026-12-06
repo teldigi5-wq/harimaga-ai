@@ -7,6 +7,10 @@
 import { bootPlatform } from "../core/app.js";
 import { fetchJson, resolveRootUrl } from "../core/config.js";
 import { createEl } from "../utils/dom.js";
+import { validateServiceList } from "../../js/integration/service-catalog.mjs";
+import { sameSession } from "../../js/integration/role-navigation.mjs";
+const registryIds=Object.freeze({"passport":"passport_service","birth-certificate":"birth_certificate_service","national-id":"national_identity_card_service","driving-licence":"driving_licence_service","vehicle-revenue-licence":"vehicle_licence_service"});
+let confirmed=new Map();
 
 let allServices = [];
 let allCategories = [];
@@ -89,10 +93,10 @@ function renderCatalog() {
                 createEl("p", {}, [svc.summary]),
                 createEl("div", { className: "svc-card-meta" }, [
                     createEl("span", {}, [svc.department]),
-                    createEl("span", {}, [svc.feeNote || "Official tariff applies"])
+                    createEl("span", {}, [confirmed.get(svc.id)?.available ? "Project guidance available" : "Information only"])
                 ]),
                 createEl("div", { className: "svc-card-actions" }, [
-                    createEl("a", { href: onlineHref, className: "btn btn-primary btn-sm" }, ["Online Form"]),
+                    createEl("a", { href: onlineHref, className: "btn btn-primary btn-sm" }, [confirmed.get(svc.id)?.available ? "Prepare application" : "View project guidance"]),
                     createEl("a", { href: physicalHref, className: "btn btn-outline btn-sm" }, ["Office Guide"])
                 ])
             ])
@@ -140,6 +144,15 @@ async function initCatalogPage() {
     });
 
     renderCatalog();
+    try{
+        const {client}=await import("../../js/integration/page-bootstrap.mjs");
+        const session=await client.restoreSession();
+        if(session?.role!=="citizen"||!sameSession(session,client.getSession()))return;
+        const rows=validateServiceList(await client.call("listServices",{}));
+        if(!sameSession(session,client.getSession()))return;
+        confirmed=new Map(allServices.map(s=>[s.id,rows.find(r=>r.id===registryIds[s.id])]).filter(x=>x[1]));
+        renderCatalog();
+    }catch{/* Public catalogue remains informational; no transaction is enabled here. */}
 }
 
 initCatalogPage();
