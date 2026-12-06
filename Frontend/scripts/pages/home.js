@@ -100,7 +100,7 @@ function initNaturalLanguageSearch() {
 
         return servicesCatalog
             .map((svc) => {
-                const haystack = `${svc.title} ${svc.categoryLabel} ${svc.summary} ${(svc.keywords || []).join(" ")}`.toLowerCase();
+                const haystack = `${svc.title} ${svc.translations?.si?.title||""} ${svc.translations?.ta?.title||""} ${svc.categoryLabel} ${svc.summary} ${(svc.keywords || []).join(" ")}`.toLowerCase();
                 let score = 0;
                 if (haystack.includes(q)) score += 5;
                 tokens.forEach((tok) => {

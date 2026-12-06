@@ -9,8 +9,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=DM+Sans:wght@500;600;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" />
-    <meta name="description" content="Multi-step Online Government Service Application Form with validation, session auto-save, attachments, digital signature, and preview." />
-    <title>Online Application Form | Hari Maga</title>
+    <meta name="description" content="Public service preparation guidance and official service links. No official transactions or real document uploads." />
+    <title>Service Preparation Guide | Hari Maga</title>
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
     <link rel="stylesheet" href="../../../styles/main.css" />
@@ -32,10 +32,11 @@
                     </nav>
                     <span class="portal-pill mb-3" style="background:rgba(255,255,255,0.16);color:#fff;border-color:rgba(255,255,255,0.28);">
                         <i class="fa-solid fa-laptop" aria-hidden="true"></i>
-                        <span>Online Application Interface</span>
+                        <span>Public Service Preparation</span>
                     </span>
                     <h1 id="svcTitle">Loading Service...</h1>
                     <p id="svcSummary"></p>
+                    <a id="svcGuideJump" href="#onlineWorkflowPanel" class="btn hm-hero-btn-light mt-4" hidden>Start preparation</a>
                 </div>
 
                 <div class="service-meta-card">
@@ -87,8 +88,8 @@
                             </div>
                         </div>
 
-                        <div class="workflow-stepper" role="tablist" aria-label="Application Steps">
-                            <div class="workflow-step is-active" data-step-indicator="1">
+                        <div class="workflow-stepper" role="group" aria-label="Application Steps">
+                            <div class="workflow-step is-active" data-step-indicator="1" aria-current="step">
                                 <span class="workflow-step-num">1</span>
                                 <span>Choose service</span>
                             </div>

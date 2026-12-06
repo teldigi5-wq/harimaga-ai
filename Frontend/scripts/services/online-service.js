@@ -10,8 +10,8 @@ const requested=new URLSearchParams(location.search).get("id");
 const localDemo=location.protocol==="http:"&&["127.0.0.1","localhost"].includes(location.hostname);
 const aliases=Object.freeze({"passport":"passport_service","birth-certificate":"birth_certificate_service","national-id":"national_identity_card_service","driving-licence":"driving_licence_service","vehicle-revenue-licence":"vehicle_licence_service"});
 const desired=Object.hasOwn(aliases,requested)?aliases[requested]:null;
-function setStep(n){step=n;for(const el of document.querySelectorAll("[data-step-indicator]")){const current=Number(el.dataset.stepIndicator);el.classList.toggle("is-active",current===n);el.classList.toggle("is-done",current<n);}
- for(const [i,id] of ["wfStep1Form","wfStep2Panel","wfStep3Panel","wfStep4Panel"].entries())get(id).hidden=i+1!==n;}
+function setStep(n){step=n;for(const el of document.querySelectorAll("[data-step-indicator]")){const current=Number(el.dataset.stepIndicator);el.classList.toggle("is-active",current===n);el.classList.toggle("is-done",current<n);if(current===n)el.setAttribute("aria-current","step");else el.removeAttribute("aria-current");}
+ for(const [i,id] of ["wfStep1Form","wfStep2Panel","wfStep3Panel","wfStep4Panel"].entries()){const panel=get(id);panel.hidden=i+1!==n;if(i+1===n){panel.setAttribute("tabindex","-1");panel.focus();}}}
 function update(){
  const selected=get("catalogService").selectedOptions[0];
  if(selected?.value&&get("svcTitle").textContent!==selected.textContent){get("svcTitle").textContent=selected.textContent;get("svcBreadcrumbTitle").textContent=selected.textContent;}
@@ -44,16 +44,19 @@ async function showGuide(){
    get("svcDept").textContent=svc.department;get("svcCategory").textContent=hybrid?ui.hybrid:ui.direct;
    get("svcFee").textContent=ui.source;get("svcTimeline").textContent=ui.source;
    list("svcEligibilityList",[ui.eligibility]);list("catalogRequirements",[ui.documents]);list("svcStepsList",steps);
-   const status=createEl("p",{className:"text-sm mt-3",role:"status","aria-live":"polite"});
+   const status=createEl("p",{id:"guideProgress",className:"text-sm mt-3",role:"status","aria-live":"polite","aria-atomic":"true"});
    const update=()=>{status.textContent=ui.progress.replace("{n}",String(selections.filter(Boolean).length)).replace("{total}",String(selections.length));};
-   const checks=steps.map((item,i)=>{const box=createEl("input",{type:"checkbox"});box.checked=selections[i];box.addEventListener("change",()=>{selections[i]=box.checked;update();});return {box,label:createEl("label",{className:"form-label flex gap-2 items-center"},[box,item])};});
+   const checks=steps.map((item,i)=>{const box=createEl("input",{type:"checkbox"});box.checked=selections[i];box.addEventListener("change",()=>{selections[i]=box.checked;update();});return {box,label:createEl("label",{className:"form-label svc-guide-check"},[box,createEl("span",{},[item])])};});
    update();
-   const actions=createEl("div",{className:"flex flex-wrap gap-2 mt-4"},[createEl("a",{className:"btn btn-primary",href:link,target:"_blank",rel:"noopener noreferrer"},[ui.open]),createEl("button",{className:"btn btn-outline",type:"button",onClick:()=>{selections.fill(false);checks.forEach(x=>x.box.checked=false);update();}},[ui.clear])]);
+   const actions=createEl("div",{className:"svc-guide-actions"},[createEl("a",{className:"btn btn-primary",href:link,target:"_blank",rel:"noopener noreferrer"},[ui.open]),createEl("button",{className:"btn btn-outline",type:"button",onClick:()=>{selections.fill(false);checks.forEach(x=>x.box.checked=false);update();}},[ui.clear])]);
    if(svc.id==="passport"&&localDemo)actions.append(createEl("a",{className:"btn btn-outline",href:"detail.html?id=passport&mode=demo"},[ui.demo]));
-   panel.replaceChildren(createEl("h2",{className:"detail-panel-title"},[ui.heading]),createEl("p",{className:"text-sm mb-4"},[ui.privacy]),...checks.map(x=>x.label),status,actions);
+   panel.setAttribute("aria-labelledby","guideHeading");
+   panel.replaceChildren(createEl("h2",{id:"guideHeading",className:"detail-panel-title",tabindex:"-1"},[ui.heading]),createEl("p",{className:"text-sm mb-4"},[ui.privacy]),...checks.map(x=>x.label),status,actions);
+   const jump=get("svcGuideJump");jump.hidden=false;jump.textContent=ui.start;
    get("svcPhysicalSwitchLink").href=link;get("svcPhysicalSwitchLink").target="_blank";get("svcPhysicalSwitchLink").rel="noopener noreferrer";get("svcPhysicalSwitchLink").textContent=ui.department;
   };
   await bootPlatform();
+  get("svcGuideJump").addEventListener("click",e=>{e.preventDefault();get("guideHeading")?.focus();});
   render();
   addEventListener("hm:languagechange",render);
   addEventListener("pagehide",()=>removeEventListener("hm:languagechange",render),{once:true});

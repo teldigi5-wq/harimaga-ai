@@ -7,10 +7,6 @@
 import { bootPlatform } from "../core/app.js";
 import { fetchJson, resolveRootUrl } from "../core/config.js";
 import { createEl } from "../utils/dom.js";
-import { validateServiceList } from "../../js/integration/service-catalog.mjs";
-import { sameSession } from "../../js/integration/role-navigation.mjs";
-const registryIds=Object.freeze({"passport":"passport_service","birth-certificate":"birth_certificate_service","national-id":"national_identity_card_service","driving-licence":"driving_licence_service","vehicle-revenue-licence":"vehicle_licence_service"});
-let confirmed=new Map();
 
 let allServices = [];
 let allCategories = [];
@@ -49,7 +45,9 @@ function renderCatalog() {
     });
 
     if (countEl) {
-        countEl.textContent = `Showing ${filtered.length} of ${allServices.length} government services`;
+        countEl.setAttribute("role","status");countEl.setAttribute("aria-live","polite");countEl.setAttribute("aria-atomic","true");
+        const ui=guideUi?.[language()];
+        countEl.textContent = (ui?.count||"Showing {n} of {total} service guides").replace("{n}",String(filtered.length)).replace("{total}",String(allServices.length));
     }
 
     grid.innerHTML = "";
@@ -101,8 +99,8 @@ function renderCatalog() {
                     createEl("span", {}, [ui?(hybrid?ui.hybrid:ui.direct):(hybrid?"Official verification required":"Official online guidance")])
                 ]),
                 createEl("div", { className: "svc-card-actions" }, [
-                    createEl("a", { href: onlineHref, className: "btn btn-primary btn-sm" }, [ui?.prepare||"Prepare & view official service"]),
-                    svc.guidance?.mode==="hybrid" ? createEl("a", { href: physicalHref, className: "btn btn-outline btn-sm" }, ["Office Guide"]) : null
+                    createEl("a", { href: onlineHref, className: "btn btn-primary btn-sm", "aria-label": (ui?.prepare||"Prepare & view official service")+": "+translatedTitle(svc) }, [ui?.prepare||"Prepare & view official service"]),
+                    svc.guidance?.mode==="hybrid" ? createEl("a", { href: physicalHref, className: "btn btn-outline btn-sm", "aria-label": (ui?.office||"Office Guide")+": "+translatedTitle(svc) }, [ui?.office||"Office Guide"]) : null
                 ])
             ])
         ]);
@@ -151,15 +149,6 @@ async function initCatalogPage() {
     });
 
     renderCatalog();
-    try{
-        const {client}=await import("../../js/integration/page-bootstrap.mjs");
-        const session=await client.restoreSession();
-        if(session?.role!=="citizen"||!sameSession(session,client.getSession()))return;
-        const rows=validateServiceList(await client.call("listServices",{}));
-        if(!sameSession(session,client.getSession()))return;
-        confirmed=new Map(allServices.map(s=>[s.id,rows.find(r=>r.id===registryIds[s.id])]).filter(x=>x[1]));
-        renderCatalog();
-    }catch{/* Public catalogue remains informational; no transaction is enabled here. */}
 }
 
 initCatalogPage();

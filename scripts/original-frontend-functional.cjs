@@ -149,6 +149,20 @@ async function main(){
    check(await evaluate("document.querySelector('#onlineWorkflowPanel input[type=checkbox]').checked"),"language switch preserves local selection");
   }
   console.log("FUNCTIONAL_PASS: "+stage);
+  stage="MOBILE_GUIDE_ACCESSIBILITY";
+  await send("Emulation.setDeviceMetricsOverride",{width:390,height:844,deviceScaleFactor:1,mobile:true});
+  await go("/pages/services/index.html");
+  await wait("document.querySelectorAll('#svcCatalogGrid .svc-card').length===16","mobile catalogue loaded");
+  check(await evaluate("document.getElementById('svcResultCount').getAttribute('role')==='status'"),"accessible catalogue count");
+  check(await evaluate("Array.from(document.querySelectorAll('#svcCatalogGrid .svc-card-actions a')).every(a=>a.getAttribute('aria-label')&&a.getBoundingClientRect().height>=44)"),"named mobile touch targets");
+  await go("/pages/services/online/detail.html?id=passport");
+  await wait("document.querySelectorAll('#onlineWorkflowPanel input[type=checkbox]').length===3","mobile guide loaded");
+  check(await evaluate("Array.from(document.querySelectorAll('.svc-guide-check')).every(e=>e.getBoundingClientRect().height>=48&&e.querySelector('input').getBoundingClientRect().width>=24)"),"large checklist touch targets");
+  check(await evaluate("(()=>{document.getElementById('svcGuideJump').click();return document.activeElement.id==='guideHeading'})()"),"jump moves keyboard focus");
+  check(await evaluate("document.getElementById('guideProgress').getAttribute('aria-live')==='polite'"),"checklist progress announced");
+  check(await evaluate("(()=>{const p=document.getElementById('onlineWorkflowPanel'),r=p.getBoundingClientRect();return r.left>=-1&&r.right<=innerWidth+1&&p.scrollWidth<=p.clientWidth+2})()"),"mobile guide fits viewport");
+  await send("Emulation.setDeviceMetricsOverride",{width:1280,height:900,deviceScaleFactor:1,mobile:false});
+  console.log("FUNCTIONAL_PASS: "+stage);
   stage="SENSITIVE_FORM_REMOVAL";
   for(const route of ["/pages/payments/index.html","/pages/feedback/index.html"]){
    await go(route);

@@ -1095,7 +1095,10 @@
       "clear": "Clear checklist",
       "demo": "Fictional passport demonstration",
       "department": "Official department information",
-      "prepare": "Prepare & view official service"
+      "prepare": "Prepare & view official service",
+      "start": "Start preparation",
+      "count": "Showing {n} of {total} service guides",
+      "office": "Office guide"
     },
     "si": {
       "hybrid": "නිල තහවුරු කිරීම අවශ්‍යයි",
@@ -1112,7 +1115,10 @@
       "clear": "ලැයිස්තුව හිස් කරන්න",
       "demo": "කල්පිත ගමන් බලපත්‍ර ආදර්ශය",
       "department": "නිල ආයතන තොරතුරු",
-      "prepare": "සූදානම් වී නිල සේවාව බලන්න"
+      "prepare": "සූදානම් වී නිල සේවාව බලන්න",
+      "start": "සූදානම අරඹන්න",
+      "count": "සේවා මාර්ගෝපදේශ {total} න් {n} ක් පෙන්වයි",
+      "office": "කාර්යාල මාර්ගෝපදේශය"
     },
     "ta": {
       "hybrid": "அதிகாரப்பூர்வ சரிபார்ப்பு தேவை",
@@ -1129,7 +1135,10 @@
       "clear": "பட்டியலை அழிக்கவும்",
       "demo": "கற்பனைக் கடவுச்சீட்டு செயல்விளக்கம்",
       "department": "அதிகாரப்பூர்வ திணைக்களத் தகவல்",
-      "prepare": "தயாராகி அதிகாரப்பூர்வ சேவையைப் பார்க்கவும்"
+      "prepare": "தயாராகி அதிகாரப்பூர்வ சேவையைப் பார்க்கவும்",
+      "start": "தயாரிப்பைத் தொடங்கவும்",
+      "count": "{total} சேவை வழிகாட்டிகளில் {n} காட்டப்படுகின்றன",
+      "office": "அலுவலக வழிகாட்டி"
     }
   }
 }
