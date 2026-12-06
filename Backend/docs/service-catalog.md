@@ -272,3 +272,115 @@ All fixtures will use explicitly synthetic identifiers that cannot reasonably be
 > [!NOTE]
 > Every synthetic fixture must be visually watermarked with the following permanent overlay:
 > `AI KASTHIRAM 2026 — SYNTHETIC TEST FIXTURE — NOT AN OFFICIAL DOCUMENT`
+
+## Phase 11 implemented registry
+
+Updated: 2026-11-25
+
+Configuration version: `prototype-v1`.
+
+Verification status: `unverified_prototype`.
+
+This section records the implemented research
+prototype configuration, not statutory government
+service requirements.
+
+### Implemented service identities
+
+| Service ID | Internal department ID | Internal code | Availability |
+| --- | --- | --- | --- |
+| `passport_service` | `department_immigration_emigration` | `INTERNAL-PP-01` | Prototype available |
+| `birth_certificate_service` | `department_registrar_general` | `INTERNAL-BC-01` | Prototype available |
+| `vehicle_licence_service` | `department_motor_traffic` | `INTERNAL-VL-01` | Pending scope confirmation |
+
+Internal identifiers are project-controlled values.
+They are not official government service codes.
+
+The pending transport department mapping is provisional
+and cannot be used for operational routing.
+
+### Available prototype categories
+
+| Service ID | Category ID |
+| --- | --- |
+| `passport_service` | `new_passport` |
+| `passport_service` | `passport_renewal` |
+| `birth_certificate_service` | `certified_birth_certificate_copy` |
+| `birth_certificate_service` | `historical_birth_record_search` |
+
+The transport service has no active categories.
+
+### Prototype document classifications
+
+| Service | Document type ID | Classification |
+| --- | --- | --- |
+| Passport | `national_identity_card` | Mandatory |
+| Passport | `birth_certificate` | Mandatory |
+| Passport | `studio_photo_acknowledgement` | Optional |
+| Birth certificate | `applicant_identity_card` | Mandatory |
+| Birth certificate | `hospital_birth_declaration` | Conditional |
+
+Both categories within each configured service
+currently share that service's document definitions.
+
+The classifications are preliminary prototype decisions
+and must not be advertised as verified legal requirements.
+
+Conditional requirements remain unresolved until
+verified activation conditions are established.
+
+### Document processing metadata
+
+- Accepted MIME types: `image/jpeg`, `image/png`.
+- Maximum file size: 5 MiB (5242880 bytes).
+- Sharp image sanitization required.
+- Statutory maximum document age: not established.
+- Statutory issuing authority restrictions: not established.
+
+Additional catalog document identifiers do not establish
+support in the existing document ingestion or extraction
+pipeline.
+
+### Configured consistency checks
+
+The passport configuration defines two advisory rules:
+
+- Name consistency between identity and birth documents.
+- Date-of-birth consistency between those documents.
+
+Missing or unreadable fields must remain inconclusive.
+Fuzzy string comparisons must not independently block
+or reject an application.
+
+No birth certificate cross-document rules have been
+introduced without adequate requirements evidence.
+
+The configured rules are not executed by the current
+requirements evaluation endpoint.
+
+### Transport scope restriction
+
+Driving licence and vehicle revenue licence scope
+remains unresolved.
+
+The pending service is discoverable only as an unavailable
+catalog entry. It has no operational document requirements
+or supported department routing.
+
+Transport activation requires explicit scope confirmation
+and reviewed requirements before implementation.
+
+### Localization and verification
+
+Service, category and document metadata are provided
+in English, Sinhala and Tamil.
+
+Identifiers remain stable across language selections.
+
+All prototype service disclaimers must remain visible.
+
+Statutory source verification, translation review and
+authorized human review remain required.
+
+See [Service Registry API](service-registry-api.md)
+for the implemented frontend integration contract.

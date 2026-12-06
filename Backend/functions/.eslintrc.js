@@ -26,6 +26,9 @@ module.exports = {
     "import",
   ],
   rules: {
+    // Removed from ESLint 9; migrate JSDoc checks separately.
+    "valid-jsdoc": "off",
+    "require-jsdoc": "off",
     "quotes": ["error", "double"],
     "import/no-unresolved": 0,
     "indent": ["error", 2],

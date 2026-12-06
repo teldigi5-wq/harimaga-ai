@@ -30,3 +30,53 @@ export const verifyBackendAccess = onCall(
 
 export {createAssessment} from "./assessments/createAssessment";
 export {getAccessContext} from "./security/getAccessContext";
+
+export {listServices} from "./registry/listServices";
+export {getServiceCategories} from "./registry/getServiceCategories";
+export {getServiceRequirements} from "./registry/getServiceRequirements";
+export {
+  evaluateServiceRequirements,
+} from "./registry/evaluateServiceRequirements";
+
+export {
+  uploadDocument,
+  replaceDocument,
+  getDocument,
+} from "./storage/documentApi";
+
+export {
+  verifyDocumentConsistency,
+} from "./consistency/consistencyApi";
+
+export {
+  assessApplicationReadiness,
+} from "./readiness/readinessApi";
+
+export {
+  submitApplication,
+} from "./applications/applicationApi";
+
+export {
+  claimApplicationReview,
+  getApplicationReviewEvidence,
+  completeApplicationReview,
+} from "./reviews/reviewApi";
+
+export {
+  listMyApplications,
+  getMyApplicationStatus,
+  listDepartmentApplications,
+  getMyApplicationNotifications,
+} from "./tracking/trackingApi";
+
+export {
+  listAppointmentSlots,
+  reserveAppointment,
+  getMyAppointment,
+  cancelAppointment,
+  getMyAppointmentQueue,
+  getDepartmentAppointmentQueue,
+  advanceAppointmentQueue,
+} from "./appointments/appointmentApi";
+
+export {planLifePath, planNaturalLifePath} from "./lifepath/lifePathApi";

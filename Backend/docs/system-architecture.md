@@ -826,3 +826,125 @@ flowchart TD
     RuntimeVal --> DomainService["documentExtractionService.ts\n(Trusted Domain Result Assembly)"]
     DomainService --> DomainOut["Trusted DocumentExtractionResult\n(Bound to Content Hash & Version;\nmanualVerificationRequired = true)"]
 ```
+
+## Phase 11 implementation update
+
+Updated: 2026-11-25
+
+### Versioned government service registry
+
+Phase 11 introduces an immutable, server-controlled
+service registry under `functions/src/registry/`.
+
+The registry separates service configuration, input
+validation, requirements evaluation, department routing
+and authenticated API response projections.
+
+The architecture contains 24 TypeScript registry modules
+and four additional Firebase callable endpoints.
+
+### Registry request flow
+
+```mermaid
+flowchart TD
+    A[Authenticated web client] --> B[Firebase callable v2]
+    B --> C[Current identity verification]
+    C --> D[Trusted authorization grant]
+    D --> E[Role and request validation]
+    E --> F[Immutable service registry]
+    F --> G[Safe response projection]
+    G --> H[Web client]
+```
+
+All registry callable endpoints operate in `asia-south1`.
+
+Current identity verification and trusted authorization
+grant resolution are reused from the existing Phase 10
+authorization implementation.
+
+Identity and authorization checks occur before processing
+the client application payload.
+
+### Architectural responsibilities
+
+| Layer | Responsibility |
+| --- | --- |
+| Configuration | Versioned service and category definitions |
+| Configuration validation | Reject malformed or unsafe definitions |
+| Registry | Immutable service and category lookup |
+| Requirements engine | Evaluate declared document presence |
+| Department router | Resolve internal service routing |
+| API validation | Exact request shape and identifier validation |
+| Authorization | Verify current identity and trusted access grant |
+| API projection | Expose only intended client-facing fields |
+
+### Callable access boundaries
+
+| Callable | Authorized roles |
+| --- | --- |
+| `listServices` | Citizen, officer, administrator |
+| `getServiceCategories` | Citizen, officer, administrator |
+| `getServiceRequirements` | Citizen, officer, administrator |
+| `evaluateServiceRequirements` | Citizen only |
+
+Anonymous requests and invalid current identities are denied.
+Staff access requires a valid current authorization grant.
+
+Registry operations are read-only. They do not submit
+applications, assign officers, approve applications or
+execute document extraction.
+
+### Internal routing
+
+The department router resolves the department and internal
+service code from trusted service configuration.
+
+Client-supplied department or internal routing values
+are not accepted by the registry API.
+
+The routing utility is internal and is not exposed as
+an additional callable endpoint.
+
+A routing result alone does not authorize an officer
+to access or modify an application.
+
+### Document security boundary
+
+Registry document requirements describe accepted MIME
+types, size limits, sanitization requirements and
+expected extraction fields.
+
+Metadata does not replace actual file validation,
+image sanitization or secure storage controls.
+
+Cross-document consistency rules are configuration
+metadata at this phase. Their execution is deferred.
+
+Gemini remains advisory. No registry or AI result can
+independently approve or reject a government application.
+
+### Configuration trust and limitations
+
+The current version is `prototype-v1`, marked
+`unverified_prototype`.
+
+The registry is not a verified statutory service catalog.
+English, Sinhala and Tamil metadata remain subject to
+professional language and domain review.
+
+Manual verification is mandatory for every successful
+requirements evaluation.
+
+The transport service remains unavailable pending
+scope confirmation.
+
+Current callable access is restricted to the dedicated
+local demonstration environment.
+
+Production security and Firebase App Check enforcement
+have not been established.
+
+### Integration reference
+
+See [Service Registry API](service-registry-api.md)
+for client-facing request and response contracts.
