@@ -914,14 +914,16 @@
       "baseline": "e68e1dc0f0d4c28b2574d396bdb00ff887437f5a",
       "incoming": "ca1e41fb2e70fc7f8a3473176238761486e509a3",
       "state": "different",
-      "decision": "defer-pending-review"
+      "decision": "adapt-incoming-workflow-presentation-preserve-verified-controls",
+      "selectedBlob": "2d547e20b11ef6fa20d9f12a7818090b86ec500b"
     },
     {
       "path": "Frontend/pages/appointments/index.html",
       "baseline": "8081d8ccd57473e9dec56c280dd84fe0b5f226a5",
       "incoming": "8e3236c4a7c9804cf0d4e1262b3d232e4da9fb00",
       "state": "different",
-      "decision": "defer-pending-review"
+      "decision": "adapt-incoming-workflow-presentation-preserve-verified-controls",
+      "selectedBlob": "a0a94833820a782f5ad3f42c3b49b98632aaf6a6"
     },
     {
       "path": "Frontend/pages/authentication/forgot-password.html",
@@ -965,7 +967,8 @@
       "baseline": "3edc1761f160b31ebd1ecc1ca060f4d8be4f4418",
       "incoming": "3202dbe39ec55271075fee410f9c02644cc84cfb",
       "state": "different",
-      "decision": "defer-pending-review"
+      "decision": "adapt-incoming-workflow-presentation-preserve-verified-controls",
+      "selectedBlob": "35172a774e89fc45531ed22d6646cf69df07ba20"
     },
     {
       "path": "Frontend/pages/digital-profile.html",
@@ -1091,7 +1094,8 @@
       "baseline": "eb6a7a977687f8f24d89e00f4d7e83e5a4a816e8",
       "incoming": "6a7d3b278177d193265fb10d8e68ed223f84810f",
       "state": "different",
-      "decision": "defer-pending-review"
+      "decision": "adapt-incoming-workflow-presentation-preserve-verified-controls",
+      "selectedBlob": "6479799a6a9592c7cde451e9f24c248e200fcd2a"
     },
     {
       "path": "Frontend/pages/services/online/detail.html",
@@ -1566,7 +1570,8 @@
       "baseline": "352ec1be23e4221d256b90746b938d38a763a169",
       "incoming": "352ec1be23e4221d256b90746b938d38a763a169",
       "state": "identical",
-      "decision": "no-change-required"
+      "decision": "extend-accepted-workflow-layout",
+      "selectedBlob": "a6ae475d03a7376dfe08764bb373264092e6e371"
     },
     {
       "path": "Frontend/styles/layouts/service-detail.css",
