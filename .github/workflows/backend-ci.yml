@@ -67,6 +67,36 @@ jobs:
         working-directory: Backend/functions
         run: npm audit
 
+      - name: Test hosted App Check boundary (mock verifier only)
+        working-directory: Backend/functions
+        run: node --test tests/hosted-app-check.test.cjs
+
+      - name: Test operator-only attestation probe (mock tokens only)
+        working-directory: Backend/functions
+        run: node --test tests/app-check-live-probe.test.cjs
+
+      - name: Test hosted browser App Check contract (mock SDK only)
+        run: node --test Frontend/tests/hosted-app-check.test.mjs
+
+      - name: Test hosted gateway adapter (mock runtime only)
+        working-directory: Backend/functions
+        run: node --test tests/hosted-gateway-adapter.test.cjs
+
+      - name: Test pinned local review server
+        run: node scripts/accepted-demo-server.test.cjs
+
+      - name: Verify hosted public configuration contract (synthetic keys only)
+        run: node --test scripts/hosted-public-config.test.cjs
+
+      - name: Test local attestation browser runner (synthetic only)
+        run: node --test scripts/attestation-browser-runner.test.cjs
+
+      - name: Verify restricted attestation diagnostic layout (synthetic only)
+        run: node --test scripts/attestation-diagnostic.test.cjs
+
+      - name: Verify isolated hosted build layout (no deployment)
+        run: node --test scripts/build-hosted-review.test.cjs
+
       - name: Run Firebase security and API tests
         working-directory: Backend
         run: |
