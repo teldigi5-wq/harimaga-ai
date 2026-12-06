@@ -199,3 +199,19 @@
         grid-template-columns: minmax(0, 1fr);
     }
 }
+
+/* Competition citizen workflow layout: presentation only; never override [hidden]. */
+.hm-competition-workflow .dash-main,.hm-competition-workflow .dash-panel{min-width:0}
+.hm-competition-workflow .dash-panel p{overflow-wrap:anywhere}
+.hm-workflow-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:1rem}
+.hm-workflow-tile{display:flex;flex-direction:column;gap:.4rem;min-width:0;padding:1.15rem;border:1px solid var(--hm-border);border-radius:var(--radius-lg);background:var(--hm-surface-muted);color:var(--hm-text-primary);text-decoration:none;overflow-wrap:anywhere}
+.hm-workflow-tile:hover{border-color:var(--hm-blue);background:var(--hm-blue-light)}
+.hm-workflow-tile:focus-visible{outline:var(--focus-outline);outline-offset:3px}
+.hm-workflow-kicker{font-size:var(--font-size-xs);font-weight:var(--font-weight-bold);color:var(--hm-blue)}
+.hm-workflow-tile strong{font-size:var(--font-size-md)}
+.hm-workflow-tile span:last-child{font-size:var(--font-size-sm);color:var(--hm-text-secondary)}
+.hm-workflow-group{margin-top:1rem;padding:1rem;border:1px solid var(--hm-border);border-radius:var(--radius-lg);background:var(--hm-surface-muted);min-width:0}
+.hm-workflow-group h3{font-size:var(--font-size-md);margin-bottom:.75rem}
+.hm-workflow-group .form-input{max-width:100%;min-width:0}
+.hm-competition-workflow .btn{white-space:normal;max-width:100%}
+@media(max-width:640px){.hm-workflow-grid{grid-template-columns:1fr}.hm-workflow-group{padding:.75rem}}
