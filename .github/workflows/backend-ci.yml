@@ -76,6 +76,13 @@ jobs:
             node --input-type=module --check < "$file"
           done
 
+      - name: Verify hosted App Check and gateway boundaries (offline)
+        working-directory: Backend/functions
+        run: node --test tests/hosted-app-check.test.cjs tests/hosted-gateway-adapter.test.cjs
+
+      - name: Verify hosted browser attestation and configuration (offline)
+        run: node --test Frontend/tests/hosted-app-check.test.mjs scripts/hosted-public-config.test.cjs
+
       - name: Run Firebase security and API tests
         working-directory: Backend
         run: |
