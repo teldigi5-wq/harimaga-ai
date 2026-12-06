@@ -134,6 +134,21 @@ async function main(){
   await wait("document.getElementById('svcTitle')?.textContent==='Service unavailable'","unknown service fails closed");
   check(await evaluate("!document.querySelector('#onlineWorkflowPanel form')"),"unknown service has no transaction form");
   console.log("FUNCTIONAL_PASS: "+stage);
+  stage="TRILINGUAL_PUBLIC_GUIDANCE";
+  await go("/pages/services/online/detail.html?id=passport");
+  await wait("document.querySelectorAll('#onlineWorkflowPanel input[type=checkbox]').length===3","guide ready");
+  await evaluate("document.querySelector('#onlineWorkflowPanel input[type=checkbox]').click()");
+  for(const language of ["si","ta","en"]){
+   const service=guideData.services.find(s=>s.id==="passport");
+   const title=language==="en"?service.title:service.translations[language].title;
+   const steps=language==="en"?service.guidance.checklist:service.translations[language].checklist;
+   await wait("Boolean(document.getElementById('hmLanguageSelect'))","language control");
+   await evaluate("(()=>{const s=document.getElementById('hmLanguageSelect');s.value="+JSON.stringify(language)+";s.dispatchEvent(new Event('change',{bubbles:true}));return true})()");
+   await wait("document.documentElement.lang==="+JSON.stringify(language)+"&&document.getElementById('svcTitle')?.textContent==="+JSON.stringify(title),"translated guide title");
+   check(await evaluate("Array.from(document.querySelectorAll('#onlineWorkflowPanel label')).map(e=>e.textContent).join('|')==="+JSON.stringify(steps.join("|"))),"translated checklist");
+   check(await evaluate("document.querySelector('#onlineWorkflowPanel input[type=checkbox]').checked"),"language switch preserves local selection");
+  }
+  console.log("FUNCTIONAL_PASS: "+stage);
   stage="SENSITIVE_FORM_REMOVAL";
   for(const route of ["/pages/payments/index.html","/pages/feedback/index.html"]){
    await go(route);

@@ -199,6 +199,13 @@ test("expanded public guides remain non-transactional", () => {
   for (const service of data.services) {
     const g = service.guidance;
     assert.ok(g && Array.isArray(g.checklist) && g.checklist.length >= 3);
+    for (const lang of ["si", "ta"]) {
+      const translation = service.translations[lang];
+      assert.ok(typeof translation.title === "string" && translation.title.trim());
+      assert.equal(translation.checklist.length, g.checklist.length);
+      assert.ok(translation.checklist.every(step => typeof step === "string" && step.trim()));
+      assert.deepEqual(Object.keys(data.guideUi[lang]).sort(), Object.keys(data.guideUi.en).sort());
+    }
     const policy = getServiceSafetyPolicy(g.serviceId, g.categoryId);
     assert.ok(policy, service.id);
     assert.deepEqual(policy.allowedOperations, ["guidance"]);

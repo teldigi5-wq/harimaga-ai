@@ -34,18 +34,29 @@ async function showGuide(){
   const data=await fetchJson("data/services.json"),svc=data.services.find(s=>s.id===requested);
   const link=officialLink(svc?.guidance?.officialUrl);
   if(!svc||!link||!Array.isArray(svc.guidance.checklist))throw Error();
-  get("svcTitle").textContent=svc.title;get("svcBreadcrumbTitle").textContent=svc.title;get("svcSummary").textContent=svc.summary;
-  get("svcDept").textContent=svc.department;get("svcCategory").textContent=svc.guidance.mode==="hybrid"?"Official verification required":"Official online guidance";
-  get("svcFee").textContent="Check official source";get("svcTimeline").textContent="Check official source";
-  list("svcEligibilityList",svc.eligibility);list("catalogRequirements",svc.requiredDocuments);list("svcStepsList",svc.onlineSteps);
-  const status=createEl("p",{className:"text-sm mt-3",role:"status","aria-live":"polite"});
-  const checks=svc.guidance.checklist.map(item=>{const box=createEl("input",{type:"checkbox"});return {box,label:createEl("label",{className:"form-label flex gap-2 items-center"},[box,item])};});
-  const update=()=>{status.textContent=checks.filter(x=>x.box.checked).length+" of "+checks.length+" preparation items checked. This is not an eligibility decision.";};
-  checks.forEach(x=>x.box.addEventListener("change",update));update();
-  const actions=createEl("div",{className:"flex flex-wrap gap-2 mt-4"},[createEl("a",{className:"btn btn-primary",href:link,target:"_blank",rel:"noopener noreferrer"},["Open official website"]),createEl("button",{className:"btn btn-outline",type:"button",onClick:()=>{checks.forEach(x=>x.box.checked=false);update();}},["Clear checklist"])]);
-  if(svc.id==="passport"&&localDemo)actions.append(createEl("a",{className:"btn btn-outline",href:"detail.html?id=passport&mode=demo"},["Fictional passport demonstration"]));
-  panel.replaceChildren(createEl("h2",{className:"detail-panel-title"},["Prepare before you apply"]),createEl("p",{className:"text-sm mb-4"},["Independent student prototype. Do not enter personal information here. Checklist choices are temporary and are not sent or saved. Only the official authority can process your request."]),...checks.map(x=>x.label),status,actions);
-  get("svcPhysicalSwitchLink").href=link;get("svcPhysicalSwitchLink").target="_blank";get("svcPhysicalSwitchLink").rel="noopener noreferrer";get("svcPhysicalSwitchLink").textContent="Official department information";
+  const selections=svc.guidance.checklist.map(()=>false);
+  const render=()=>{
+   const lang=["si","ta"].includes(document.documentElement.lang)?document.documentElement.lang:"en";
+   const ui=data.guideUi[lang],translation=svc.translations?.[lang];
+   const title=translation?.title||svc.title,steps=translation?.checklist||svc.guidance.checklist;
+   const hybrid=svc.guidance.mode==="hybrid";
+   get("svcTitle").textContent=title;get("svcBreadcrumbTitle").textContent=title;get("svcSummary").textContent=hybrid?ui.hybridSummary:ui.directSummary;
+   get("svcDept").textContent=svc.department;get("svcCategory").textContent=hybrid?ui.hybrid:ui.direct;
+   get("svcFee").textContent=ui.source;get("svcTimeline").textContent=ui.source;
+   list("svcEligibilityList",[ui.eligibility]);list("catalogRequirements",[ui.documents]);list("svcStepsList",steps);
+   const status=createEl("p",{className:"text-sm mt-3",role:"status","aria-live":"polite"});
+   const update=()=>{status.textContent=ui.progress.replace("{n}",String(selections.filter(Boolean).length)).replace("{total}",String(selections.length));};
+   const checks=steps.map((item,i)=>{const box=createEl("input",{type:"checkbox"});box.checked=selections[i];box.addEventListener("change",()=>{selections[i]=box.checked;update();});return {box,label:createEl("label",{className:"form-label flex gap-2 items-center"},[box,item])};});
+   update();
+   const actions=createEl("div",{className:"flex flex-wrap gap-2 mt-4"},[createEl("a",{className:"btn btn-primary",href:link,target:"_blank",rel:"noopener noreferrer"},[ui.open]),createEl("button",{className:"btn btn-outline",type:"button",onClick:()=>{selections.fill(false);checks.forEach(x=>x.box.checked=false);update();}},[ui.clear])]);
+   if(svc.id==="passport"&&localDemo)actions.append(createEl("a",{className:"btn btn-outline",href:"detail.html?id=passport&mode=demo"},[ui.demo]));
+   panel.replaceChildren(createEl("h2",{className:"detail-panel-title"},[ui.heading]),createEl("p",{className:"text-sm mb-4"},[ui.privacy]),...checks.map(x=>x.label),status,actions);
+   get("svcPhysicalSwitchLink").href=link;get("svcPhysicalSwitchLink").target="_blank";get("svcPhysicalSwitchLink").rel="noopener noreferrer";get("svcPhysicalSwitchLink").textContent=ui.department;
+  };
+  await bootPlatform();
+  render();
+  addEventListener("hm:languagechange",render);
+  addEventListener("pagehide",()=>removeEventListener("hm:languagechange",render),{once:true});
  }catch{get("svcTitle").textContent="Service unavailable";get("svcSummary").textContent="Choose a listed service. No application has been opened.";panel.replaceChildren(createEl("p",{role:"status"},["Service guidance unavailable."]),createEl("a",{className:"btn btn-outline",href:"../index.html"},["Browse services"]));}
 }
 async function init(){
