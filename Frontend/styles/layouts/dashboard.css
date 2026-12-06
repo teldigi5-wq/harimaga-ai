@@ -215,3 +215,16 @@
 .hm-workflow-group .form-input{max-width:100%;min-width:0}
 .hm-competition-workflow .btn{white-space:normal;max-width:100%}
 @media(max-width:640px){.hm-workflow-grid{grid-template-columns:1fr}.hm-workflow-group{padding:.75rem}}
+
+/* Privileged workflow presentation. Access and visibility remain controller-owned. */
+.hm-privileged-workspace .dash-hero-bar .hm-privileged-kicker{font-size:var(--font-size-xs);font-weight:var(--font-weight-semibold);margin-bottom:.5rem;letter-spacing:.025em}
+.hm-privileged-workspace .hm-workflow-kicker{margin-bottom:.35rem}
+.hm-privileged-workspace .dash-panel{overflow-wrap:anywhere}
+.hm-privileged-workspace .form-input{min-width:0;width:100%;margin-block:.4rem .65rem}
+.hm-privileged-workspace .hm-privileged-mode{font-weight:var(--font-weight-semibold);margin-block:.65rem}
+.hm-privileged-steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));list-style:none;padding:0;gap:.65rem;margin:1rem 0}
+.hm-privileged-steps li{border:1px solid var(--hm-border);background:var(--hm-bg-subtle);padding:.85rem;border-radius:var(--radius-md);min-width:0;font-size:var(--font-size-sm)}
+.hm-privileged-steps strong{display:block;color:var(--hm-blue);margin-bottom:.25rem}
+.hm-privileged-workspace #reviewPreview{max-width:100%;overflow-wrap:anywhere}
+.hm-privileged-workspace #reviewPreview img{max-width:100%;height:auto}
+@media(max-width:560px){.hm-privileged-steps{grid-template-columns:1fr}}

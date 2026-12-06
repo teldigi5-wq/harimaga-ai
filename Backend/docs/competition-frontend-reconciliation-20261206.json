@@ -1571,8 +1571,8 @@
       "baseline": "352ec1be23e4221d256b90746b938d38a763a169",
       "incoming": "352ec1be23e4221d256b90746b938d38a763a169",
       "state": "identical",
-      "decision": "extend-accepted-workflow-layout",
-      "selectedBlob": "a6ae475d03a7376dfe08764bb373264092e6e371"
+      "decision": "extend-accepted-citizen-and-privileged-workflow-layout",
+      "selectedBlob": "fda62e22df1e0d053d11861b90f6cae921b419b5"
     },
     {
       "path": "Frontend/styles/layouts/service-detail.css",

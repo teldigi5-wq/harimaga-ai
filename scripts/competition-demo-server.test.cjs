@@ -78,6 +78,33 @@ const {createCompetitionDemoServer,FILES,MIME}=require('./competition-demo-serve
     check(!/<input\b[^>]*type="file"|<video\b|<audio\b/i.test(life),'LifePath no media controls');
     const oldLife=(await req('/ai-assistance/ai-assistance.html')).body.toString('utf8');
     check(oldLife.includes('The old AI interface has been retired.')&&oldLife.includes('../pages/ai-assistance/index.html'),'retired AI route remains guarded');
+    const privilegedPages=[
+      ['officer',['portalSignOut','reviewLoad','reviewNext','reviewSelect','reviewClaim','reviewDocument','reviewRead','reviewOutcome','reviewAck','reviewComplete','counterSchedule','counterSlot','counterRead','counterAck','counterAdvance'],['portalStatus','portalLogin','portalContent','reviewPreview','reviewStatus','reviewResult','counterResult','counterStatus']],
+      ['staff',['staffLogout','staffConsent','staffAccept','staffTarget','staffOperation','staffRole','staffDepartment','staffConfirm','staffExecute'],['staffStatus','staffBack','staffCitizen','staffAdmin','staffUid','staffResult']]
+    ];
+    for(const [page,ids,statusIds] of privilegedPages){
+      const html=(await req('/pages/portal/'+page+'.html')).body.toString('utf8');
+      check(html.includes('name="robots" content="noindex, nofollow"'),'privileged noindex: '+page);
+      check(html.includes('Not an official government website or transaction service.'),'privileged disclosure: '+page);
+      for(const id of ids){
+        const tag=html.match(new RegExp('<(?:input|button|select)\\b[^>]*\\bid="'+id+'"[^>]*>'))?.[0];
+        check(Boolean(tag&&/\bdisabled\b/.test(tag)),'privileged initially disabled: '+id);
+      }
+      for(const id of statusIds)check(html.includes('id="'+id+'"'),'privileged contract: '+id);
+      if(page==='officer'){
+        const tag=html.match(/<section\b[^>]*id="portalContent"[^>]*>/)?.[0];
+        check(Boolean(tag&&/\bhidden\b/.test(tag)&&tag.includes('data-role="officer"')),'officer role content initially hidden');
+        check(html.includes('Review leases last five minutes')&&html.includes('No official approval or document authentication is granted.'),'review restrictions retained');
+      }else{
+        for(const id of ['staffCitizen','staffAdmin']){
+          const tag=html.match(new RegExp('<section\\b[^>]*\\bid="'+id+'"[^>]*>'))?.[0];
+          check(Boolean(tag&&/\bhidden\b/.test(tag)),'staff section initially hidden: '+id);
+        }
+        check(html.includes('Staff access is not available in local mode.')&&html.includes('A citizen account cannot grant itself staff privileges.'),'staff hosted-only scope');
+        check(html.includes('a different administrator must approve, and that approver must activate')&&html.includes('Never approve your own invitation or target your own account.'),'independent approval requirement');
+        for(const operation of ['inviteStaff','approveStaff','activateStaff','revokeStaff','revokeBootstrapAdministrator'])check(html.includes('value="'+operation+'"'),'original staff operation: '+operation);
+      }
+    }
     for(const p of ['/../Backend/firestore.rules','/%2e%2e/Backend/firestore.rules','/index.html?x=1','//index.html','/./index.html','/INDEX.HTML','/Backend/functions/package.json','/.git/config','/.env','/api/gateway','/demo/lifepath.html','/tests/service-catalog.test.mjs','/assets/images/logo/header.jpeg']) check((await req(p)).code===404,'deny '+p);
     check((await req('/index.html','GET',{Host:'localhost:'+port})).code===403,'noncanonical Host');
     check((await req('/index.html','GET',{Origin:'https://invalid.example'})).code===403,'foreign Origin');
