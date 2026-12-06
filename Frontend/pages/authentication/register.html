@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
     <meta name="theme-color" content="#092B55" />
     <script src="../../scripts/core/prepaint.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -23,7 +24,7 @@
             <div class="auth-card-header">
                 <div class="auth-badge-icon" aria-hidden="true"><i class="fa-solid fa-user-plus"></i></div>
                 <h1 id="registerHeading">Citizen Registration</h1>
-                <p>Account creation, password strength check, and verification steps</p>
+                <p>Independent student prototype. Create a dedicated project account. No government or banking credentials.</p>
             </div>
 
             <div class="hm-registration-steps" aria-label="Registration progress">
@@ -41,28 +42,12 @@
             <!-- STEP 1: ACCOUNT DETAILS -->
             <section id="registerStep-details" class="hm-register-panel" aria-labelledby="detailsTitle">
 
-                <form id="hmRegisterForm" class="form" novalidate>
-                    <div class="form-group">
-                        <label for="regFullName" class="form-label required">Full Legal Name</label>
-                        <input type="text" id="regFullName" name="fullName" class="form-input" autocomplete="name" placeholder="Enter your legal full name" required />
-                    </div>
-
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label for="regNic" class="form-label required">NIC Number</label>
-                            <input type="text" id="regNic" name="nic" class="form-input" autocomplete="off" placeholder="12 digits or 9 digits + V/X" maxlength="12" required />
-                            <small class="hm-field-hint">New: 12 digits · Old: 9 digits followed by V or X</small>
-                        </div>
-                        <div class="form-group">
-                            <label for="regPhone" class="form-label required">Mobile Number</label>
-                            <input type="tel" id="regPhone" name="mobile" class="form-input" autocomplete="tel" placeholder="+94 7X XXX XXXX" required />
-                        </div>
-                    </div>
-
+                <form id="hmRegisterForm" class="form" method="post">
+                    <p class="text-sm mb-4">Register with an email address and password. Real identity documents, NIC and phone number are not required.</p>
                     <div class="form-group">
                         <label for="regPassword" class="form-label required">Password</label>
                         <div class="password-wrap">
-                            <input type="password" id="regPassword" name="password" class="form-input" autocomplete="new-password" placeholder="Create a strong password" required />
+                            <input type="password" id="regPassword" disabled class="form-input" autocomplete="new-password" placeholder="Create a strong password" required />
                             <button type="button" class="password-toggle-btn" data-toggle-password="regPassword" aria-label="Show password" aria-pressed="false">
                                 <i class="fa-regular fa-eye" aria-hidden="true"></i>
                             </button>
@@ -86,7 +71,7 @@
                     <div class="form-group">
                         <label for="regConfirmPassword" class="form-label required">Confirm Password</label>
                         <div class="password-wrap">
-                            <input type="password" id="regConfirmPassword" name="confirmPassword" class="form-input" autocomplete="new-password" placeholder="Enter your password again to confirm it" required />
+                            <input type="password" id="regConfirmPassword" disabled class="form-input" autocomplete="new-password" placeholder="Enter your password again to confirm it" required />
                             <button type="button" class="password-toggle-btn" data-toggle-password="regConfirmPassword" aria-label="Show confirm password" aria-pressed="false">
                                 <i class="fa-regular fa-eye" aria-hidden="true"></i>
                             </button>
@@ -105,7 +90,7 @@
             <input
                 type="checkbox"
                 id="consentTerms"
-                name="consentTerms"
+                disabled
                 required
             >
 
@@ -126,7 +111,7 @@
             <input
                 type="checkbox"
                 id="consentPrivacy"
-                name="consentPrivacy"
+                disabled
                 required
             >
 
@@ -147,7 +132,7 @@
             <input
                 type="checkbox"
                 id="consentProcessing"
-                name="consentProcessing"
+                disabled
                 required
             >
 
@@ -176,8 +161,8 @@
 
 </fieldset>
 
-                    <div id="registerStatusBox" class="alert alert-warning text-xs" hidden role="status"></div>
-                    <button type="submit" class="btn btn-primary w-full hm-next-button">
+                    <div id="registerStatusBox" class="alert alert-warning text-xs" role="status"></div>
+                    <button type="submit" id="registerDetailsNext" class="btn btn-primary w-full hm-next-button" disabled>
                         Next <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
                     </button>
                 </form>
@@ -229,13 +214,13 @@
 
     </div>
 
-                <form id="hmEmailVerifyForm" class="form" novalidate>
+                <form id="hmEmailVerifyForm" class="form" method="post">
                     <div class="form-group">
                         <label for="verifyEmailAddr" class="form-label required">Email Address</label>
-                        <input type="email" id="verifyEmailAddr" name="email" class="form-input" autocomplete="email" placeholder="name@example.lk" required />
+                        <input type="email" id="verifyEmailAddr" disabled class="form-input" autocomplete="email" placeholder="name@example.lk" required />
                     </div>
                     <div id="emailVerifyStatus" class="hm-inline-status" role="status" aria-live="polite" hidden></div>
-                    <button type="submit" id="sendVerificationButton" class="btn btn-primary w-full">
+                    <button type="submit" id="sendVerificationButton" class="btn btn-primary w-full" disabled>
                         <i class="fa-regular fa-envelope" aria-hidden="true"></i> Verify Now
                     </button>
                 </form>
@@ -258,7 +243,7 @@
 
                 <div class="hm-step-actions">
                     <button type="button" class="btn btn-outline" data-register-back="details"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back</button>
-                    <button type="button" class="btn btn-outline" data-register-step="mobile">Mobile OTP (Optional)</button>
+                    <button type="button" class="btn btn-outline" data-register-step="mobile" disabled>Mobile OTP unavailable</button>
                 </div>
             </section>
 
@@ -269,10 +254,10 @@
                 <form id="hmMobileOtpForm" class="form" novalidate>
                     <div class="form-group">
                         <label for="otpMobileNumber" class="form-label">Mobile Number</label>
-                        <input type="tel" id="otpMobileNumber" class="form-input" autocomplete="tel" placeholder="+94 7X XXX XXXX" />
+                        <input disabled type="tel" id="otpMobileNumber" class="form-input" autocomplete="tel" placeholder="+94 7X XXX XXXX" />
                     </div>
                     <div id="mobileOtpStatus" class="hm-inline-status" role="status" aria-live="polite" hidden></div>
-                    <button type="submit" class="btn btn-primary w-full">Request Mobile Verification</button>
+                    <button disabled type="submit" class="btn btn-primary w-full">Request Mobile Verification</button>
                 </form>
                 <div class="hm-step-actions">
                     <button type="button" class="btn btn-outline" data-register-back="email"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to Email</button>

@@ -1,5 +1,7 @@
 import { bootPlatform } from "../core/app.js";
 import { mountSignIn } from "../../js/integration/signin-page.mjs";
+import { pageMode } from "../../js/integration/page-environment.mjs";
+import { portalPathFor } from "../../js/integration/role-navigation.mjs";
 const aliases=Object.freeze({loginForm:"hmSignInForm",loginIdentity:"authEmailOrNic",loginPassword:"authPassword",loginFeedback:"signInStatusBox"});
 const view={getElementById:id=>document.getElementById(aliases[id]||id),querySelector:selector=>document.querySelector(selector)};
 function bindToggle(){
@@ -19,4 +21,4 @@ function bindToggle(){
 }
 bindToggle();
 void bootPlatform().catch(()=>{});
-void mountSignIn({doc:view,resolvePortalPath:session=>session?.authenticated===true&&session.role==="citizen"?"../dashboard/index.html":null});
+void mountSignIn({doc:view,resolvePortalPath:session=>session?.authenticated===true&&session.role==="citizen"?"../dashboard/index.html":session?.authenticated===true&&session.role==="admin"&&session.departmentId===null&&pageMode(location.origin)==="hosted"?"../portal/staff.html":session?.role==="officer"?portalPathFor(session):null});

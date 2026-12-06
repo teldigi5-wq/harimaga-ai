@@ -5,11 +5,11 @@
  * Real email delivery and verification require the configured backend endpoints below.
  */
 import { bootPlatform } from "../core/app.js";
+import { pageMode } from "../../js/integration/page-environment.mjs";
+import { mountRecovery } from "../../js/integration/account-actions.mjs";
 import { isValidEmail, isValidSriLankanNic, isValidSriLankanPhone, setFieldError } from "../utils/validation.js";
 import { showToast } from "../components/notifications.js";
 
-const EMAIL_REQUEST_ENDPOINT = "/api/auth/email-verification/request";
-const MOBILE_REQUEST_ENDPOINT = "/api/auth/mobile-verification/request";
 const COMMON_PASSWORDS = new Set([
     "password", "password1", "password123", "12345678", "123456789", "qwerty123",
     "admin123", "letmein123", "welcome123", "iloveyou", "abc12345", "11111111"
@@ -149,221 +149,43 @@ function showUnavailableMessage(el, title, detail) {
     el.append(strong, p);
 }
 
-function validateRegistrationDetails() {
-    const fullName = document.getElementById("regFullName");
-    const nic = document.getElementById("regNic");
-    const phone = document.getElementById("regPhone");
-    const password = document.getElementById("regPassword");
-    const confirm = document.getElementById("regConfirmPassword");
-    const consentIds = ["consentTerms", "consentPrivacy", "consentProcessing"];
-    let valid = true;
-
-    const checks = [
-        [fullName, fullName.value.trim().length >= 2, "Enter your full legal name."],
-        [nic, isValidSriLankanNic(nic.value), "Enter a valid 12-digit NIC or 9 digits followed by V/X."],
-        [phone, isValidSriLankanPhone(phone.value), "Enter a valid Sri Lankan mobile number."],
-        [password, Object.values(getPasswordRules(password.value)).every(Boolean), "Password must meet every requirement and must not be commonly used."],
-        [confirm, confirm.value.length > 0 && confirm.value === password.value, "Passwords do not match."]
-    ];
-
-    checks.forEach(([field, passed, message]) => {
-        setFieldError(field, passed ? "" : message);
-        if (!passed) valid = false;
-    });
-
-    const consentError = document.getElementById("consentError");
-    const allConsented = consentIds.every((id) => document.getElementById(id)?.checked);
-    if (consentError) consentError.hidden = allConsented;
-    if (!allConsented) valid = false;
-
-    if (!valid) {
-        document.getElementById("registerStatusBox")?.removeAttribute("hidden");
-        showStatus(document.getElementById("registerStatusBox"), "Please review the highlighted fields and accept all required acknowledgements.", "error");
-    }
-    return valid;
+async function connectRegistration(){
+ const get=id=>document.getElementById(id),form=get("hmRegisterForm");if(!form)return;
+ const pass=get("regPassword"),confirm=get("regConfirmPassword"),email=get("verifyEmailAddr"),next=get("registerDetailsNext"),send=get("sendVerificationButton");
+ const acknowledgements=["consentTerms","consentPrivacy","consentProcessing"].map(get);
+ let client,ready=false,busy=false,complete=false,disposed=false,step="details";
+ const active=()=>!disposed&&ready&&!busy&&!complete&&!client?.getSession();
+ const valid=()=>pass.value===confirm.value&&Object.values(getPasswordRules(pass.value)).every(Boolean)&&acknowledgements.every(n=>n.checked);
+ function sync(){const enabled=active();for(const n of [pass,confirm,next,...acknowledgements])n.disabled=!enabled||step!=="details";email.disabled=send.disabled=!enabled||step!=="email";}
+ function stepTo(n){step=n;setRegistrationStep(n);sync();}
+ function clear(){pass.value=confirm.value="";email.value="";for(const n of acknowledgements)n.checked=false;}
+ form.addEventListener("submit",e=>{e.preventDefault();if(!active()||!form.reportValidity()||!valid()){showStatus(get("registerStatusBox"),"Check your password and acknowledgements.","error");return;}stepTo("email");email.focus();});
+ for(const b of document.querySelectorAll('[data-register-back="details"]'))b.addEventListener("click",()=>{if(active())stepTo("details");});
+ get("hmEmailVerifyForm").addEventListener("submit",async e=>{
+  e.preventDefault();if(!active()||step!=="email"||!valid()||!email.reportValidity())return;
+  const address=email.value.trim(),secret=pass.value;busy=true;sync();pass.value=confirm.value="";
+  showStatus(get("emailVerifyStatus"),"Requesting email verification…");
+  try{const r=await client.register(address,secret);if(disposed)return;if(r?.verificationSent!==true||client.getSession())throw Error();complete=true;get("emailSentNotice").hidden=false;showStatus(get("emailVerifyStatus"),"Verification email requested. Verify your email, then sign in.","success");}
+  catch{if(!disposed){showStatus(get("registerStatusBox"),"Registration or email delivery could not be confirmed. Check your inbox or use sign-in recovery.","error");stepTo("details");}}
+  finally{busy=false;clear();sync();}
+ });
+ get("hmMobileOtpForm")?.addEventListener("submit",e=>e.preventDefault());
+ addEventListener("pagehide",()=>{disposed=true;clear();sync();});addEventListener("pageshow",e=>{if(e.persisted)location.reload();});
+ sync();
+ if(pageMode(location.origin)!=="hosted"){showStatus(get("registerStatusBox"),"Use a provisioned project account for the local demonstration.");return;}
+ try{client=(await import("../../js/integration/page-bootstrap.mjs")).client;const restored=await client.restoreSession();if(disposed)return;if(restored||client.getSession()){showStatus(get("registerStatusBox"),"Sign out before registering.");return;}ready=true;showStatus(get("registerStatusBox"),"Create a project account using your email.");}
+ catch{if(!disposed)showStatus(get("registerStatusBox"),"Account registration unavailable.","error");}
+ finally{sync();}
 }
-
-function initRegisterForm() {
-    const form = document.getElementById("hmRegisterForm");
-    if (!form) return;
-
-    form.addEventListener("submit", (event) => {
-        event.preventDefault();
-        if (!validateRegistrationDetails()) return;
-
-        const emailStepButton = document.querySelector('[data-register-step="email"]');
-        if (emailStepButton) emailStepButton.disabled = false;
-
-        // Keep only the minimum details needed for this multi-step UI in session storage.
-        // Never store the password in browser storage.
-        sessionStorage.setItem("hm_registration_pending", JSON.stringify({
-            fullName: document.getElementById("regFullName").value.trim(),
-            nic: document.getElementById("regNic").value.trim().toUpperCase(),
-            mobile: document.getElementById("regPhone").value.trim()
-        }));
-        setRegistrationStep("email");
-        const emailInput = document.getElementById("verifyEmailAddr");
-        emailInput?.focus();
-    });
-
-    document.querySelectorAll('[data-register-step="mobile"]').forEach((btn) => {
-        btn.addEventListener("click", () => setRegistrationStep("mobile"));
-    });
-    document.querySelectorAll("[data-register-back]").forEach((btn) => {
-        btn.addEventListener("click", () => setRegistrationStep(btn.dataset.registerBack));
-    });
-
-    const emailForm = document.getElementById("hmEmailVerifyForm");
-    emailForm?.addEventListener("submit", async (event) => {
-        event.preventDefault();
-        const email = document.getElementById("verifyEmailAddr");
-        if (!isValidEmail(email.value)) {
-            setFieldError(email, "Enter a valid email address.");
-            return;
-        }
-        setFieldError(email);
-
-        const button = document.getElementById("sendVerificationButton");
-        button.disabled = true;
-        button.innerHTML = '<i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i> Sending...';
-
-        try {
-            const response = await fetch(EMAIL_REQUEST_ENDPOINT, {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                credentials: "same-origin",
-                body: JSON.stringify({
-                    email: email.value.trim(),
-                    returnUrl: `${window.location.origin}${window.location.pathname}?email_verified=1`
-                })
-            });
-            if (!response.ok) throw new Error(`Verification request failed (${response.status}).`);
-            showStatus(document.getElementById("emailVerifyStatus"), "Verification email requested. Please check your inbox.", "success");
-            document.getElementById("emailSentNotice").hidden = false;
-        } catch (error) {
-            showStatus(
-                document.getElementById("emailVerifyStatus"),
-                "Email verification service is not connected or could not be reached. Connect the backend endpoint /api/auth/email-verification/request to send a real verification email.",
-                "error"
-            );
-            console.warn("Email verification request unavailable:", error);
-        } finally {
-            button.disabled = false;
-            button.innerHTML = '<i class="fa-regular fa-envelope" aria-hidden="true"></i> Verify Now';
-        }
-    });
-
-    // The backend must validate the signed, one-time verification token before redirecting here.
-    // This query flag is for displaying the completed state only; it is not proof of identity.
-    const params = new URLSearchParams(window.location.search);
-    if (params.get("email_verified") === "1") {
-        document.getElementById("emailVerifiedPanel").hidden = false;
-        document.getElementById("hmEmailVerifyForm").hidden = true;
-        document.getElementById("emailSentNotice").hidden = true;
-        setRegistrationStep("email");
-        showStatus(document.getElementById("emailVerifyStatus"), "Email verification completed.", "success");
-    }
-
-    const pending = sessionStorage.getItem("hm_registration_pending");
-    if (pending) {
-        try {
-            const details = JSON.parse(pending);
-            const mobileInput = document.getElementById("otpMobileNumber");
-            if (mobileInput && details.mobile) mobileInput.value = details.mobile;
-        } catch { /* Ignore invalid session data. */ }
-    }
-
-    document.getElementById("hmMobileOtpForm")?.addEventListener("submit", async (event) => {
-        event.preventDefault();
-        const phone = document.getElementById("otpMobileNumber");
-        if (!phone.value.trim()) {
-            showStatus(document.getElementById("mobileOtpStatus"), "Mobile verification is optional. Enter a number only if you want to request verification.", "info");
-            return;
-        }
-        if (!isValidSriLankanPhone(phone.value)) {
-            setFieldError(phone, "Enter a valid Sri Lankan mobile number.");
-            return;
-        }
-        setFieldError(phone);
-        try {
-            const response = await fetch(MOBILE_REQUEST_ENDPOINT, {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                credentials: "same-origin",
-                body: JSON.stringify({ mobile: phone.value.trim() })
-            });
-            if (!response.ok) throw new Error("Mobile verification request failed.");
-            showStatus(document.getElementById("mobileOtpStatus"), "Mobile verification request submitted.", "success");
-        } catch (error) {
-            showStatus(document.getElementById("mobileOtpStatus"), "Mobile OTP delivery is not connected. Configure the SMS backend endpoint to enable this optional feature.", "error");
-            console.warn("Mobile verification request unavailable:", error);
-        }
-    });
+async function initAuth(){
+ void bootPlatform().catch(()=>{});
+ initPasswordToggles();initAuthTabs();initPasswordStrength();
+ void connectRegistration();
+ if(document.getElementById("hmForgotForm")){
+  const aliases={forgotPasswordForm:"hmForgotForm",recoveryEmail:"forgotEmail",forgotFeedback:"forgotStatus"};
+  const view={getElementById:id=>document.getElementById(aliases[id]||id)};
+  document.getElementById("hmRecoveryForm")?.addEventListener("submit",e=>e.preventDefault());
+  void mountRecovery({doc:view});
+ }
 }
-
-function initSignInForm() {
-    const form = document.getElementById("hmSignInForm");
-    if (!form) return;
-    form.addEventListener("submit", (e) => {
-        e.preventDefault();
-        const identifier = document.getElementById("authEmailOrNic");
-        const password = document.getElementById("authPassword");
-        const mfa = document.getElementById("authMfaCode");
-        let ok = true;
-        const idVal = identifier.value.trim();
-        if (!isValidEmail(idVal) && !isValidSriLankanNic(idVal)) {
-            setFieldError(identifier, "Enter a valid email address or Sri Lankan NIC."); ok = false;
-        } else setFieldError(identifier);
-        if (password.value.length < 8) {
-            setFieldError(password, "Password must be at least 8 characters."); ok = false;
-        } else setFieldError(password);
-        if (mfa && mfa.value.trim() && !/^\d{6}$/.test(mfa.value.trim())) {
-            setFieldError(mfa, "MFA code must be 6 digits."); ok = false;
-        } else if (mfa) setFieldError(mfa);
-        if (!ok) return;
-        showUnavailableMessage(document.getElementById("signInStatusBox"),
-            "Inputs validated locally — Authentication Service Required",
-            "No backend identity provider is connected in this frontend-only build. Actual login and session issuance cannot occur.");
-        showToast("Authentication service is not connected.", "warning");
-    });
-}
-
-function initForgotAndRecoveryForms() {
-    document.getElementById("hmForgotForm")?.addEventListener("submit", (e) => {
-        e.preventDefault();
-        const email = document.getElementById("forgotEmail");
-        if (!isValidEmail(email.value)) { setFieldError(email, "Enter a valid email address."); return; }
-        setFieldError(email);
-        showUnavailableMessage(document.getElementById("forgotStatus"), "Password Reset Service Not Connected",
-            "No password reset email was dispatched. Connect an authorized identity service to enable recovery links.");
-    });
-    document.getElementById("hmRecoveryForm")?.addEventListener("submit", (e) => {
-        e.preventDefault();
-        const nic = document.getElementById("recNic");
-        const code = document.getElementById("recCode");
-        let ok = true;
-        if (!isValidSriLankanNic(nic.value)) { setFieldError(nic, "Enter a valid NIC number."); ok = false; }
-        else setFieldError(nic);
-        if (code.value.trim().length < 6) { setFieldError(code, "Enter your recovery code."); ok = false; }
-        else setFieldError(code);
-        if (!ok) return;
-        showUnavailableMessage(document.getElementById("recoveryStatus"), "Account Recovery Unavailable",
-            "Recovery verification requires backend identity validation.");
-    });
-}
-
-async function initAuth() {
-    await bootPlatform();
-    document.querySelectorAll(".dash-nav a[href^='#']").forEach((link) => {
-        link.addEventListener("click", () => {
-            document.querySelectorAll(".dash-nav a[href^='#']").forEach((item) => item.classList.toggle("is-active", item === link));
-        });
-    });
-    initPasswordToggles();
-    initAuthTabs();
-    initPasswordStrength();
-    initRegisterForm();
-    initSignInForm();
-    initForgotAndRecoveryForms();
-}
-initAuth();
+void initAuth();
