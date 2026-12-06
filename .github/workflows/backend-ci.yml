@@ -113,4 +113,4 @@ jobs:
           firebase emulators:exec \
             --project demo-harimaga-ai \
             --only auth,firestore,functions,storage \
-            "node ../scripts/competition-browser-functional.cjs \"$browser\""
+            "node ../scripts/competition-rehearsal.cjs --smoke && node ../scripts/competition-browser-functional.cjs \"$browser\""
