@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
     <meta name="theme-color" content="#092B55" />
     <script src="../../scripts/core/prepaint.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -24,7 +25,7 @@
             <aside class="dash-sidebar" aria-label="Citizen Dashboard Navigation">
                 <div class="portal-pill">
                     <i class="fa-solid fa-link-slash" aria-hidden="true"></i>
-                    <span>Citizen Account Not Connected</span>
+                    <span id="dashAccountState">Checking account…</span>
                 </div>
 
                 <nav class="dash-nav">
@@ -39,7 +40,8 @@
                 </nav>
 
                 <div class="more-menu-divider"></div>
-                <a href="../authentication/signin.html" class="btn btn-primary btn-sm w-full">Sign In</a>
+                <a href="../authentication/signin.html" id="dashSignIn" class="btn btn-primary btn-sm w-full">Sign In</a>
+                <button type="button" id="dashSignOut" class="btn btn-primary btn-sm w-full" disabled hidden>Sign Out</button>
                 <a href="../services/index.html" class="btn btn-outline btn-sm w-full">Browse Services</a>
             </aside>
 
@@ -59,8 +61,8 @@
                 <div class="alert alert-info" role="status">
                     <div class="alert-icon"><i class="fa-solid fa-circle-info" aria-hidden="true"></i></div>
                     <div class="alert-content">
-                        <strong class="alert-title">Backend Connection Required for Live Citizen Data</strong>
-                        <p class="alert-message">No external authentication or government registry API is connected in this frontend build. Sections below display honest empty states without invented personal records.</p>
+                        <strong class="alert-title">Independent student prototype</strong>
+                        <p class="alert-message" id="dashSessionStatus">Checking your project account. No official transactions or real personal data.</p>
                     </div>
                 </div>
 
@@ -68,19 +70,19 @@
                 <div class="dash-kpi-grid">
                     <div class="dash-kpi-card">
                         <small>Active Applications</small>
-                        <strong>0</strong>
+                        <strong id="dashApplicationsCount">—</strong>
                     </div>
                     <div class="dash-kpi-card">
-                        <small>Verified Wallet Docs</small>
-                        <strong>0</strong>
+                        <small>Wallet Documents</small>
+                        <strong id="dashWalletCount">—</strong>
                     </div>
                     <div class="dash-kpi-card">
                         <small>Upcoming Appointments</small>
-                        <strong>0</strong>
+                        <strong id="dashAppointmentsCount">—</strong>
                     </div>
                     <div class="dash-kpi-card">
                         <small>Unread Notifications</small>
-                        <strong>0</strong>
+                        <strong id="dashNotificationsCount">—</strong>
                     </div>
                 </div>
 
@@ -89,12 +91,12 @@
                     <section class="dash-panel" aria-labelledby="dashProfileHeading">
                         <div class="dash-panel-header">
                             <h2 id="dashProfileHeading" class="dash-panel-title"><i class="fa-solid fa-user-shield" aria-hidden="true"></i> Profile Overview</h2>
-                            <span class="unverified-pill">Not Verified</span>
+                            <span class="unverified-pill" id="dashProfileState">Not verified</span>
                         </div>
                         <div class="empty-state">
                             <div class="empty-state-icon"><i class="fa-solid fa-id-card" aria-hidden="true"></i></div>
-                            <h3>No Citizen Session Connected</h3>
-                            <p>Sign in through an authorized identity provider once connected to view your civil registry details and citizen profile.</p>
+                            <h3 id="dashProfileTitle">Checking account…</h3>
+                            <p id="dashProfileMessage">Your project account is separate from any government identity record.</p>
                             <div class="flex flex-wrap gap-2">
                                 <a href="../digital-profile.html" class="btn btn-primary btn-sm">Open Profile Screen</a>
                                 <a href="../authentication/signin.html" class="btn btn-outline btn-sm">Sign In Screen</a>
@@ -114,11 +116,11 @@
                             </div>
                             <div class="flex justify-between items-center">
                                 <span class="text-muted">Active Sessions &amp; Devices</span>
-                                <strong>0 Connected</strong>
+                                <strong id="dashSessionCount">—</strong>
                             </div>
                             <div class="flex justify-between items-center">
                                 <span class="text-muted">Suspicious Login Alerts</span>
-                                <strong>None Recorded</strong>
+                                <strong>Unavailable</strong>
                             </div>
                         </div>
                         <a href="../authentication/security.html" class="btn btn-outline btn-sm">Manage Account Security</a>
@@ -142,7 +144,7 @@
                             <a href="../applications/index.html" class="btn btn-outline btn-sm">Open Tracker</a>
                         </div>
                         <div class="empty-state">
-                            <p>No submitted applications recorded. Prepare application forms or review tracking statuses in the Applications Centre.</p>
+                            <p id="dashApplicationSummary">Sign in to load your internal applications.</p>
                             <a href="../applications/index.html" class="btn btn-primary btn-sm">Go to Applications</a>
                         </div>
                     </section>
@@ -153,7 +155,7 @@
                             <a href="../digital-wallet.html" class="btn btn-outline btn-sm">Open Wallet</a>
                         </div>
                         <div class="empty-state">
-                            <p>0 officially issued documents loaded. Stage local supporting files for session preview or inspect QR verification interfaces.</p>
+                            <p>Officially issued documents are not connected. Use the document workspace for supported project documents.</p>
                             <a href="../digital-wallet.html" class="btn btn-primary btn-sm">Open Digital Wallet</a>
                         </div>
                     </section>
@@ -175,7 +177,7 @@
                             <a href="../appointments/index.html" class="btn btn-outline btn-sm">Manage Queue</a>
                         </div>
                         <div class="empty-state">
-                            <p>No active office appointments or queue tickets. Schedule or inspect live queue interfaces in Appointments.</p>
+                            <p id="dashAppointmentSummary">Sign in to check your demo appointment.</p>
                             <a href="../appointments/index.html" class="btn btn-outline btn-sm">Open Appointments</a>
                         </div>
                     </section>
@@ -189,7 +191,7 @@
                             <a href="../notifications/index.html" class="btn btn-outline btn-sm">All Notifications</a>
                         </div>
                         <div class="empty-state">
-                            <p>No notifications received. Configure email, SMS, push, and in-app channel preferences in the Notification Center.</p>
+                            <p>Open the Notification Center. External delivery and unread totals are not available.</p>
                         </div>
                     </section>
 

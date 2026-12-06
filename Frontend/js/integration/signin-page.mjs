@@ -7,7 +7,8 @@ export async function mountSignIn({
     origin = location.origin,
     loadClient = async () => (await import("./page-bootstrap.mjs")).client,
     events = globalThis,
-    reload = () => location.reload()
+    reload = () => location.reload(),
+    resolvePortalPath = null
 } = {}) {
     const form = doc.getElementById("loginForm");
     if (!form) return;
@@ -25,7 +26,8 @@ export async function mountSignIn({
 
     const mode = pageMode(origin);
     const hosted = mode === "hosted";
-    const pathFor = s => hosted && s?.authenticated === true && s.role === "admin" && typeof s.uid === "string" && s.uid.trim() && s.departmentId === null ? "../portal/staff.html" : portalPathFor(s);
+    const defaultPathFor = s => hosted && s?.authenticated === true && s.role === "admin" && typeof s.uid === "string" && s.uid.trim() && s.departmentId === null ? "../portal/staff.html" : portalPathFor(s);
+    const pathFor = resolvePortalPath || defaultPathFor;
     let client = null;
     let ready = false;
     let busy = true;
