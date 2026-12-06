@@ -21,3 +21,7 @@ Previous dependency correction a3fb228 passed CI runs 152 and 153 (849/849 tests
 ## Batch 33.18D — homepage and navigation
 
 CI runs 154/155 passed at cff88b9a6979202341ed8c57c04ef11ce8110021, with 849 tests and zero reported vulnerabilities in PR run. Adapted incoming quick access, three-step journey and AI spotlight patterns to accepted home markup with safe copy and existing routes. Selectively ported mobile drawer focus handling and exact More Menu active state. No incoming catalogue, free-text URL search, 3D CDN module, component HTML or auth controller imported. Original accepted SHA-256 server remains unchanged; use its original checkout. A separate candidate review server and browser verification are required. No browser, hosted or production acceptance claimed.
+
+### Candidate local review gate
+
+Separate loopback-only competition review server pins exact Git blob identities for the same 115 paths, retaining the original response and request restrictions. Original SHA-256 accepted server unchanged and requires original checkout. Candidate Git SHA-1 blob matching is source identity verification, not a new cryptographic security guarantee. No Firebase startup, hosted gateway or production server. CI now checks candidate HTTP boundaries, disclosures and homepage links. Windows working tree line endings must match pinned blobs. Browser and workflow acceptance remain pending.

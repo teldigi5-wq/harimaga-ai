@@ -67,6 +67,9 @@ jobs:
         working-directory: Backend/functions
         run: npm audit
 
+      - name: Verify pinned competition candidate HTTP boundaries
+        run: node scripts/competition-demo-server.test.cjs
+
       - name: Run Firebase security and API tests
         working-directory: Backend
         run: |
