@@ -188,24 +188,30 @@ async function main(){
   console.log("FUNCTIONAL_PASS: "+stage);
   stage="CITIZEN_SIGN_IN";await login(citizen,"citizen");await wait(id("dashServiceShortcuts")+".children.length>0","dashboard service data");console.log("FUNCTIONAL_PASS: "+stage);
   stage="REMOTE_CERTIFICATE_REQUESTS";
-  for(const service of ["birth-certificate","marriage-certificate","death-certificate","land-deed-copy"]){
+  for(const service of ["birth-certificate","marriage-certificate","death-certificate","land-deed-copy","police-clearance","tin-registration","vehicle-revenue-licence"]){
    await go("/pages/services/online/detail.html?id="+service);
    await contains("remoteDemoStatus","Ready to submit");
    check(await evaluate(id("remoteDemoSubmit")+".disabled"),"fictional acknowledgement required");
    if(service==="land-deed-copy")await select("remoteDemoKind","extract");
-   await select("remoteDemoCopies","2");
+   const single=["police-clearance","tin-registration","vehicle-revenue-licence"].includes(service);
+   await select("remoteDemoCopies",single?"1":"2");
    await click("remoteDemoAck");await click("remoteDemoSubmit");
    await contains("remoteDemoReceipt","Sample request received");
    const ref=db.collection("remoteDemoRequests").doc(citizen.uid).collection("services").doc(service);
    const record=(await ref.get()).data();
-   check(record?.prototype===true&&record.copies===2&&record.status==="received","server persisted sample request");
+   check(record?.prototype===true&&record.copies===(single?1:2)&&record.status==="received","server persisted sample request");
    await go("/pages/services/online/detail.html?id="+service);
    await contains("remoteDemoReceipt",record.reference);
    if(service==="death-certificate"){await click("remoteDemoCancel");await contains("remoteDemoReceipt","Sample request cancelled");}
    else{await click("remoteDemoComplete");await contains("remoteDemoReceipt","Sample processing completed");}
    check((await ref.get()).data().status===(service==="death-certificate"?"cancelled":"demo_completed"),"server transition");
   }
+  await go("/pages/dashboard/index.html");
+  await wait("document.querySelectorAll(\"#dashRemoteRequests [data-remote-service]\").length===7","seven remote dashboard records");
+  await contains("dashRemoteStatus","7 sample requests");
   await logout();await login(other,"citizen");
+  await contains("dashRemoteStatus","No remote sample requests yet.");
+  check(await evaluate(id("dashRemoteRequests")+".children.length===0"),"dashboard account isolation");
   await go("/pages/services/online/detail.html?id=birth-certificate");
   await contains("remoteDemoStatus","Ready to submit");
   check(await evaluate(id("remoteDemoReceipt")+".hidden"),"other citizen cannot read receipt");
@@ -300,7 +306,7 @@ async function main(){
   if(pipe){try{await Promise.race([pipe.send("Browser.close").catch(()=>{}),sleep(2000)]);}catch{}pipe.stop();}
   if(child?.pid&&child.exitCode===null&&child.signalCode===null){await Promise.race([exit,sleep(4000)]);if(child.exitCode===null&&child.signalCode===null){child.kill();await Promise.race([exit,sleep(4000)]);}}
   if(server?.listening)await new Promise(resolve=>server.close(resolve));
-  try{for(const uid of users){await db.collection("officers").doc(uid).delete();for(const service of ["birth-certificate","marriage-certificate","death-certificate","land-deed-copy"])await db.collection("remoteDemoRequests").doc(uid).collection("services").doc(service).delete();await auth.deleteUser(uid);}}finally{await deleteApp(admin);}
+  try{for(const uid of users){await db.collection("officers").doc(uid).delete();for(const service of ["birth-certificate","marriage-certificate","death-certificate","land-deed-copy","police-clearance","tin-registration","vehicle-revenue-licence"])await db.collection("remoteDemoRequests").doc(uid).collection("services").doc(service).delete();await auth.deleteUser(uid);}}finally{await deleteApp(admin);}
   if(child?.pid&&child.exitCode===null&&child.signalCode===null)throw Error("BROWSER_CLEANUP_FAILED");
   fs.rmSync(profile,{recursive:true,force:true,maxRetries:5,retryDelay:300});
  }

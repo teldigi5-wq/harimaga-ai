@@ -8,7 +8,12 @@ const get=id=>document.getElementById(id);
 const set=(id,value)=>{const n=get(id);if(n)n.textContent=value;};
 let disposed=false,client,session;
 const active=()=>!disposed&&session?.role==="citizen"&&sameSession(session,client?.getSession());
+const remoteIds=["birth-certificate","marriage-certificate","death-certificate","land-deed-copy","police-clearance","tin-registration","vehicle-revenue-licence"];
+const localDemo=location.protocol==="http:"&&["127.0.0.1","localhost"].includes(location.hostname);
 function clear(){
+  get("dashRemoteRequests")?.replaceChildren();
+  set("dashRemoteStatus","Sign in to see sample requests.");
+  if(get("dashRemotePanel"))get("dashRemotePanel").hidden=!localDemo;
   for(const id of ["dashApplicationsCount","dashWalletCount","dashAppointmentsCount","dashNotificationsCount","dashSessionCount"])set(id,"—");
   set("dashAccountState","Sign in required");set("dashProfileState","Not verified");set("dashProfileTitle","No citizen session");
   set("dashProfileMessage","Sign in with a dedicated project account.");
@@ -31,7 +36,7 @@ async function init(){
       if(!active())return;session=null;clear();
       try{await client.signOut();if(!client.getSession())location.replace("../authentication/signin.html");else throw Error();}catch{set("dashSessionStatus","Sign-out not confirmed. Reload before continuing.");}
     });
-    const results=await Promise.allSettled([fetchJson("data/services.json"),client.call("listMyApplications",{limit:10,cursor:null}),client.call("getMyAppointment",{})]);
+    const results=await Promise.allSettled([fetchJson("data/services.json"),client.call("listMyApplications",{limit:10,cursor:null}),client.call("getMyAppointment",{}),localDemo?client.call("manageRemoteDemoRequest",{action:"list"}):Promise.resolve(null)]);
     if(!active())return;
     try{
       if(results[0].status!=="fulfilled")throw Error();
@@ -47,6 +52,23 @@ async function init(){
       set("dashWalletCount",String(documents.size)+(page.nextCursor===null?"":"+"));
       set("dashApplicationSummary",page.items.length?"Your applications are available in the tracker.":"No internal applications recorded.");
     }catch{set("dashApplicationSummary","Application status unavailable.");}
+    if(localDemo){
+      try{
+        if(results[3].status!=="fulfilled"||results[0].status!=="fulfilled")throw Error();
+        const result=results[3].value,rows=result?.records;
+        if(result?.prototype!==true||Object.keys(result).length!==2||!Array.isArray(rows)||rows.length>remoteIds.length||new Set(rows.map(r=>r?.service)).size!==rows.length)throw Error();
+        const kinds={"police-clearance":"clearance","tin-registration":"tax_registration","vehicle-revenue-licence":"revenue_renewal"};
+        const catalog=results[0].value.services;
+        const cards=rows.map(r=>{
+          const single=kinds[r?.service];
+          if(!r||Object.keys(r).length!==6||r.prototype!==true||!remoteIds.includes(r.service)||!/^DEMO-[a-f0-9-]{36}$/.test(r.reference)||![1,2,3].includes(r.copies)||!(single?r.kind===single&&r.copies===1:r.service==="land-deed-copy"?["deed","extract"].includes(r.kind):r.kind==="certificate")||!["received","demo_completed","cancelled"].includes(r.status))throw Error();
+          const svc=catalog.find(s=>s.id===r.service);if(!svc)throw Error();
+          const status={received:"Sample request received",demo_completed:"Sample processing completed",cancelled:"Sample request cancelled"}[r.status];
+          return createEl("article",{className:"surface-card flex flex-col gap-2",dataset:{remoteService:r.service}},[createEl("strong",{},[svc.title]),createEl("span",{className:"svc-pill"},[status]),createEl("small",{className:"text-muted"},[r.reference]),createEl("a",{className:"btn btn-outline btn-sm",href:resolveRootUrl("pages/services/online/detail.html?id="+encodeURIComponent(r.service))},["View sample request"])]);
+        });
+        get("dashRemoteRequests").replaceChildren(...cards);set("dashRemoteStatus",rows.length?rows.length+" sample requests — "+rows.filter(r=>r.status==="received").length+" awaiting simulated processing.":"No remote sample requests yet.");
+      }catch{get("dashRemoteRequests").replaceChildren();set("dashRemoteStatus","Remote request status unavailable.");}
+    }
     try{
       if(results[2].status!=="fulfilled")throw Error();
       const b=validateBooking(results[2].value);

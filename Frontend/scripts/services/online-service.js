@@ -26,21 +26,23 @@ function officialLink(value){
  try{const u=new URL(value);return u.protocol==="https:"&&!u.username&&!u.password&&!u.port&&officialHosts.has(u.hostname)?u.href:null;}catch{return null;}
 }
 function list(id,items){get(id).replaceChildren(...items.map(text=>createEl("li",{},[text])));}
-const remoteDemoIds=new Set(["birth-certificate","marriage-certificate","death-certificate","land-deed-copy"]);
+const remoteDemoIds=new Set(["birth-certificate","marriage-certificate","death-certificate","land-deed-copy","police-clearance","tin-registration","vehicle-revenue-licence"]);
+const remoteSingleKinds=Object.freeze({"police-clearance":["clearance","Sample clearance request"],"tin-registration":["tax_registration","Sample taxpayer registration"],"vehicle-revenue-licence":["revenue_renewal","Sample revenue licence renewal"]});
 function mountRemoteDemo(panel,svc){
+ const single=remoteSingleKinds[svc.id];
  const section=createEl("section",{id:"remoteDemoPanel",className:"surface-card mt-4"});
- const heading=createEl("h3",{},["Request a sample copy from home"]);
+ const heading=createEl("h3",{},[single?"Start a sample online request":"Request a sample copy from home"]);
  const info=createEl("p",{className:"text-sm mb-3"},["Local competition demonstration only. Uses fictional records, no real names, addresses, documents, fees or official certificate issuance."]);
  const status=createEl("p",{id:"remoteDemoStatus",role:"status","aria-live":"polite",className:"text-sm mt-3"},["Checking project session…"]);
  const signIn=createEl("a",{href:"../../authentication/signin.html",className:"btn btn-outline"},["Sign in with a demo account"]);
- const kind=createEl("select",{id:"remoteDemoKind",className:"form-select"},(svc.id==="land-deed-copy"?[["deed","Sample deed"],["extract","Sample extract"]]:[["certificate","Sample certificate"]]).map(([v,t])=>createEl("option",{value:v},[t])));
- const copies=createEl("select",{id:"remoteDemoCopies",className:"form-select"},[1,2,3].map(n=>createEl("option",{value:String(n)},[String(n)])));
+ const kind=createEl("select",{id:"remoteDemoKind",className:"form-select"},(svc.id==="land-deed-copy"?[["deed","Sample deed"],["extract","Sample extract"]]:single?[single]:[["certificate","Sample certificate"]]).map(([v,t])=>createEl("option",{value:v},[t])));
+ const copies=createEl("select",{id:"remoteDemoCopies",className:"form-select"},(single?[1]:[1,2,3]).map(n=>createEl("option",{value:String(n)},[String(n)])));
  const ack=createEl("input",{id:"remoteDemoAck",type:"checkbox"});
  const submit=createEl("button",{id:"remoteDemoSubmit",type:"button",className:"btn btn-primary"},["Submit sample request"]);
  const complete=createEl("button",{id:"remoteDemoComplete",type:"button",className:"btn btn-outline"},["Simulate completion"]);
  const cancel=createEl("button",{id:"remoteDemoCancel",type:"button",className:"btn btn-outline"},["Cancel sample request"]);
  const receipt=createEl("div",{id:"remoteDemoReceipt",className:"surface-card mt-3",hidden:""});
- const form=createEl("div",{hidden:""},[createEl("label",{className:"form-label",for:"remoteDemoKind"},["Fictional record type"]),kind,createEl("label",{className:"form-label mt-3",for:"remoteDemoCopies"},["Number of copies"]),copies,createEl("label",{className:"form-label svc-guide-check"},[ack,"I understand this is a fictional request. No actual document will be issued."]),createEl("div",{className:"svc-guide-actions"},[submit,complete,cancel]),receipt]);
+ const form=createEl("div",{hidden:""},[createEl("label",{className:"form-label",for:"remoteDemoKind"},["Fictional record type"]),kind,createEl("label",{className:"form-label mt-3",for:"remoteDemoCopies"},[single?"Number of requests":"Number of copies"]),copies,createEl("label",{className:"form-label svc-guide-check"},[ack,"I understand this is a fictional request. No actual document will be issued."]),createEl("div",{className:"svc-guide-actions"},[submit,complete,cancel]),receipt]);
  section.append(heading,info,signIn,form,status);document.getElementById('remoteDemoPanel')?.remove();panel.after(section);
  let api,account,busy=false,record=null,ready=false;
  const current=()=>section.isConnected&&account?.role==="citizen"&&sameSession(account,api?.getSession());
@@ -51,7 +53,7 @@ function mountRemoteDemo(panel,svc){
   submit.disabled=!active||!!record||!ack.checked;
   complete.disabled=cancel.disabled=!active||record?.status!=="received";
   receipt.hidden=!record;
-  if(record)receipt.replaceChildren(createEl("h4",{},["Prototype request receipt — not a certificate"]),createEl("p",{},["Reference: "+record.reference]),createEl("p",{},["Copies: "+record.copies]),createEl("p",{},["Status: "+({received:"Sample request received",demo_completed:"Sample processing completed",cancelled:"Sample request cancelled"}[record.status])]),createEl("p",{className:"text-sm"},["No official record has been issued or dispatched."]));
+  if(record)receipt.replaceChildren(createEl("h4",{},["Prototype request receipt — not a certificate"]),createEl("p",{},["Reference: "+record.reference]),createEl("p",{},[(single?"Requests: ":"Copies: ")+record.copies]),createEl("p",{},["Status: "+({received:"Sample request received",demo_completed:"Sample processing completed",cancelled:"Sample request cancelled"}[record.status])]),createEl("p",{className:"text-sm"},["No official record has been issued or dispatched."]));
  };
  async function run(action){
   if(!current()||busy||(!ready&&action!=="status"))return;
@@ -62,7 +64,7 @@ function mountRemoteDemo(panel,svc){
    const result=await api.call("manageRemoteDemoRequest",payload);
    if(!current())return;
    const v=result?.record;
-   if(result?.prototype!==true||Object.keys(result).length!==2||!(v===null||(v?.prototype===true&&v.service===svc.id&&Object.keys(v).length===6&&(svc.id==="land-deed-copy"?["deed","extract"].includes(v.kind):v.kind==="certificate")&&typeof v.reference==="string"&&/^DEMO-[a-f0-9-]{36}$/.test(v.reference)&&[1,2,3].includes(v.copies)&&["received","demo_completed","cancelled"].includes(v.status))))throw Error();
+   if(result?.prototype!==true||Object.keys(result).length!==2||!(v===null||(v?.prototype===true&&v.service===svc.id&&Object.keys(v).length===6&&(single?v.kind===single[0]&&v.copies===1:svc.id==="land-deed-copy"?["deed","extract"].includes(v.kind):v.kind==="certificate")&&typeof v.reference==="string"&&/^DEMO-[a-f0-9-]{36}$/.test(v.reference)&&[1,2,3].includes(v.copies)&&["received","demo_completed","cancelled"].includes(v.status))))throw Error();
    record=v;ready=true;if(record){kind.value=record.kind;copies.value=String(record.copies);}
    status.textContent=v?"Prototype request status loaded.":"Ready to submit a fictional request.";
   }catch{if(current()){ready=false;status.textContent="Request unavailable or unverified. Reopen this service to check its status.";}}

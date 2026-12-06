@@ -4,10 +4,17 @@ import {randomUUID} from "node:crypto";
 export const remoteServices = Object.freeze([
   "birth-certificate", "marriage-certificate",
   "death-certificate", "land-deed-copy",
+  "police-clearance", "tin-registration", "vehicle-revenue-licence",
 ] as const);
 export type RemoteService = typeof remoteServices[number];
 type Action = "status" | "submit" | "complete_demo" | "cancel";
-type CopyKind = "certificate" | "deed" | "extract";
+type CopyKind = "certificate" | "deed" | "extract" |
+  "clearance" | "tax_registration" | "revenue_renewal";
+const singleRequestKinds: Partial<Record<RemoteService, CopyKind>> = {
+  "police-clearance": "clearance",
+  "tin-registration": "tax_registration",
+  "vehicle-revenue-licence": "revenue_renewal",
+};
 export interface RemoteInput {
   service: RemoteService;
   action: Action;
@@ -44,12 +51,20 @@ export function parseRemoteInput(raw: unknown): RemoteInput {
       !Number.isInteger(v.copies) ||
       ![1, 2, 3].includes(v.copies as number)) return invalid();
   const kind = v.kind as CopyKind;
-  const allowedKinds = service === "land-deed-copy" ?
-    ["deed", "extract"] : ["certificate"];
-  if (!allowedKinds.includes(kind)) {
+  const singleKind = singleRequestKinds[service];
+  const allowedKinds = singleKind ? [singleKind] :
+    service === "land-deed-copy" ? ["deed", "extract"] : ["certificate"];
+  if (!allowedKinds.includes(kind) || (singleKind && v.copies !== 1)) {
     return invalid();
   }
   return {service, action, kind, copies: v.copies as number};
+}
+
+export function isRemoteListRequest(raw: unknown): boolean {
+  if (!raw || typeof raw !== "object" ||
+      Object.getPrototypeOf(raw) !== Object.prototype) return false;
+  const value = raw as Record<string, unknown>;
+  return Reflect.ownKeys(value).length === 1 && value.action === "list";
 }
 
 export function validateRemoteRecord(

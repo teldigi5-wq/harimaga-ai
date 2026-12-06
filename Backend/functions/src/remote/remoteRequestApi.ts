@@ -6,6 +6,7 @@ import {requireAuthorizedRole} from "../security/authorizationGuards";
 import {resolveApplicationRuntimeMode} from "../security/runtimeMode";
 import {
   advanceRemoteRequest, parseRemoteInput, validateRemoteRecord,
+  isRemoteListRequest, remoteServices,
 } from "./remoteRequestModel";
 
 export const manageRemoteDemoRequest = onCall({
@@ -23,21 +24,32 @@ export const manageRemoteDemoRequest = onCall({
     throw new HttpsError("failed-precondition", "Local demonstration only.");
   }
   const identity = await verifyDemoCallableIdentity(request);
-  const input = parseRemoteInput(request.data);
-  const record = await db.runTransaction(async (transaction) => {
+  const list = isRemoteListRequest(request.data);
+  const input = list ? null : parseRemoteInput(request.data);
+  const result = await db.runTransaction(async (transaction) => {
     const grant = await readAuthorizationGrant(
       identity.uid, identity.claimedRole, identity.claimedVersion, transaction
     );
     requireAuthorizedRole(grant, "citizen");
-    const ref = db.collection("remoteDemoRequests").doc(identity.uid)
-      .collection("services").doc(input.service);
+    const services = db.collection("remoteDemoRequests").doc(identity.uid)
+      .collection("services");
+    if (!input) {
+      const snapshots = await transaction.getAll(
+        ...remoteServices.map((service) => services.doc(service))
+      );
+      return {prototype: true, records: snapshots.flatMap((snapshot, index) =>
+        snapshot.exists ?
+          [validateRemoteRecord(snapshot.data(), remoteServices[index])] : []
+      )};
+    }
+    const ref = services.doc(input.service);
     const snapshot = await transaction.get(ref);
     const previous = snapshot.exists ?
       validateRemoteRecord(snapshot.data(), input.service) : null;
     const next = advanceRemoteRequest(input, previous);
     if (next && next !== previous) transaction.set(ref, next);
-    return next;
+    return {prototype: true, record: next};
   });
   request.rawRequest.res?.setHeader("Cache-Control", "no-store");
-  return {prototype: true, record};
+  return result;
 });
