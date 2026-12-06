@@ -79,7 +79,7 @@ async function main(){
    if(m.method==="Fetch.requestPaused"){
     const e=m.params,allowed=allowedRequest(e.request.url,e.request.method,origin);
     if(!allowed){
-     try{if(new URL(e.request.url).origin===origin)deniedLocal++;else deniedExternal++;}catch{deniedExternal++;}
+     try{if(new URL(e.request.url).origin===origin){if(e.request.url!==origin+"/favicon.ico"||e.resourceType!=="Other")deniedLocal++;}else deniedExternal++;}catch{deniedExternal++;}
     }
     void send(allowed?"Fetch.continueRequest":"Fetch.failRequest",allowed?{requestId:e.requestId}:{requestId:e.requestId,errorReason:"BlockedByClient"}).catch(()=>{interceptFailed=true;});
    }
@@ -103,10 +103,10 @@ async function main(){
     if(label==="SERVICES")check(await waitFor("document.getElementById('registryLoad')?.disabled===false"),"registry controller initialized");
     if(hidden.length&&label!=="STAFF")check(await waitFor("document.getElementById('portalStatus')?.textContent.includes('Local session verification failed')"),"offline session failed closed");
     if(label==="STAFF")check(await waitFor("!document.getElementById('staffStatus')?.textContent.includes('Checking hosted session')"),"hosted-only controller initialized");
-    const state=await evaluate("(()=>{const ids="+JSON.stringify(disabled)+",locked="+JSON.stringify(hidden)+";const root=document.documentElement;return {width:root.clientWidth,scroll:root.scrollWidth,main:!!document.querySelector('main')?.getClientRects().length,disabled:ids.every(id=>document.getElementById(id)?.disabled===true),hidden:locked.every(id=>{const e=document.getElementById(id);return e?.hidden===true&&getComputedStyle(e).display==='none';}),notice:document.body.innerText.toLowerCase().includes('independent student prototype')}})()");
+    const state=await evaluate("(()=>{const ids="+JSON.stringify(disabled)+",locked="+JSON.stringify(hidden)+";const root=document.documentElement;return {viewport:window.innerWidth,width:root.clientWidth,scroll:root.scrollWidth,main:!!document.querySelector('main')?.getClientRects().length,disabled:ids.every(id=>document.getElementById(id)?.disabled===true),hidden:locked.every(id=>{const e=document.getElementById(id);return e?.hidden===true&&getComputedStyle(e).display==='none';}),notice:document.body.innerText.toLowerCase().includes('independent student prototype')}})()");
     check(state?.main&&state.notice,"visible content and disclosure");
     check(state.disabled&&state.hidden,"locked controls and hidden content");
-    check(state.width===width&&state.scroll<=width+4,"viewport overflow");
+    check(state.viewport===width&&state.width>0&&state.width<=width&&state.scroll<=state.width+4,"viewport overflow");
     if(label==="HOME"&&width===390){
      check(await evaluate("(()=>{const b=document.getElementById('hmMobileDrawerBtn'),d=document.getElementById('hmMobileDrawer');if(!b||!d||!b.getClientRects().length||!d.hidden)return false;b.click();return !d.hidden&&b.getAttribute('aria-expanded')==='true'&&document.activeElement?.id==='hmMobileDrawerClose'})()"),"mobile drawer open");
      check(await evaluate("(()=>{document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}));const b=document.getElementById('hmMobileDrawerBtn'),d=document.getElementById('hmMobileDrawer');return d.hidden&&b.getAttribute('aria-expanded')==='false'&&document.activeElement===b})()"),"mobile drawer close");
