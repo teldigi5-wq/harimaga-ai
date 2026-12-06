@@ -62,6 +62,7 @@ async function main(){
  if(process.argv.length!==3||!path.isAbsolute(browser)||!fs.statSync(browser).isFile())throw Error("BROWSER_PATH_REQUIRED");
  const profile=fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()),"harimaga-competition-browser-"));
  let server,child,pipe,exit,stage="START",checks=0,deniedExternal=0,deniedLocal=0,failedLocal=0,interceptFailed=false;
+ const failures=[];
  const check=(condition,label)=>{assert.ok(condition,label);checks++;};
  try{
   server=createCompetitionDemoServer();server.listen(0,"127.0.0.1");await once(server,"listening");
@@ -96,6 +97,7 @@ async function main(){
    await send("Emulation.setDeviceMetricsOverride",{width,height,deviceScaleFactor:1,mobile:false});
    for(const [label,route,disabled,hidden,shared] of routes){
     stage=label+"_"+width;
+    try{
     const url=origin+route;
     const nav=await send("Page.navigate",{url});check(!nav.errorText,"navigation");
     check(await waitFor("location.href==="+JSON.stringify(url)+" && document.readyState==='complete' && !!document.querySelector('main')"),"document ready");
@@ -116,9 +118,15 @@ async function main(){
      check(await evaluate("(()=>{document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}));const b=document.getElementById('hmMobileDrawerBtn'),d=document.getElementById('hmMobileDrawer');return d.hidden&&b.getAttribute('aria-expanded')==='false'&&document.activeElement===b})()"),"mobile drawer close");
     }
     console.log("BROWSER_PASS: "+stage);
+    }catch(error){
+     if(error?.code!=="ERR_ASSERTION")throw error;
+     failures.push(stage);
+     console.error("BROWSER_FAIL: "+stage+" "+error.message);
+    }
    }
   }
   stage="NETWORK_BOUNDARY";check(!interceptFailed&&deniedLocal===0&&failedLocal===0,"local resources intact");
+  stage="PAGE_ASSERTIONS";check(failures.length===0,"one or more page assertions failed");
  }catch(error){console.error("BROWSER_FAIL: "+stage+" "+(error?.code==="ERR_ASSERTION"?error.message:"browser operation failed"));throw Error("COMPETITION_BROWSER_GATE_FAILED");}
  finally{
   if(pipe){try{await Promise.race([pipe.send("Browser.close").catch(()=>{}),sleep(2000)]);}catch{}pipe.stop();}

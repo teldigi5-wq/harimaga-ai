@@ -57,7 +57,7 @@ const FILES = Object.freeze({
   "pages/portal/citizen.html": "8ac99920a98a4bfc9200a7c2c98faccf63e0810f",
   "pages/portal/officer.html": "2b857fb3e9c75553884254a68516e4276086f586",
   "pages/portal/staff.html": "b3f8ccb26e5bbcfded7c4f60481c9117db3df05b",
-  "pages/services/index.html": "6479799a6a9592c7cde451e9f24c248e200fcd2a",
+  "pages/services/index.html": "286b4c55cf88ecea54629d3be0a948cf1d598039",
   "pages/services/online/detail.html": "0bd46733acd2071b1facd7b66fe34a07e91d1121",
   "pages/services/online/index.html": "c940eb11a12ea8d37e52bbd52d058ea25e7fc87b",
   "pages/services/physical/detail.html": "7ad0af5d985710a805fc10f3b1212d293a70c55b",

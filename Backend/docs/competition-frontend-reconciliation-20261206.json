@@ -1096,7 +1096,7 @@
       "incoming": "6a7d3b278177d193265fb10d8e68ed223f84810f",
       "state": "different",
       "decision": "adapt-incoming-workflow-presentation-preserve-verified-controls",
-      "selectedBlob": "6479799a6a9592c7cde451e9f24c248e200fcd2a"
+      "selectedBlob": "286b4c55cf88ecea54629d3be0a948cf1d598039"
     },
     {
       "path": "Frontend/pages/services/online/detail.html",
