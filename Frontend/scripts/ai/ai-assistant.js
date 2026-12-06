@@ -9,7 +9,7 @@ const input=get("aiChatInput"),send=get("aiSendBtn"),language=get("aiVoiceLangSe
 let client,session,disposed=false,busy=false,epoch=0;
 const active=()=>!disposed&&session?.role==="citizen"&&sameSession(session,client?.getSession());
 const agreed=()=>consent.getAttribute("aria-checked")==="true";
-function sync(){const locked=!active()||busy;input.disabled=language.disabled=consent.disabled=locked;send.disabled=locked||!agreed()||!input.value.trim();}
+function sync(){const locked=!active()||busy;input.disabled=language.disabled=locked;consent.disabled=!active()||(busy&&!agreed());send.disabled=locked||!agreed()||!input.value.trim();}
 function bubble(text,role="assistant"){const b=createEl("div",{className:"ai-bubble"},[text]);messages.append(createEl("div",{className:"ai-msg-row is-"+role},[b]));messages.scrollTop=messages.scrollHeight;return b;}
 function reset(text="Use a fictional situation only. Turn on AI processing consent to continue."){
  epoch++;messages.replaceChildren();get("aiHistoryList").replaceChildren();get("aiRecommendedServices").replaceChildren();input.value="";consent.setAttribute("aria-checked","false");bubble(text);sync();
@@ -17,7 +17,7 @@ function reset(text="Use a fictional situation only. Turn on AI processing conse
 async function init(){
  reset("Sign in to use Hari AI.");
  void bootPlatform().catch(()=>{});
- consent.addEventListener("click",()=>{if(!active()||busy)return;consent.setAttribute("aria-checked",String(!agreed()));sync();});
+ consent.addEventListener("click",()=>{if(!active())return;if(agreed()){reset("Consent withdrawn. Local conversation cleared. A previously sent request cannot be recalled.");return;}if(busy)return;consent.setAttribute("aria-checked","true");sync();});
  input.addEventListener("input",sync);
  for(const id of ["aiNewChatBtn","aiClearChatBtn"])get(id).addEventListener("click",()=>reset());
  get("aiSidebarToggle").addEventListener("click",()=>get("aiSidebar").classList.toggle("is-open"));
@@ -27,7 +27,7 @@ async function init(){
   const requestEpoch=epoch;busy=true;sync();input.value="";bubble(payload.text,"user");const answer=bubble("Preparing your suggested pathway…");
   try{
    const response=await client.call("planNaturalLifePath",payload);
-   if(!active()||requestEpoch!==epoch)return;
+   if(!active()||!agreed()||requestEpoch!==epoch)return;
    const validated=validateNaturalPlan(response,payload.language);
    if(validated.classificationStatus==="unavailable"){answer.textContent="AI guidance unavailable. No answer has been generated.";return;}
    renderLifePath(answer,validated,payload.language);

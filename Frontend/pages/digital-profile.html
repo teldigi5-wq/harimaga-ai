@@ -65,10 +65,7 @@
                             </div>
                             <p class="text-sm text-muted">Citizen ID: <span class="font-mono">Not connected</span> • Registry Sync: <strong>Offline</strong></p>
                             <div class="mt-2 flex items-center gap-2 flex-wrap">
-                                <label for="profPhotoUpload" class="btn btn-outline btn-sm" style="cursor:pointer;">
-                                    <i class="fa-solid fa-camera" aria-hidden="true"></i> Preview Photo (Session)
-                                </label>
-                                <input type="file" id="profPhotoUpload" accept="image/*" hidden / disabled>
+                                <span class="unverified-pill">Photo upload unavailable</span>
                                 <a href="authentication/signin.html" class="btn btn-primary btn-sm">Sign In Screen</a>
                             </div>
                         </div>
@@ -164,26 +161,26 @@
 
                         <div class="a11y-row">
                             <div class="a11y-row-info">
-                                <strong>Consent Management — Inter-Department Data Sharing</strong>
-                                <small>Grant or revoke consent for government departments to share verified documents (UI preview — requires consent server).</small>
+                                <strong>Government data sharing — unavailable</strong>
+                                <small>No government records are connected. HARIMAGA cannot grant departmental access or create official sharing permissions.</small>
                             </div>
-                            <button type="button" id="profConsentSwitch" class="a11y-switch" role="switch" aria-checked="false" aria-label="Toggle data sharing consent preview" disabled></button>
+                            <span class="unverified-pill">Not connected</span>
                         </div>
 
                         <div class="a11y-row">
                             <div class="a11y-row-info">
-                                <strong>Privacy Settings — Restricted Directory Lookup</strong>
-                                <small>Control citizen profile visibility across authorized public counters (UI preview — requires privacy server).</small>
+                                <strong>Citizen record privacy</strong>
+                                <small>No public-counter directory is connected. Do not provide real identity, contact or family records here.</small>
                             </div>
-                            <button type="button" id="profPrivacySwitch" class="a11y-switch" role="switch" aria-checked="true" aria-label="Toggle profile privacy preview" disabled></button>
+                            <span class="unverified-pill">No directory access</span>
                         </div>
 
                         <div class="a11y-row">
                             <div class="a11y-row-info">
-                                <strong>Personal Data Export Request</strong>
-                                <small>Download an archive of verified citizen records once connected to the backend.</small>
+                                <strong>AI processing consent</strong>
+                                <small>Consent applies only to the current fictional AI session. You may withdraw it or clear the conversation on the AI page.</small>
                             </div>
-                            <button type="button" class="btn btn-outline btn-sm" disabled>Export Unavailable</button>
+                            <a href="ai-assistance/index.html" class="btn btn-outline btn-sm">Manage AI consent</a>
                         </div>
                     </div>
                 </section>

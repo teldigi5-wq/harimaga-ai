@@ -45,7 +45,6 @@ async function init(){
  for(const id of ["walletPreviewClose","walletPreviewDone"])get(id)?.addEventListener("click",closePreview);
  get("walletPreviewBackdrop").addEventListener("click",e=>{if(e.target===get("walletPreviewBackdrop"))closePreview();});
  document.addEventListener("keydown",e=>{if(e.key==="Escape")closePreview();});
- for(const id of ["walletUploadForm","walletVerifyRefForm"])get(id)?.addEventListener("submit",e=>{e.preventDefault();});
  get("walletOpenUploadBtn").addEventListener("click",()=>{if(active())location.href=resolveRootUrl("pages/services/index.html");});
  addEventListener("pagehide",()=>{disposed=true;session=null;records=[];closePreview();render();});addEventListener("pageshow",e=>{if(e.persisted)location.reload();});
  try{

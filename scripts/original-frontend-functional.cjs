@@ -206,11 +206,25 @@ async function main(){
   stage="APPOINTMENT_CANCEL";check(await evaluate("(()=>{const b=document.querySelector('[data-appt-tab=manage]');if(!b)return false;b.click();return true})()"),"manage tab");
   await wait(enabled("smartCancelAck"),"cancellation ready");await click("smartCancelAck");await click("smartCancel");await contains("smartStatus","Demo appointment cancelled.");
   check((await db.collection("appointmentBookings").doc(citizen.uid).get()).data()?.status==="cancelled","authoritative cancellation");console.log("FUNCTIONAL_PASS: "+stage);
+  stage="PRIVACY_BOUNDARIES";
+  await go("/pages/digital-profile.html");
+  await wait("!document.querySelector('#profConsentSwitch,#profPrivacySwitch,#profPhotoUpload')","unavailable official privacy controls removed");
+  check(await evaluate("Boolean(document.querySelector('#sec-account a[href=\"ai-assistance/index.html\"]'))"),"AI consent navigation");
+  await go("/pages/digital-wallet.html");
+  check(await evaluate("!document.querySelector('#walletVerifyRefForm,#walletUploadForm,input[type=file]')"),"real document input absent");
+  console.log("FUNCTIONAL_PASS: "+stage);
   stage="LIFEPATH_DISABLED";await go("/pages/ai-assistance/index.html");await wait(enabled("aiChatInput"),"AI input enabled");
   const input=value=>evaluate("(()=>{const n="+id("aiChatInput")+";n.value="+JSON.stringify(value)+";n.dispatchEvent(new Event('input',{bubbles:true}));return true})()");
   check(await input("A fictional student needs a passport."),"sample scenario");check(await evaluate(id("aiSendBtn")+".disabled===true"),"consent required");await click("aiPrivacySwitch");
+  await click("aiPrivacySwitch");
+  check(await evaluate(id("aiSendBtn")+".disabled===true&&"+id("aiChatInput")+".value===''&&"+id("aiPrivacySwitch")+".getAttribute('aria-checked')==='false'"),"consent withdrawal clears draft");
+  check(naturalPosts===0,"withdrawal does not send data");
+  await click("aiPrivacySwitch");
   check(await input("Invalid example 123"),"invalid scenario");await click("aiSendBtn");await contains("aiMessages","Use fictional text only, without numbers");check(naturalPosts===0,"invalid input not sent");
   check(await input("A fictional student needs a passport."),"valid scenario");await click("aiSendBtn");await contains("aiMessages","AI guidance unavailable or could not be verified.");check(naturalPosts===1&&naturalRejected===1,"one disabled classifier request");
+  await click("aiPrivacySwitch");await contains("aiMessages","Consent withdrawn.");
+  check(await evaluate("!"+id("aiMessages")+".textContent.includes('A fictional student needs a passport.')&&"+id("aiSendBtn")+".disabled===true"),"withdrawal clears local conversation");
+  check(naturalPosts===1,"withdrawal does not make a new request");
   await logout();check(!interceptFailed,"request interception intact");console.log("FUNCTIONAL_PASS: "+stage);
  }catch(error){console.error("FUNCTIONAL_FAIL: "+stage+" "+(["ERR_ASSERTION","FIXED_ASSERTION"].includes(error?.code)?error.message:"operation failed"));throw Error("COMPETITION_FUNCTIONAL_GATE_FAILED");}
  finally{
