@@ -1,119 +1,39 @@
-/**
- * HARI MAGA | RIGHT PATH
- * Appointment & Queue Management UI Controller
- * File: scripts/pages/appointments.js
- */
-
 import { bootPlatform } from "../core/app.js";
-import { fetchJson } from "../core/config.js";
-import { createEl } from "../utils/dom.js";
-import { isValidSriLankanNic, isValidSriLankanPhone, setFieldError } from "../utils/validation.js";
-
-function bindTabs() {
-    const buttons = document.querySelectorAll("[data-appt-tab]");
-    buttons.forEach((btn) => {
-        btn.addEventListener("click", () => {
-            const target = btn.dataset.apptTab;
-            buttons.forEach((b) => b.classList.toggle("is-active", b === btn));
-            ["book", "manage", "ticket", "queue"].forEach((id) => {
-                const panel = document.getElementById(`apptPanel-${id}`);
-                if (panel) panel.hidden = id !== target;
-            });
-        });
-    });
+import { mountSmartAccess,validateBooking } from "../../js/integration/smart-access.mjs";
+import { sameSession } from "../../js/integration/role-navigation.mjs";
+const get=id=>document.getElementById(id);
+let client,session,disposed=false,stop=()=>{},epoch=0;
+const active=()=>!disposed&&session?.role==="citizen"&&sameSession(session,client?.getSession());
+function clearTicket(){get("apptTicketRef").textContent="—";get("apptTicketDate").textContent="—";get("apptTicketNumber").textContent="—";get("apptTicketState").textContent="Not loaded";}
+async function refreshTicket(){
+ const current=++epoch;clearTicket();
+ if(!active())return;
+ try{const booking=validateBooking(await client.call("getMyAppointment",{}));
+ if(!active()||current!==epoch)return;
+ if(!booking){get("apptTicketState").textContent="No appointment";return;}
+ get("apptTicketRef").textContent=booking.reservationId;
+ get("apptTicketDate").textContent=new Intl.DateTimeFormat("en-LK",{dateStyle:"medium",timeStyle:"short",timeZone:"Asia/Colombo"}).format(booking.startsAtMs);
+ get("apptTicketNumber").textContent=String(booking.ticketNumber);get("apptTicketState").textContent=booking.status;
+ }catch{if(active()&&current===epoch)get("apptTicketState").textContent="Unavailable";}
 }
-
-function bindForms() {
-    document.getElementById("apptBookForm")?.addEventListener("submit", (e) => {
-        e.preventDefault();
-        const svc = document.getElementById("apptService");
-        const off = document.getElementById("apptOffice");
-        const date = document.getElementById("apptDate");
-        const slot = document.getElementById("apptSlot");
-        const nic = document.getElementById("apptNic");
-        const phone = document.getElementById("apptPhone");
-        const status = document.getElementById("apptBookStatus");
-        let ok = true;
-
-        [svc, off, date, slot].forEach((el) => {
-            if (!el.value) {
-                setFieldError(el, "This field is required.");
-                ok = false;
-            } else setFieldError(el);
-        });
-
-        if (!isValidSriLankanNic(nic.value)) {
-            setFieldError(nic, "Enter a valid Sri Lankan NIC.");
-            ok = false;
-        } else setFieldError(nic);
-
-        if (!isValidSriLankanPhone(phone.value)) {
-            setFieldError(phone, "Enter a valid Sri Lankan mobile number.");
-            ok = false;
-        } else setFieldError(phone);
-
-        if (!ok) return;
-        if (status) {
-            status.hidden = false;
-            status.textContent = "Appointment Inputs Validated — Scheduling Server Not Connected. No booking or queue number was issued.";
-        }
-    });
-
-    document.getElementById("apptRescheduleForm")?.addEventListener("submit", (e) => {
-        e.preventDefault();
-        const ref = document.getElementById("reschedRef");
-        const date = document.getElementById("reschedDate");
-        const status = document.getElementById("reschedStatus");
-        let ok = true;
-        if (!ref.value.trim()) { setFieldError(ref, "Reference required."); ok = false; } else setFieldError(ref);
-        if (!date.value) { setFieldError(date, "New date required."); ok = false; } else setFieldError(date);
-        if (!ok) return;
-        if (status) {
-            status.hidden = false;
-            status.textContent = "Rescheduling Unavailable: Appointment server is not connected.";
-        }
-    });
-
-    document.getElementById("apptCancelForm")?.addEventListener("submit", (e) => {
-        e.preventDefault();
-        const ref = document.getElementById("apptCancelRef");
-        const reason = document.getElementById("apptCancelReason");
-        const status = document.getElementById("apptCancelStatus");
-        let ok = true;
-        if (!ref.value.trim()) { setFieldError(ref, "Reference required."); ok = false; } else setFieldError(ref);
-        if (!reason.value.trim()) { setFieldError(reason, "Reason required."); ok = false; } else setFieldError(reason);
-        if (!ok) return;
-        if (status) {
-            status.hidden = false;
-            status.textContent = "Cancellation Unavailable: Appointment server is not connected.";
-        }
-    });
+async function init(){
+ clearTicket();
+ for(const button of document.querySelectorAll("[data-appt-tab]"))button.addEventListener("click",()=>{
+   const target=button.dataset.apptTab;
+   for(const b of document.querySelectorAll("[data-appt-tab]"))b.classList.toggle("is-active",b===button);
+   for(const id of ["book","manage","ticket","queue"])get("apptPanel-"+id).hidden=id!==target;
+   if(target==="ticket")void refreshTicket();
+   if(target==="manage"&&active()&&!get("smartRead").disabled)get("smartRead").click();
+ });
+ for(const id of ["apptBookForm","apptCancelForm"])get(id).addEventListener("submit",e=>e.preventDefault());
+ const observer=new MutationObserver(()=>{get("apptManageSummary").textContent=get("smartBooking").textContent||"Load your project appointment to view its status.";clearTicket();});
+ observer.observe(get("smartBooking"),{childList:true,subtree:true,characterData:true});
+ addEventListener("pagehide",()=>{disposed=true;session=null;epoch++;stop();observer.disconnect();clearTicket();});
+ addEventListener("pageshow",e=>{if(e.persisted)location.reload();});
+ void bootPlatform().catch(()=>{});
+ try{client=(await import("../../js/integration/page-bootstrap.mjs")).client;session=await client.restoreSession();
+ if(!active())return;
+ stop=mountSmartAccess({doc:document,client,isActive:active});get("smartLoad").click();
+ }catch{if(!disposed)get("smartStatus").textContent="Account or appointment service unavailable.";}
 }
-
-async function initAppointmentsPage() {
-    await bootPlatform();
-
-    const [servicesData, officesData] = await Promise.all([
-        fetchJson("data/services.json").catch(() => ({ services: [] })),
-        fetchJson("data/offices.json").catch(() => ({ offices: [] }))
-    ]);
-
-    const svcSel = document.getElementById("apptService");
-    const offSel = document.getElementById("apptOffice");
-
-    if (svcSel) {
-        (servicesData.services || []).forEach((s) => {
-            svcSel.appendChild(createEl("option", { value: s.id }, [s.title]));
-        });
-    }
-    if (offSel) {
-        (officesData.offices || []).forEach((o) => {
-            offSel.appendChild(createEl("option", { value: o.id }, [`${o.name} (${o.district})`]));
-        });
-    }
-
-    bindTabs();
-    bindForms();
-}
-
-initAppointmentsPage();
+void init();

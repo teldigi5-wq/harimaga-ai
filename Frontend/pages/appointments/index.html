@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
     <meta name="theme-color" content="#092B55" />
     <script src="../../scripts/core/prepaint.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -50,56 +51,22 @@
                 <section id="apptPanel-book" class="dash-panel">
                     <div class="dash-panel-header">
                         <h2 class="dash-panel-title"><i class="fa-solid fa-calendar-plus" aria-hidden="true"></i> Appointment Booking Form</h2>
-                        <span class="unverified-pill">Requires Scheduling Backend</span>
+                        <span class="unverified-pill">Demo appointments</span>
                     </div>
 
-                    <form id="apptBookForm" class="form" novalidate>
+                    <form id="apptBookForm" class="form" method="post">
+                        <p class="text-sm" role="note">Independent student prototype. Only internal demo appointments are available. Do not enter real personal data.</p>
+                        <button type="button" id="smartLoad" class="btn btn-outline" disabled>Load available appointments</button>
                         <div class="form-row">
-                            <div class="form-group">
-                                <label for="apptService" class="form-label required">Government Service</label>
-                                <select id="apptService" class="form-select" required>
-                                    <option value="">Select Service</option>
-                                </select>
-                            </div>
-                            <div class="form-group">
-                                <label for="apptOffice" class="form-label required">Government Office</label>
-                                <select id="apptOffice" class="form-select" required>
-                                    <option value="">Select Office</option>
-                                </select>
-                            </div>
+                            <div class="form-group"><label for="smartApplications" class="form-label">Your application</label><select id="smartApplications" class="form-select" disabled><option value="">Select application</option></select><button type="button" id="smartNext" class="btn btn-outline btn-sm" disabled>More applications</button></div>
+                            <div class="form-group"><label class="form-label">Office</label><p>Demo immigration office</p></div>
                         </div>
-
-                        <div class="form-row">
-                            <div class="form-group">
-                                <label for="apptDate" class="form-label required">Preferred Date</label>
-                                <input type="date" id="apptDate" class="form-input" required />
-                            </div>
-                            <div class="form-group">
-                                <label for="apptSlot" class="form-label required">Preferred Time Window</label>
-                                <select id="apptSlot" class="form-select" required>
-                                    <option value="">Select Time Window</option>
-                                    <option value="08:30 - 10:00">Morning Slot 1 (08:30 – 10:00)</option>
-                                    <option value="10:00 - 11:30">Morning Slot 2 (10:00 – 11:30)</option>
-                                    <option value="13:00 - 14:30">Afternoon Slot 1 (13:00 – 14:30)</option>
-                                    <option value="14:30 - 16:00">Afternoon Slot 2 (14:30 – 16:00)</option>
-                                </select>
-                            </div>
-                        </div>
-
-                        <div class="form-row">
-                            <div class="form-group">
-                                <label for="apptNic" class="form-label required">Applicant NIC</label>
-                                <input type="text" id="apptNic" class="form-input" placeholder="12-digit or 9-digit + V/X" required />
-                            </div>
-                            <div class="form-group">
-                                <label for="apptPhone" class="form-label required">Mobile Number (for Reminders)</label>
-                                <input type="tel" id="apptPhone" class="form-input" placeholder="+94 7X XXX XXXX" required />
-                            </div>
-                        </div>
-
-                        <div id="apptBookStatus" class="alert alert-warning text-xs" hidden role="status"></div>
-                        <button type="submit" class="btn btn-primary" style="width:fit-content;">Validate Appointment Request</button>
+                        <div class="form-group"><label for="smartSlots" class="form-label">Date and time</label><select id="smartSlots" class="form-select" disabled><option value="">Select available slot</option></select></div>
+                        <label class="form-label"><input type="checkbox" id="smartAck" disabled /> I confirm this is a demo appointment.</label>
+                        <button type="button" id="smartReserve" class="btn btn-primary" disabled>Reserve demo appointment</button>
                     </form>
+                    <div id="smartStatus" class="alert alert-info text-xs mt-4" role="status">Sign in to load appointments.</div>
+                    <p id="smartBooking" class="surface-card text-sm mt-3" role="status"></p>
                 </section>
 
                 <!-- TAB 2: RESCHEDULE, CANCELLATION & REMINDERS -->
@@ -110,37 +77,18 @@
 
                     <div class="empty-state mb-5">
                         <div class="empty-state-icon"><i class="fa-regular fa-calendar-xmark" aria-hidden="true"></i></div>
-                        <h3>No Active Appointments Recorded</h3>
-                        <p>Confirmed office appointments and upcoming reminder schedules appear here once connected to the departmental booking service.</p>
+                        <h3>My appointment</h3>
+                        <p id="apptManageSummary">Load your project appointment to view its status.</p>
+                        <button type="button" id="smartRead" class="btn btn-outline btn-sm" disabled>Refresh appointment</button>
                     </div>
 
                     <div class="hm-grid-2">
-                        <form id="apptRescheduleForm" class="surface-card form" novalidate>
-                            <h3>Reschedule Appointment</h3>
-                            <div class="form-group">
-                                <label for="reschedRef" class="form-label required">Appointment Reference</label>
-                                <input type="text" id="reschedRef" class="form-input" placeholder="Enter appointment reference" required />
-                            </div>
-                            <div class="form-group">
-                                <label for="reschedDate" class="form-label required">New Preferred Date</label>
-                                <input type="date" id="reschedDate" class="form-input" required />
-                            </div>
-                            <div id="reschedStatus" class="alert alert-warning text-xs" hidden role="status"></div>
-                            <button type="submit" class="btn btn-outline btn-sm">Validate Reschedule</button>
-                        </form>
+                        <div class="surface-card form"><h3>Reschedule Appointment</h3><p>Rescheduling is not available. Cancel an eligible reservation and book another available slot.</p></div>
 
-                        <form id="apptCancelForm" class="surface-card form" novalidate>
+                        <form id="apptCancelForm" class="surface-card form" method="post">
                             <h3>Cancel Appointment</h3>
-                            <div class="form-group">
-                                <label for="apptCancelRef" class="form-label required">Appointment Reference</label>
-                                <input type="text" id="apptCancelRef" class="form-input" placeholder="Enter appointment reference" required />
-                            </div>
-                            <div class="form-group">
-                                <label for="apptCancelReason" class="form-label required">Reason</label>
-                                <input type="text" id="apptCancelReason" class="form-input" placeholder="Reason for cancellation" required />
-                            </div>
-                            <div id="apptCancelStatus" class="alert alert-warning text-xs" hidden role="status"></div>
-                            <button type="submit" class="btn btn-outline btn-sm">Validate Cancellation</button>
+                            <label class="form-label"><input id="smartCancelAck" type="checkbox" disabled /> I confirm cancellation of my current demo appointment.</label>
+                            <button type="button" id="smartCancel" class="btn btn-outline btn-sm" disabled>Cancel demo appointment</button>
                         </form>
                     </div>
                 </section>
@@ -149,17 +97,17 @@
                 <section id="apptPanel-ticket" class="dash-panel" hidden>
                     <div class="dash-panel-header">
                         <h2 class="dash-panel-title"><i class="fa-solid fa-ticket" aria-hidden="true"></i> Digital Appointment Ticket &amp; QR Verification</h2>
-                        <span class="unverified-pill">No Ticket Issued</span>
+                        <span class="unverified-pill">Project ticket only</span>
                     </div>
 
                     <div class="hm-grid-2">
                         <div class="surface-card flex flex-col gap-3">
                             <h3>Digital Appointment Confirmation Ticket</h3>
-                            <div class="receipt-row"><span class="text-muted">Appointment Reference</span><strong>Not Issued</strong></div>
-                            <div class="receipt-row"><span class="text-muted">Service &amp; Office</span><strong>—</strong></div>
-                            <div class="receipt-row"><span class="text-muted">Scheduled Date &amp; Slot</span><strong>—</strong></div>
-                            <div class="receipt-row"><span class="text-muted">Queue / Token Number</span><strong>Not Assigned</strong></div>
-                            <div class="receipt-row"><span class="text-muted">Confirmation Status</span><span class="unverified-pill">No Active Booking</span></div>
+                            <div class="receipt-row"><span class="text-muted">Appointment Reference</span><strong id="apptTicketRef">Not issued</strong></div>
+                            <div class="receipt-row"><span class="text-muted">Service &amp; Office</span><strong>Demo immigration office</strong></div>
+                            <div class="receipt-row"><span class="text-muted">Scheduled Date &amp; Slot</span><strong id="apptTicketDate">—</strong></div>
+                            <div class="receipt-row"><span class="text-muted">Queue / Token Number</span><strong id="apptTicketNumber">—</strong></div>
+                            <div class="receipt-row"><span class="text-muted">Confirmation Status</span><span id="apptTicketState" class="unverified-pill">Not loaded</span></div>
                         </div>
 
                         <div class="qr-verification-box">
@@ -175,7 +123,7 @@
                 <section id="apptPanel-queue" class="dash-panel" hidden>
                     <div class="dash-panel-header">
                         <h2 class="dash-panel-title"><i class="fa-solid fa-people-line" aria-hidden="true"></i> Live Queue Status &amp; Estimated Waiting Time</h2>
-                        <span class="unverified-pill">Live Telemetry Disconnected</span>
+                        <span class="unverified-pill">Demo queue</span>
                     </div>
 
                     <div class="dash-kpi-grid mb-5">
@@ -199,8 +147,10 @@
 
                     <div class="empty-state">
                         <div class="empty-state-icon"><i class="fa-solid fa-tower-broadcast" aria-hidden="true"></i></div>
-                        <h3>Live Office Queue Server Not Connected</h3>
-                        <p>Real-time counter token progression and estimated waiting times require connection to the selected government office's queue management system.</p>
+                        <h3>My demo queue</h3>
+                        <p>Queue estimates are illustrative, not live government office telemetry.</p>
+                        <button id="smartQueue" type="button" class="btn btn-primary btn-sm" disabled>Check my queue</button>
+                        <p id="smartQueueResult" class="text-sm mt-3" role="status"></p>
                     </div>
                 </section>
             </div>
