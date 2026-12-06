@@ -251,3 +251,21 @@
         display: inline-flex;
     }
 }
+
+/* Competition LifePath presentation: no history, media or simulated response state. */
+.hm-lifepath-workspace .life-lock{padding:1.25rem;overflow-wrap:anywhere}
+.hm-life-intro{display:flex;align-items:center;gap:1rem;margin-bottom:1rem}
+.hm-life-mark{display:grid;place-items:center;width:3.25rem;height:3.25rem;flex:0 0 auto;border-radius:var(--radius-lg);background:linear-gradient(135deg,#092B55,#3157D5);color:#fff;font-weight:700}
+.hm-life-eyebrow{font-size:var(--font-size-xs);font-weight:var(--font-weight-semibold);color:var(--hm-text-secondary)}
+.hm-lifepath-workspace .ai-sidebar{max-height:none;min-width:0;overflow-wrap:anywhere}
+.hm-life-guide,.hm-life-output{min-width:0;padding:1rem;border:1px solid var(--hm-border);border-radius:var(--radius-lg);background:var(--hm-bg-subtle)}
+.hm-life-steps{display:grid;gap:.8rem;list-style:none;padding:0;margin:.75rem 0 0}
+.hm-life-steps li{display:grid;gap:.25rem;font-size:var(--font-size-sm)}
+.hm-life-steps strong{color:var(--hm-text-primary)}
+.hm-life-steps span,.hm-life-output-note{color:var(--hm-text-secondary);font-size:var(--font-size-sm)}
+.hm-life-output h3,.hm-life-guide h3{margin-bottom:.65rem}
+.hm-life-output p,.hm-life-output .life-result{margin-block:.75rem;overflow-wrap:anywhere}
+.hm-lifepath-workspace .life-body textarea{min-height:8rem;resize:vertical}
+.hm-lifepath-workspace .life-nav a{overflow-wrap:anywhere}
+@media(max-width:960px){.hm-lifepath-workspace .ai-sidebar{display:flex}.hm-lifepath-workspace .ai-workspace{min-height:0}}
+@media(max-width:560px){.hm-life-intro{align-items:flex-start}.hm-lifepath-workspace .life-body,.hm-lifepath-workspace .life-lock{padding:.9rem}.hm-life-output{padding:.75rem}}

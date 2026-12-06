@@ -17,7 +17,7 @@
       "baseline": "b053ed695d877e15e66c02dcc6b7cd5824bb6dbd",
       "incoming": "d6ff8f99be47f2956fe78658adef01f27f1c976f",
       "state": "different",
-      "decision": "defer-pending-review"
+      "decision": "preserve-accepted-retired-route-no-mock-history-media"
     },
     {
       "path": "Frontend/ai-assistance/assets/images/logo.jpeg",
@@ -907,7 +907,8 @@
       "baseline": "04fdbdaf6ca9c5928864cd5ebd3405e8881a809a",
       "incoming": "6330a6d4e145ec1f1d92e27f921a54c71b4421e9",
       "state": "different",
-      "decision": "defer-pending-review"
+      "decision": "adapt-guarded-lifepath-presentation",
+      "selectedBlob": "58c06cf78604dae1cbe8da60f099e050b14d518b"
     },
     {
       "path": "Frontend/pages/applications/index.html",
@@ -1592,7 +1593,8 @@
       "baseline": "7aeb352562ceaaf097602df8afa9657e1b9d86f9",
       "incoming": "4d18695961d91ee373f52bff7ba37901bca7dfeb",
       "state": "different",
-      "decision": "defer-pending-review"
+      "decision": "adapt-guarded-lifepath-presentation",
+      "selectedBlob": "eaa5143d24bab13ac985110826e3113b7310fac6"
     },
     {
       "path": "Frontend/styles/pages/applications.css",

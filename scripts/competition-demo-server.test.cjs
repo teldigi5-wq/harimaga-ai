@@ -63,6 +63,21 @@ const {createCompetitionDemoServer,FILES,MIME}=require('./competition-demo-serve
       if(page!=='services')check(/<section\b[^>]*id="portalContent"[^>]*data-role="citizen"[^>]*\bhidden\b/.test(content),'citizen section initially hidden: '+page);
       check(!/(?:apptRescheduleForm|appResubmitForm|appAppealForm|appCancelForm)/.test(content),'unsupported incoming transactions excluded: '+page);
     }
+    const life=(await req('/pages/ai-assistance/index.html')).body.toString('utf8');
+    check(life.includes('name="robots" content="noindex, nofollow"'),'LifePath noindex');
+    check(life.includes('Independent student prototype, not an official government website.'),'LifePath disclosure');
+    check(/<div\b[^>]*id="portalContent"[^>]*data-role="citizen"[^>]*\bhidden\b/.test(life),'LifePath citizen section initially hidden');
+    for(const id of ['portalSignOut','lifePathLanguage','lifePathText','lifePathAck','lifePathSend']){
+      const tag=life.match(new RegExp('<(?:input|button|select|textarea)\\b[^>]*\\bid="'+id+'"[^>]*>'))?.[0];
+      check(Boolean(tag&&/\bdisabled\b/.test(tag)),'LifePath initially disabled: '+id);
+    }
+    for(const id of ['portalStatus','portalLogin','lifePathStatus','lifePathResult'])check(life.includes('id="'+id+'"'),'LifePath contract: '+id);
+    check(life.includes('No simulated answer is substituted')&&life.includes('No browser conversation history is stored'),'LifePath honest mode and privacy');
+    check(life.includes('I confirm the scenario is fictional, contains no personal data, and consent to processing by Gemini when enabled.'),'LifePath consent retained');
+    check(life.includes('How planning works')&&life.includes('id="lifeOutputHeading"'),'LifePath presentation');
+    check(!/<input\b[^>]*type="file"|<video\b|<audio\b/i.test(life),'LifePath no media controls');
+    const oldLife=(await req('/ai-assistance/ai-assistance.html')).body.toString('utf8');
+    check(oldLife.includes('The old AI interface has been retired.')&&oldLife.includes('../pages/ai-assistance/index.html'),'retired AI route remains guarded');
     for(const p of ['/../Backend/firestore.rules','/%2e%2e/Backend/firestore.rules','/index.html?x=1','//index.html','/./index.html','/INDEX.HTML','/Backend/functions/package.json','/.git/config','/.env','/api/gateway','/demo/lifepath.html','/tests/service-catalog.test.mjs','/assets/images/logo/header.jpeg']) check((await req(p)).code===404,'deny '+p);
     check((await req('/index.html','GET',{Host:'localhost:'+port})).code===403,'noncanonical Host');
     check((await req('/index.html','GET',{Origin:'https://invalid.example'})).code===403,'foreign Origin');
