@@ -26,6 +26,55 @@ function officialLink(value){
  try{const u=new URL(value);return u.protocol==="https:"&&!u.username&&!u.password&&!u.port&&officialHosts.has(u.hostname)?u.href:null;}catch{return null;}
 }
 function list(id,items){get(id).replaceChildren(...items.map(text=>createEl("li",{},[text])));}
+const remoteDemoIds=new Set(["birth-certificate","marriage-certificate","death-certificate","land-deed-copy"]);
+function mountRemoteDemo(panel,svc){
+ const section=createEl("section",{id:"remoteDemoPanel",className:"surface-card mt-4"});
+ const heading=createEl("h3",{},["Request a sample copy from home"]);
+ const info=createEl("p",{className:"text-sm mb-3"},["Local competition demonstration only. Uses fictional records, no real names, addresses, documents, fees or official certificate issuance."]);
+ const status=createEl("p",{id:"remoteDemoStatus",role:"status","aria-live":"polite",className:"text-sm mt-3"},["Checking project session…"]);
+ const signIn=createEl("a",{href:"../../authentication/signin.html",className:"btn btn-outline"},["Sign in with a demo account"]);
+ const kind=createEl("select",{id:"remoteDemoKind",className:"form-select"},(svc.id==="land-deed-copy"?[["deed","Sample deed"],["extract","Sample extract"]]:[["certificate","Sample certificate"]]).map(([v,t])=>createEl("option",{value:v},[t])));
+ const copies=createEl("select",{id:"remoteDemoCopies",className:"form-select"},[1,2,3].map(n=>createEl("option",{value:String(n)},[String(n)])));
+ const ack=createEl("input",{id:"remoteDemoAck",type:"checkbox"});
+ const submit=createEl("button",{id:"remoteDemoSubmit",type:"button",className:"btn btn-primary"},["Submit sample request"]);
+ const complete=createEl("button",{id:"remoteDemoComplete",type:"button",className:"btn btn-outline"},["Simulate completion"]);
+ const cancel=createEl("button",{id:"remoteDemoCancel",type:"button",className:"btn btn-outline"},["Cancel sample request"]);
+ const receipt=createEl("div",{id:"remoteDemoReceipt",className:"surface-card mt-3",hidden:""});
+ const form=createEl("div",{hidden:""},[createEl("label",{className:"form-label",for:"remoteDemoKind"},["Fictional record type"]),kind,createEl("label",{className:"form-label mt-3",for:"remoteDemoCopies"},["Number of copies"]),copies,createEl("label",{className:"form-label svc-guide-check"},[ack,"I understand this is a fictional request. No actual document will be issued."]),createEl("div",{className:"svc-guide-actions"},[submit,complete,cancel]),receipt]);
+ section.append(heading,info,signIn,form,status);document.getElementById('remoteDemoPanel')?.remove();panel.after(section);
+ let api,account,busy=false,record=null,ready=false;
+ const current=()=>section.isConnected&&account?.role==="citizen"&&sameSession(account,api?.getSession());
+ const sync=()=>{
+  const active=ready&&current()&&!busy;
+  form.hidden=!current();signIn.hidden=!!current();
+  kind.disabled=copies.disabled=ack.disabled=!active||!!record;
+  submit.disabled=!active||!!record||!ack.checked;
+  complete.disabled=cancel.disabled=!active||record?.status!=="received";
+  receipt.hidden=!record;
+  if(record)receipt.replaceChildren(createEl("h4",{},["Prototype request receipt — not a certificate"]),createEl("p",{},["Reference: "+record.reference]),createEl("p",{},["Copies: "+record.copies]),createEl("p",{},["Status: "+({received:"Sample request received",demo_completed:"Sample processing completed",cancelled:"Sample request cancelled"}[record.status])]),createEl("p",{className:"text-sm"},["No official record has been issued or dispatched."]));
+ };
+ async function run(action){
+  if(!current()||busy||(!ready&&action!=="status"))return;
+  busy=true;sync();
+  try{
+   const payload={service:svc.id,action};
+   if(action==="submit"){if(!ack.checked)return;Object.assign(payload,{kind:kind.value,copies:Number(copies.value),ack:true});}
+   const result=await api.call("manageRemoteDemoRequest",payload);
+   if(!current())return;
+   const v=result?.record;
+   if(result?.prototype!==true||Object.keys(result).length!==2||!(v===null||(v?.prototype===true&&v.service===svc.id&&Object.keys(v).length===6&&(svc.id==="land-deed-copy"?["deed","extract"].includes(v.kind):v.kind==="certificate")&&typeof v.reference==="string"&&/^DEMO-[a-f0-9-]{36}$/.test(v.reference)&&[1,2,3].includes(v.copies)&&["received","demo_completed","cancelled"].includes(v.status))))throw Error();
+   record=v;ready=true;if(record){kind.value=record.kind;copies.value=String(record.copies);}
+   status.textContent=v?"Prototype request status loaded.":"Ready to submit a fictional request.";
+  }catch{if(current()){ready=false;status.textContent="Request unavailable or unverified. Reopen this service to check its status.";}}
+  finally{busy=false;if(current())sync();}
+ }
+ ack.addEventListener("change",sync);
+ submit.addEventListener("click",()=>void run("submit"));
+ complete.addEventListener("click",()=>void run("complete_demo"));
+ cancel.addEventListener("click",()=>void run("cancel"));
+ sync();
+ void (async()=>{try{api=(await import("../../js/integration/page-bootstrap.mjs")).client;account=await api.restoreSession();if(current())await run("status");else if(section.isConnected)status.textContent="Sign in with a fictional citizen account to try the complete request workflow.";}catch{if(section.isConnected)status.textContent="Local demonstration unavailable.";}})();
+}
 async function showGuide(){
  void bootPlatform().catch(()=>{});
  const panel=get("onlineWorkflowPanel");
@@ -52,6 +101,7 @@ async function showGuide(){
    if(svc.id==="passport"&&localDemo)actions.append(createEl("a",{className:"btn btn-outline",href:"detail.html?id=passport&mode=demo"},[ui.demo]));
    panel.setAttribute("aria-labelledby","guideHeading");
    panel.replaceChildren(createEl("h2",{id:"guideHeading",className:"detail-panel-title",tabindex:"-1"},[ui.heading]),createEl("p",{className:"text-sm mb-4"},[ui.privacy]),...checks.map(x=>x.label),status,actions);
+   if(localDemo&&remoteDemoIds.has(svc.id))mountRemoteDemo(panel,svc);
    const jump=get("svcGuideJump");jump.hidden=false;jump.textContent=ui.start;
    get("svcPhysicalSwitchLink").href=link;get("svcPhysicalSwitchLink").target="_blank";get("svcPhysicalSwitchLink").rel="noopener noreferrer";get("svcPhysicalSwitchLink").textContent=ui.department;
   };

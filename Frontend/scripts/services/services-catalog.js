@@ -79,6 +79,7 @@ function renderCatalog() {
         const ui=guideUi?.[language()]||guideUi?.en;
         const hybrid=svc.guidance?.mode==="hybrid";
         const remote=svc.guidance?.remoteRoute===true;
+        const localRequest=location.protocol==="http:"&&["127.0.0.1","localhost"].includes(location.hostname)&&["birth-certificate","marriage-certificate","death-certificate","land-deed-copy"].includes(svc.id);
         const onlineHref = resolveRootUrl(`pages/services/online/detail.html?id=${encodeURIComponent(svc.id)}`);
         const physicalHref = svc.dedicatedPhysicalPage
             ? resolveRootUrl(svc.dedicatedPhysicalPage)
@@ -91,7 +92,8 @@ function renderCatalog() {
             createEl("div", { className: "svc-card-body" }, [
                 createEl("div", { className: "svc-badge-row" }, [
                     createEl("span", { className: "svc-pill" }, [svc.categoryLabel]),
-                    svc.popular ? createEl("span", { className: "svc-pill is-popular" }, ["Core Service"]) : null
+                    svc.popular ? createEl("span", { className: "svc-pill is-popular" }, ["Core Service"]) : null,
+                    localRequest ? createEl("span",{className:"svc-pill"},["Sample request available"]) : null
                 ]),
                 createEl("h3", {}, [translatedTitle(svc)]),
                 createEl("p", {}, [ui?(hybrid?ui.hybridSummary:ui.directSummary):svc.summary]),

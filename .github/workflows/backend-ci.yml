@@ -86,6 +86,10 @@ jobs:
       - name: Verify isolated hosted application build (offline)
         run: node --test scripts/build-hosted-review.test.cjs
 
+      - name: Verify remote request state machine (offline)
+        working-directory: Backend/functions
+        run: node --test tests/remote-request.test.cjs
+
       - name: Run Firebase security and API tests
         working-directory: Backend
         run: |
