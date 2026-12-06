@@ -106,6 +106,10 @@ async function main(){
     const state=await evaluate("(()=>{const ids="+JSON.stringify(disabled)+",locked="+JSON.stringify(hidden)+";const root=document.documentElement;return {viewport:window.innerWidth,width:root.clientWidth,scroll:root.scrollWidth,main:!!document.querySelector('main')?.getClientRects().length,disabled:ids.every(id=>document.getElementById(id)?.disabled===true),hidden:locked.every(id=>{const e=document.getElementById(id);return e?.hidden===true&&getComputedStyle(e).display==='none';}),notice:document.body.innerText.toLowerCase().includes('independent student prototype')}})()");
     check(state?.main&&state.notice,"visible content and disclosure");
     check(state.disabled&&state.hidden,"locked controls and hidden content");
+    if(!(state.viewport===width&&state.width>0&&state.width<=width&&state.scroll<=state.width+4)){
+     const geometry=await evaluate("(()=>{const root=document.documentElement;return [...document.querySelectorAll('body *')].filter(e=>e.getClientRects().length).map(e=>({tag:e.tagName,id:e.id||'',className:typeof e.className==='string'?e.className:'',right:Math.round(e.getBoundingClientRect().right),left:Math.round(e.getBoundingClientRect().left)})).filter(e=>e.right>root.clientWidth+4||e.left < -4).sort((a,b)=>b.right-a.right).slice(0,12)})()");
+     console.log("BROWSER_GEOMETRY: "+JSON.stringify({viewport:state.viewport,client:state.width,scroll:state.scroll,requested:width,overflow:geometry}));
+    }
     check(state.viewport===width&&state.width>0&&state.width<=width&&state.scroll<=state.width+4,"viewport overflow");
     if(label==="HOME"&&width===390){
      check(await evaluate("(()=>{const b=document.getElementById('hmMobileDrawerBtn'),d=document.getElementById('hmMobileDrawer');if(!b||!d||!b.getClientRects().length||!d.hidden)return false;b.click();return !d.hidden&&b.getAttribute('aria-expanded')==='true'&&document.activeElement?.id==='hmMobileDrawerClose'})()"),"mobile drawer open");

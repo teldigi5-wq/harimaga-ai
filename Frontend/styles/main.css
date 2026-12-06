@@ -59,7 +59,7 @@ body[data-page="auth"] .auth-card .alert[role="note"] p + p { margin-top: .5rem;
 /* Keep the live region in the DOM even when it is visually empty. */
 .dash-panel:has(> #staffResult:empty) { padding: 0; border: 0; box-shadow: none; background: transparent; min-height: 0; }
 #staffResult:empty { margin: 0 !important; }
-@media (max-width: 1100px) {
+@media (max-width: 1360px) {
   #siteHeader .header-inner { display: flex; flex-wrap: wrap; gap: .5rem; height: auto; min-height: 0; padding-block: .6rem; }
   #siteHeader .site-brand { flex: 1 0 100%; min-width: 0; }
   #siteHeader .site-nav { display: none; }
@@ -74,4 +74,16 @@ body[data-page="auth"] .auth-card .alert[role="note"] p + p { margin-top: .5rem;
   #siteHeader .header-controls { gap: .3rem; }
   #siteHeader .header-auth-group { flex-basis: auto; }
   body[data-page="home"] .hm-prototype-notice { font-size: .78rem; line-height: 1.45; padding-inline: .65rem; }
+}
+
+/* 33.19A-r1: header reflows rather than overflowing its capped container. */
+#siteHeader .header-inner { flex-wrap: wrap; }
+#siteHeader .site-brand { min-width: 0; max-width: 100%; }
+#siteHeader .site-brand-text { min-width: 0; overflow-wrap: anywhere; }
+#siteHeader .site-nav { min-width: 0; flex-wrap: wrap; }
+#siteHeader .header-controls { min-width: 0; max-width: 100%; flex-wrap: wrap; }
+#siteHeader .header-auth-group { min-width: 0; flex-wrap: wrap; }
+#siteHeader .header-btn-sm { white-space: normal; }
+@media (max-width: 640px) {
+  #siteHeader .more-menu-dropdown { position: fixed; top: auto; left: .75rem; right: .75rem; width: auto; max-width: none; }
 }

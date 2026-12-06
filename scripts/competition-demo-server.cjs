@@ -116,7 +116,7 @@ const FILES = Object.freeze({
   "styles/components/tooltips.css": "79e000f90f8a4754b9c2fdb6b38a3695b84d4e43",
   "styles/layouts/dashboard.css": "fda62e22df1e0d053d11861b90f6cae921b419b5",
   "styles/layouts/service-detail.css": "01c9d93b1668066a3715d89c30d851bc08b392b5",
-  "styles/main.css": "e3e2903027099ce43866dfe5f59d210b135cbebe",
+  "styles/main.css": "7506d220cdd444adc71ca43acf6b65593bd2cacc",
   "styles/pages/ai-assistance.css": "eaa5143d24bab13ac985110826e3113b7310fac6",
   "styles/pages/authentication.css": "e043575d8dd8f8b78ec29e05196b427a663afb88",
   "styles/pages/home.css": "654c8afc923c14890a4529573c190ccbaa991876",
