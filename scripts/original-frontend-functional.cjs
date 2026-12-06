@@ -134,6 +134,12 @@ async function main(){
   await wait("document.getElementById('svcTitle')?.textContent==='Service unavailable'","unknown service fails closed");
   check(await evaluate("!document.querySelector('#onlineWorkflowPanel form')"),"unknown service has no transaction form");
   console.log("FUNCTIONAL_PASS: "+stage);
+  stage="SENSITIVE_FORM_REMOVAL";
+  for(const route of ["/pages/payments/index.html","/pages/feedback/index.html"]){
+   await go(route);
+   check(await evaluate("!document.querySelector('main form, main textarea, main input[type=file], main input[type=password], main input[type=text]')"),"no sensitive transaction inputs");
+  }
+  console.log("FUNCTIONAL_PASS: "+stage);
   stage="CITIZEN_SIGN_IN";await login(citizen,"citizen");await wait(id("dashServiceShortcuts")+".children.length>0","dashboard service data");console.log("FUNCTIONAL_PASS: "+stage);
   stage="CITIZEN_REGISTRY";
   await go("/pages/services/online/detail.html");

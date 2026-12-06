@@ -40,8 +40,8 @@
             <div class="dash-main">
                 <header class="dash-hero-bar">
                     <div>
-                        <h1>Government Payment Management</h1>
-                        <p>Review payment history, reference numbers, digital receipts, failed transactions, refunds, and reconciliation status.</p>
+                        <h1>Payment Guidance</h1>
+                        <p>Find official payment information. This independent student project does not process payments or verify receipts.</p>
                     </div>
                     <button type="button" class="btn btn-sm hm-hero-btn-light" disabled title="Payment gateway integration required">
                         <i class="fa-solid fa-lock" aria-hidden="true"></i>
@@ -75,11 +75,7 @@
                         <span class="unverified-pill">Gateway Disconnected</span>
                     </div>
 
-                    <form id="payLookupForm" class="flex flex-wrap gap-2 mb-4" novalidate>
-                        <label for="payRefInput" class="sr-only">Payment Reference Number</label>
-                        <input type="text" id="payRefInput" class="form-input" style="max-width:340px;" placeholder="Search by Payment Reference Number..." required />
-                        <button type="submit" class="btn btn-primary btn-sm">Check Payment Status</button>
-                    </form>
+                    <div class="surface-card mb-4"><p class="text-sm mb-3">No payment references, credentials or money are collected by this student prototype. Use an authorized payment channel.</p><a href="https://govpay.lk/en" class="btn btn-primary btn-sm" target="_blank" rel="noopener noreferrer">Open official GovPay information</a></div>
                     <div id="payLookupStatus" class="alert alert-warning text-xs mb-4" hidden role="status"></div>
 
                     <div class="hm-grid-2">
@@ -144,14 +140,7 @@
                         </article>
                         <article class="surface-card">
                             <h3 class="mb-2">Refund Tracking</h3>
-                            <form id="refundTrackForm" class="form mb-3" novalidate>
-                                <div class="form-group">
-                                    <label for="refundRefInput" class="form-label required">Refund / Transaction Reference</label>
-                                    <input type="text" id="refundRefInput" class="form-input" placeholder="Enter transaction reference" required />
-                                </div>
-                                <button type="submit" class="btn btn-outline btn-sm">Check Refund Status</button>
-                                <div id="refundTrackStatus" class="alert alert-warning text-xs" hidden role="status"></div>
-                            </form>
+                            <div class="surface-card mb-3"><p class="text-sm mb-3">For a refund or payment dispute, contact your payment provider or the responsible department. Do not enter transaction references here.</p><a href="https://govpay.lk/en" class="btn btn-primary btn-sm" target="_blank" rel="noopener noreferrer">Open official GovPay information</a></div>
                         </article>
                     </div>
                 </section>

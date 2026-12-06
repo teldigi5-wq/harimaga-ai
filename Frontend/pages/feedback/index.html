@@ -37,8 +37,8 @@
             <div class="dash-main">
                 <header class="dash-hero-bar">
                     <div>
-                        <h1>Citizen Feedback &amp; Complaint Management</h1>
-                        <p>Submit complaints, suggestions, or service issue reports, track departmental responses, and submit service quality feedback.</p>
+                        <h1>Citizen Feedback &amp; Complaint Guidance</h1>
+                        <p>Find the relevant authority for complaints, responses and service feedback. This student prototype does not collect or submit cases.</p>
                     </div>
                     <span class="unverified-pill" style="background:rgba(255,255,255,0.18);color:#fff;border-color:rgba(255,255,255,0.35);">Backend Required</span>
                 </header>
@@ -49,51 +49,7 @@
                         <h2 class="dash-panel-title"><i class="fa-solid fa-comment-dots" aria-hidden="true"></i> Submit Complaint, Suggestion, or Service Issue</h2>
                     </div>
 
-                    <form id="fbSubmitForm" class="form" novalidate>
-                        <div class="form-row">
-                            <div class="form-group">
-                                <label for="fbType" class="form-label required">Submission Type</label>
-                                <select id="fbType" class="form-select" required>
-                                    <option value="">Select Submission Type</option>
-                                    <option value="complaint">Submit Complaint</option>
-                                    <option value="suggestion">Submit Suggestion</option>
-                                    <option value="service-issue">Report Service Issue</option>
-                                </select>
-                            </div>
-                            <div class="form-group">
-                                <label for="fbDept" class="form-label required">Related Department / Service</label>
-                                <select id="fbDept" class="form-select" required>
-                                    <option value="">Select Department</option>
-                                    <option value="Department of Immigration & Emigration">Department of Immigration &amp; Emigration</option>
-                                    <option value="Department for Registration of Persons">Department for Registration of Persons</option>
-                                    <option value="Registrar General's Department">Registrar General's Department</option>
-                                    <option value="Department of Motor Traffic">Department of Motor Traffic</option>
-                                    <option value="Inland Revenue Department">Inland Revenue Department</option>
-                                    <option value="Sri Lanka Police">Sri Lanka Police</option>
-                                    <option value="Portal / Technical">Hari Maga Digital Portal</option>
-                                </select>
-                            </div>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="fbSubject" class="form-label required">Subject</label>
-                            <input type="text" id="fbSubject" class="form-input" placeholder="Brief summary of complaint, suggestion, or issue" required />
-                        </div>
-
-                        <div class="form-group">
-                            <label for="fbDetails" class="form-label required">Detailed Description</label>
-                            <textarea id="fbDetails" class="form-textarea" rows="4" placeholder="Include office location, date of incident, or relevant details..." required></textarea>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="fbFiles" class="form-label">Supporting Document Upload (Optional)</label>
-                            <input type="file" id="fbFiles" class="form-input" multiple accept=".pdf,.jpg,.jpeg,.png" />
-                            <div id="fbFileList" class="file-chip-list mt-2"></div>
-                        </div>
-
-                        <div id="fbSubmitStatus" class="alert alert-warning text-xs" hidden role="status"></div>
-                        <button type="submit" class="btn btn-primary" style="width:fit-content;">Validate Submission</button>
-                    </form>
+                    <div class="surface-card"><p class="mb-3">Complaint submission is not connected. Do not enter names, allegations, personal details or attachments here. Contact the responsible authority through its official channels.</p><a href="https://www.gov.lk/government/eservices" class="btn btn-outline btn-sm" target="_blank" rel="noopener noreferrer">Find the responsible authority</a></div>
                 </section>
 
                 <!-- TAB 2: TRACKING, DEPARTMENT RESPONSES & ESCALATION -->
@@ -102,11 +58,7 @@
                         <h2 class="dash-panel-title"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> Complaint Tracking, Responses &amp; Escalation</h2>
                     </div>
 
-                    <form id="fbTrackForm" class="flex flex-wrap gap-2 mb-4" novalidate>
-                        <label for="fbRefInput" class="sr-only">Complaint Reference Number</label>
-                        <input type="text" id="fbRefInput" class="form-input" style="max-width:340px;" placeholder="Enter Complaint Reference Number..." required />
-                        <button type="submit" class="btn btn-primary btn-sm">Track Reference</button>
-                    </form>
+                    <div class="surface-card mb-4"><p class="mb-3">Track existing complaints using the reference and instructions provided by the official authority. Do not enter a reference here.</p><a href="https://www.gov.lk/government/eservices" class="btn btn-outline btn-sm" target="_blank" rel="noopener noreferrer">Find the responsible authority</a></div>
                     <div id="fbTrackStatus" class="alert alert-warning text-xs mb-4" hidden role="status"></div>
 
                     <div class="hm-grid-2">
@@ -116,20 +68,7 @@
                                 <p>No complaint records loaded. Official officer responses and resolution notes appear once connected to the citizen grievance system.</p>
                             </div>
                         </article>
-                        <form id="fbEscalateForm" class="surface-card form" novalidate>
-                            <h3>Complaint Escalation Request</h3>
-                            <p class="text-xs text-muted">Escalate an unresolved complaint to a supervising officer or Ombudsman channel.</p>
-                            <div class="form-group">
-                                <label for="fbEscalateRef" class="form-label required">Complaint Reference Number</label>
-                                <input type="text" id="fbEscalateRef" class="form-input" placeholder="Enter existing complaint reference" required />
-                            </div>
-                            <div class="form-group">
-                                <label for="fbEscalateReason" class="form-label required">Escalation Justification</label>
-                                <textarea id="fbEscalateReason" class="form-textarea" rows="3" placeholder="Explain why escalation is requested..." required></textarea>
-                            </div>
-                            <div id="fbEscalateStatus" class="alert alert-warning text-xs" hidden role="status"></div>
-                            <button type="submit" class="btn btn-outline btn-sm">Validate Escalation</button>
-                        </form>
+                        <div class="surface-card"><p class="mb-3">Use the authority’s official escalation process. This project does not receive or forward complaints.</p><a href="https://www.gov.lk/government/eservices" class="btn btn-outline btn-sm" target="_blank" rel="noopener noreferrer">Find the responsible authority</a></div>
                     </div>
                 </section>
 
@@ -139,33 +78,7 @@
                         <h2 class="dash-panel-title"><i class="fa-solid fa-star" aria-hidden="true"></i> Citizen Satisfaction &amp; Service Quality Feedback</h2>
                     </div>
 
-                    <form id="fbRatingForm" class="form" novalidate>
-                        <div class="hm-grid-2">
-                            <div class="surface-card">
-                                <label class="form-label">Overall Citizen Satisfaction Rating</label>
-                                <div class="star-rating-group" data-rating-group="overall" role="radiogroup" aria-label="Overall Satisfaction Rating"></div>
-                            </div>
-                            <div class="surface-card">
-                                <label class="form-label">Service Quality Feedback</label>
-                                <div class="star-rating-group" data-rating-group="quality" role="radiogroup" aria-label="Service Quality Rating"></div>
-                            </div>
-                            <div class="surface-card">
-                                <label class="form-label">Processing Time Feedback</label>
-                                <div class="star-rating-group" data-rating-group="time" role="radiogroup" aria-label="Processing Time Rating"></div>
-                            </div>
-                            <div class="surface-card">
-                                <label class="form-label">Staff Assistance Feedback</label>
-                                <div class="star-rating-group" data-rating-group="staff" role="radiogroup" aria-label="Staff Assistance Rating"></div>
-                            </div>
-                        </div>
-
-                        <div class="form-group mt-4">
-                            <label for="fbRatingComment" class="form-label">Additional Comments (Optional)</label>
-                            <textarea id="fbRatingComment" class="form-textarea" rows="3" placeholder="Share constructive feedback on counter experience, clarity, or waiting times..."></textarea>
-                        </div>
-                        <div id="fbRatingStatus" class="alert alert-warning text-xs" hidden role="status"></div>
-                        <button type="submit" class="btn btn-primary" style="width:fit-content;">Validate Satisfaction Feedback</button>
-                    </form>
+                    <div class="surface-card"><p>Official satisfaction feedback is not connected. No feedback or personal information is collected here.</p></div>
                 </section>
 
                 <!-- TAB 4: SATISFACTION ANALYTICS -->

@@ -7,6 +7,7 @@ const get=id=>document.getElementById(id);
 let client,session,disposed=false,stop=()=>{},step=1;
 const active=()=>!disposed&&session?.role==="citizen"&&sameSession(session,client?.getSession());
 const requested=new URLSearchParams(location.search).get("id");
+const localDemo=location.protocol==="http:"&&["127.0.0.1","localhost"].includes(location.hostname);
 const aliases=Object.freeze({"passport":"passport_service","birth-certificate":"birth_certificate_service","national-id":"national_identity_card_service","driving-licence":"driving_licence_service","vehicle-revenue-licence":"vehicle_licence_service"});
 const desired=Object.hasOwn(aliases,requested)?aliases[requested]:null;
 function setStep(n){step=n;for(const el of document.querySelectorAll("[data-step-indicator]")){const current=Number(el.dataset.stepIndicator);el.classList.toggle("is-active",current===n);el.classList.toggle("is-done",current<n);}
@@ -42,14 +43,14 @@ async function showGuide(){
   const update=()=>{status.textContent=checks.filter(x=>x.box.checked).length+" of "+checks.length+" preparation items checked. This is not an eligibility decision.";};
   checks.forEach(x=>x.box.addEventListener("change",update));update();
   const actions=createEl("div",{className:"flex flex-wrap gap-2 mt-4"},[createEl("a",{className:"btn btn-primary",href:link,target:"_blank",rel:"noopener noreferrer"},["Open official website"]),createEl("button",{className:"btn btn-outline",type:"button",onClick:()=>{checks.forEach(x=>x.box.checked=false);update();}},["Clear checklist"])]);
-  if(svc.id==="passport")actions.append(createEl("a",{className:"btn btn-outline",href:"detail.html?id=passport&mode=demo"},["Fictional passport demonstration"]));
+  if(svc.id==="passport"&&localDemo)actions.append(createEl("a",{className:"btn btn-outline",href:"detail.html?id=passport&mode=demo"},["Fictional passport demonstration"]));
   panel.replaceChildren(createEl("h2",{className:"detail-panel-title"},["Prepare before you apply"]),createEl("p",{className:"text-sm mb-4"},["Independent student prototype. Do not enter personal information here. Checklist choices are temporary and are not sent or saved. Only the official authority can process your request."]),...checks.map(x=>x.label),status,actions);
   get("svcPhysicalSwitchLink").href=link;get("svcPhysicalSwitchLink").target="_blank";get("svcPhysicalSwitchLink").rel="noopener noreferrer";get("svcPhysicalSwitchLink").textContent="Official department information";
  }catch{get("svcTitle").textContent="Service unavailable";get("svcSummary").textContent="Choose a listed service. No application has been opened.";panel.replaceChildren(createEl("p",{role:"status"},["Service guidance unavailable."]),createEl("a",{className:"btn btn-outline",href:"../index.html"},["Browse services"]));}
 }
 async function init(){
  const params=new URLSearchParams(location.search);
- if(requested!==null&&!(requested==="passport"&&params.get("mode")==="demo"))return showGuide();
+ if(!localDemo||(requested!==null&&!(requested==="passport"&&params.get("mode")==="demo")))return showGuide();
  get("onlineWorkflowPanel").hidden=false;
  get("svcTitle").textContent="Prepare your application";get("svcBreadcrumbTitle").textContent="Application";
  get("svcSummary").textContent="Project guidance and internal review. No official transactions.";
