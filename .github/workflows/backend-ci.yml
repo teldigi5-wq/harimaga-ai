@@ -95,3 +95,22 @@ jobs:
             "$private_dir/documents.sqlite-shm"
           rmdir -- "$private_dir"
 
+      - name: Verify integrated original frontend in fresh browser and emulators
+        working-directory: Backend
+        run: |
+          umask 077
+          private_dir="$(node -e 'const fs=require("node:fs");const path=require("node:path");const os=require("node:os");const crypto=require("node:crypto");const dir=path.join(fs.realpathSync(os.tmpdir()),"harimaga-private-"+crypto.randomBytes(16).toString("hex"));fs.mkdirSync(dir,{mode:0o700});process.stdout.write(dir);')"
+          export HARIMAGA_PRIVATE_STORAGE_DIR="$private_dir"
+          test -d "$private_dir"
+          test "$(stat -c %a "$private_dir")" = 700
+          cleanup_private() {
+            rm -f -- "$private_dir/documents.sqlite" "$private_dir/documents.sqlite-journal" "$private_dir/documents.sqlite-wal" "$private_dir/documents.sqlite-shm" &&
+              rmdir -- "$private_dir"
+          }
+          trap 'status=$?; trap - EXIT; if ! cleanup_private; then exit 1; fi; exit "$status"' EXIT
+          browser="$(command -v google-chrome || command -v chromium || command -v chromium-browser)"
+          test -n "$browser"
+          firebase emulators:exec \
+            --project demo-harimaga-ai \
+            --only auth,firestore,functions,storage \
+            "node ../scripts/original-frontend-rehearsal.cjs --smoke && node ../scripts/original-frontend-functional.cjs \"$browser\""
