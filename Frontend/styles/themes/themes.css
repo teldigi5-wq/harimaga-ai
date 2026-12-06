@@ -7,7 +7,7 @@
 
 /* =========================================================
    01. DARK MODE (BLUE-SLATE GOVERNMENT PALETTE)
-========================================================= */
+   ========================================================= */
 html[data-theme="dark"],
 body.dark-mode,
 body.dark-theme {
@@ -16,7 +16,7 @@ body.dark-theme {
     --hm-blue: #608EFF;
     --hm-blue-hover: #7DA4FF;
     --hm-blue-secondary: #8AB4F8;
-    --hm-blue-light: rgba(71, 120, 232, 0.18);
+    --hm-blue-light: rgba(71, 120, 232, 0.22);
     --hm-blue-pale: #13213A;
 
     --hm-bg: #0A1424;
@@ -25,61 +25,131 @@ body.dark-theme {
     --hm-surface-elevated: #182B49;
     --hm-surface-muted: #1A2F50;
 
-    --hm-text-primary: #dce0e7;
-    --hm-text-secondary: #bdc6d4;
-    --hm-text-muted: #7F91AD;
+    --hm-text-primary: #E8EEF7;
+    --hm-text-secondary: #C4D0E3;
+    --hm-text-muted: #9BAAC2;
+    --hm-text-inverse: #FFFFFF;
 
-    --hm-border: #24395C;
+    --hm-border: #273E63;
     --hm-border-subtle: #1D2F4D;
-    --hm-border-strong: #34507C;
+    --hm-border-strong: #3B598A;
 
     --hm-success: #34D399;
-    --hm-success-light: rgba(8, 127, 91, 0.24);
+    --hm-success-light: rgba(6, 110, 78, 0.28);
     --hm-warning: #FBBF24;
-    --hm-warning-light: rgba(183, 121, 31, 0.24);
-    --hm-danger: #F87171;
-    --hm-danger-light: rgba(217, 45, 32, 0.24);
-    --hm-info: #60A5FA;
-    --hm-info-light: rgba(37, 99, 235, 0.22);
+    --hm-warning-light: rgba(180, 83, 9, 0.28);
+    --hm-danger: #FCA5A5;
+    --hm-danger-light: rgba(185, 28, 28, 0.28);
+    --hm-info: #93C5FD;
+    --hm-info-light: rgba(37, 99, 235, 0.25);
+    --hm-gold: #FBBF24;
+    --hm-gold-light: rgba(217, 164, 52, 0.22);
+    --hm-gold-text: #FCD34D;
+
+    --cyan: #22D3EE;
+    --cyan-light: rgba(8, 145, 178, 0.24);
+    --purple: #A5B4FC;
+    --purple-light: rgba(79, 70, 229, 0.24);
+
+    /* Dark Mode Toast & Notification Surface */
+    --hm-toast-bg: #182B49;
+    --hm-toast-text: #F1F5F9;
+    --hm-toast-border: #3B598A;
+    --hm-toast-success-accent: #34D399;
+    --hm-toast-warning-accent: #FBBF24;
+    --hm-toast-error-accent: #F87171;
+    --hm-toast-info-accent: #60A5FA;
+
+    /* High-contrast accessible button surfaces in Dark Mode */
+    --hm-btn-primary-bg: #3157D5;
+    --hm-btn-primary-hover: #2546B5;
+    --hm-btn-primary-text: #FFFFFF;
+    --hm-btn-secondary-bg: #2546B5;
+    --hm-btn-secondary-hover: #3157D5;
+    --hm-btn-secondary-text: #FFFFFF;
+    --hm-btn-success-bg: #047857;
+    --hm-btn-success-hover: #066E4E;
+    --hm-btn-danger-bg: #B91C1C;
+    --hm-btn-danger-hover: #DC2626;
 
     --gray-50: #0F1D33;
     --gray-100: #182B49;
     --gray-200: #24395C;
-    --gray-300: #34507C;
+    --gray-300: #3B598A;
 
     --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.25);
-    --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.3);
-    --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
-    --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.4);
-    --shadow-lg: 0 18px 46px rgba(0, 0, 0, 0.5);
+    --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.32);
+    --shadow: 0 6px 24px rgba(0, 0, 0, 0.38);
+    --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.44);
+    --shadow-lg: 0 18px 46px rgba(0, 0, 0, 0.55);
+
+    --focus-color: #8AB4F8;
+    --focus-ring: 0 0 0 3px rgba(138, 180, 248, 0.32);
 
     color-scheme: dark;
 }
 
 html[data-theme="dark"] .btn-primary {
-    background-color: #3157D5;
-    border-color: #3157D5;
-    color: #FFFFFF;
+    background-color: var(--hm-btn-primary-bg);
+    border-color: var(--hm-btn-primary-bg);
+    color: var(--hm-btn-primary-text);
 }
 
 html[data-theme="dark"] .btn-primary:hover {
-    background-color: #4778E8;
-    border-color: #4778E8;
+    background-color: var(--hm-btn-primary-hover);
+    border-color: var(--hm-btn-primary-hover);
 }
 
 html[data-theme="dark"] .btn-outline {
-    color: #93B4FF;
+    color: #9EC0FF;
     border-color: #4778E8;
 }
 
 html[data-theme="dark"] .btn-outline:hover {
     background-color: #3157D5;
+    border-color: #3157D5;
     color: #FFFFFF;
+}
+
+html[data-theme="dark"] .btn-physical {
+    background-color: rgba(71, 120, 232, 0.2);
+    color: #9EC0FF;
+    border-color: rgba(147, 180, 255, 0.35);
+}
+
+html[data-theme="dark"] .btn-physical:hover {
+    background-color: #3157D5;
+    color: #FFFFFF;
+    border-color: #3157D5;
+}
+
+html[data-theme="dark"] .btn-fully-online {
+    background-color: rgba(6, 110, 78, 0.24);
+    color: #6EE7B7;
+    border-color: rgba(52, 211, 153, 0.35);
+}
+
+html[data-theme="dark"] .btn-fully-online:hover {
+    background-color: #047857;
+    color: #FFFFFF;
+    border-color: #047857;
+}
+
+html[data-theme="dark"] select option {
+    background-color: var(--hm-surface);
+    color: var(--hm-text-primary);
+}
+
+html[data-theme="dark"] .leaflet-popup-content-wrapper,
+html[data-theme="dark"] .leaflet-popup-tip {
+    background-color: var(--hm-surface-elevated);
+    color: var(--hm-text-primary);
+    border: 1px solid var(--hm-border);
 }
 
 /* =========================================================
    02. TEXT SIZE ACCESSIBILITY
-========================================================= */
+   ========================================================= */
 html[data-text-size="large"],
 body.large-text {
     --font-scale: 1.125;
@@ -91,7 +161,7 @@ html[data-text-size="xl"] {
 
 /* =========================================================
    03. HIGH CONTRAST ACCESSIBILITY (WCAG 2.2 AA/AAA)
-========================================================= */
+   ========================================================= */
 html[data-contrast="high"] {
     --hm-border: #092B55;
     --hm-border-subtle: #172B4D;
@@ -103,10 +173,14 @@ html[data-contrast="high"] {
 
 html[data-theme="dark"][data-contrast="high"] {
     --hm-bg: #040914;
+    --hm-bg-subtle: #081120;
     --hm-surface: #0B1424;
+    --hm-surface-elevated: #101D34;
+    --hm-surface-muted: #142442;
     --hm-border: #93B4FF;
-    --hm-border-strong: #ffffff;
-    --hm-text-primary: #ffffff;
+    --hm-border-subtle: #5D84DC;
+    --hm-border-strong: #FFFFFF;
+    --hm-text-primary: #FFFFFF;
     --hm-text-secondary: #E2ECFF;
     --hm-text-muted: #CBD8F6;
     --focus-outline: 3px solid #FBBF24;
@@ -114,6 +188,8 @@ html[data-theme="dark"][data-contrast="high"] {
 
 html[data-contrast="high"] .card,
 html[data-contrast="high"] .surface-card,
+html[data-contrast="high"] .hm-toast,
+html[data-contrast="high"] .alert,
 html[data-contrast="high"] input,
 html[data-contrast="high"] select,
 html[data-contrast="high"] textarea,
@@ -123,7 +199,7 @@ html[data-contrast="high"] .btn {
 
 /* =========================================================
    04. REDUCED MOTION ACCESSIBILITY
-========================================================= */
+   ========================================================= */
 html[data-motion="reduced"] *,
 html[data-motion="reduced"] *::before,
 html[data-motion="reduced"] *::after {

@@ -1410,7 +1410,8 @@
       "baseline": "43a6691cde9e4ca7977209867934ffa7394e83dc",
       "incoming": "18cdbea86f82a37d30996b1bb790b1f761f73752",
       "state": "different",
-      "decision": "port-only-two-text-color-tokens"
+      "decision": "reviewed-css-port-pending-browser",
+      "selectedBlob": "18cdbea86f82a37d30996b1bb790b1f761f73752"
     },
     {
       "path": "Frontend/styles/components/accessibility.css",
@@ -1431,14 +1432,16 @@
       "baseline": "9c8467c533fd68864267700c859d5d573709cbf2",
       "incoming": "0ec03ecf99c83f0bf2e2ad6d1384ab9e0788662d",
       "state": "different",
-      "decision": "defer-pending-review"
+      "decision": "reviewed-css-port-pending-browser",
+      "selectedBlob": "0ec03ecf99c83f0bf2e2ad6d1384ab9e0788662d"
     },
     {
       "path": "Frontend/styles/components/badges.css",
       "baseline": "1da709780a232bdc02b06e276657699abd3cd466",
       "incoming": "a1023f213e791f6a2b5745ac2d46bc100189fccb",
       "state": "different",
-      "decision": "defer-pending-review"
+      "decision": "reviewed-css-port-pending-browser",
+      "selectedBlob": "a1023f213e791f6a2b5745ac2d46bc100189fccb"
     },
     {
       "path": "Frontend/styles/components/breadcrumbs.css",
@@ -1452,7 +1455,8 @@
       "baseline": "3aa78827545607f4a9e85ce152655f895befbfd2",
       "incoming": "8f9e2d80ca79be720c2824933fdc0357fe35ebeb",
       "state": "different",
-      "decision": "defer-pending-review"
+      "decision": "reviewed-css-port-pending-browser",
+      "selectedBlob": "8f9e2d80ca79be720c2824933fdc0357fe35ebeb"
     },
     {
       "path": "Frontend/styles/components/cards.css",
@@ -1487,7 +1491,8 @@
       "baseline": "c9571ee7f2c61369a2d658e5f048349b484c968c",
       "incoming": "cbdfe4cfcaaacf2ae7f138dcc274ad39b53979b9",
       "state": "different",
-      "decision": "defer-pending-review"
+      "decision": "reviewed-css-port-pending-browser",
+      "selectedBlob": "cbdfe4cfcaaacf2ae7f138dcc274ad39b53979b9"
     },
     {
       "path": "Frontend/styles/components/loaders.css",
@@ -1627,7 +1632,8 @@
       "baseline": "6b1bd9c3ef03b4607b3af8a3bd0488d6b00815a7",
       "incoming": "73d8e9bfbe3c8f9da4ff228d6edca6f352657f91",
       "state": "different",
-      "decision": "defer-pending-review"
+      "decision": "reviewed-css-port-pending-browser",
+      "selectedBlob": "73d8e9bfbe3c8f9da4ff228d6edca6f352657f91"
     },
     {
       "path": "Frontend/styles/pages/services/physical/passport.css",
@@ -1641,7 +1647,8 @@
       "baseline": "fce6576cbf1eca7057ceb8ca8791e832c36f75d8",
       "incoming": "f7723806fa1aa7f395c85db3632fc347565436e7",
       "state": "different",
-      "decision": "defer-pending-review"
+      "decision": "reviewed-css-port-with-hover-contrast-adjustments-pending-browser",
+      "selectedBlob": "fcd44f167299b99c584aaf1dc239124f99d89f8c"
     }
   ]
 }
