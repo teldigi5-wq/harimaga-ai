@@ -510,3 +510,11 @@ html[data-theme="dark"] .hm-hero-card {
         grid-template-columns: minmax(0, 1fr);
     }
 }
+
+/* Competition-only presentation additions; keep all prototype notices visible. */
+.hm-demo-journey .hm-step-card {display:flex;flex-direction:column;align-items:flex-start;gap:.75rem;min-width:0}
+.hm-demo-journey .hm-step-card .btn {margin-top:auto;white-space:normal}
+.hm-demo-ai-detail {padding:1.25rem;border:1px solid rgba(255,255,255,.32);border-radius:var(--radius-lg);min-width:0}
+.hm-demo-ai-detail p {margin:.5rem 0 0}
+.hm-quick-tile {min-width:0;overflow-wrap:anywhere}
+@media(max-width:560px){.hm-quick-links{grid-template-columns:1fr}.hm-demo-ai{grid-template-columns:1fr}.hm-hero-actions .btn{white-space:normal}}

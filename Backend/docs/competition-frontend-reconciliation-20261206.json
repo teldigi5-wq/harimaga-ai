@@ -766,7 +766,8 @@
       "baseline": "84d5c7314b25b563aafdb5175dc7224cc024ecf3",
       "incoming": "1ce9b22edb03dd59ce10906b8aa172b420986b05",
       "state": "different",
-      "decision": "defer-pending-review"
+      "decision": "adapt-incoming-layout-preserve-safe-routes-and-disclosure",
+      "selectedBlob": "b850ec70abaa265c0014d359fb33847e88f126b2"
     },
     {
       "path": "Frontend/js/authentication.js",
@@ -1158,7 +1159,8 @@
       "baseline": "d9d176e3acbdc9f02276ff1bfa538309beb0e3a8",
       "incoming": "3368054870dd7f366ecb14e125712fca808f1412",
       "state": "different",
-      "decision": "defer-pending-review"
+      "decision": "selectively-port-navigation-focus-and-active-state",
+      "selectedBlob": "2ecb992673fa9665e225567cc520e5896552520a"
     },
     {
       "path": "Frontend/scripts/components/notifications.js",
@@ -1618,7 +1620,8 @@
       "baseline": "a8e9423a042bd90c85320afc2f06ac89851bb8aa",
       "incoming": "a8e9423a042bd90c85320afc2f06ac89851bb8aa",
       "state": "identical",
-      "decision": "no-change-required"
+      "decision": "extend-accepted-styles-for-reconciled-layout",
+      "selectedBlob": "654c8afc923c14890a4529573c190ccbaa991876"
     },
     {
       "path": "Frontend/styles/pages/legal.css",

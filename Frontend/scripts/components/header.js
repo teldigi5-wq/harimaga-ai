@@ -8,6 +8,7 @@ import { setLanguage, getCurrentLanguage } from "../core/i18n.js";
 import { toggleTheme } from "../core/theme.js";
 import { openAccessibilityPanel } from "../core/accessibility.js";
 import { toggleNotifications, showToast } from "./notifications.js";
+import { trapFocus } from "../utils/dom.js";
 
 function setActiveNav(activePage) {
     if (!activePage) return;
@@ -34,6 +35,16 @@ export function initHeader(activePage = "home") {
     const mobileClose = document.getElementById("hmMobileDrawerClose");
 
     setActiveNav(activePage);
+    const current = window.location.pathname.replace(/\/+$/, "");
+    document.querySelectorAll("#hmMoreMenuDropdown a[href]").forEach(link => {
+        const target = new URL(link.href, window.location.href);
+        const exact = target.origin === window.location.origin && target.pathname.replace(/\/+$/, "") === current;
+        link.classList.toggle("is-active", exact);
+        if (exact) link.setAttribute("aria-current", "page");
+        else link.removeAttribute("aria-current");
+    });
+    if (!header || header.dataset.hmHeaderInit === "true") return;
+    header.dataset.hmHeaderInit = "true";
 
     if (langSelect) {
         langSelect.value = getCurrentLanguage();
@@ -85,15 +96,20 @@ export function initHeader(activePage = "home") {
         }
     });
 
+    let releaseDrawerFocus = null;
     const setDrawerOpen = (open) => {
-        if (!mobileDrawer || !mobileBackdrop) return;
+        if (!mobileDrawer || !mobileBackdrop || mobileDrawer.hidden === !open) return;
+        if (open) closeMoreMenu();
         mobileDrawer.hidden = !open;
         mobileBackdrop.hidden = !open;
         mobileBtn?.setAttribute("aria-expanded", String(open));
         document.body.style.overflow = open ? "hidden" : "";
         if (open) {
+            releaseDrawerFocus = trapFocus(mobileDrawer);
             mobileClose?.focus();
         } else {
+            releaseDrawerFocus?.();
+            releaseDrawerFocus = null;
             mobileBtn?.focus();
         }
     };
