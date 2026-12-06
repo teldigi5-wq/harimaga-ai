@@ -34,3 +34,12 @@ test("SDK evidence maps fixed codes and statuses without raw error details",()=>
 test("CSP evidence reports only fixed categories, not blocked URLs or report-only events",()=>{assert.equal(classifyCspViolation({disposition:"enforce",effectiveDirective:"connect-src",blockedURI:"https://content-firebaseappcheck.googleapis.com/v1/test?key=synthetic"}),"CSP_CONNECT_APPCHECK");assert.equal(classifyCspViolation({disposition:"enforce",effectiveDirective:"script-src-elem",blockedURI:"https://www.gstatic.com/recaptcha/test"}),"CSP_SCRIPT_RECAPTCHA_OR_GSTATIC");assert.equal(classifyCspViolation({disposition:"enforce",effectiveDirective:"connect-src",blockedURI:"https://example.test/private"}),"CSP_OTHER");assert.equal(classifyCspViolation({disposition:"report",effectiveDirective:"connect-src",blockedURI:"https://content-firebaseappcheck.googleapis.com"}),null);});
 test("failed acquisition exposes phase and fixed SDK detail, never partial tokens",async()=>{const m=mock();m.sdk.getToken=()=>{throw Object.assign(Error("private error"),{code:"appCheck/fetch-status-error",customData:{httpStatus:403}});};const s=createSession(m.sdk,config,NOW+1000,()=>NOW);assert.equal(s.detail(),null);assert.equal(await s.start(),false);assert.equal(s.failure(),"STANDARD_TOKEN_ACQUISITION");assert.equal(s.detail(),"SDK_HTTP_FORBIDDEN");assert.equal(s.take(),null);s.clear();assert.equal(s.detail(),null);});
 test("invalid token shape is distinct from SDK exception and does not transfer",async()=>{const m=mock();m.sdk.getToken=async()=>({token:"not-a-jwt"});const s=createSession(m.sdk,config,NOW+1000,()=>NOW);assert.equal(await s.start(),false);assert.equal(s.detail(),"SDK_TOKEN_INVALID");assert.equal(s.take(),null);});
+
+test("origin-only referrer experiment is restricted to authorized diagnostic HTML",async()=>{
+ const h=createDiagnosticHandler(settings(),validatePublicConfig,()=>NOW);
+ const accepted=await h(request());assert.equal(accepted.status,200);assert.equal(accepted.headers.get("referrer-policy"),"strict-origin");
+ for(const input of [request({access:null}),request({method:"POST"}),request({url:ORIGIN+"/api/gateway"})]){
+  const denied=await h(input);assert.equal(denied.status,404);assert.equal(denied.headers.get("referrer-policy"),"no-referrer");
+ }
+ assert.equal(BASE_HEADERS["Referrer-Policy"],"no-referrer");
+});

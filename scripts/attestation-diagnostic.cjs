@@ -116,7 +116,7 @@ function createDiagnosticHandler(settings,validatePublicConfig,clock=Date.now){
       const access=request.headers.get(ACCESS_HEADER);
       if(!hex(access)||!timingSafeEqual(Buffer.from(hash(access),"hex"),Buffer.from(accessDigest,"hex")))return denied();
       const nonce=randomBytes(24).toString("base64");
-      return new Response(render(config,expiresAtMs,nonce),{status:200,headers:{...BASE_HEADERS,"Content-Type":"text/html; charset=utf-8","Content-Security-Policy":csp(nonce)}});
+      return new Response(render(config,expiresAtMs,nonce),{status:200,headers:{...BASE_HEADERS,"Referrer-Policy":"strict-origin","Content-Type":"text/html; charset=utf-8","Content-Security-Policy":csp(nonce)}});
     }catch{return denied();}
   };
 }

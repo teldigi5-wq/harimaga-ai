@@ -103,7 +103,8 @@ function requestHeaders(event,access){
 function checkResponse(event){
  if(event?.request?.url!==URL||event.responseStatusCode!==200||event.responseErrorReason)throw Error("Diagnostic document unavailable");
  const headers=new Map();
- for(const {name,value} of event.responseHeaders||[]){const key=name.toLowerCase();if(headers.has(key)&&["content-type","content-security-policy","cache-control","x-robots-tag"].includes(key))throw Error("Duplicate diagnostic response policy");headers.set(key,value);}
+ for(const {name,value} of event.responseHeaders||[]){const key=name.toLowerCase();if(headers.has(key)&&["content-type","content-security-policy","cache-control","x-robots-tag","referrer-policy"].includes(key))throw Error("Duplicate diagnostic response policy");headers.set(key,value);}
+ if(headers.get("referrer-policy")!=="strict-origin")throw Error("Unexpected diagnostic referrer policy");
  const csp=headers.get("content-security-policy")||"";
  if(!/^text\/html(?:;|$)/i.test(headers.get("content-type")||"")||!/(?:^|[,\s])no-store(?:$|[,\s])/i.test(headers.get("cache-control")||"")||!/\bnoindex\b/i.test(headers.get("x-robots-tag")||"")||!csp.includes("default-src 'none'")||!csp.includes("frame-ancestors 'none'")||!/'nonce-[A-Za-z0-9+/=]+'/.test(csp)||csp.includes("'unsafe-eval'")||!csp.includes("https://www.gstatic.com/firebasejs/13.4.0/"))throw Error("Unexpected diagnostic response policy");
 }
