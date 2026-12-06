@@ -34,17 +34,17 @@ const {createCompetitionDemoServer,FILES,MIME}=require('./competition-demo-serve
     const authControlIds=['loginIdentity','loginPassword','loginSubmit','registerEmail','registerPassword','confirmPassword','registerConsent','registerSubmit','loginResendVerification','loginSignOut'];
     for(const id of authControlIds){
       const tag=signin.match(new RegExp('<(?:input|button)\\b[^>]*\\bid="'+id+'"[^>]*>'))?.[0];
-      check(Boolean(tag&&/\\bdisabled\\b/.test(tag)),'auth control initially disabled: '+id);
+      check(Boolean(tag&&/\bdisabled\b/.test(tag)),'auth control initially disabled: '+id);
     }
     for(const id of ['loginForm','registerForm','loginFeedback','registerFeedback','loginContinue','loginStaffInvitation','loginRecovery'])check(signin.includes('id="'+id+'"'),'preserved auth contract: '+id);
     for(const page of [signin,register]){
       check(page.includes('Independent student prototype.')&&page.includes('never enter government, banking or other service credentials'),'auth disclosure');
       check(page.includes('name="robots" content="noindex, nofollow"'),'auth noindex');
-      check(!/<input\\b[^>]*(?:id|name)="(?:regNic|regPhone|authMfaCode|authEmailOrNic|recCode)"/i.test(page),'no incoming sensitive input controls');
+      check(!/<input\b[^>]*(?:id|name)="(?:regNic|regPhone|authMfaCode|authEmailOrNic|recCode)"/i.test(page),'no incoming sensitive input controls');
       check(page.includes('class="hm-account-steps"'),'registration guidance present');
     }
     check(register.includes('href="signin.html#create-account"'),'shared registration route');
-    check(!/<form\\b/i.test(register),'registration remains single shared form');
+    check(!/<form\b/i.test(register),'registration remains single shared form');
     for(const p of ['/../Backend/firestore.rules','/%2e%2e/Backend/firestore.rules','/index.html?x=1','//index.html','/./index.html','/INDEX.HTML','/Backend/functions/package.json','/.git/config','/.env','/api/gateway','/demo/lifepath.html','/tests/service-catalog.test.mjs','/assets/images/logo/header.jpeg']) check((await req(p)).code===404,'deny '+p);
     check((await req('/index.html','GET',{Host:'localhost:'+port})).code===403,'noncanonical Host');
     check((await req('/index.html','GET',{Origin:'https://invalid.example'})).code===403,'foreign Origin');
