@@ -1,0 +1,1647 @@
+{
+  "schemaVersion": 1,
+  "scope": "Competition-only reconciliation review; no deployment authorization",
+  "acceptedBaseline": "243cb62527bb632309f7e63f3301ea14879cf1c7",
+  "incomingPR": 29,
+  "incomingHead": "a7b23dc54183a264bf3b6074d6b9ec763dcb6145",
+  "hostedReviewHead": "00e0fc35a98954a7ea842013f7aa8e7df9e58ff9",
+  "counts": {
+    "different": 84,
+    "incoming-only": 80,
+    "incoming-removed": 50,
+    "identical": 19
+  },
+  "paths": [
+    {
+      "path": "Frontend/ai-assistance/ai-assistance.html",
+      "baseline": "b053ed695d877e15e66c02dcc6b7cd5824bb6dbd",
+      "incoming": "d6ff8f99be47f2956fe78658adef01f27f1c976f",
+      "state": "different",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/ai-assistance/assets/images/logo.jpeg",
+      "baseline": null,
+      "incoming": "c856d66db2d92c81c303a53343e79d9bc109ee93",
+      "state": "incoming-only",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/ai-assistance/scripts/components/dropdown.js",
+      "baseline": null,
+      "incoming": "a5762b1c01a17723e48e84a9a2c9a3149d08ebc0",
+      "state": "incoming-only",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/ai-assistance/scripts/components/modal.js",
+      "baseline": null,
+      "incoming": "127f675a0f48562d2d5b7d8bd4804958fcef00ac",
+      "state": "incoming-only",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/ai-assistance/scripts/components/toast.js",
+      "baseline": null,
+      "incoming": "2a6dbefb15ce97a527be35c328b93b9a03fc14c4",
+      "state": "incoming-only",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/ai-assistance/scripts/components/tooltip.js",
+      "baseline": null,
+      "incoming": "fbeee206b670f24728eebb0d758934bf7afe8fe9",
+      "state": "incoming-only",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/ai-assistance/scripts/core/app.js",
+      "baseline": null,
+      "incoming": "aa73c79800c3e5ef48b40110eab715301c6e6dab",
+      "state": "incoming-only",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/ai-assistance/scripts/core/config.js",
+      "baseline": null,
+      "incoming": "a6cc89a68243577d0467c912adc6dc7334f095d3",
+      "state": "incoming-only",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/ai-assistance/scripts/core/state.js",
+      "baseline": null,
+      "incoming": "53d686a8a83a6b2013b5e8af7e7976a31ab8be7c",
+      "state": "incoming-only",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/ai-assistance/scripts/features/ai-assistance/ai-assistance.js",
+      "baseline": null,
+      "incoming": "7d04c2af01a7c4708fde6573966a90226b469366",
+      "state": "incoming-only",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/ai-assistance/scripts/features/ai-assistance/attachment-handler.js",
+      "baseline": null,
+      "incoming": "52905f43e3042cf3bd4bd60a6e1cd5c8dc8cdeeb",
+      "state": "incoming-only",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/ai-assistance/scripts/features/ai-assistance/camera-handler.js",
+      "baseline": null,
+      "incoming": "70e68e37395575b1384089534018ec77681c0ba2",
+      "state": "incoming-only",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/ai-assistance/scripts/features/ai-assistance/chat-history.js",
+      "baseline": null,
+      "incoming": "81819517545d4aa1d3ae3564c00df36642b5e1da",
+      "state": "incoming-only",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/ai-assistance/scripts/features/ai-assistance/chat-interface.js",
+      "baseline": null,
+      "incoming": "9f7d2556a401821c74c1fa9625ffae5a6c0a2d9c",
+      "state": "incoming-only",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/ai-assistance/scripts/features/ai-assistance/document-renderer.js",
+      "baseline": null,
+      "incoming": "d6d6299d03b4ce06cc80b82f3e1ccdc4cf2954ef",
+      "state": "incoming-only",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/ai-assistance/scripts/features/ai-assistance/input-handler.js",
+      "baseline": null,
+      "incoming": "cf300d81f58ae287d6a2b61a9849cbd45dd8f924",
+      "state": "incoming-only",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/ai-assistance/scripts/features/ai-assistance/journey-renderer.js",
+      "baseline": null,
+      "incoming": "8de634d5be1c34957bf4f6c21bdbbcb6c97d3cf5",
+      "state": "incoming-only",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/ai-assistance/scripts/features/ai-assistance/markdown-renderer.js",
+      "baseline": null,
+      "incoming": "c61c1b6c60d547d2934013fb39c7416de05e2bcd",
+      "state": "incoming-only",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/ai-assistance/scripts/features/ai-assistance/message-renderer.js",
+      "baseline": null,
+      "incoming": "c960199f0cda3ffd29d06e4c44313c797b02c389",
+      "state": "incoming-only",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/ai-assistance/scripts/features/ai-assistance/response-state.js",
+      "baseline": null,
+      "incoming": "f9bf85634434b36154e46ab9c3fb25966c455789",
+      "state": "incoming-only",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/ai-assistance/scripts/features/ai-assistance/service-renderer.js",
+      "baseline": null,
+      "incoming": "031a2f297457f10f98b0bfc23f19b9634e3d0f7d",
+      "state": "incoming-only",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/ai-assistance/scripts/features/ai-assistance/smart-access.js",
+      "baseline": null,
+      "incoming": "020235aa9ac0a49b8216ff9ab49e5e751deb0f88",
+      "state": "incoming-only",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/ai-assistance/scripts/features/ai-assistance/ui-state.js",
+      "baseline": null,
+      "incoming": "d5e34a0cda3029c3118470d0acf444d17b04189e",
+      "state": "incoming-only",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/ai-assistance/scripts/features/ai-assistance/voice-input.js",
+      "baseline": null,
+      "incoming": "7d5ea898d89bf74d11cfb65a3fd301e10d7047f3",
+      "state": "incoming-only",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/ai-assistance/scripts/features/ai-assistance/voice-mode.js",
+      "baseline": null,
+      "incoming": "53594959cee6779d111c0c869f1ef676ff74ff59",
+      "state": "incoming-only",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/ai-assistance/scripts/features/ai-assistance/voice-output.js",
+      "baseline": null,
+      "incoming": "442f810178dec3d4545a37c3b061b28444387b38",
+      "state": "incoming-only",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/ai-assistance/scripts/localization/language-manager.js",
+      "baseline": null,
+      "incoming": "e6cea2a8b2f22bd1c60e7a3fff7279d05dca6883",
+      "state": "incoming-only",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/ai-assistance/scripts/localization/translations.js",
+      "baseline": null,
+      "incoming": "54ef2cdd7d52825779adacf8559eb2f40af6f7e5",
+      "state": "incoming-only",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/ai-assistance/scripts/services/ai-service.js",
+      "baseline": null,
+      "incoming": "5fc48f6d8c9ce5652a21f472a42b43267652359e",
+      "state": "incoming-only",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/ai-assistance/scripts/services/mock-ai-service.js",
+      "baseline": null,
+      "incoming": "12431c0c28c0558fce31406173e1a92b7c9b4313",
+      "state": "incoming-only",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/ai-assistance/scripts/services/storage-service.js",
+      "baseline": null,
+      "incoming": "a17e6fb0a32dbb28139166ab451c14187360275d",
+      "state": "incoming-only",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/ai-assistance/scripts/utils/dom.js",
+      "baseline": null,
+      "incoming": "b8f97bb74ea309b64d75d583a62e421c081d4318",
+      "state": "incoming-only",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/ai-assistance/scripts/utils/helpers.js",
+      "baseline": null,
+      "incoming": "8700d2c9a3d835f2510e33cc984eb3f9dbbb347d",
+      "state": "incoming-only",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/ai-assistance/scripts/utils/validators.js",
+      "baseline": null,
+      "incoming": "fa620324e2874a59883f7347dfe1c2bd2d5b56cc",
+      "state": "incoming-only",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/ai-assistance/styles/base/global.css",
+      "baseline": null,
+      "incoming": "13dcbe3ca238f1969e3f92a3569f1aae5bc33361",
+      "state": "incoming-only",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/ai-assistance/styles/base/reset.css",
+      "baseline": null,
+      "incoming": "c25b262910c6262c58cf8a82ba2254a5009f0e05",
+      "state": "incoming-only",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/ai-assistance/styles/base/variables.css",
+      "baseline": null,
+      "incoming": "f4eff1eac2019729294201190c4169d8f0b8d894",
+      "state": "incoming-only",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/ai-assistance/styles/components/buttons.css",
+      "baseline": null,
+      "incoming": "0325a150ade205dbdb502560377de995a34e44f8",
+      "state": "incoming-only",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/ai-assistance/styles/components/cards.css",
+      "baseline": null,
+      "incoming": "14f29aadb634ecbe6828b363e61a393554eca59f",
+      "state": "incoming-only",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/ai-assistance/styles/components/chat-bubbles.css",
+      "baseline": null,
+      "incoming": "f37cfacba8b508865ef2d692b0815cb71e53fc33",
+      "state": "incoming-only",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/ai-assistance/styles/components/input-composer.css",
+      "baseline": null,
+      "incoming": "3ff70b48255895dfc8e0594716e29b191638a506",
+      "state": "incoming-only",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/ai-assistance/styles/components/modals.css",
+      "baseline": null,
+      "incoming": "3a2e06f61244f6cc2701bcf77c3f1ce24a18eef4",
+      "state": "incoming-only",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/ai-assistance/styles/components/notifications.css",
+      "baseline": null,
+      "incoming": "c83f09a96e7533eab524ba13a467fe1ff432a1a3",
+      "state": "incoming-only",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/ai-assistance/styles/components/response-status.css",
+      "baseline": null,
+      "incoming": "59d18987c5b50c6983077a903f72a54ec46368e1",
+      "state": "incoming-only",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/ai-assistance/styles/components/tooltips.css",
+      "baseline": null,
+      "incoming": "370b5e24f51c005a532488b4d6e9be0c60349670",
+      "state": "incoming-only",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/ai-assistance/styles/layouts/main-layout.css",
+      "baseline": null,
+      "incoming": "a18528cd765d3f1aab4971cd071834e554b47d47",
+      "state": "incoming-only",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/ai-assistance/styles/layouts/responsive.css",
+      "baseline": null,
+      "incoming": "cb4ca7121e7b743d1d9ec3dc74660a81e21e4830",
+      "state": "incoming-only",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/ai-assistance/styles/layouts/sidebar.css",
+      "baseline": null,
+      "incoming": "36c820a0286f0e2abc4fcf039804e47e0abc53d0",
+      "state": "incoming-only",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/ai-assistance/styles/main.css",
+      "baseline": null,
+      "incoming": "d1f5bdaa63ca65b670fe4f6f0adcee675d9e965d",
+      "state": "incoming-only",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/ai-assistance/styles/pages/ai-assistance/ai-assistance.css",
+      "baseline": null,
+      "incoming": "3c5dd3c7e69128e79aeb725904735934f94588b6",
+      "state": "incoming-only",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/ai-assistance/styles/pages/ai-assistance/chat-area.css",
+      "baseline": null,
+      "incoming": "7f4831de08215f756d833b61d61fd1e97b3aadb1",
+      "state": "incoming-only",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/ai-assistance/styles/pages/ai-assistance/document-cards.css",
+      "baseline": null,
+      "incoming": "4e1a10c3f33446e79473d06703d440b8d1e8f551",
+      "state": "incoming-only",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/ai-assistance/styles/pages/ai-assistance/journey-panel.css",
+      "baseline": null,
+      "incoming": "16d469c75dbb243ace637ab22373718915b078c0",
+      "state": "incoming-only",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/ai-assistance/styles/pages/ai-assistance/service-cards.css",
+      "baseline": null,
+      "incoming": "9a77247fa29dc8d40bc6b7996c80403f5ce85833",
+      "state": "incoming-only",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/ai-assistance/styles/pages/ai-assistance/smart-access.css",
+      "baseline": null,
+      "incoming": "d93b61d4cc432cc7871fc4143381b5c31a76d6c5",
+      "state": "incoming-only",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/ai-assistance/styles/pages/ai-assistance/voice-interface.css",
+      "baseline": null,
+      "incoming": "d6de68da6fd1dfa128a892efe445fa0040907d4e",
+      "state": "incoming-only",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/ai-assistance/styles/pages/ai-assistance/welcome-screen.css",
+      "baseline": null,
+      "incoming": "ebff3e159fed996b737d7a4811ab92cd7a539aa5",
+      "state": "incoming-only",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/assets/documents/identity/nic-application.pdf",
+      "baseline": null,
+      "incoming": "35257a2e2d5f3c13a7ca5e81b1e1f2862eb3cfad",
+      "state": "incoming-only",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/assets/documents/passport/passport-application.pdf",
+      "baseline": null,
+      "incoming": "4e64903e562626447e6dee7234694bf09ff5d9cf",
+      "state": "incoming-only",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/assets/images/ai/hari-ai-hologram.png",
+      "baseline": "a94f4d0bbb50a257c3451a016b074191166ffe80",
+      "incoming": null,
+      "state": "incoming-removed",
+      "decision": "preserve-baseline-pending-review"
+    },
+    {
+      "path": "Frontend/assets/images/categories/agriculture.jpg",
+      "baseline": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "incoming": null,
+      "state": "incoming-removed",
+      "decision": "preserve-baseline-pending-review"
+    },
+    {
+      "path": "Frontend/assets/images/categories/business.jpg",
+      "baseline": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "incoming": null,
+      "state": "incoming-removed",
+      "decision": "preserve-baseline-pending-review"
+    },
+    {
+      "path": "Frontend/assets/images/categories/education.jpg",
+      "baseline": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "incoming": null,
+      "state": "incoming-removed",
+      "decision": "preserve-baseline-pending-review"
+    },
+    {
+      "path": "Frontend/assets/images/categories/employment.jpg",
+      "baseline": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "incoming": null,
+      "state": "incoming-removed",
+      "decision": "preserve-baseline-pending-review"
+    },
+    {
+      "path": "Frontend/assets/images/categories/health.jpg",
+      "baseline": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "incoming": null,
+      "state": "incoming-removed",
+      "decision": "preserve-baseline-pending-review"
+    },
+    {
+      "path": "Frontend/assets/images/categories/immigration.jpg",
+      "baseline": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "incoming": null,
+      "state": "incoming-removed",
+      "decision": "preserve-baseline-pending-review"
+    },
+    {
+      "path": "Frontend/assets/images/categories/land.jpg",
+      "baseline": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "incoming": null,
+      "state": "incoming-removed",
+      "decision": "preserve-baseline-pending-review"
+    },
+    {
+      "path": "Frontend/assets/images/categories/personal-documents.jpg",
+      "baseline": "7fa982f7a7aa88452f48b0302af06c6041600e8a",
+      "incoming": null,
+      "state": "incoming-removed",
+      "decision": "preserve-baseline-pending-review"
+    },
+    {
+      "path": "Frontend/assets/images/categories/police.jpg",
+      "baseline": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "incoming": null,
+      "state": "incoming-removed",
+      "decision": "preserve-baseline-pending-review"
+    },
+    {
+      "path": "Frontend/assets/images/categories/social-welfare.jpg",
+      "baseline": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "incoming": null,
+      "state": "incoming-removed",
+      "decision": "preserve-baseline-pending-review"
+    },
+    {
+      "path": "Frontend/assets/images/categories/tax.jpg",
+      "baseline": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "incoming": null,
+      "state": "incoming-removed",
+      "decision": "preserve-baseline-pending-review"
+    },
+    {
+      "path": "Frontend/assets/images/categories/transportation.jpg",
+      "baseline": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "incoming": null,
+      "state": "incoming-removed",
+      "decision": "preserve-baseline-pending-review"
+    },
+    {
+      "path": "Frontend/assets/images/footer/footer-banner.jpeg",
+      "baseline": null,
+      "incoming": "d427a57a3c57352f58517ae686a3fa6dac6b6ff4",
+      "state": "incoming-only",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/assets/images/hero/hero-1.jpg",
+      "baseline": "c1a137b2e44a772b9cef39686db4a3509219ab65",
+      "incoming": "f2a166548b68ee1e49ac791acb8f88028e3849e7",
+      "state": "different",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/assets/images/hero/hero-2.jpg",
+      "baseline": "774cf1e644c407409d8c7f7748d20f34e67528a1",
+      "incoming": "80ad49ef2533f7f5a5e676323718f4ba62bccced",
+      "state": "different",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/assets/images/hero/hero-3.jpg",
+      "baseline": "ac901cfbe13aba10c4a3ee721db1381f56a55a2c",
+      "incoming": "f8f8b890058ce4c33f2f53150ab388822eed54a7",
+      "state": "different",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/assets/images/hero/hero-4.jpg",
+      "baseline": "403137e3c7e7c01b365a5623d16ee343a9273c5d",
+      "incoming": "4c1c73681c0475d2cda8bfc4218ded6568c5fa48",
+      "state": "different",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/assets/images/logo/header.jpeg",
+      "baseline": "b555b6aed88d4cc9b65c7360717148b9a203e073",
+      "incoming": "8c3342440006e91c8a0dc79d0e9c3c63436b117d",
+      "state": "different",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/assets/images/services/birth-certificate.jpeg",
+      "baseline": "5990584c17cecc02a126537e00a533490aa5aa94",
+      "incoming": "cc3645f4dd14ff0b35cd8c4cfb1ae3db19daba8c",
+      "state": "different",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/assets/images/services/driving-licence.png",
+      "baseline": "12df99cddf15090869a4005f5cf9f5b5a8da7656",
+      "incoming": "8acc5e8d463a09793d33d6b875d1a10cb1e00af6",
+      "state": "different",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/assets/images/services/marriage-certificate.png",
+      "baseline": "b96307c6755a2ba5da59d1262c283f9fdc8f6d45",
+      "incoming": "9ba6c2ee37c35072cff322d19f3d0ea9e812a47c",
+      "state": "different",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/assets/images/services/national-id.jpeg",
+      "baseline": "1d23ca501776e7b1e32839868d0301670bfa4596",
+      "incoming": "c23153b243ae0d45269e5d15b00aa8c88c937324",
+      "state": "different",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/assets/images/services/passport.png",
+      "baseline": "0a8a84cd3152cd2bd38679788ec7f78983478148",
+      "incoming": "53c51f062a35664f53f28bbd482a019fd05e8eef",
+      "state": "different",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/assets/images/services/police-clearance.png",
+      "baseline": "e186dae389be7b4aac7b58ac38324a01e08ccf88",
+      "incoming": "85cea4c384f4c22438645383da5d0f623f08d799",
+      "state": "different",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/assets/images/services/tin-registration.jpg",
+      "baseline": "485aa244e653618a35d54a93df37b50ec58bac21",
+      "incoming": "af93f334e61785307e4c8bbbc3913f8554d1ed16",
+      "state": "different",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/assets/images/services/vehicle-registration.jpeg",
+      "baseline": "da126ad18ee5a865534e87f5d704cbca6d300042",
+      "incoming": "c4e9db68433088a4e121142dab2469e098c98b44",
+      "state": "different",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/assets/models/ai-robot.glb",
+      "baseline": null,
+      "incoming": "c38630156833d5708499626982eba39ad41c58ee",
+      "state": "incoming-only",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/components/accessibility-panel.html",
+      "baseline": "dfee1be63f02bc41ace4caaab844b5cf816cedcb",
+      "incoming": "dfee1be63f02bc41ace4caaab844b5cf816cedcb",
+      "state": "identical",
+      "decision": "no-change-required"
+    },
+    {
+      "path": "Frontend/components/footer.html",
+      "baseline": "8c37db7b5c97da5acae64db2dcb385987143e5d8",
+      "incoming": "25c8419aa30b1a4fe8a8f48d4bad2a148793b99a",
+      "state": "different",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/components/header.html",
+      "baseline": "c574289da4c9d276a9af99d462401c9d7324b830",
+      "incoming": "ccca4365615f0b9140a2800994ceecee097dee35",
+      "state": "different",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/components/notification-panel.html",
+      "baseline": "92c89124f9848d7165dbf88fb3838c97e6304814",
+      "incoming": "92c89124f9848d7165dbf88fb3838c97e6304814",
+      "state": "identical",
+      "decision": "no-change-required"
+    },
+    {
+      "path": "Frontend/css/authentication.css",
+      "baseline": "4a1c6f5c6279f750d0267e3d707609e77d80c6b8",
+      "incoming": null,
+      "state": "incoming-removed",
+      "decision": "preserve-baseline-pending-review"
+    },
+    {
+      "path": "Frontend/css/digital-wallet.css",
+      "baseline": "5c848f7c10a76807c5a7d279a496d2f4764edb77",
+      "incoming": null,
+      "state": "incoming-removed",
+      "decision": "preserve-baseline-pending-review"
+    },
+    {
+      "path": "Frontend/css/services/birth-certificate.css",
+      "baseline": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "incoming": null,
+      "state": "incoming-removed",
+      "decision": "preserve-baseline-pending-review"
+    },
+    {
+      "path": "Frontend/css/services/driving-licence.css",
+      "baseline": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "incoming": null,
+      "state": "incoming-removed",
+      "decision": "preserve-baseline-pending-review"
+    },
+    {
+      "path": "Frontend/css/services/marriage-certificate.css",
+      "baseline": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "incoming": null,
+      "state": "incoming-removed",
+      "decision": "preserve-baseline-pending-review"
+    },
+    {
+      "path": "Frontend/css/services/national-id.css",
+      "baseline": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "incoming": null,
+      "state": "incoming-removed",
+      "decision": "preserve-baseline-pending-review"
+    },
+    {
+      "path": "Frontend/css/services/passport.css",
+      "baseline": "b3104985fdffc5c24adc8e67b847a8a3e2036baf",
+      "incoming": null,
+      "state": "incoming-removed",
+      "decision": "preserve-baseline-pending-review"
+    },
+    {
+      "path": "Frontend/css/services/police-clearance.css",
+      "baseline": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "incoming": null,
+      "state": "incoming-removed",
+      "decision": "preserve-baseline-pending-review"
+    },
+    {
+      "path": "Frontend/css/services/service-common.css",
+      "baseline": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "incoming": null,
+      "state": "incoming-removed",
+      "decision": "preserve-baseline-pending-review"
+    },
+    {
+      "path": "Frontend/css/services/tin-registration.css",
+      "baseline": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "incoming": null,
+      "state": "incoming-removed",
+      "decision": "preserve-baseline-pending-review"
+    },
+    {
+      "path": "Frontend/css/services/vehicle-revenue-licence.css",
+      "baseline": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "incoming": null,
+      "state": "incoming-removed",
+      "decision": "preserve-baseline-pending-review"
+    },
+    {
+      "path": "Frontend/css/style.css",
+      "baseline": "1467b10b909642ce3b077ae359bb1b61e1b030cd",
+      "incoming": null,
+      "state": "incoming-removed",
+      "decision": "preserve-baseline-pending-review"
+    },
+    {
+      "path": "Frontend/data/documents.json",
+      "baseline": null,
+      "incoming": "323a9ad73410dd2704606b8c178a21d046f30a36",
+      "state": "incoming-only",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/data/offices.json",
+      "baseline": null,
+      "incoming": "91fc3dbf60a80712f7735bf43130800004cb3090",
+      "state": "incoming-only",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/data/services.json",
+      "baseline": null,
+      "incoming": "b3d5648a5afb22b6f84ff735e0c1f7d8e8a73679",
+      "state": "incoming-only",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/home.html",
+      "baseline": "cd1b8164eee524814c9beb0056890499de0f1d7f",
+      "incoming": "79037364700b1bfacefe97dbca2a7af068382651",
+      "state": "different",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/index.html",
+      "baseline": "84d5c7314b25b563aafdb5175dc7224cc024ecf3",
+      "incoming": "1ce9b22edb03dd59ce10906b8aa172b420986b05",
+      "state": "different",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/js/authentication.js",
+      "baseline": "98fe2a4eaff07fad5f924e7e83bdacbfd24d3ccc",
+      "incoming": null,
+      "state": "incoming-removed",
+      "decision": "preserve-baseline-pending-review"
+    },
+    {
+      "path": "Frontend/js/hero-slideshow.js",
+      "baseline": "b0217a58fc9896f508bd4fd662a1378fa1da1768",
+      "incoming": null,
+      "state": "incoming-removed",
+      "decision": "preserve-baseline-pending-review"
+    },
+    {
+      "path": "Frontend/js/language.js",
+      "baseline": "fdbdc50bb26c32bcb87d2ba02ee98bac7e324e1b",
+      "incoming": null,
+      "state": "incoming-removed",
+      "decision": "preserve-baseline-pending-review"
+    },
+    {
+      "path": "Frontend/js/script.js",
+      "baseline": "99e4b9688590783acc6897b1ebdd430e33debdd1",
+      "incoming": null,
+      "state": "incoming-removed",
+      "decision": "preserve-baseline-pending-review"
+    },
+    {
+      "path": "Frontend/js/services/birth-certificate.js",
+      "baseline": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "incoming": null,
+      "state": "incoming-removed",
+      "decision": "preserve-baseline-pending-review"
+    },
+    {
+      "path": "Frontend/js/services/driving-licence.js",
+      "baseline": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "incoming": null,
+      "state": "incoming-removed",
+      "decision": "preserve-baseline-pending-review"
+    },
+    {
+      "path": "Frontend/js/services/marriage-certificate.js",
+      "baseline": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "incoming": null,
+      "state": "incoming-removed",
+      "decision": "preserve-baseline-pending-review"
+    },
+    {
+      "path": "Frontend/js/services/national-id.js",
+      "baseline": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "incoming": null,
+      "state": "incoming-removed",
+      "decision": "preserve-baseline-pending-review"
+    },
+    {
+      "path": "Frontend/js/services/passport.js",
+      "baseline": "419a51825c655e0108df72681b9e17c6a79d8cc5",
+      "incoming": null,
+      "state": "incoming-removed",
+      "decision": "preserve-baseline-pending-review"
+    },
+    {
+      "path": "Frontend/js/services/police-clearance.js",
+      "baseline": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "incoming": null,
+      "state": "incoming-removed",
+      "decision": "preserve-baseline-pending-review"
+    },
+    {
+      "path": "Frontend/js/services/service-common.js",
+      "baseline": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "incoming": null,
+      "state": "incoming-removed",
+      "decision": "preserve-baseline-pending-review"
+    },
+    {
+      "path": "Frontend/js/services/tin-registration.js",
+      "baseline": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "incoming": null,
+      "state": "incoming-removed",
+      "decision": "preserve-baseline-pending-review"
+    },
+    {
+      "path": "Frontend/js/services/vehicle-revenue-licence.js",
+      "baseline": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "incoming": null,
+      "state": "incoming-removed",
+      "decision": "preserve-baseline-pending-review"
+    },
+    {
+      "path": "Frontend/js/translations.js",
+      "baseline": "fce9f762c976d7bfc8405d96d8af03586e69c0a8",
+      "incoming": null,
+      "state": "incoming-removed",
+      "decision": "preserve-baseline-pending-review"
+    },
+    {
+      "path": "Frontend/js/wallet/digital-wallet.js",
+      "baseline": "343d859d38b035d0d9826eadd79c4b6202d41686",
+      "incoming": null,
+      "state": "incoming-removed",
+      "decision": "preserve-baseline-pending-review"
+    },
+    {
+      "path": "Frontend/locales/en.json",
+      "baseline": "7300c4ae1395d2d5b236a894af0bb7c098c20412",
+      "incoming": "b390ed1ca82ac87fcf790cdef1197aabc8c1d7dd",
+      "state": "different",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/locales/si.json",
+      "baseline": "a64eb0500f000cb1ee31b0bd59e16622257137a3",
+      "incoming": "50b11fbc8bbf2aa3468e346444eed94a6cc06c99",
+      "state": "different",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/locales/ta.json",
+      "baseline": "bd2393e53586f462b3b6578b4273078ef9214ec2",
+      "incoming": "82d276a68873f8b3b59203254b35bea2a757f1ec",
+      "state": "different",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/pages/AI-Assistance.html",
+      "baseline": "44a34a8a03210d26936b14013003941d127ec95f",
+      "incoming": null,
+      "state": "incoming-removed",
+      "decision": "preserve-baseline-pending-review"
+    },
+    {
+      "path": "Frontend/pages/ai-assistance/index.html",
+      "baseline": "04fdbdaf6ca9c5928864cd5ebd3405e8881a809a",
+      "incoming": "6330a6d4e145ec1f1d92e27f921a54c71b4421e9",
+      "state": "different",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/pages/applications/index.html",
+      "baseline": "e68e1dc0f0d4c28b2574d396bdb00ff887437f5a",
+      "incoming": "ca1e41fb2e70fc7f8a3473176238761486e509a3",
+      "state": "different",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/pages/appointments/index.html",
+      "baseline": "8081d8ccd57473e9dec56c280dd84fe0b5f226a5",
+      "incoming": "8e3236c4a7c9804cf0d4e1262b3d232e4da9fb00",
+      "state": "different",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/pages/authentication/forgot-password.html",
+      "baseline": "42e470017105b9723c6cbad209687ff4d860135c",
+      "incoming": "0d846475ee8244acf8f1e2da2496769b6066d598",
+      "state": "different",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/pages/authentication/register.html",
+      "baseline": "0c4a69e62421b053f5163e79fc314ce1fe67dea3",
+      "incoming": "9a8fa71e885eba920f8c5d102e0261e150f41f85",
+      "state": "different",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/pages/authentication/reset-password.html",
+      "baseline": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "incoming": null,
+      "state": "incoming-removed",
+      "decision": "preserve-baseline-pending-review"
+    },
+    {
+      "path": "Frontend/pages/authentication/security.html",
+      "baseline": "36c47eff2114149fbca0547daed011468399ff88",
+      "incoming": "eb9699696c4ac787670714f1880fca263ab819a3",
+      "state": "different",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/pages/authentication/signin.html",
+      "baseline": "fb87153fdf31cb8f2e2d91a3531f5d8344c2f80e",
+      "incoming": "1dba6a4b7bfd9061eb0499e4b118a7897c32aee7",
+      "state": "different",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/pages/dashboard/index.html",
+      "baseline": "3edc1761f160b31ebd1ecc1ca060f4d8be4f4418",
+      "incoming": "3202dbe39ec55271075fee410f9c02644cc84cfb",
+      "state": "different",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/pages/digital-profile.html",
+      "baseline": "582ccdc1488f3378f62a91f7abf0324dd8ce16db",
+      "incoming": "5db108166ed491b08a9a71fd56216b77c3463134",
+      "state": "different",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/pages/digital-wallet.html",
+      "baseline": "71fabb67d981b4b2452bcd553439804686a69fb4",
+      "incoming": "8039e5eb87da1ae923f68a9b0784da7cefb32fc5",
+      "state": "different",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/pages/emergency/index.html",
+      "baseline": "d819af7e5ba7367214f19ef666b9f6fbb6c44c6a",
+      "incoming": "eaf854c6caa9cf2d9f75dd8e6964a4bce7c0b101",
+      "state": "different",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/pages/feedback/index.html",
+      "baseline": "a33921e14e9a56109d861be594fcad34a2c23311",
+      "incoming": "b2314948c27e7ddc125bc94529b6dfb89a664711",
+      "state": "different",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/pages/info/index.html",
+      "baseline": "0f46b0c86d2f67e7b3b3518c2071870e2c53ec32",
+      "incoming": "2b1268abfd1d6ecf06134a6c8d6b3d267e1c1dd0",
+      "state": "different",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/pages/info/privacy-policy.html",
+      "baseline": null,
+      "incoming": "ffe254e65d62e4959c0c1871b2d1c93884d24946",
+      "state": "incoming-only",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/pages/info/terms-and-conditions.html",
+      "baseline": null,
+      "incoming": "328f1acd3eab39fdfebf444a486f31aeb1773d65",
+      "state": "incoming-only",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/pages/notifications/index.html",
+      "baseline": "bbc9a4aa334291656409dd58cb3eb770ea3b55bd",
+      "incoming": "0884baf46742f114e4ff678726d8c472dfc1408e",
+      "state": "different",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/pages/payments/index.html",
+      "baseline": "04c7c8a92b3d355a7daa39b9d7f072905b9cc854",
+      "incoming": "e1d0d21460d835d73f63deefabcb1c21d9a66e03",
+      "state": "different",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/pages/service-details/birth-certificate.html",
+      "baseline": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "incoming": null,
+      "state": "incoming-removed",
+      "decision": "preserve-baseline-pending-review"
+    },
+    {
+      "path": "Frontend/pages/service-details/driving-licence.html",
+      "baseline": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "incoming": null,
+      "state": "incoming-removed",
+      "decision": "preserve-baseline-pending-review"
+    },
+    {
+      "path": "Frontend/pages/service-details/marriage-certificate.html",
+      "baseline": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "incoming": null,
+      "state": "incoming-removed",
+      "decision": "preserve-baseline-pending-review"
+    },
+    {
+      "path": "Frontend/pages/service-details/national-id.html",
+      "baseline": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "incoming": null,
+      "state": "incoming-removed",
+      "decision": "preserve-baseline-pending-review"
+    },
+    {
+      "path": "Frontend/pages/service-details/passport.html",
+      "baseline": "bf4da9a6bd93b9acabb94a9c05e1f7f8e1b12942",
+      "incoming": null,
+      "state": "incoming-removed",
+      "decision": "preserve-baseline-pending-review"
+    },
+    {
+      "path": "Frontend/pages/service-details/police-clearance.html",
+      "baseline": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "incoming": null,
+      "state": "incoming-removed",
+      "decision": "preserve-baseline-pending-review"
+    },
+    {
+      "path": "Frontend/pages/service-details/tin-registration.html",
+      "baseline": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "incoming": null,
+      "state": "incoming-removed",
+      "decision": "preserve-baseline-pending-review"
+    },
+    {
+      "path": "Frontend/pages/service-details/vehicle-revenue-licence.html",
+      "baseline": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "incoming": null,
+      "state": "incoming-removed",
+      "decision": "preserve-baseline-pending-review"
+    },
+    {
+      "path": "Frontend/pages/services/index.html",
+      "baseline": "eb6a7a977687f8f24d89e00f4d7e83e5a4a816e8",
+      "incoming": "6a7d3b278177d193265fb10d8e68ed223f84810f",
+      "state": "different",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/pages/services/online/detail.html",
+      "baseline": "0bd46733acd2071b1facd7b66fe34a07e91d1121",
+      "incoming": "669d3699031e558346f137f80309956776326131",
+      "state": "different",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/pages/services/online/index.html",
+      "baseline": "c940eb11a12ea8d37e52bbd52d058ea25e7fc87b",
+      "incoming": "2d5e7d76d9e2f3650b6cb9bf842b710234138972",
+      "state": "different",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/pages/services/physical/detail.html",
+      "baseline": "7ad0af5d985710a805fc10f3b1212d293a70c55b",
+      "incoming": "f22efb56017e2b82f85f932bc0f9aba33ccae778",
+      "state": "different",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/pages/services/physical/index.html",
+      "baseline": "0ae4137384c6eee2307cca317c5d112b7fff1af9",
+      "incoming": "4a7ae34dc14a3be152e86cbbc1728824d61065e9",
+      "state": "different",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/pages/services/physical/office-profile.html",
+      "baseline": "afbd05179151d281b6ac40f6788ee3b4a33a49d2",
+      "incoming": "a588529e533020b402870fa409bec310bf71b9f1",
+      "state": "different",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/pages/services/physical/passport.html",
+      "baseline": "29d23923246dd50a5da447ab56c5d19be738b88c",
+      "incoming": "37bdce0ce17f7416392c7ff6be903dec0f6f0041",
+      "state": "different",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/scripts/ai/ai-assistant.js",
+      "baseline": "704e53ba034df4a49a9c267a48867b55c35c146f",
+      "incoming": "c8f877c8b419344fafebf0bee261ddb933e819d3",
+      "state": "different",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/scripts/applications/applications.js",
+      "baseline": "d6888f8e2efb4513ef9326cf17da4140d5929f02",
+      "incoming": "5939a63434f44a72fd3d0206f087186e25c711af",
+      "state": "different",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/scripts/components/footer.js",
+      "baseline": "0581f1244c9e11de0c2ff87d342cc193e53940c4",
+      "incoming": "0581f1244c9e11de0c2ff87d342cc193e53940c4",
+      "state": "identical",
+      "decision": "no-change-required"
+    },
+    {
+      "path": "Frontend/scripts/components/header.js",
+      "baseline": "d9d176e3acbdc9f02276ff1bfa538309beb0e3a8",
+      "incoming": "3368054870dd7f366ecb14e125712fca808f1412",
+      "state": "different",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/scripts/components/notifications.js",
+      "baseline": "83da7e8e4f6254310096fa7b283b40148d2355bd",
+      "incoming": "4c27129dfe493476f2289731857afdfe15863e26",
+      "state": "different",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/scripts/core/accessibility.js",
+      "baseline": "2baf0c575a243d2685c7d832fbcc1e9cad404cb0",
+      "incoming": "21915171b53e43a4a4d93233946eb4539e91ec5d",
+      "state": "different",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/scripts/core/app.js",
+      "baseline": "a98e8730b2fbde911521944d7f11ba82e2c62df2",
+      "incoming": "d4e2c19e43ea754ae4d4d865cf1eb681bc4333ef",
+      "state": "different",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/scripts/core/component-loader.js",
+      "baseline": "7ea07a7761350acbcfdc57bef2358282e351b5f4",
+      "incoming": "60383f9743da91a2a680cfbbc4a61f89bf34f5f7",
+      "state": "different",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/scripts/core/config.js",
+      "baseline": "353154da6b5d75769e5251645fc04b90abb3228a",
+      "incoming": "ee742ba479af6fcb59a6aedcf490094ee8ebb846",
+      "state": "different",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/scripts/core/i18n.js",
+      "baseline": "9aa7f9fe63a8b7fbb569ee32fc39683ff2a35778",
+      "incoming": "7e40367af84c67ef26c572a933fc57690a2ae112",
+      "state": "different",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/scripts/core/prepaint.js",
+      "baseline": null,
+      "incoming": "ea414dde7657a80da4d27821abd4bfbcca0ddc10",
+      "state": "incoming-only",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/scripts/core/theme.js",
+      "baseline": "0d2e41a46d918be6d9f27c575c503d622b1f1c32",
+      "incoming": "d90e0cba0d4fb07a2cc7088db2d462f656d9a201",
+      "state": "different",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/scripts/modules/ai-assistance/robot-3d.js",
+      "baseline": null,
+      "incoming": "8453a7eaec2a79cdf8a4a24c4048d24318808f0d",
+      "state": "incoming-only",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/scripts/pages/appointments.js",
+      "baseline": "d6888f8e2efb4513ef9326cf17da4140d5929f02",
+      "incoming": "032986c9a8e544080cf48af876b5e3334a831266",
+      "state": "different",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/scripts/pages/authentication.js",
+      "baseline": "cd6f4a791fd125238ea87693fb9c5b9cc25cdeea",
+      "incoming": "ff9ea4afc67fd0e3142d9f7c2173d08cd0bdca11",
+      "state": "different",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/scripts/pages/dashboard.js",
+      "baseline": "d6888f8e2efb4513ef9326cf17da4140d5929f02",
+      "incoming": "60feda7eed975de1e0bb2e125646138f8cf103b0",
+      "state": "different",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/scripts/pages/digital-profile.js",
+      "baseline": "76b2dda5ea308ff5a99c46fd50f93ad7d2f8697c",
+      "incoming": "ba98fc48a55877a554d74ea2327ee750b9bb579e",
+      "state": "different",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/scripts/pages/digital-wallet.js",
+      "baseline": "2611bac15b200a5eb2f6f996933bc95f21f565d0",
+      "incoming": "97c3714d7b3133c5da0a543906c9a2732d1182bc",
+      "state": "different",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/scripts/pages/emergency.js",
+      "baseline": "4d3a081c8cc9dae731d1a29390dc73940044e125",
+      "incoming": "bda86af6d0aada0cf4c79619acd7f1ee72b31a9f",
+      "state": "different",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/scripts/pages/feedback.js",
+      "baseline": "4d3a081c8cc9dae731d1a29390dc73940044e125",
+      "incoming": "cc24d1859905ddc1b95a6ad572e992ad8a7688a4",
+      "state": "different",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/scripts/pages/home.js",
+      "baseline": "417f6def290fd80fa62c683fcd9b120ff711bd79",
+      "incoming": "37c86283aec37521ae70ea4f9b449dacffa8a020",
+      "state": "different",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/scripts/pages/info.js",
+      "baseline": "4d3a081c8cc9dae731d1a29390dc73940044e125",
+      "incoming": "7ad442fa292549bd57931800467353452f5a4fc0",
+      "state": "different",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/scripts/pages/legal.js",
+      "baseline": null,
+      "incoming": "70ac7d7bb36e6926abb307a9ef0f2c83da1fbe26",
+      "state": "incoming-only",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/scripts/pages/notifications.js",
+      "baseline": "2ce06a4177e1c5002f01ab9bd2c3928ef4629f45",
+      "incoming": "51de607fe8935469ae6a00caa0868af3d7eede9e",
+      "state": "different",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/scripts/pages/payments.js",
+      "baseline": "4d3a081c8cc9dae731d1a29390dc73940044e125",
+      "incoming": "47a1e43fb0ac268bae76fcbf7d7df89b1586bc03",
+      "state": "different",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/scripts/services/map-service.js",
+      "baseline": null,
+      "incoming": "71c9c5c42635df3bb5c893b5a35f40f3676a95c1",
+      "state": "incoming-only",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/scripts/services/office-profile.js",
+      "baseline": null,
+      "incoming": "b1dac4d29fe24ae61c86e191910f48acbe990f4f",
+      "state": "incoming-only",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/scripts/services/online-service.js",
+      "baseline": null,
+      "incoming": "f47e7e507779eeec6076293959984fba1091c5d9",
+      "state": "incoming-only",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/scripts/services/physical-service.js",
+      "baseline": null,
+      "incoming": "1dc69f0b9abcb98fb9c8edf28e38fb5b112e8e61",
+      "state": "incoming-only",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/scripts/services/physical/passport.js",
+      "baseline": null,
+      "incoming": "235f316273518135a953324edb9b7d1af1039871",
+      "state": "incoming-only",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/scripts/services/services-catalog.js",
+      "baseline": "2b00e6eecce8e6adfc29923cb82b84bedb925b78",
+      "incoming": "5e9fe427d2e6ac05b0084d5280a0e7f439f52a41",
+      "state": "different",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/scripts/utils/dom.js",
+      "baseline": "518376a8a2e1ac90e027540e7c15dc71e85cc721",
+      "incoming": "518376a8a2e1ac90e027540e7c15dc71e85cc721",
+      "state": "identical",
+      "decision": "no-change-required"
+    },
+    {
+      "path": "Frontend/scripts/utils/formatters.js",
+      "baseline": null,
+      "incoming": "42cc3e8a545f6fdca18bef74356e7327a9e16179",
+      "state": "incoming-only",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/scripts/utils/storage.js",
+      "baseline": "c0ad021e7ad4cc823e710c3e78b543a2eb2b267a",
+      "incoming": "e5ca58b3ae9d8c72c52feb2b10f10a2681a8ba5e",
+      "state": "different",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/scripts/utils/validation.js",
+      "baseline": null,
+      "incoming": "dbb06a87af43e5f8017523c4bd4e356d74de571e",
+      "state": "incoming-only",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/styles/base/global.css",
+      "baseline": "06bafb4a11a716a7e3ee1c9a22171335a97e3434",
+      "incoming": "155d8fa8222b69ac46ab6c0c48fbc850f3f9c49c",
+      "state": "different",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/styles/base/reset.css",
+      "baseline": "fbf76154478b105c7047a42a7520179ba856be00",
+      "incoming": "fbf76154478b105c7047a42a7520179ba856be00",
+      "state": "identical",
+      "decision": "no-change-required"
+    },
+    {
+      "path": "Frontend/styles/base/typography.css",
+      "baseline": "90eb15a9e44611a1057624a014c7535ef57edc06",
+      "incoming": "90eb15a9e44611a1057624a014c7535ef57edc06",
+      "state": "identical",
+      "decision": "no-change-required"
+    },
+    {
+      "path": "Frontend/styles/base/utilities.css",
+      "baseline": "35cb6a8a66d9aec45db12e97670bc09f2cac4a89",
+      "incoming": "35cb6a8a66d9aec45db12e97670bc09f2cac4a89",
+      "state": "identical",
+      "decision": "no-change-required"
+    },
+    {
+      "path": "Frontend/styles/base/variables.css",
+      "baseline": "43a6691cde9e4ca7977209867934ffa7394e83dc",
+      "incoming": "18cdbea86f82a37d30996b1bb790b1f761f73752",
+      "state": "different",
+      "decision": "port-only-two-text-color-tokens"
+    },
+    {
+      "path": "Frontend/styles/components/accessibility.css",
+      "baseline": "fd4a75126f8099cc1696efac5868c648e6454dd1",
+      "incoming": "fd4a75126f8099cc1696efac5868c648e6454dd1",
+      "state": "identical",
+      "decision": "no-change-required"
+    },
+    {
+      "path": "Frontend/styles/components/accordions.css",
+      "baseline": "96765267dcaa79f7f75a07f5e21252d265766c03",
+      "incoming": "96765267dcaa79f7f75a07f5e21252d265766c03",
+      "state": "identical",
+      "decision": "no-change-required"
+    },
+    {
+      "path": "Frontend/styles/components/alerts.css",
+      "baseline": "9c8467c533fd68864267700c859d5d573709cbf2",
+      "incoming": "0ec03ecf99c83f0bf2e2ad6d1384ab9e0788662d",
+      "state": "different",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/styles/components/badges.css",
+      "baseline": "1da709780a232bdc02b06e276657699abd3cd466",
+      "incoming": "a1023f213e791f6a2b5745ac2d46bc100189fccb",
+      "state": "different",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/styles/components/breadcrumbs.css",
+      "baseline": "46305874ca5af393591315d04ee6ae875578c77b",
+      "incoming": "46305874ca5af393591315d04ee6ae875578c77b",
+      "state": "identical",
+      "decision": "no-change-required"
+    },
+    {
+      "path": "Frontend/styles/components/buttons.css",
+      "baseline": "3aa78827545607f4a9e85ce152655f895befbfd2",
+      "incoming": "8f9e2d80ca79be720c2824933fdc0357fe35ebeb",
+      "state": "different",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/styles/components/cards.css",
+      "baseline": "76f6ab2fff092868f4b1c05b790967b76204a4c1",
+      "incoming": "76f6ab2fff092868f4b1c05b790967b76204a4c1",
+      "state": "identical",
+      "decision": "no-change-required"
+    },
+    {
+      "path": "Frontend/styles/components/dropdowns.css",
+      "baseline": "2867d0fa54e51dec5efa762340d2dbda0743b22d",
+      "incoming": "2867d0fa54e51dec5efa762340d2dbda0743b22d",
+      "state": "identical",
+      "decision": "no-change-required"
+    },
+    {
+      "path": "Frontend/styles/components/footer.css",
+      "baseline": "2a4a6758bf1ace4fbebc30edb077278ccb5a7dde",
+      "incoming": "2ce0d0ba2ac23b1ab9cd40e88cef3615c4b334b7",
+      "state": "different",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/styles/components/forms.css",
+      "baseline": "9e606a7d43f1be06742f0c28fab68147b284bb22",
+      "incoming": "4001fceaa1938e19d7205768a56c55695fbf3538",
+      "state": "different",
+      "decision": "port-reviewed-form-error-styles"
+    },
+    {
+      "path": "Frontend/styles/components/header.css",
+      "baseline": "c9571ee7f2c61369a2d658e5f048349b484c968c",
+      "incoming": "cbdfe4cfcaaacf2ae7f138dcc274ad39b53979b9",
+      "state": "different",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/styles/components/loaders.css",
+      "baseline": "6cfdb168f3e116c95bffc8d783f91bdf7f36e6c5",
+      "incoming": "0c8b36ddd731928ba8a78c2067a8a3eb5a073320",
+      "state": "different",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/styles/components/modals.css",
+      "baseline": "8b70325c6198bd1136811464f6c36906aa3a04b0",
+      "incoming": "8b70325c6198bd1136811464f6c36906aa3a04b0",
+      "state": "identical",
+      "decision": "no-change-required"
+    },
+    {
+      "path": "Frontend/styles/components/modules.css",
+      "baseline": "6a74fde3a4f5f0bba3e4cc3e4bb60d1de48d9948",
+      "incoming": "6a74fde3a4f5f0bba3e4cc3e4bb60d1de48d9948",
+      "state": "identical",
+      "decision": "no-change-required"
+    },
+    {
+      "path": "Frontend/styles/components/notifications.css",
+      "baseline": "12fba7ed52f99d5890e05ce8623692d7e587630d",
+      "incoming": "b18ce55934a056d6633fe60d9270c65f093bb9b3",
+      "state": "different",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/styles/components/pagination.css",
+      "baseline": "a48901a1e1bdf30e8c96bc47a691e7357cfe2536",
+      "incoming": "20ba9a7dcc39abb7705e8cfc3e04f822d8f74391",
+      "state": "different",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/styles/components/progress.css",
+      "baseline": "bbb4b9c304bfc476a115ecf9c7337355fe86230e",
+      "incoming": "e6aa5ec028b4b8b885edc32af2428315f2d386a8",
+      "state": "different",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/styles/components/search.css",
+      "baseline": "5edac65a3100dfa32a83c0d71b9d62cc638cea59",
+      "incoming": "5edac65a3100dfa32a83c0d71b9d62cc638cea59",
+      "state": "identical",
+      "decision": "no-change-required"
+    },
+    {
+      "path": "Frontend/styles/components/tabs.css",
+      "baseline": "8265da8ed49889afb7b7c9087b1e114afcf5e4c0",
+      "incoming": "ffbafc209693fe1d44919db04ccb883afce1ed77",
+      "state": "different",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/styles/components/tooltips.css",
+      "baseline": "79e000f90f8a4754b9c2fdb6b38a3695b84d4e43",
+      "incoming": "79e000f90f8a4754b9c2fdb6b38a3695b84d4e43",
+      "state": "identical",
+      "decision": "no-change-required"
+    },
+    {
+      "path": "Frontend/styles/layouts/dashboard.css",
+      "baseline": "352ec1be23e4221d256b90746b938d38a763a169",
+      "incoming": "352ec1be23e4221d256b90746b938d38a763a169",
+      "state": "identical",
+      "decision": "no-change-required"
+    },
+    {
+      "path": "Frontend/styles/layouts/service-detail.css",
+      "baseline": "01c9d93b1668066a3715d89c30d851bc08b392b5",
+      "incoming": "01c9d93b1668066a3715d89c30d851bc08b392b5",
+      "state": "identical",
+      "decision": "no-change-required"
+    },
+    {
+      "path": "Frontend/styles/main.css",
+      "baseline": "e3e2903027099ce43866dfe5f59d210b135cbebe",
+      "incoming": "78133fdc24ab906039de43ca9a6a6b4399f05dd9",
+      "state": "different",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/styles/pages/ai-assistance.css",
+      "baseline": "7aeb352562ceaaf097602df8afa9657e1b9d86f9",
+      "incoming": "4d18695961d91ee373f52bff7ba37901bca7dfeb",
+      "state": "different",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/styles/pages/applications.css",
+      "baseline": null,
+      "incoming": "282efdace2b38a4f0f2be398311d8c5b31ab9c2d",
+      "state": "incoming-only",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/styles/pages/authentication.css",
+      "baseline": "89e8ad3711b28d8a72f9a2cbf52cac41511d535d",
+      "incoming": "7868a78a30abeeafdc26ce7f333a85e1a97095fe",
+      "state": "different",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/styles/pages/digital-profile.css",
+      "baseline": null,
+      "incoming": "3b5484e29213d9b97a90ab8f446836bb7dd2cff1",
+      "state": "incoming-only",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/styles/pages/digital-wallet.css",
+      "baseline": null,
+      "incoming": "bb9c1bcf6e2bc6b73ed18c02c930023971cf8b1c",
+      "state": "incoming-only",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/styles/pages/home.css",
+      "baseline": "a8e9423a042bd90c85320afc2f06ac89851bb8aa",
+      "incoming": "a8e9423a042bd90c85320afc2f06ac89851bb8aa",
+      "state": "identical",
+      "decision": "no-change-required"
+    },
+    {
+      "path": "Frontend/styles/pages/legal.css",
+      "baseline": null,
+      "incoming": "7a0dc0f751f290a865794c9ad0b69d35b1065daa",
+      "state": "incoming-only",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/styles/pages/services.css",
+      "baseline": "6b1bd9c3ef03b4607b3af8a3bd0488d6b00815a7",
+      "incoming": "73d8e9bfbe3c8f9da4ff228d6edca6f352657f91",
+      "state": "different",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/styles/pages/services/physical/passport.css",
+      "baseline": null,
+      "incoming": "742b59a3b9c3bd8ffcce203eadfd8efa41862875",
+      "state": "incoming-only",
+      "decision": "defer-pending-review"
+    },
+    {
+      "path": "Frontend/styles/themes/themes.css",
+      "baseline": "fce6576cbf1eca7057ceb8ca8791e832c36f75d8",
+      "incoming": "f7723806fa1aa7f395c85db3632fc347565436e7",
+      "state": "different",
+      "decision": "defer-pending-review"
+    }
+  ]
+}

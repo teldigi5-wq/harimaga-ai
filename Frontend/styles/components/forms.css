@@ -194,8 +194,21 @@
 
 .form-input.is-error,
 .form-textarea.is-error,
-.form-select.is-error {
+.form-select.is-error,
+.form-input.is-invalid,
+.form-textarea.is-invalid,
+.form-select.is-invalid {
     border-color: var(--color-danger);
+    box-shadow: 0 0 0 3px var(--color-danger-light);
+}
+
+.hm-field-error {
+    display: block;
+    margin-top: 0.25rem;
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-danger);
+    line-height: 1.45;
 }
 
 .form-input.is-success,
