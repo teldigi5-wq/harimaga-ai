@@ -4,7 +4,7 @@ const assert=require("node:assert/strict"),fs=require("node:fs"),os=require("nod
 const {spawn}=require("node:child_process"),{once}=require("node:events"),{randomUUID}=require("node:crypto"),{createRequire}=require("node:module");
 const {setTimeout:sleep}=require("node:timers/promises");
 const {createCompetitionDemoServer}=require("./original-frontend-server.cjs");
-const {allowedRequest,createPipe}=require("./original-browser-support.cjs");
+const {allowedRequest,createPipe,createInterceptionTracker}=require("./original-browser-support.cjs");
 const PROJECT="demo-harimaga-ai";
 const endpoints=new Set(["getDocument","getAccessContext","listServices","getServiceCategories","getServiceRequirements","evaluateServiceRequirements","uploadDocument","verifyDocumentConsistency","assessApplicationReadiness","submitApplication","listMyApplications","getMyApplicationStatus","getMyApplicationNotifications","listDepartmentApplications","claimApplicationReview","getApplicationReviewEvidence","completeApplicationReview","listAppointmentSlots","reserveAppointment","getMyAppointment","getMyAppointmentQueue","cancelAppointment","getDepartmentAppointmentQueue","planLifePath","planNaturalLifePath"]);
 function allowed(url,method,origin){
@@ -40,7 +40,8 @@ async function main(){
  const {getAuth}=req("firebase-admin/auth"),{getFirestore}=req("firebase-admin/firestore");
  const admin=initializeApp({projectId:PROJECT});const auth=getAuth(admin),db=getFirestore(admin);
  const profile=fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()),"harimaga-functional-"));
- let server,child,pipe,exit,stage="FIXTURES",checks=0,blocked=0,interceptFailed=false;
+ let server,child,pipe,exit,stage="FIXTURES",checks=0,blocked=0;
+ const interceptions=createInterceptionTracker();
  const users=[];
  let naturalPosts=0,naturalRejected=0,fixturePosts=0;
  const naturalEndpoint="http://127.0.0.1:5001/"+PROJECT+"/asia-south1/planNaturalLifePath";
@@ -76,7 +77,7 @@ async function main(){
    if(!ok)blocked++;
    if(ok&&e.request.method==="POST"&&e.request.url===naturalEndpoint)naturalPosts++;
    if(ok&&e.request.method==="POST"&&e.request.url==="http://127.0.0.1:5001/"+PROJECT+"/asia-south1/planLifePath")fixturePosts++;
-   void send(ok?"Fetch.continueRequest":"Fetch.failRequest",ok?{requestId:e.requestId}:{requestId:e.requestId,errorReason:"BlockedByClient"}).catch(()=>{interceptFailed=true;});
+   interceptions.track(send(ok?"Fetch.continueRequest":"Fetch.failRequest",ok?{requestId:e.requestId}:{requestId:e.requestId,errorReason:"BlockedByClient"}),ok,stage);
   });
   await send("Page.enable");await send("Runtime.enable");await send("Network.enable",{maxPostDataSize:0});
   await send("Fetch.enable",{patterns:[{urlPattern:"*",requestStage:"Request"}]});
@@ -94,6 +95,7 @@ async function main(){
    throw Object.assign(Error(label),{code:"FIXED_ASSERTION"});
   }
   async function go(route){
+   await interceptions.drain();
    const url=origin+route;const nav=await send("Page.navigate",{url});check(!nav.errorText,"navigation");
    await wait("location.href==="+JSON.stringify(url)+"&&document.readyState==='complete'","document ready");
   }
@@ -113,6 +115,7 @@ async function main(){
    check(await evaluate("(()=>{"+id("loginIdentity")+".value="+JSON.stringify(user.email)+";"+id("loginPassword")+".value="+JSON.stringify(user.password)+";"+id("loginForm")+".requestSubmit();return true})()"),"submit actual sign-in form");
    await contains("loginFeedback","Verified local "+role+" session.");
    await wait(id("loginContinue")+"?.hidden===false","continue link visible");
+   await interceptions.drain();
    check(await evaluate("(()=>{const n="+id("loginContinue")+";if(!n||n.hidden)return false;n.click();return true})()"),"continue link clicked");
    await wait("location.pathname==="+JSON.stringify(role==="citizen"?"/pages/dashboard/index.html":"/pages/portal/"+role+".html")+"&&document.readyState==='complete'","role-specific navigation");
    if(role==="citizen")await contains("dashAccountState","Citizen account connected");else await portal(role);
@@ -196,6 +199,7 @@ async function main(){
   console.log("FUNCTIONAL_PASS: "+stage);
   stage="FOREIGN_ACCOUNT";await login(other,"citizen");await go("/pages/applications/index.html");await contains("appSearchStatus","Application history loaded.");
   check(await evaluate(id("appHistoryRows")+".children.length===0"),"other account cannot list citizen records");
+  await interceptions.drain();
   await send("Page.navigate",{url:origin+"/pages/portal/officer.html"});await wait("location.pathname==='/pages/authentication/signin.html'&&"+id("loginFeedback")+"?.textContent.includes('Verified local citizen session.')","citizen denied officer route");
   await click("loginSignOut");await wait(enabled("loginSubmit"),"citizen sign-out");console.log("FUNCTIONAL_PASS: "+stage);
   stage="OFFICER_REVIEW";await login(officer,"officer");await click("reviewLoad");await select("reviewSelect",applicationId);await click("reviewClaim");await contains("reviewStatus","Review claimed.");
@@ -253,7 +257,7 @@ async function main(){
   check(fixturePosts===2&&naturalPosts===1,"no free text submitted by fixture");
   await click("aiPrivacySwitch");await contains("aiMessages","Consent withdrawn.");
   check(await evaluate(id("aiFixtureRun")+".disabled===true&&"+id("aiFixtureSelect")+".value===''&&!document.querySelector('#aiMessages ol')"),"withdrawal clears demonstration");
-  await logout();check(!interceptFailed,"request interception intact");console.log("FUNCTIONAL_PASS: "+stage);
+  await logout();await interceptions.drain();interceptions.assertIntact();check(true,"request interception intact");console.log("FUNCTIONAL_PASS: "+stage);
  }catch(error){console.error("FUNCTIONAL_FAIL: "+stage+" "+(["ERR_ASSERTION","FIXED_ASSERTION"].includes(error?.code)?error.message:"operation failed"));throw Error("COMPETITION_FUNCTIONAL_GATE_FAILED");}
  finally{
   if(pipe){try{await Promise.race([pipe.send("Browser.close").catch(()=>{}),sleep(2000)]);}catch{}pipe.stop();}

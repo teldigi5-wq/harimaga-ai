@@ -105,6 +105,9 @@ jobs:
             "$private_dir/documents.sqlite-shm"
           rmdir -- "$private_dir"
 
+      - name: Verify browser interception lifecycle (offline)
+        run: node --test scripts/original-browser-support.test.cjs
+
       - name: Verify integrated original frontend in fresh browser and emulators
         working-directory: Backend
         run: |

@@ -36,4 +36,34 @@ function allowedRequest(url,method,origin){
  if(!["GET","HEAD"].includes(method))return false;
  try{const u=new URL(url);return u.origin===origin&&!u.username&&!u.password&&!u.hash&&url===origin+u.pathname+u.search&&Boolean(routeFile(u.pathname+u.search));}catch{return false;}
 }
-module.exports={allowedRequest,createPipe};
+// Track every interception command, including rejected requests. Navigation may
+// cancel a paused request; drain outstanding commands before explicit navigation.
+// Never ignore command rejection or report raw browser messages or request URLs.
+function createInterceptionTracker({sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms)),clock=()=>performance.now(),quietMs=150,timeoutMs=5000}={}){
+ const pending=new Set();let revision=0,failed=null;
+ function track(command,allowed,stage){
+  const action=allowed?"CONTINUE":"BLOCK";
+  const item=Promise.resolve(command).catch(error=>{
+   const reason=["BROWSER_COMMAND_FAILED","BROWSER_PIPE_TIMEOUT","BROWSER_PIPE_CLOSED"].includes(error?.message)?error.message:"UNCLASSIFIED";
+   if(!failed)failed=Object.freeze({stage,action,reason});
+  });
+  revision++;pending.add(item);
+  void item.then(()=>{pending.delete(item);revision++;});
+ }
+ function assertIntact(){
+  if(failed)throw Object.assign(Error("interception "+failed.stage+" "+failed.action+" "+failed.reason),{code:"FIXED_ASSERTION"});
+ }
+ async function drain(){
+  const deadline=clock()+timeoutMs;
+  for(;;){
+   assertIntact();
+   if(clock()>=deadline)throw Object.assign(Error("interception drain deadline"),{code:"FIXED_ASSERTION"});
+   const start=revision;
+   await sleep(quietMs);
+   assertIntact();
+   if(pending.size===0&&revision===start)return;
+  }
+ }
+ return Object.freeze({track,drain,assertIntact});
+}
+module.exports={allowedRequest,createPipe,createInterceptionTracker};
