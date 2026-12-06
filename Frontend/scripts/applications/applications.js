@@ -7,21 +7,52 @@
 import { bootPlatform } from "../core/app.js";
 import { fetchJson, resolveRootUrl } from "../core/config.js";
 import { createEl } from "../utils/dom.js";
-import { setFieldError } from "../utils/validation.js";
+import { validatePage, validateDetail } from "../../js/integration/application-tracking.mjs";
+import { sameSession } from "../../js/integration/role-navigation.mjs";
 
-const APPLICATION_STATUSES = [
-    { status: "Application Submitted", icon: "fa-paper-plane", desc: "Initial electronic submission received by departmental intake." },
-    { status: "Payment Confirmed", icon: "fa-credit-card", desc: "Applicable government fee reconciled with treasury gateway." },
-    { status: "Documents Under Review", icon: "fa-magnifying-glass", desc: "Reviewing officer checks supporting attachments and identity records." },
-    { status: "Application Processing", icon: "fa-gears", desc: "Substantive departmental processing and background verification." },
-    { status: "Approved", icon: "fa-circle-check", desc: "Application approved by authorized departmental officer." },
-    { status: "Ready for Collection", icon: "fa-box-open", desc: "Document or certificate ready for pickup or dispatch." },
-    { status: "Additional Documents Required", icon: "fa-file-circle-plus", desc: "Officer requested supplementary evidence from applicant." },
-    { status: "Documents Resubmitted", icon: "fa-file-arrow-up", desc: "Applicant uploaded requested documents for re-examination." },
-    { status: "Application Rejected", icon: "fa-circle-xmark", desc: "Application declined with official reasons and appeal guidance." },
-    { status: "Application Cancelled", icon: "fa-ban", desc: "Application withdrawn upon citizen request or expiry." },
-    { status: "Payment Failed", icon: "fa-triangle-exclamation", desc: "Fee settlement unsuccessful; retry or reconciliation required." }
-];
+const labels=Object.freeze({submitted_for_review:"Submitted for internal review",under_review:"Under internal review",review_completed:"Internal review completed",correction_requested:"Correction requested"});
+const get=id=>document.getElementById(id);
+let client,session,disposed=false,busy=false,cursor=null,rows=[];
+const active=()=>!disposed&&session?.role==="citizen"&&sameSession(session,client?.getSession());
+const tell=message=>{get("appSearchStatus").textContent=message;};
+function sync(){const locked=!active()||busy;for(const id of ["appRefSearch","appStatusFilter","appSearchSubmit"])get(id).disabled=locked;get("appNextPage").hidden=cursor===null;get("appNextPage").disabled=locked||cursor===null;}
+function clearHistory(){rows=[];cursor=null;get("appHistoryRows").replaceChildren();get("appTimelineMatrix").replaceChildren();get("appRefSearch").value="";sync();}
+function date(ms){return new Intl.DateTimeFormat("en-LK",{dateStyle:"medium",timeStyle:"short",timeZone:"Asia/Colombo"}).format(ms);}
+function renderRows(){
+ const target=get("appHistoryRows"),filter=get("appStatusFilter").value;target.replaceChildren();
+ for(const r of rows.filter(x=>filter==="all"||x.status===filter)){
+  const card=createEl("article",{className:"surface-card flex flex-col gap-2"},[createEl("strong",{},[labels[r.status]]),createEl("small",{className:"text-muted"},[r.applicationId+" · "+date(r.updatedAtMs)]),createEl("button",{type:"button",className:"btn btn-outline btn-sm",onClick:()=>void detail(r.applicationId)},["View progress"])]);
+  target.append(card);
+ }
+ get("appHistoryMessage").textContent=target.childElementCount?"Internal project records only.":"No matching applications on this page.";
+}
+async function list(boundary=null){
+ if(!active()||busy)return;busy=true;sync();tell("Loading applications…");
+ try{const p=validatePage(await client.call("listMyApplications",{limit:10,cursor:boundary}),boundary);if(!active())return;rows=p.items;cursor=p.nextCursor;renderRows();tell("Application history loaded.");}
+ catch{if(active()){rows=[];cursor=null;renderRows();tell("Application history unavailable.");}}
+ finally{busy=false;sync();}
+}
+async function detail(reference){
+ if(!active()||busy)return;busy=true;sync();get("appTimelineMatrix").replaceChildren();
+ try{
+  const d=validateDetail(await client.call("getMyApplicationStatus",{applicationId:reference}),reference);if(!active())return;
+  for(const m of d.milestones)get("appTimelineMatrix").append(createEl("article",{className:"hm-timeline-item"},[createEl("div",{className:"hm-timeline-dot"},[createEl("i",{className:"fa-solid fa-circle-check","aria-hidden":"true"})]),createEl("div",{className:"hm-timeline-card"},[createEl("strong",{},[labels[m.status]]),createEl("p",{className:"text-xs text-muted"},[date(m.occurredAtMs)])])]));
+  document.querySelector('[data-app-tab="timeline"]').click();tell("Application progress loaded. Not an official decision.");
+ }catch{if(active())tell("Application unavailable or access not permitted.");}
+ finally{busy=false;sync();}
+}
+async function connectTracking(){
+ sync();tell("Sign in to view your project applications.");
+ get("appSearchForm").addEventListener("submit",e=>{e.preventDefault();if(!active()||busy)return;const ref=get("appRefSearch").value.trim();if(!ref){void list();return;}if(!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(ref)){tell("Enter a valid application reference.");return;}void detail(ref);});
+ get("appStatusFilter").addEventListener("change",()=>{if(active())renderRows();});
+ get("appNextPage").addEventListener("click",()=>{if(cursor!==null)void list(cursor);});
+ for(const id of ["appResubmitForm","appCancelForm","appAppealForm"])get(id)?.addEventListener("submit",e=>e.preventDefault());
+ addEventListener("pagehide",()=>{disposed=true;session=null;clearHistory();});
+ addEventListener("pageshow",e=>{if(e.persisted)location.reload();});
+ try{client=(await import("../../js/integration/page-bootstrap.mjs")).client;session=await client.restoreSession();if(active())await list();}
+ catch{if(!disposed)tell("Account or application service unavailable.");}
+ finally{sync();}
+}
 
 let docCategories = [];
 let docItems = [];
@@ -44,83 +75,6 @@ function bindAppTabs() {
             });
         });
     });
-}
-
-function renderTimelineMatrix() {
-    const container = document.getElementById("appTimelineMatrix");
-    if (!container) return;
-    container.innerHTML = "";
-
-    APPLICATION_STATUSES.forEach((item) => {
-        container.appendChild(
-            createEl("article", { className: "hm-timeline-item" }, [
-                createEl("div", { className: "hm-timeline-dot" }, [
-                    createEl("i", { className: `fa-solid ${item.icon}`, "aria-hidden": "true" })
-                ]),
-                createEl("div", { className: "hm-timeline-card" }, [
-                    createEl("div", { className: "flex justify-between items-center flex-wrap gap-2" }, [
-                        createEl("strong", {}, [item.status]),
-                        createEl("span", { className: "unverified-pill" }, ["Pending Backend Data"])
-                    ]),
-                    createEl("p", { className: "text-xs text-muted mt-1" }, [item.desc]),
-                    createEl("div", { className: "hm-timeline-meta-grid" }, [
-                        createEl("div", {}, [createEl("small", { className: "text-muted block" }, ["Date & Time"]), createEl("strong", {}, ["—"])]),
-                        createEl("div", {}, [createEl("small", { className: "text-muted block" }, ["Responsible Department"]), createEl("strong", {}, ["—"])]),
-                        createEl("div", {}, [createEl("small", { className: "text-muted block" }, ["Expected Processing Time"]), createEl("strong", {}, ["—"])]),
-                        createEl("div", {}, [createEl("small", { className: "text-muted block" }, ["Officer Remarks"]), createEl("strong", {}, ["—"])]),
-                        createEl("div", {}, [createEl("small", { className: "text-muted block" }, ["Next Step"]), createEl("strong", {}, ["—"])]),
-                        createEl("div", {}, [createEl("small", { className: "text-muted block" }, ["Current Status"]), createEl("strong", {}, [item.status])])
-                    ])
-                ])
-            ])
-        );
-    });
-}
-
-function bindAppForms() {
-    document.getElementById("appSearchForm")?.addEventListener("submit", (e) => {
-        e.preventDefault();
-        const ref = document.getElementById("appRefSearch");
-        const statusEl = document.getElementById("appSearchStatus");
-        if (!ref.value.trim()) {
-            setFieldError(ref, "Enter an application reference number to search.");
-            return;
-        }
-        setFieldError(ref);
-        if (statusEl) {
-            statusEl.hidden = false;
-            statusEl.textContent = "Application Lookup Unavailable: Departmental application tracking API is not connected.";
-        }
-    });
-
-    const wireActionForm = (formId, refId, secondId, statusId, msg) => {
-        document.getElementById(formId)?.addEventListener("submit", (e) => {
-            e.preventDefault();
-            const refEl = document.getElementById(refId);
-            const secondEl = document.getElementById(secondId);
-            const statusEl = document.getElementById(statusId);
-            let ok = true;
-            if (!refEl.value.trim()) {
-                setFieldError(refEl, "Application reference is required.");
-                ok = false;
-            } else setFieldError(refEl);
-
-            if (!secondEl.value) {
-                setFieldError(secondEl, "This field is required.");
-                ok = false;
-            } else setFieldError(secondEl);
-
-            if (!ok) return;
-            if (statusEl) {
-                statusEl.hidden = false;
-                statusEl.textContent = msg;
-            }
-        });
-    };
-
-    wireActionForm("appResubmitForm", "resubmitRef", "resubmitFile", "resubmitStatus", "Resubmission Unavailable: Departmental document upload service is not connected.");
-    wireActionForm("appCancelForm", "cancelRef", "cancelReason", "cancelStatus", "Cancellation Unavailable: Application gateway connection required.");
-    wireActionForm("appAppealForm", "appealRef", "appealBasis", "appealStatus", "Appeal Submission Unavailable: Departmental review service is not connected.");
 }
 
 function renderCategories() {
@@ -208,8 +162,7 @@ async function initApplicationsPage() {
     docItems = docsData.documents || [];
 
     bindAppTabs();
-    bindAppForms();
-    renderTimelineMatrix();
+    void connectTracking();
 
     document.getElementById("docSearchInput")?.addEventListener("input", renderDocList);
 

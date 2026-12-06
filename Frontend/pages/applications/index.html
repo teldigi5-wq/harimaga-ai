@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
     <meta name="theme-color" content="#092B55" />
     <script src="../../scripts/core/prepaint.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -42,43 +43,38 @@
             <div class="container">
                 <div class="hm-tab-bar" role="tablist" aria-label="Application Management Tabs">
                     <button type="button" class="hm-tab-btn is-active" data-app-tab="tracker" role="tab" aria-selected="true">Search &amp; History</button>
-                    <button type="button" class="hm-tab-btn" data-app-tab="timeline" role="tab" aria-selected="false">Tracking Timeline (11 Statuses)</button>
+                    <button type="button" class="hm-tab-btn" data-app-tab="timeline" role="tab" aria-selected="false">Tracking Timeline</button>
                     <button type="button" class="hm-tab-btn" data-app-tab="actions" role="tab" aria-selected="false">Resubmit, Cancel &amp; Appeal</button>
                     <button type="button" class="hm-tab-btn" data-app-tab="outputs" role="tab" aria-selected="false">Receipts &amp; Approval Letters</button>
                 </div>
 
                 <!-- TAB 1: SEARCH & HISTORY -->
                 <div id="appTab-tracker">
-                    <form id="appSearchForm" class="flex flex-wrap gap-3 mb-4" novalidate>
+                    <form id="appSearchForm" class="flex flex-wrap gap-3 mb-4" method="post">
                         <div class="form-group" style="flex:1 1 260px;">
                             <label for="appRefSearch" class="sr-only">Application Reference Number</label>
-                            <input type="text" id="appRefSearch" class="form-input" placeholder="Search by Application Reference Number..." />
+                            <input type="text" id="appRefSearch" class="form-input" disabled maxlength="36" autocomplete="off" placeholder="Application reference (optional)" />
                         </div>
                         <div class="form-group" style="min-width:240px;">
                             <label for="appStatusFilter" class="sr-only">Filter by status</label>
-                            <select id="appStatusFilter" class="form-select">
-                                <option value="all">All 11 Official Statuses</option>
-                                <option value="Application Submitted">Application Submitted</option>
-                                <option value="Payment Confirmed">Payment Confirmed</option>
-                                <option value="Documents Under Review">Documents Under Review</option>
-                                <option value="Application Processing">Application Processing</option>
-                                <option value="Approved">Approved</option>
-                                <option value="Ready for Collection">Ready for Collection</option>
-                                <option value="Additional Documents Required">Additional Documents Required</option>
-                                <option value="Documents Resubmitted">Documents Resubmitted</option>
-                                <option value="Application Rejected">Application Rejected</option>
-                                <option value="Application Cancelled">Application Cancelled</option>
-                                <option value="Payment Failed">Payment Failed</option>
+                            <select id="appStatusFilter" class="form-select" disabled>
+                                <option value="all">All project statuses</option>
+                                <option value="submitted_for_review">Submitted for review</option>
+                                <option value="under_review">Under review</option>
+                                <option value="review_completed">Review completed</option>
+                                <option value="correction_requested">Correction requested</option>
                             </select>
                         </div>
-                        <button type="submit" class="btn btn-primary btn-sm">Search Application</button>
+                        <button type="submit" id="appSearchSubmit" class="btn btn-primary btn-sm" disabled>Search Applications</button>
                     </form>
-                    <div id="appSearchStatus" class="alert alert-warning text-xs mb-4" hidden role="status"></div>
+                    <div id="appSearchStatus" class="alert alert-warning text-xs mb-4" role="status" aria-live="polite"></div>
 
                     <div class="empty-state">
                         <div class="empty-state-icon"><i class="fa-solid fa-folder-open" aria-hidden="true"></i></div>
-                        <h3>No Submitted Applications Recorded</h3>
-                        <p>Your application history, reference numbers, and real-time departmental status updates appear here once connected to an authorized government portal backend.</p>
+                        <h3 id="appHistoryTitle">My applications</h3>
+                        <p id="appHistoryMessage">Sign in to view your project applications. Independent student prototype; no official transactions.</p>
+                        <div id="appHistoryRows" class="flex flex-col gap-2"></div>
+                        <button type="button" id="appNextPage" class="btn btn-outline btn-sm" disabled hidden>Next page</button>
                         <a href="../services/online/index.html" class="btn btn-outline btn-sm">Browse Online Application Forms</a>
                     </div>
                 </div>
@@ -86,7 +82,7 @@
                 <!-- TAB 2: 11-STATUS TRACKING TIMELINE + REJECTION INTERFACE -->
                 <div id="appTab-timeline" hidden>
                     <div class="alert alert-info mb-4 text-xs" role="note">
-                        <strong>Structured Tracking Schema:</strong> When an active application reference is connected, each milestone displays Date &amp; Time, Current Status, Responsible Department, Officer Remarks, Next Step, and Expected Processing Time.
+                        <strong>Application progress:</strong> Choose an application to see its recorded internal milestones. This is not an official decision.
                     </div>
 
                     <div id="appTimelineMatrix" class="hm-timeline mb-6"></div>
@@ -115,14 +111,14 @@
                             <p class="text-xs text-muted">Respond to Additional Document Requests with updated supporting files.</p>
                             <div class="form-group">
                                 <label for="resubmitRef" class="form-label required">Application Reference</label>
-                                <input type="text" id="resubmitRef" class="form-input" placeholder="Enter reference number" required />
+                                <input disabled type="text" id="resubmitRef" class="form-input" placeholder="Enter reference number" required />
                             </div>
                             <div class="form-group">
                                 <label for="resubmitFile" class="form-label required">Attach Document</label>
-                                <input type="file" id="resubmitFile" class="form-input" accept=".pdf,.jpg,.jpeg,.png" required />
+                                <input disabled type="file" id="resubmitFile" class="form-input" accept=".pdf,.jpg,.jpeg,.png" required />
                             </div>
                             <div id="resubmitStatus" class="alert alert-warning text-xs" hidden role="status"></div>
-                            <button type="submit" class="btn btn-primary btn-sm">Validate Resubmission</button>
+                            <button disabled type="submit" class="btn btn-primary btn-sm">Validate Resubmission</button>
                         </form>
 
                         <form id="appCancelForm" class="surface-card form" novalidate>
@@ -130,14 +126,14 @@
                             <p class="text-xs text-muted">Request withdrawal of an eligible pending application.</p>
                             <div class="form-group">
                                 <label for="cancelRef" class="form-label required">Application Reference</label>
-                                <input type="text" id="cancelRef" class="form-input" placeholder="Enter reference number" required />
+                                <input disabled type="text" id="cancelRef" class="form-input" placeholder="Enter reference number" required />
                             </div>
                             <div class="form-group">
                                 <label for="cancelReason" class="form-label required">Reason for Cancellation</label>
-                                <textarea id="cancelReason" class="form-textarea" rows="3" placeholder="Explain cancellation reason..." required></textarea>
+                                <textarea disabled id="cancelReason" class="form-textarea" rows="3" placeholder="Explain cancellation reason..." required></textarea>
                             </div>
                             <div id="cancelStatus" class="alert alert-warning text-xs" hidden role="status"></div>
-                            <button type="submit" class="btn btn-outline btn-sm">Validate Cancellation</button>
+                            <button disabled type="submit" class="btn btn-outline btn-sm">Validate Cancellation</button>
                         </form>
 
                         <form id="appAppealForm" class="surface-card form" novalidate>
@@ -145,14 +141,14 @@
                             <p class="text-xs text-muted">Request formal review of a rejected or delayed decision.</p>
                             <div class="form-group">
                                 <label for="appealRef" class="form-label required">Application Reference</label>
-                                <input type="text" id="appealRef" class="form-input" placeholder="Enter reference number" required />
+                                <input disabled type="text" id="appealRef" class="form-input" placeholder="Enter reference number" required />
                             </div>
                             <div class="form-group">
                                 <label for="appealBasis" class="form-label required">Grounds for Review</label>
-                                <textarea id="appealBasis" class="form-textarea" rows="3" placeholder="Provide supporting justification..." required></textarea>
+                                <textarea disabled id="appealBasis" class="form-textarea" rows="3" placeholder="Provide supporting justification..." required></textarea>
                             </div>
                             <div id="appealStatus" class="alert alert-warning text-xs" hidden role="status"></div>
-                            <button type="submit" class="btn btn-outline btn-sm">Validate Appeal Request</button>
+                            <button disabled type="submit" class="btn btn-outline btn-sm">Validate Appeal Request</button>
                         </form>
                     </div>
                 </div>

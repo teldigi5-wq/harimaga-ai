@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
     <meta name="theme-color" content="#092B55" />
     <script src="../../scripts/core/prepaint.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -49,10 +50,10 @@
 
                 <div class="surface-card p-3 text-xs flex flex-col gap-2">
                     <div class="flex items-center justify-between">
-                        <strong><i class="fa-solid fa-user-shield text-primary-brand mr-1" aria-hidden="true"></i> Privacy-Aware Mode</strong>
-                        <button type="button" id="aiPrivacySwitch" class="a11y-switch" role="switch" aria-checked="true" aria-label="Toggle privacy-aware processing"></button>
+                        <strong><i class="fa-solid fa-user-shield text-primary-brand mr-1" aria-hidden="true"></i> Consent to AI processing</strong>
+                        <button type="button" id="aiPrivacySwitch" class="a11y-switch" role="switch" aria-checked="false" aria-label="Confirm fictional scenario and consent to AI processing" disabled></button>
                     </div>
-                    <p class="text-muted">Prompts are not persisted to browser storage or transmitted to external services.</p>
+                    <p class="text-muted">Use fictional situations only. No personal data. If live AI is enabled, your fictional scenario is sent to Gemini. Turn on consent before sending.</p>
                 </div>
             </aside>
 
@@ -67,19 +68,19 @@
                             <i class="fa-solid fa-robot"></i>
                         </div>
                         <div>
-                            <h1 style="font-size:1.1rem;" data-i18n="ai.pageTitle">Hari AI Government Assistant</h1>
-                            <p class="text-xs" data-i18n="ai.pageSubtitle">Trilingual search, voice input, and guided service assistant interface.</p>
+                            <h1 style="font-size:1.1rem;" >Hari AI</h1>
+                            <p class="text-xs" >Independent student prototype. Guided service assistance.</p>
                         </div>
                     </div>
 
                     <div class="flex items-center gap-2 flex-wrap">
                         <label for="aiVoiceLangSelect" class="sr-only">Voice Language</label>
-                        <select id="aiVoiceLangSelect" class="lang-select" aria-label="Voice Input Language">
-                            <option value="en-US">English Voice</option>
-                            <option value="si-LK">සිංහල Voice</option>
-                            <option value="ta-IN">தமிழ் Voice</option>
+                        <select id="aiVoiceLangSelect" class="lang-select" aria-label="Response language" disabled>
+                            <option value="en-US">English</option>
+                            <option value="si-LK">සිංහල</option>
+                            <option value="ta-IN">தமிழ்</option>
                         </select>
-                        <button type="button" id="aiTtsToggleBtn" class="btn btn-outline btn-sm" aria-pressed="false" title="Text-to-Speech UI preference">
+                        <button type="button" id="aiTtsToggleBtn" class="btn btn-outline btn-sm" disabled aria-pressed="false" title="Text-to-Speech UI preference">
                             <i class="fa-solid fa-volume-high" aria-hidden="true"></i>
                             <span>TTS: Off</span>
                         </button>
@@ -123,20 +124,19 @@
                     </button>
                 </div>
 
-                <form id="aiChatForm" class="ai-input-form">
+                <form id="aiChatForm" class="ai-input-form" method="post">
                     <label for="aiChatInput" class="sr-only">Natural language government search</label>
                     <input
                         type="text"
                         id="aiChatInput"
-                        class="form-input"
+                        class="form-input" maxlength="240" disabled
                         autocomplete="off"
-                        placeholder="Ask about Sri Lankan government services, documents, or procedures..."
-                        data-i18n-placeholder="ai.inputPlaceholder"
+                        placeholder="Describe a fictional service situation…"
                     />
                     <button
                         type="button"
                         id="aiComposerMicBtn"
-                        class="ai-mic-btn"
+                        class="ai-mic-btn" disabled
                         aria-label="Start voice input"
                         data-i18n-aria="ai.voiceStart"
                         aria-pressed="false"
@@ -144,7 +144,7 @@
                     >
                         <i class="fa-solid fa-microphone" aria-hidden="true"></i>
                     </button>
-                    <button type="submit" id="aiSendBtn" class="btn btn-primary" data-i18n="ai.send">Send</button>
+                    <button type="submit" id="aiSendBtn" class="btn btn-primary" disabled data-i18n="ai.send">Send</button>
                 </form>
             </section>
         </div>
