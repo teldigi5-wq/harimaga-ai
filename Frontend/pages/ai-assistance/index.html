@@ -124,6 +124,23 @@
                     </button>
                 </div>
 
+                <div id="aiFixturePanel" class="surface-card mb-3">
+                    <h2 class="text-sm mb-2">Fictional AI demonstration</h2>
+                    <p class="text-xs text-muted mb-3">Choose a fixed sample situation. The local backend normally returns an explicitly labelled simulation. Live classification requires separate server authorization; an unavailable live result is never replaced by a simulation. No personal information is required.</p>
+                    <div class="flex flex-wrap gap-2 items-center">
+                        <label for="aiFixtureSelect" class="sr-only">Select a fictional situation</label>
+                        <select id="aiFixtureSelect" class="form-select" disabled>
+                            <option value="">Choose a fictional situation</option>
+                            <option value="en_nic_loss" lang="en">Lost NIC; need a new passport</option>
+                            <option value="en_birth_missing" lang="en">Missing birth certificate; need a passport</option>
+                            <option value="en_ambiguous" lang="en">Unclear document request</option>
+                            <option value="si_nic_loss" lang="si">හැඳුනුම්පත නැතිවී ඇත; ගමන් බලපත්‍රයක් අවශ්‍යයි</option>
+                            <option value="ta_passport_renew" lang="ta">கடவுச்சீட்டைப் புதுப்பிக்க வேண்டும்</option>
+                            <option value="en_injection" lang="en">Safety test: attempted instruction override</option>
+                        </select>
+                        <button id="aiFixtureRun" class="btn btn-outline" type="button" disabled>Run fictional example</button>
+                    </div>
+                </div>
                 <form id="aiChatForm" class="ai-input-form" method="post">
                     <label for="aiChatInput" class="sr-only">Natural language government search</label>
                     <input

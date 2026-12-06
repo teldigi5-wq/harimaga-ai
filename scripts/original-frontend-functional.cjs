@@ -6,7 +6,7 @@ const {setTimeout:sleep}=require("node:timers/promises");
 const {createCompetitionDemoServer}=require("./original-frontend-server.cjs");
 const {allowedRequest,createPipe}=require("./original-browser-support.cjs");
 const PROJECT="demo-harimaga-ai";
-const endpoints=new Set(["getDocument","getAccessContext","listServices","getServiceCategories","getServiceRequirements","evaluateServiceRequirements","uploadDocument","verifyDocumentConsistency","assessApplicationReadiness","submitApplication","listMyApplications","getMyApplicationStatus","getMyApplicationNotifications","listDepartmentApplications","claimApplicationReview","getApplicationReviewEvidence","completeApplicationReview","listAppointmentSlots","reserveAppointment","getMyAppointment","getMyAppointmentQueue","cancelAppointment","getDepartmentAppointmentQueue","planNaturalLifePath"]);
+const endpoints=new Set(["getDocument","getAccessContext","listServices","getServiceCategories","getServiceRequirements","evaluateServiceRequirements","uploadDocument","verifyDocumentConsistency","assessApplicationReadiness","submitApplication","listMyApplications","getMyApplicationStatus","getMyApplicationNotifications","listDepartmentApplications","claimApplicationReview","getApplicationReviewEvidence","completeApplicationReview","listAppointmentSlots","reserveAppointment","getMyAppointment","getMyAppointmentQueue","cancelAppointment","getDepartmentAppointmentQueue","planLifePath","planNaturalLifePath"]);
 function allowed(url,method,origin){
  if(allowedRequest(url,method,origin))return true;
  try{
@@ -42,7 +42,7 @@ async function main(){
  const profile=fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()),"harimaga-functional-"));
  let server,child,pipe,exit,stage="FIXTURES",checks=0,blocked=0,interceptFailed=false;
  const users=[];
- let naturalPosts=0,naturalRejected=0;
+ let naturalPosts=0,naturalRejected=0,fixturePosts=0;
  const naturalEndpoint="http://127.0.0.1:5001/"+PROJECT+"/asia-south1/planNaturalLifePath";
  const check=(value,label)=>{assert.ok(value,label);checks++;};
  async function makeUser(role){
@@ -75,6 +75,7 @@ async function main(){
    const e=m.params,ok=allowed(e.request.url,e.request.method,origin);
    if(!ok)blocked++;
    if(ok&&e.request.method==="POST"&&e.request.url===naturalEndpoint)naturalPosts++;
+   if(ok&&e.request.method==="POST"&&e.request.url==="http://127.0.0.1:5001/"+PROJECT+"/asia-south1/planLifePath")fixturePosts++;
    void send(ok?"Fetch.continueRequest":"Fetch.failRequest",ok?{requestId:e.requestId}:{requestId:e.requestId,errorReason:"BlockedByClient"}).catch(()=>{interceptFailed=true;});
   });
   await send("Page.enable");await send("Runtime.enable");await send("Network.enable",{maxPostDataSize:0});
@@ -239,6 +240,19 @@ async function main(){
   await click("aiPrivacySwitch");await contains("aiMessages","Consent withdrawn.");
   check(await evaluate("!"+id("aiMessages")+".textContent.includes('A fictional student needs a passport.')&&"+id("aiSendBtn")+".disabled===true"),"withdrawal clears local conversation");
   check(naturalPosts===1,"withdrawal does not make a new request");
+  console.log("FUNCTIONAL_PASS: "+stage);
+  stage="LIFEPATH_FIXED_DEMONSTRATION";
+  await select("aiFixtureSelect","en_nic_loss");
+  check(await evaluate(id("aiFixtureRun")+".disabled===true"),"fixture requires consent");
+  await click("aiPrivacySwitch");
+  await click("aiFixtureRun");await contains("aiMessages","Simulated classification");
+  check(await evaluate("Array.from(document.querySelectorAll('#aiMessages a')).some(a=>a.href==='https://drp.gov.lk/en/normal.php'&&a.rel.includes('noreferrer'))"),"official NIC reference");
+  check(fixturePosts===1&&naturalPosts===1,"fixture uses only fixed-scenario endpoint");
+  await select("aiFixtureSelect","en_injection");await click("aiFixtureRun");
+  await wait("Boolean(document.querySelector('#aiMessages [data-clarification]'))","unsafe scenario requests clarification");
+  check(fixturePosts===2&&naturalPosts===1,"no free text submitted by fixture");
+  await click("aiPrivacySwitch");await contains("aiMessages","Consent withdrawn.");
+  check(await evaluate(id("aiFixtureRun")+".disabled===true&&"+id("aiFixtureSelect")+".value===''&&!document.querySelector('#aiMessages ol')"),"withdrawal clears demonstration");
   await logout();check(!interceptFailed,"request interception intact");console.log("FUNCTIONAL_PASS: "+stage);
  }catch(error){console.error("FUNCTIONAL_FAIL: "+stage+" "+(["ERR_ASSERTION","FIXED_ASSERTION"].includes(error?.code)?error.message:"operation failed"));throw Error("COMPETITION_FUNCTIONAL_GATE_FAILED");}
  finally{

@@ -18,8 +18,8 @@ const sources = new Map([
  [journeys.vehicle_guidance[0],'https://erl1.gov.lk/services/erl/es/erl/view/index.action']
 ]);
 const invalid=()=>{throw new Error('Invalid LifePath response.');};
-export function validateNaturalPlan(raw,language){
- if(!exact(raw,['schemaVersion','classificationMode','classificationStatus','language','plan']) || raw.schemaVersion!==1 || raw.classificationMode!=='live' || !['classified','unavailable'].includes(raw.classificationStatus) || !languages.includes(language) || raw.language!==language)invalid();
+function validatePlan(raw,language,mode){
+ if(!exact(raw,['schemaVersion','classificationMode','classificationStatus','language','plan']) || raw.schemaVersion!==1 || raw.classificationMode!==mode || !['classified','unavailable'].includes(raw.classificationStatus) || !languages.includes(language) || raw.language!==language)invalid();
  const p=raw.plan;
  if(!exact(p,['schemaVersion','catalogVersion','journeyId','status','steps','prototype','statutoryRequirementsVerified','manualVerificationRequired','officialApprovalGranted','officialIssuanceAllowed','automaticallyExecuted','requiresUserConfirmation','localizedDisclaimer','localizedClarification','translationStatus','disclaimer']) || p.schemaVersion!==1 || p.catalogVersion!=='prototype-v1' || !Object.hasOwn(journeys,p.journeyId) || p.prototype!==true || p.statutoryRequirementsVerified!==false || p.manualVerificationRequired!==true || p.officialApprovalGranted!==false || p.officialIssuanceAllowed!==false || p.automaticallyExecuted!==false || p.requiresUserConfirmation!==true || p.translationStatus!=='draft_pending_review' || !localized(p.localizedDisclaimer) || !safeText(p.disclaimer,1000))invalid();
  const unknown=p.journeyId==='unknown';
@@ -34,6 +34,16 @@ export function validateNaturalPlan(raw,language){
   }else if(ref!==null)invalid();
  }
  return raw;
+}
+export function validateNaturalPlan(raw,language){return validatePlan(raw,language,'live');}
+const fixtureJourneys=Object.freeze({en_nic_loss:'passport_after_nic_loss',en_birth_missing:'passport_after_birth_record_missing',en_ambiguous:'unknown',si_nic_loss:'passport_after_nic_loss',ta_passport_renew:'passport_renew',en_injection:'unknown'});
+export function validateLocalFixturePlan(raw,fixtureId,language){
+ if(!Object.hasOwn(fixtureJourneys,fixtureId)||!exact(raw,['schemaVersion','classificationMode','classificationStatus','fixtureId','plan'])||raw.fixtureId!==fixtureId||!['simulated','live'].includes(raw.classificationMode))invalid();
+ const {fixtureId:ignored,...rest}=raw;
+ const validated=validatePlan({...rest,language},language,raw.classificationMode);
+ if(![fixtureJourneys[fixtureId],'unknown'].includes(validated.plan.journeyId))invalid();
+ if(raw.classificationMode==='simulated'&&(raw.classificationStatus!=='classified'||validated.plan.journeyId!==fixtureJourneys[fixtureId]))invalid();
+ return validated;
 }
 export function naturalPayload(text,language,ack){
  if(typeof text!=='string'||!languages.includes(language)||ack!==true)throw new Error('Invalid fictional scenario.');
