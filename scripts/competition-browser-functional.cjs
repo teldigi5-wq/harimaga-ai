@@ -24,7 +24,13 @@ function guard(){
  for(const [key,port] of [["FIREBASE_AUTH_EMULATOR_HOST",9099],["FIRESTORE_EMULATOR_HOST",8080],["FIREBASE_STORAGE_EMULATOR_HOST",9199]])assert.ok(["127.0.0.1:"+port,"localhost:"+port].includes(process.env[key]),key);
  for(const key of ["GCLOUD_PROJECT","GOOGLE_CLOUD_PROJECT","GCP_PROJECT"])if(process.env[key]!==undefined)assert.equal(process.env[key],PROJECT);
  for(const key of ["GOOGLE_APPLICATION_CREDENTIALS","GEMINI_API_KEY","GOOGLE_API_KEY"])assert.ok(!process.env[key],"unexpected cloud credential environment");
- assert.ok(process.env.HARIMAGA_PRIVATE_STORAGE_DIR&&fs.statSync(process.env.HARIMAGA_PRIVATE_STORAGE_DIR).isDirectory());
+ const configured=process.env.HARIMAGA_PRIVATE_STORAGE_DIR;
+ assert.ok(configured&&path.isAbsolute(configured),"private storage path required");
+ const info=fs.lstatSync(configured),canonical=fs.realpathSync.native(configured);
+ assert.ok(info.isDirectory()&&!info.isSymbolicLink(),"private storage directory required");
+ assert.equal(path.relative(fs.realpathSync.native(os.tmpdir()),path.dirname(canonical)),"","private storage parent");
+ assert.match(path.basename(canonical),/^harimaga-private-[0-9a-f]{32}$/,"private storage directory name");
+ if(process.platform!=="win32"){assert.equal(info.mode&0o777,0o700,"private storage permissions");assert.equal(info.uid,process.getuid(),"private storage ownership");}
 }
 async function main(){
  guard();const browser=process.argv[2];assert.ok(process.argv.length===3&&path.isAbsolute(browser)&&fs.statSync(browser).isFile());
@@ -115,7 +121,8 @@ async function main(){
   stage="DOCUMENT_READINESS";
   for(const [i,type] of ["national_identity_card","birth_certificate"].entries()){
    await select("walletDocument",type);await click("walletUpload");
-   await wait(id("walletRecords")+".children.length==="+(i+1)+"&&"+id("walletStatus")+".textContent.includes('Synthetic document stored.')","synthetic document confirmed");
+   await wait(id("walletStatus")+".textContent.includes('Synthetic document stored.')||"+id("walletStatus")+".textContent.includes('Upload not confirmed.')","synthetic document response");
+   check(await evaluate(id("walletRecords")+".children.length==="+(i+1)+"&&"+id("walletStatus")+".textContent.includes('Synthetic document stored.')"),"synthetic document confirmed: "+type);
   }
   await click("readinessCheck");await contains("readinessResult","Requires review.");
   check(await evaluate(id("submissionSend")+".disabled===true"),"submission needs acknowledgement");
