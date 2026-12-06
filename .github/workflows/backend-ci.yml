@@ -83,6 +83,9 @@ jobs:
       - name: Verify hosted browser attestation and configuration (offline)
         run: node --test Frontend/tests/hosted-app-check.test.mjs scripts/hosted-public-config.test.cjs
 
+      - name: Verify isolated hosted application build (offline)
+        run: node --test scripts/build-hosted-review.test.cjs
+
       - name: Run Firebase security and API tests
         working-directory: Backend
         run: |
