@@ -13,7 +13,7 @@ const allow = isServiceOperationAllowed;
 const policies = listServiceSafetyPolicies();
 
 test("policy inventory is unique and complete", () => {
-  assert.equal(policies.length, 9);
+  assert.equal(policies.length, 21);
 
   const keys = policies.map(entry =>
     entry.serviceId + ":" + entry.categoryId
@@ -186,5 +186,27 @@ test("AI or client claims cannot override the policy", () => {
       ),
       false
     );
+  }
+});
+
+
+test("expanded public guides remain non-transactional", () => {
+  const fs = require("node:fs");
+  const path = require("node:path");
+  const data = JSON.parse(fs.readFileSync(path.resolve(__dirname, "../../../Frontend/data/services.json"), "utf8"));
+  assert.equal(data.services.length, 16);
+  assert.equal(new Set(data.services.map(s => s.id)).size, data.services.length);
+  for (const service of data.services) {
+    const g = service.guidance;
+    assert.ok(g && Array.isArray(g.checklist) && g.checklist.length >= 3);
+    const policy = getServiceSafetyPolicy(g.serviceId, g.categoryId);
+    assert.ok(policy, service.id);
+    assert.deepEqual(policy.allowedOperations, ["guidance"]);
+    assert.equal(policy.officialApprovalAllowed, false);
+    assert.equal(policy.officialIssuanceAllowed, false);
+    const url = new URL(g.officialUrl);
+    assert.equal(url.protocol, "https:");
+    assert.equal(url.username + url.password + url.port, "");
+    assert.ok(/^(?:[a-z0-9-]+\.)*gov\.lk$/.test(url.hostname) || url.hostname === "govpay.lk");
   }
 });

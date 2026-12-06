@@ -32,14 +32,14 @@ function renderPhysicalCards() {
     if (!grid) return;
     grid.innerHTML = "";
 
-    allServices.forEach((svc) => {
+    allServices.filter(svc=>svc.modes.includes("physical")).forEach((svc) => {
         const href = svc.dedicatedPhysicalPage
             ? resolveRootUrl(svc.dedicatedPhysicalPage)
             : resolveRootUrl(`pages/services/physical/detail.html?id=${encodeURIComponent(svc.id)}`);
 
         const card = createEl("article", { className: "svc-card" }, [
             createEl("div", { className: "svc-card-img" }, [
-                createEl("img", { src: resolveRootUrl(svc.image), alt: svc.title, loading: "lazy" })
+                svc.image ? createEl("img", { src: resolveRootUrl(svc.image), alt: svc.title, loading: "lazy" }) : createEl("div",{className:"surface-card","aria-hidden":"true"},[createEl("i",{className:"fa-solid fa-circle-info fa-2x"})])
             ]),
             createEl("div", { className: "svc-card-body" }, [
                 createEl("span", { className: "svc-pill" }, [svc.categoryLabel]),
@@ -130,7 +130,7 @@ async function initPhysicalPages() {
     if (isDetailPage) {
         const params = new URLSearchParams(window.location.search);
         const id = params.get("id") || "national-id";
-        const svc = allServices.find((s) => s.id === id) || allServices[0];
+        const svc = allServices.find((s) => s.id === id);
 
         if (svc) {
             document.title = `${svc.title} — Physical Office Guide | Hari Maga`;
@@ -152,7 +152,7 @@ async function initPhysicalPages() {
                 resolveRootUrl(`pages/ai-assistance/index.html?q=${encodeURIComponent(svc.title)}&context=${encodeURIComponent(svc.id)}`);
 
             const matchingOffices = allOffices.filter((o) => (o.serviceIds || []).includes(svc.id));
-            mapController.setOffices(matchingOffices.length > 0 ? matchingOffices : allOffices);
+            mapController.setOffices(matchingOffices);
         }
         return;
     }

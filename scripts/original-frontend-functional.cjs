@@ -119,6 +119,21 @@ async function main(){
   async function logout(){
    await go("/pages/authentication/signin.html");await wait(enabled("loginSignOut"),"verified sign-out available");await click("loginSignOut");await wait(enabled("loginSubmit"),"logout confirmed");
   }
+  stage="PUBLIC_SERVICE_GUIDES";
+  const guideData=JSON.parse(fs.readFileSync(path.resolve(__dirname,"../Frontend/data/services.json"),"utf8"));
+  check(guideData.services.length===16,"public guidance inventory");
+  for(const service of guideData.services){
+   await go("/pages/services/online/detail.html?id="+encodeURIComponent(service.id));
+   await wait("document.getElementById('svcTitle')?.textContent==="+JSON.stringify(service.title),"correct service title");
+   await wait("document.querySelectorAll('#onlineWorkflowPanel input[type=checkbox]').length===3","public checklist");
+   check(await evaluate("!document.querySelector('#onlineWorkflowPanel form, #onlineWorkflowPanel input[type=file], #onlineWorkflowPanel input[type=password], #onlineWorkflowPanel input[type=text]')"),"no personal data collection");
+   check(await evaluate("Array.from(document.querySelectorAll('#onlineWorkflowPanel a')).some(a=>a.href==="+JSON.stringify(new URL(service.guidance.officialUrl).href)+"&&a.rel.includes('noreferrer'))"),"official handoff");
+   check(await evaluate("(()=>{const box=document.querySelector('#onlineWorkflowPanel input[type=checkbox]');box.click();return document.querySelector('#onlineWorkflowPanel [role=status]').textContent.includes('1 of 3')})()"),"local checklist progress");
+  }
+  await go("/pages/services/online/detail.html?id=unknown-service");
+  await wait("document.getElementById('svcTitle')?.textContent==='Service unavailable'","unknown service fails closed");
+  check(await evaluate("!document.querySelector('#onlineWorkflowPanel form')"),"unknown service has no transaction form");
+  console.log("FUNCTIONAL_PASS: "+stage);
   stage="CITIZEN_SIGN_IN";await login(citizen,"citizen");await wait(id("dashServiceShortcuts")+".children.length>0","dashboard service data");console.log("FUNCTIONAL_PASS: "+stage);
   stage="CITIZEN_REGISTRY";
   await go("/pages/services/online/detail.html");

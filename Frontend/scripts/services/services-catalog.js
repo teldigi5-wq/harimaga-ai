@@ -82,7 +82,7 @@ function renderCatalog() {
 
         const card = createEl("article", { className: "svc-card" }, [
             createEl("div", { className: "svc-card-img" }, [
-                createEl("img", { src: resolveRootUrl(svc.image), alt: svc.title, loading: "lazy" })
+                svc.image ? createEl("img", { src: resolveRootUrl(svc.image), alt: svc.title, loading: "lazy" }) : createEl("div",{className:"surface-card flex items-center justify-center","aria-hidden":"true"},[createEl("i",{className:"fa-solid fa-circle-info fa-2x"})])
             ]),
             createEl("div", { className: "svc-card-body" }, [
                 createEl("div", { className: "svc-badge-row" }, [
@@ -93,11 +93,11 @@ function renderCatalog() {
                 createEl("p", {}, [svc.summary]),
                 createEl("div", { className: "svc-card-meta" }, [
                     createEl("span", {}, [svc.department]),
-                    createEl("span", {}, [confirmed.get(svc.id)?.available ? "Project guidance available" : "Information only"])
+                    createEl("span", {}, [svc.guidance?.mode==="hybrid"?"Official verification required":"Official online guidance"])
                 ]),
                 createEl("div", { className: "svc-card-actions" }, [
-                    createEl("a", { href: onlineHref, className: "btn btn-primary btn-sm" }, [confirmed.get(svc.id)?.available ? "Prepare application" : "View project guidance"]),
-                    createEl("a", { href: physicalHref, className: "btn btn-outline btn-sm" }, ["Office Guide"])
+                    createEl("a", { href: onlineHref, className: "btn btn-primary btn-sm" }, ["Prepare & view official service"]),
+                    svc.guidance?.mode==="hybrid" ? createEl("a", { href: physicalHref, className: "btn btn-outline btn-sm" }, ["Office Guide"]) : null
                 ])
             ])
         ]);

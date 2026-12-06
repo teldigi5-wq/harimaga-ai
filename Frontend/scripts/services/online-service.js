@@ -1,4 +1,6 @@
 import { bootPlatform } from "../core/app.js";
+import { fetchJson } from "../core/config.js";
+import { createEl } from "../utils/dom.js";
 import { mountCatalog } from "../../js/integration/service-catalog.mjs";
 import { sameSession } from "../../js/integration/role-navigation.mjs";
 const get=id=>document.getElementById(id);
@@ -18,7 +20,37 @@ function update(){
  get("wfGoTo3").disabled=!active()||!get("walletRecords").children.length||get("readinessCheck").disabled;
  if(get("submissionResult").textContent.startsWith("Submitted for internal review.")){get("wfReceiptState").textContent="Submitted for internal review";if(step!==4)setStep(4);}
 }
+const officialHosts=new Set(["www.immigration.gov.lk","drp.gov.lk","online.ebmd.rgd.gov.lk","dmtappointments.dmt.gov.lk","www.gov.lk","web.erl2.gov.lk","www.rgd.gov.lk","www.dmt.gov.lk","rgd.gov.lk","online.land.rgd.gov.lk","govpay.lk","sjgh.health.gov.lk","moj.gov.lk"]);
+function officialLink(value){
+ try{const u=new URL(value);return u.protocol==="https:"&&!u.username&&!u.password&&!u.port&&officialHosts.has(u.hostname)?u.href:null;}catch{return null;}
+}
+function list(id,items){get(id).replaceChildren(...items.map(text=>createEl("li",{},[text])));}
+async function showGuide(){
+ void bootPlatform().catch(()=>{});
+ const panel=get("onlineWorkflowPanel");
+ panel.replaceChildren(createEl("p",{role:"status"},["Loading public guidance…"]));panel.hidden=false;
+ try{
+  const data=await fetchJson("data/services.json"),svc=data.services.find(s=>s.id===requested);
+  const link=officialLink(svc?.guidance?.officialUrl);
+  if(!svc||!link||!Array.isArray(svc.guidance.checklist))throw Error();
+  get("svcTitle").textContent=svc.title;get("svcBreadcrumbTitle").textContent=svc.title;get("svcSummary").textContent=svc.summary;
+  get("svcDept").textContent=svc.department;get("svcCategory").textContent=svc.guidance.mode==="hybrid"?"Official verification required":"Official online guidance";
+  get("svcFee").textContent="Check official source";get("svcTimeline").textContent="Check official source";
+  list("svcEligibilityList",svc.eligibility);list("catalogRequirements",svc.requiredDocuments);list("svcStepsList",svc.onlineSteps);
+  const status=createEl("p",{className:"text-sm mt-3",role:"status","aria-live":"polite"});
+  const checks=svc.guidance.checklist.map(item=>{const box=createEl("input",{type:"checkbox"});return {box,label:createEl("label",{className:"form-label flex gap-2 items-center"},[box,item])};});
+  const update=()=>{status.textContent=checks.filter(x=>x.box.checked).length+" of "+checks.length+" preparation items checked. This is not an eligibility decision.";};
+  checks.forEach(x=>x.box.addEventListener("change",update));update();
+  const actions=createEl("div",{className:"flex flex-wrap gap-2 mt-4"},[createEl("a",{className:"btn btn-primary",href:link,target:"_blank",rel:"noopener noreferrer"},["Open official website"]),createEl("button",{className:"btn btn-outline",type:"button",onClick:()=>{checks.forEach(x=>x.box.checked=false);update();}},["Clear checklist"])]);
+  if(svc.id==="passport")actions.append(createEl("a",{className:"btn btn-outline",href:"detail.html?id=passport&mode=demo"},["Fictional passport demonstration"]));
+  panel.replaceChildren(createEl("h2",{className:"detail-panel-title"},["Prepare before you apply"]),createEl("p",{className:"text-sm mb-4"},["Independent student prototype. Do not enter personal information here. Checklist choices are temporary and are not sent or saved. Only the official authority can process your request."]),...checks.map(x=>x.label),status,actions);
+  get("svcPhysicalSwitchLink").href=link;get("svcPhysicalSwitchLink").target="_blank";get("svcPhysicalSwitchLink").rel="noopener noreferrer";get("svcPhysicalSwitchLink").textContent="Official department information";
+ }catch{get("svcTitle").textContent="Service unavailable";get("svcSummary").textContent="Choose a listed service. No application has been opened.";panel.replaceChildren(createEl("p",{role:"status"},["Service guidance unavailable."]),createEl("a",{className:"btn btn-outline",href:"../index.html"},["Browse services"]));}
+}
 async function init(){
+ const params=new URLSearchParams(location.search);
+ if(requested!==null&&!(requested==="passport"&&params.get("mode")==="demo"))return showGuide();
+ get("onlineWorkflowPanel").hidden=false;
  get("svcTitle").textContent="Prepare your application";get("svcBreadcrumbTitle").textContent="Application";
  get("svcSummary").textContent="Project guidance and internal review. No official transactions.";
  get("svcDept").textContent="Project service";get("svcFee").textContent="Not connected";get("svcTimeline").textContent="Not verified";

@@ -1,5 +1,5 @@
 {
-  "catalogNotice": "Service procedures and document checklists below are structured for frontend guidance. Official fee tariffs and live processing timelines require direct integration with the respective Sri Lankan government department.",
+  "catalogNotice": "Independent student prototype. Confirm requirements, availability and fees with the official authority. No personal information, payments or official transactions are collected here.",
   "categories": [
     {
       "id": "identity",
@@ -30,6 +30,18 @@
       "name": "Tax & Revenue",
       "icon": "fa-file-invoice-dollar",
       "description": "Taxpayer Identification Number (TIN) registration and filings."
+    },
+    {
+      "id": "property",
+      "name": "Land & Property",
+      "icon": "fa-house",
+      "description": "Official service preparation and information."
+    },
+    {
+      "id": "health",
+      "name": "Health Services",
+      "icon": "fa-heart-pulse",
+      "description": "Official service preparation and information."
     }
   ],
   "services": [
@@ -38,39 +50,53 @@
       "title": "Sri Lankan Passport",
       "category": "immigration",
       "categoryLabel": "Immigration & Passports",
-      "department": "Department of Immigration & Emigration",
+      "department": "Immigration & Emigration",
       "popular": true,
-      "modes": ["online", "physical"],
+      "modes": [
+        "online",
+        "physical"
+      ],
       "image": "assets/images/services/passport.png",
-      "summary": "Apply for a new Sri Lankan passport, renew an expiring passport, or prepare for lost or damaged replacement.",
-      "feeNote": "Official tariff schedule (Department lookup required)",
-      "timelineNote": "Standard / One-Day service (Verify official schedule)",
+      "summary": "Prepare for the official procedure. Required verification remains with the authority.",
+      "feeNote": "Check official source",
+      "timelineNote": "Check official source",
       "dedicatedPhysicalPage": "pages/services/physical/passport.html",
       "eligibility": [
-        "Sri Lankan citizen by descent or registration.",
-        "Valid National Identity Card (NIC) for applicants aged 16 and above.",
-        "Birth Certificate issued by the Registrar General's Department."
+        "Confirm current eligibility with the responsible authority."
       ],
       "requiredDocuments": [
-        "Original Birth Certificate and certified photocopy",
-        "National Identity Card (original and copy)",
-        "Existing passport (for renewals or replacements)",
-        "Approved photograph studio slip / digital photo reference",
-        "Completed Form K-35A"
+        "Review the official document list; do not upload real documents here."
       ],
       "onlineSteps": [
-        "Select passport service category and confirm eligibility requirements.",
-        "Complete applicant identity details and attach digital supporting documents.",
-        "Provide digital signature and review the complete application summary.",
-        "Submit via connected government gateway when live backend integration is active."
+        "Check the official application instructions",
+        "Prepare the originals and photograph arrangements required by the department",
+        "Confirm appointment and biometric requirements"
       ],
       "physicalSteps": [
-        "Complete the Form K-35A application and confirm appointment requirements.",
-        "Gather original Birth Certificate, NIC, and approved photograph reference.",
-        "Visit the Head Office (Battaramulla) or designated regional office.",
-        "Complete biometric capture and counter fee settlement."
+        "Confirm attendance requirements with the responsible authority."
       ],
-      "keywords": ["passport", "travel", "immigration", "battaramulla", "renewal", "one day", "ගමන් බලපත්‍රය", "கடவுச்சீட்டு"]
+      "keywords": [
+        "passport",
+        "travel",
+        "immigration",
+        "battaramulla",
+        "renewal",
+        "one day",
+        "ගමන් බලපත්‍රය",
+        "கடவுச்சீட்டு",
+        "sri lankan passport"
+      ],
+      "guidance": {
+        "serviceId": "passport_service",
+        "categoryId": "passport_preparation",
+        "mode": "hybrid",
+        "officialUrl": "https://www.immigration.gov.lk/pages_e.php?id=65",
+        "checklist": [
+          "Check the official application instructions",
+          "Prepare the originals and photograph arrangements required by the department",
+          "Confirm appointment and biometric requirements"
+        ]
+      }
     },
     {
       "id": "national-id",
@@ -79,65 +105,96 @@
       "categoryLabel": "Identity & Civil Registration",
       "department": "Department for Registration of Persons",
       "popular": true,
-      "modes": ["online", "physical"],
+      "modes": [
+        "online",
+        "physical"
+      ],
       "image": "assets/images/services/national-id.jpeg",
-      "summary": "Prepare applications for a first-time National Identity Card, personal detail updates, or replacement card.",
-      "feeNote": "Official DRP fee schedule applies",
-      "timelineNote": "Verify processing schedule with DRP",
+      "summary": "Prepare for the official procedure. Required verification remains with the authority.",
+      "feeNote": "Check official source",
+      "timelineNote": "Check official source",
       "eligibility": [
-        "Sri Lankan citizen aged 15 years or older.",
-        "Certified by Grama Niladhari and Divisional Secretariat (or school principal for students)."
+        "Confirm current eligibility with the responsible authority."
       ],
       "requiredDocuments": [
-        "Original Birth Certificate (or certified extract)",
-        "Grama Niladhari certification / Form D.R.P/1,7,8",
-        "ICAO standard photograph receipt",
-        "Police complaint copy (for lost NIC replacement)"
+        "Review the official document list; do not upload real documents here."
       ],
       "onlineSteps": [
-        "Select issuance reason (First-time, Renewal, or Replacement).",
-        "Enter applicant and registration division details.",
-        "Attach scanned Birth Certificate and certification references.",
-        "Review and submit once official DRP portal integration is active."
+        "Identify whether you need a first card, replacement or amendment",
+        "Review DRP instructions and required certification",
+        "Arrange originals and contact the authorized local official"
       ],
       "physicalSteps": [
-        "Obtain Grama Niladhari certification in your division.",
-        "Submit certified application via Divisional Secretariat or DRP Battaramulla.",
-        "Retain acknowledgement slip and collect card upon official notification."
+        "Confirm attendance requirements with the responsible authority."
       ],
-      "keywords": ["nic", "national identity card", "id card", "drp", "හැඳුනුම්පත", "அடையாள அட்டை"]
+      "keywords": [
+        "nic",
+        "national identity card",
+        "id card",
+        "drp",
+        "හැඳුනුම්පත",
+        "அடையாள அட்டை",
+        "national identity card (nic)"
+      ],
+      "guidance": {
+        "serviceId": "national_identity_card_service",
+        "categoryId": "first_time_nic",
+        "mode": "hybrid",
+        "officialUrl": "https://drp.gov.lk/en/normal.php",
+        "checklist": [
+          "Identify whether you need a first card, replacement or amendment",
+          "Review DRP instructions and required certification",
+          "Arrange originals and contact the authorized local official"
+        ]
+      }
     },
     {
       "id": "birth-certificate",
       "title": "Birth Certificate Certified Copy",
       "category": "identity",
       "categoryLabel": "Identity & Civil Registration",
-      "department": "Registrar General's Department",
+      "department": "Registrar General’s Department",
       "popular": true,
-      "modes": ["online", "physical"],
+      "modes": [
+        "online"
+      ],
       "image": "assets/images/services/birth-certificate.jpeg",
-      "summary": "Prepare requests for certified copies or official translations of a registered Sri Lankan Birth Certificate.",
-      "feeNote": "Official stamp / copy fee applies",
-      "timelineNote": "Verify turnaround with Divisional Secretariat",
+      "summary": "Prepare for the official online service. Availability and eligibility are determined by the authority.",
+      "feeNote": "Check official source",
+      "timelineNote": "Check official source",
       "eligibility": [
-        "Applicant whose birth was registered in Sri Lanka, parent, or authorized legal representative."
+        "Confirm current eligibility with the responsible authority."
       ],
       "requiredDocuments": [
-        "Applicant's National Identity Card (NIC)",
-        "Birth registration district, division, and certificate number (if known)",
-        "Authorization letter (if applying on behalf of another adult)"
+        "Review the official document list; do not upload real documents here."
       ],
       "onlineSteps": [
-        "Provide birth registration district, division, and certificate reference.",
-        "Attach requester NIC copy and select delivery preference.",
-        "Preview application and submit when civil registry gateway is connected."
+        "Review the official certificate-copy service",
+        "Have the registration district and available reference ready for the official portal",
+        "Check delivery options and official fees"
       ],
       "physicalSteps": [
-        "Visit the Divisional Secretariat where the birth was registered.",
-        "Submit copy request form with applicable counter fee.",
-        "Collect the certified extract."
+        "Confirm attendance requirements with the responsible authority."
       ],
-      "keywords": ["birth", "birth certificate", "registrar general", "උප්පැන්න", "பிறப்புச் சான்றிதழ்"]
+      "keywords": [
+        "birth",
+        "birth certificate",
+        "registrar general",
+        "උප්පැන්න",
+        "பிறப்புச் சான்றிதழ்",
+        "birth certificate certified copy"
+      ],
+      "guidance": {
+        "serviceId": "birth_certificate_service",
+        "categoryId": "certified_birth_certificate_copy",
+        "mode": "online",
+        "officialUrl": "https://online.ebmd.rgd.gov.lk/",
+        "checklist": [
+          "Review the official certificate-copy service",
+          "Have the registration district and available reference ready for the official portal",
+          "Check delivery options and official fees"
+        ]
+      }
     },
     {
       "id": "driving-licence",
@@ -146,61 +203,98 @@
       "categoryLabel": "Transport & Licensing",
       "department": "Department of Motor Traffic",
       "popular": true,
-      "modes": ["online", "physical"],
+      "modes": [
+        "online",
+        "physical"
+      ],
       "image": "assets/images/services/driving-licence.png",
-      "summary": "Prepare forms and document checklists for new driving licences, renewals, or duplicate card requests.",
-      "feeNote": "Official DMT tariff applies",
-      "timelineNote": "Verify processing schedule with DMT",
+      "summary": "Prepare for the official procedure. Required verification remains with the authority.",
+      "feeNote": "Check official source",
+      "timelineNote": "Check official source",
       "eligibility": [
-        "Minimum age 18 years for light vehicles with valid Sri Lankan NIC.",
-        "Valid medical fitness certificate from National Transport Medical Institute (NTMI)."
+        "Confirm current eligibility with the responsible authority."
       ],
       "requiredDocuments": [
-        "National Identity Card (original and copy)",
-        "NTMI Medical Fitness Certificate",
-        "Original Birth Certificate (for first-time applicants)",
-        "Existing Driving Licence (for renewals)"
+        "Review the official document list; do not upload real documents here."
       ],
       "onlineSteps": [
-        "Choose application category (Renewal, Replacement, or New Learner).",
-        "Enter NTMI medical certificate reference and attach NIC copy.",
-        "Preview summary and submit when DMT online integration is connected."
+        "Check requirements for your licence category",
+        "Arrange required medical examination and tests",
+        "Use the official appointment service where available"
       ],
       "physicalSteps": [
-        "Complete medical examination at an NTMI branch.",
-        "Book an appointment at DMT Werahera or regional district office.",
-        "Complete biometric capture or tests as applicable."
+        "Confirm attendance requirements with the responsible authority."
       ],
-      "keywords": ["driving", "licence", "license", "dmt", "werahera", "ntmi", "රියදුරු", "சாரதி"]
+      "keywords": [
+        "driving",
+        "licence",
+        "license",
+        "dmt",
+        "werahera",
+        "ntmi",
+        "රියදුරු",
+        "சாரதி",
+        "driving licence application & renewal"
+      ],
+      "guidance": {
+        "serviceId": "driving_licence_service",
+        "categoryId": "first_time_driving_licence",
+        "mode": "hybrid",
+        "officialUrl": "https://dmtappointments.dmt.gov.lk/",
+        "checklist": [
+          "Check requirements for your licence category",
+          "Arrange required medical examination and tests",
+          "Use the official appointment service where available"
+        ]
+      }
     },
     {
       "id": "marriage-certificate",
       "title": "Marriage Certificate Copy",
       "category": "identity",
       "categoryLabel": "Identity & Civil Registration",
-      "department": "Registrar General's Department",
+      "department": "Registrar General’s Department",
       "popular": false,
-      "modes": ["online", "physical"],
+      "modes": [
+        "online"
+      ],
       "image": "assets/images/services/marriage-certificate.png",
-      "summary": "Prepare requests for certified copies of a registered marriage certificate for official or legal purposes.",
-      "feeNote": "Official RGD copy fee applies",
-      "timelineNote": "Verify turnaround with Divisional Secretariat",
+      "summary": "Prepare for the official online service. Availability and eligibility are determined by the authority.",
+      "feeNote": "Check official source",
+      "timelineNote": "Check official source",
       "eligibility": [
-        "Either spouse or legally authorized representative."
+        "Confirm current eligibility with the responsible authority."
       ],
       "requiredDocuments": [
-        "National Identity Cards of spouses",
-        "Marriage registration date, district, and registrar division"
+        "Review the official document list; do not upload real documents here."
       ],
       "onlineSteps": [
-        "Enter marriage registration details and spouse NIC numbers.",
-        "Attach supporting ID and review application summary."
+        "Review the official copy service",
+        "Prepare the available registration reference for the official portal",
+        "Check delivery options"
       ],
       "physicalSteps": [
-        "Visit the relevant Divisional Secretariat Office.",
-        "Submit certified copy request and collect extract."
+        "Confirm attendance requirements with the responsible authority."
       ],
-      "keywords": ["marriage", "certificate", "spouse", "විවාහ", "திருமண"]
+      "keywords": [
+        "marriage",
+        "certificate",
+        "spouse",
+        "විවාහ",
+        "திருமண",
+        "marriage certificate copy"
+      ],
+      "guidance": {
+        "serviceId": "civil_certificate_service",
+        "categoryId": "marriage_copy",
+        "mode": "online",
+        "officialUrl": "https://online.ebmd.rgd.gov.lk/",
+        "checklist": [
+          "Review the official copy service",
+          "Prepare the available registration reference for the official portal",
+          "Check delivery options"
+        ]
+      }
     },
     {
       "id": "police-clearance",
@@ -209,27 +303,46 @@
       "categoryLabel": "Police & Clearance",
       "department": "Sri Lanka Police",
       "popular": false,
-      "modes": ["online", "physical"],
+      "modes": [
+        "online"
+      ],
       "image": "assets/images/services/police-clearance.png",
-      "summary": "Prepare applications for local or overseas police clearance certificates for employment or migration.",
-      "feeNote": "Official Sri Lanka Police fee applies",
-      "timelineNote": "Verify clearance processing time",
+      "summary": "Prepare for the official online service. Availability and eligibility are determined by the authority.",
+      "feeNote": "Check official source",
+      "timelineNote": "Check official source",
       "eligibility": [
-        "Sri Lankan citizens or residents requiring background verification."
+        "Confirm current eligibility with the responsible authority."
       ],
       "requiredDocuments": [
-        "National Identity Card and Passport copies",
-        "Supporting letter from embassy or employer (if applicable)"
+        "Review the official document list; do not upload real documents here."
       ],
       "onlineSteps": [
-        "Provide residential address history and identity details.",
-        "Attach NIC/Passport scans and review application."
+        "Find police clearance in the official directory",
+        "Read the authority’s requirements",
+        "Submit information only through the official service"
       ],
       "physicalSteps": [
-        "Submit application to your local Police Station or Police Clearance Division.",
-        "Complete OIC verification and collect certificate."
+        "Confirm attendance requirements with the responsible authority."
       ],
-      "keywords": ["police", "clearance", "background", "පොලිස්", "காவல்துறை"]
+      "keywords": [
+        "police",
+        "clearance",
+        "background",
+        "පොලිස්",
+        "காவல்துறை",
+        "police clearance certificate"
+      ],
+      "guidance": {
+        "serviceId": "police_clearance_service",
+        "categoryId": "clearance_guidance",
+        "mode": "online",
+        "officialUrl": "https://www.gov.lk/government/eservices",
+        "checklist": [
+          "Find police clearance in the official directory",
+          "Read the authority’s requirements",
+          "Submit information only through the official service"
+        ]
+      }
     },
     {
       "id": "tin-registration",
@@ -238,57 +351,444 @@
       "categoryLabel": "Tax & Revenue",
       "department": "Inland Revenue Department",
       "popular": false,
-      "modes": ["online", "physical"],
+      "modes": [
+        "online"
+      ],
       "image": "assets/images/services/tin-registration.jpg",
-      "summary": "Prepare for individual or business Taxpayer Identification Number (TIN) registration.",
-      "feeNote": "Verify fee applicability with IRD",
-      "timelineNote": "Verify registration timeline with IRD",
+      "summary": "Prepare for the official online service. Availability and eligibility are determined by the authority.",
+      "feeNote": "Check official source",
+      "timelineNote": "Check official source",
       "eligibility": [
-        "Individuals aged 18+ or registered businesses in Sri Lanka."
+        "Confirm current eligibility with the responsible authority."
       ],
       "requiredDocuments": [
-        "National Identity Card or Passport",
-        "Proof of residential address or business registration"
+        "Review the official document list; do not upload real documents here."
       ],
       "onlineSteps": [
-        "Fill individual taxpayer profile and contact details.",
-        "Attach NIC scan and review registration form."
+        "Find Inland Revenue in the official directory",
+        "Review registration requirements",
+        "Enter tax details only on the official service"
       ],
       "physicalSteps": [
-        "Visit Inland Revenue Department Head Office or regional branch.",
-        "Submit registration form with NIC copy."
+        "Confirm attendance requirements with the responsible authority."
       ],
-      "keywords": ["tin", "tax", "ird", "inland revenue", "බදු", "வரி"]
+      "keywords": [
+        "tin",
+        "tax",
+        "ird",
+        "inland revenue",
+        "බදු",
+        "வரி",
+        "taxpayer identification number (tin)"
+      ],
+      "guidance": {
+        "serviceId": "tax_registration_service",
+        "categoryId": "tin_guidance",
+        "mode": "online",
+        "officialUrl": "https://www.gov.lk/government/eservices",
+        "checklist": [
+          "Find Inland Revenue in the official directory",
+          "Review registration requirements",
+          "Enter tax details only on the official service"
+        ]
+      }
     },
     {
       "id": "vehicle-revenue-licence",
-      "title": "Vehicle Revenue Licence",
+      "title": "Vehicle Revenue Licence Renewal",
       "category": "transport",
       "categoryLabel": "Transport & Licensing",
-      "department": "Department of Motor Traffic / Provincial Council",
+      "department": "Provincial licensing authorities",
       "popular": false,
-      "modes": ["online", "physical"],
+      "modes": [
+        "online"
+      ],
       "image": "assets/images/services/vehicle-registration.jpeg",
-      "summary": "Prepare annual provincial vehicle revenue licence renewals with insurance and emission verification.",
-      "feeNote": "Provincial revenue tariff applies",
-      "timelineNote": "Verify provincial portal issuance status",
+      "summary": "Prepare for the official online service. Availability and eligibility are determined by the authority.",
+      "feeNote": "Check official source",
+      "timelineNote": "Check official source",
       "eligibility": [
-        "Registered vehicle owner with valid insurance and emission certificate."
+        "Confirm current eligibility with the responsible authority."
       ],
       "requiredDocuments": [
-        "Vehicle Registration Certificate (CR) details",
-        "Valid Vehicle Insurance Certificate",
-        "Valid Vehicle Emission Test Certificate (VET)"
+        "Review the official document list; do not upload real documents here."
       ],
       "onlineSteps": [
-        "Enter vehicle registration number and insurance/emission references.",
-        "Review renewal summary and connect official payment portal when available."
+        "Check vehicle and province eligibility",
+        "Check insurance and emission requirements",
+        "Confirm service availability before paying"
       ],
       "physicalSteps": [
-        "Visit your Divisional Secretariat revenue counter with insurance and VET certificates.",
-        "Settle applicable fee and collect revenue licence."
+        "Confirm attendance requirements with the responsible authority."
       ],
-      "keywords": ["vehicle", "revenue licence", "emission", "car", "වාහන", "வாகன"]
+      "keywords": [
+        "vehicle",
+        "revenue licence",
+        "emission",
+        "car",
+        "වාහන",
+        "வாகன",
+        "vehicle revenue licence renewal"
+      ],
+      "guidance": {
+        "serviceId": "vehicle_licence_service",
+        "categoryId": "general_guidance",
+        "mode": "online",
+        "officialUrl": "https://web.erl2.gov.lk/Faq?ln=en",
+        "checklist": [
+          "Check vehicle and province eligibility",
+          "Check insurance and emission requirements",
+          "Confirm service availability before paying"
+        ]
+      }
+    },
+    {
+      "id": "birth-registration",
+      "title": "Birth Registration & Amendments",
+      "category": "identity",
+      "department": "Registrar General’s Department",
+      "categoryLabel": "Identity & Civil Registration",
+      "popular": false,
+      "modes": [
+        "online",
+        "physical"
+      ],
+      "image": null,
+      "summary": "Prepare for the official procedure. Required verification remains with the authority.",
+      "feeNote": "Check official source",
+      "timelineNote": "Check official source",
+      "eligibility": [
+        "Confirm current eligibility with the responsible authority."
+      ],
+      "requiredDocuments": [
+        "Review the official document list; do not upload real documents here."
+      ],
+      "onlineSteps": [
+        "Contact the registrar about registration or correction",
+        "Check required supporting records and certifications",
+        "Arrange official attendance or review"
+      ],
+      "physicalSteps": [
+        "Confirm attendance requirements with the responsible authority."
+      ],
+      "keywords": [
+        "birth registration & amendments"
+      ],
+      "guidance": {
+        "serviceId": "civil_registration_service",
+        "categoryId": "birth_registration",
+        "mode": "hybrid",
+        "officialUrl": "https://www.rgd.gov.lk/web/index.php/en/e-services",
+        "checklist": [
+          "Contact the registrar about registration or correction",
+          "Check required supporting records and certifications",
+          "Arrange official attendance or review"
+        ]
+      }
+    },
+    {
+      "id": "vehicle-transfer",
+      "title": "Vehicle Ownership Transfer",
+      "category": "transport",
+      "department": "Department of Motor Traffic",
+      "categoryLabel": "Transport & Licensing",
+      "popular": false,
+      "modes": [
+        "online",
+        "physical"
+      ],
+      "image": null,
+      "summary": "Prepare for the official procedure. Required verification remains with the authority.",
+      "feeNote": "Check official source",
+      "timelineNote": "Check official source",
+      "eligibility": [
+        "Confirm current eligibility with the responsible authority."
+      ],
+      "requiredDocuments": [
+        "Review the official document list; do not upload real documents here."
+      ],
+      "onlineSteps": [
+        "Check the official transfer instructions",
+        "Confirm required originals and signatures",
+        "Complete ownership verification through the official process"
+      ],
+      "physicalSteps": [
+        "Confirm attendance requirements with the responsible authority."
+      ],
+      "keywords": [
+        "vehicle ownership transfer"
+      ],
+      "guidance": {
+        "serviceId": "vehicle_transfer_service",
+        "categoryId": "ownership_guidance",
+        "mode": "hybrid",
+        "officialUrl": "https://www.dmt.gov.lk/",
+        "checklist": [
+          "Check the official transfer instructions",
+          "Confirm required originals and signatures",
+          "Complete ownership verification through the official process"
+        ]
+      }
+    },
+    {
+      "id": "land-transfer",
+      "title": "Land Ownership Transfer",
+      "category": "property",
+      "department": "Registrar General’s Department",
+      "categoryLabel": "Land & Property",
+      "popular": false,
+      "modes": [
+        "online",
+        "physical"
+      ],
+      "image": null,
+      "summary": "Prepare for the official procedure. Required verification remains with the authority.",
+      "feeNote": "Check official source",
+      "timelineNote": "Check official source",
+      "eligibility": [
+        "Confirm current eligibility with the responsible authority."
+      ],
+      "requiredDocuments": [
+        "Review the official document list; do not upload real documents here."
+      ],
+      "onlineSteps": [
+        "Identify the relevant land or title authority",
+        "Consult an authorized notary about the transaction",
+        "Complete signing and registration through authorized channels"
+      ],
+      "physicalSteps": [
+        "Confirm attendance requirements with the responsible authority."
+      ],
+      "keywords": [
+        "land ownership transfer"
+      ],
+      "guidance": {
+        "serviceId": "land_transfer_service",
+        "categoryId": "ownership_guidance",
+        "mode": "hybrid",
+        "officialUrl": "https://rgd.gov.lk/web/index.php/en/services/document-land-registration/title/transactions",
+        "checklist": [
+          "Identify the relevant land or title authority",
+          "Consult an authorized notary about the transaction",
+          "Complete signing and registration through authorized channels"
+        ]
+      }
+    },
+    {
+      "id": "death-certificate",
+      "title": "Death Certificate Certified Copy",
+      "category": "identity",
+      "department": "Registrar General’s Department",
+      "categoryLabel": "Identity & Civil Registration",
+      "popular": false,
+      "modes": [
+        "online"
+      ],
+      "image": null,
+      "summary": "Prepare for the official online service. Availability and eligibility are determined by the authority.",
+      "feeNote": "Check official source",
+      "timelineNote": "Check official source",
+      "eligibility": [
+        "Confirm current eligibility with the responsible authority."
+      ],
+      "requiredDocuments": [
+        "Review the official document list; do not upload real documents here."
+      ],
+      "onlineSteps": [
+        "Review the official certificate-copy service",
+        "Have available registration details ready for the official portal",
+        "Confirm delivery options and fees"
+      ],
+      "physicalSteps": [
+        "Confirm attendance requirements with the responsible authority."
+      ],
+      "keywords": [
+        "death certificate certified copy"
+      ],
+      "guidance": {
+        "serviceId": "civil_certificate_service",
+        "categoryId": "death_copy",
+        "mode": "online",
+        "officialUrl": "https://online.ebmd.rgd.gov.lk/",
+        "checklist": [
+          "Review the official certificate-copy service",
+          "Have available registration details ready for the official portal",
+          "Confirm delivery options and fees"
+        ]
+      }
+    },
+    {
+      "id": "land-deed-copy",
+      "title": "Land Deed & Extract Copies",
+      "category": "property",
+      "department": "Registrar General’s Department",
+      "categoryLabel": "Land & Property",
+      "popular": false,
+      "modes": [
+        "online"
+      ],
+      "image": null,
+      "summary": "Prepare for the official online service. Availability and eligibility are determined by the authority.",
+      "feeNote": "Check official source",
+      "timelineNote": "Check official source",
+      "eligibility": [
+        "Confirm current eligibility with the responsible authority."
+      ],
+      "requiredDocuments": [
+        "Review the official document list; do not upload real documents here."
+      ],
+      "onlineSteps": [
+        "Identify the deed or extract copy you need",
+        "Locate the registration reference for the official portal",
+        "Review official delivery options"
+      ],
+      "physicalSteps": [
+        "Confirm attendance requirements with the responsible authority."
+      ],
+      "keywords": [
+        "land deed & extract copies"
+      ],
+      "guidance": {
+        "serviceId": "land_records_service",
+        "categoryId": "deed_copy",
+        "mode": "online",
+        "officialUrl": "https://online.land.rgd.gov.lk/",
+        "checklist": [
+          "Identify the deed or extract copy you need",
+          "Locate the registration reference for the official portal",
+          "Review official delivery options"
+        ]
+      }
+    },
+    {
+      "id": "traffic-fines",
+      "title": "Traffic Fine Payment Guidance",
+      "category": "transport",
+      "department": "GovPay / Sri Lanka Police",
+      "categoryLabel": "Transport & Licensing",
+      "popular": false,
+      "modes": [
+        "online"
+      ],
+      "image": null,
+      "summary": "Prepare for the official online service. Availability and eligibility are determined by the authority.",
+      "feeNote": "Check official source",
+      "timelineNote": "Check official source",
+      "eligibility": [
+        "Confirm current eligibility with the responsible authority."
+      ],
+      "requiredDocuments": [
+        "Review the official document list; do not upload real documents here."
+      ],
+      "onlineSteps": [
+        "Check whether your fine and police division are supported",
+        "Read official GovPay instructions",
+        "Pay only via an authorized payment channel"
+      ],
+      "physicalSteps": [
+        "Confirm attendance requirements with the responsible authority."
+      ],
+      "keywords": [
+        "traffic fine payment guidance"
+      ],
+      "guidance": {
+        "serviceId": "traffic_fine_service",
+        "categoryId": "payment_guidance",
+        "mode": "online",
+        "officialUrl": "https://govpay.lk/en",
+        "checklist": [
+          "Check whether your fine and police division are supported",
+          "Read official GovPay instructions",
+          "Pay only via an authorized payment channel"
+        ]
+      }
+    },
+    {
+      "id": "medical-appointments",
+      "title": "Medical Appointment Guidance",
+      "category": "health",
+      "department": "Sri Jayewardenepura General Hospital",
+      "categoryLabel": "Health Services",
+      "popular": false,
+      "modes": [
+        "online"
+      ],
+      "image": null,
+      "summary": "Prepare for the official online service. Availability and eligibility are determined by the authority.",
+      "feeNote": "Check official source",
+      "timelineNote": "Check official source",
+      "eligibility": [
+        "Confirm current eligibility with the responsible authority."
+      ],
+      "requiredDocuments": [
+        "Review the official document list; do not upload real documents here."
+      ],
+      "onlineSteps": [
+        "Contact the hospital to confirm appointment options",
+        "Check availability and booking conditions",
+        "Use hospital channels for bookings and medical information"
+      ],
+      "physicalSteps": [
+        "Confirm attendance requirements with the responsible authority."
+      ],
+      "keywords": [
+        "medical appointment guidance"
+      ],
+      "guidance": {
+        "serviceId": "medical_appointment_service",
+        "categoryId": "appointment_guidance",
+        "mode": "online",
+        "officialUrl": "https://sjgh.health.gov.lk/terms-conditions.php",
+        "checklist": [
+          "Contact the hospital to confirm appointment options",
+          "Check availability and booking conditions",
+          "Use hospital channels for bookings and medical information"
+        ]
+      }
+    },
+    {
+      "id": "statutory-declarations",
+      "title": "Statutory Declarations & Affidavits",
+      "category": "police-legal",
+      "department": "Ministry of Justice",
+      "categoryLabel": "Police & Clearance",
+      "popular": false,
+      "modes": [
+        "online",
+        "physical"
+      ],
+      "image": null,
+      "summary": "Prepare for the official procedure. Required verification remains with the authority.",
+      "feeNote": "Check official source",
+      "timelineNote": "Check official source",
+      "eligibility": [
+        "Confirm current eligibility with the responsible authority."
+      ],
+      "requiredDocuments": [
+        "Review the official document list; do not upload real documents here."
+      ],
+      "onlineSteps": [
+        "Discuss the declaration with an authorized professional",
+        "Check who may authenticate it",
+        "Complete witnessing or attestation through authorized channels"
+      ],
+      "physicalSteps": [
+        "Confirm attendance requirements with the responsible authority."
+      ],
+      "keywords": [
+        "statutory declarations & affidavits"
+      ],
+      "guidance": {
+        "serviceId": "statutory_declaration_service",
+        "categoryId": "declaration_guidance",
+        "mode": "hybrid",
+        "officialUrl": "https://moj.gov.lk/index.php/en/statutory-appointments/commissioner-for-oaths",
+        "checklist": [
+          "Discuss the declaration with an authorized professional",
+          "Check who may authenticate it",
+          "Complete witnessing or attestation through authorized channels"
+        ]
+      }
     }
   ]
 }
