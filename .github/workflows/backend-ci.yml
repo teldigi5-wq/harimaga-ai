@@ -70,6 +70,12 @@ jobs:
       - name: Verify pinned competition candidate HTTP boundaries
         run: node scripts/competition-demo-server.test.cjs
 
+      - name: Verify competition browser layout and offline access boundaries
+        run: |
+          browser="$(command -v google-chrome || command -v chromium || command -v chromium-browser)"
+          test -n "$browser"
+          node scripts/competition-browser-review.cjs "$browser"
+
       - name: Run Firebase security and API tests
         working-directory: Backend
         run: |
