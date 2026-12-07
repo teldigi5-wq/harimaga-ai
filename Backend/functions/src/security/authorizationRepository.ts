@@ -73,7 +73,8 @@ export function resolveStoredAuthorizationGrant(
     !(localRemoteDepartments && [
       "department_police", "department_inland_revenue",
       "department_provincial_revenue", "department_divisional_secretariat",
-      "department_local_government",
+      "department_local_government", "department_registration_persons",
+      "department_justice",
     ].includes(grant.departmentId))
   ) {
     throw new HttpsError(

@@ -6,8 +6,53 @@ export const remoteServices = Object.freeze([
   "death-certificate", "land-deed-copy",
   "police-clearance", "tin-registration", "vehicle-revenue-licence",
   "income-certificate", "trade-licence",
+  "national-id",
+  "driving-licence",
+  "birth-registration",
+  "vehicle-transfer",
+  "land-transfer",
+  "statutory-declarations",
+  "residence-certificate",
+  "business-name-registration",
+  "nic-endorsement",
+  "street-building-line",
+  "building-plan-approval",
+  "certificate-of-conformity",
+  "disability-assistance",
+  "educational-assistance",
+  "cemetery-permission",
+  "lost-passport",
+  "passport-amendment",
+  "driving-licence-duplicate",
+  "marriage-registration",
+  "marriage-certificate-correction",
 ] as const);
 export type RemoteService = typeof remoteServices[number];
+export const hybridPreparationServices = Object.freeze([
+  "national-id",
+  "driving-licence",
+  "birth-registration",
+  "vehicle-transfer",
+  "land-transfer",
+  "statutory-declarations",
+  "residence-certificate",
+  "business-name-registration",
+  "nic-endorsement",
+  "street-building-line",
+  "building-plan-approval",
+  "certificate-of-conformity",
+  "disability-assistance",
+  "educational-assistance",
+  "cemetery-permission",
+  "lost-passport",
+  "passport-amendment",
+  "driving-licence-duplicate",
+  "marriage-registration",
+  "marriage-certificate-correction",
+] as const);
+export function isHybridPreparation(service: string): boolean {
+  return hybridPreparationServices.some((id) => id === service);
+}
 const recordPrefixes: Readonly<Record<RemoteService, string>> = Object.freeze({
   "birth-certificate": "BIRTH",
   "marriage-certificate": "MARRIAGE",
@@ -18,8 +63,29 @@ const recordPrefixes: Readonly<Record<RemoteService, string>> = Object.freeze({
   "vehicle-revenue-licence": "VEHICLE",
   "income-certificate": "INCOME",
   "trade-licence": "TRADE",
+  "national-id": "NIC",
+  "driving-licence": "DRIVING",
+  "birth-registration": "BIRTHREG",
+  "vehicle-transfer": "TRANSFER",
+  "land-transfer": "LANDTRANSFER",
+  "statutory-declarations": "DECLARATION",
+  "residence-certificate": "RESIDENCE",
+  "business-name-registration": "BUSINESS",
+  "nic-endorsement": "ENDORSEMENT",
+  "street-building-line": "STREETLINE",
+  "building-plan-approval": "BUILDINGPLAN",
+  "certificate-of-conformity": "CONFORMITY",
+  "disability-assistance": "DISABILITY",
+  "educational-assistance": "EDUCATION",
+  "cemetery-permission": "CEMETERY",
+  "lost-passport": "LOSTPASSPORT",
+  "passport-amendment": "PASSPORTCHANGE",
+  "driving-licence-duplicate": "DRIVINGDUP",
+  "marriage-registration": "MARRIAGEREG",
+  "marriage-certificate-correction": "MARRIAGEFIX",
 });
-type Delivery = "post" | "collect" | "digital_followup";
+type Delivery = "post" | "collect" | "digital_followup" |
+  "authority_followup";
 export function demoRecordChoices(service: RemoteService): readonly string[] {
   const prefix = "SAMPLE-" + recordPrefixes[service];
   return [prefix + "-01", prefix + "-02"];
@@ -32,6 +98,7 @@ export function demoEvidenceIds(record: RemoteRecord): readonly string[] {
 }
 export function demoDeliveryChoices(service: RemoteService):
   readonly Delivery[] {
+  if (isHybridPreparation(service)) return ["authority_followup"];
   return ["birth-certificate", "marriage-certificate", "death-certificate",
     "land-deed-copy"].includes(service) ?
     ["post", "collect"] : ["digital_followup"];
@@ -39,13 +106,33 @@ export function demoDeliveryChoices(service: RemoteService):
 type Action = "status" | "submit" | "cancel" | "resubmit";
 type CopyKind = "certificate" | "deed" | "extract" |
   "clearance" | "tax_registration" | "revenue_renewal" |
-  "income_precheck" | "trade_precheck";
+  "income_precheck" | "trade_precheck" | "attendance_precheck";
 const singleRequestKinds: Partial<Record<RemoteService, CopyKind>> = {
   "police-clearance": "clearance",
   "tin-registration": "tax_registration",
   "vehicle-revenue-licence": "revenue_renewal",
   "income-certificate": "income_precheck",
   "trade-licence": "trade_precheck",
+  "national-id": "attendance_precheck",
+  "driving-licence": "attendance_precheck",
+  "birth-registration": "attendance_precheck",
+  "vehicle-transfer": "attendance_precheck",
+  "land-transfer": "attendance_precheck",
+  "statutory-declarations": "attendance_precheck",
+  "residence-certificate": "attendance_precheck",
+  "business-name-registration": "attendance_precheck",
+  "nic-endorsement": "attendance_precheck",
+  "street-building-line": "attendance_precheck",
+  "building-plan-approval": "attendance_precheck",
+  "certificate-of-conformity": "attendance_precheck",
+  "disability-assistance": "attendance_precheck",
+  "educational-assistance": "attendance_precheck",
+  "cemetery-permission": "attendance_precheck",
+  "lost-passport": "attendance_precheck",
+  "passport-amendment": "attendance_precheck",
+  "driving-licence-duplicate": "attendance_precheck",
+  "marriage-registration": "attendance_precheck",
+  "marriage-certificate-correction": "attendance_precheck",
 };
 export interface RemoteInput {
   service: RemoteService;
@@ -192,6 +279,26 @@ export const remoteDepartments: Readonly<Record<RemoteService, string>> =
     "vehicle-revenue-licence": "department_provincial_revenue",
     "income-certificate": "department_divisional_secretariat",
     "trade-licence": "department_local_government",
+    "national-id": "department_registration_persons",
+    "driving-licence": "department_motor_traffic",
+    "birth-registration": "department_registrar_general",
+    "vehicle-transfer": "department_motor_traffic",
+    "land-transfer": "department_registrar_general",
+    "statutory-declarations": "department_justice",
+    "residence-certificate": "department_divisional_secretariat",
+    "business-name-registration": "department_divisional_secretariat",
+    "nic-endorsement": "department_divisional_secretariat",
+    "street-building-line": "department_local_government",
+    "building-plan-approval": "department_local_government",
+    "certificate-of-conformity": "department_local_government",
+    "disability-assistance": "department_divisional_secretariat",
+    "educational-assistance": "department_divisional_secretariat",
+    "cemetery-permission": "department_local_government",
+    "lost-passport": "department_immigration_emigration",
+    "passport-amendment": "department_immigration_emigration",
+    "driving-licence-duplicate": "department_motor_traffic",
+    "marriage-registration": "department_registrar_general",
+    "marriage-certificate-correction": "department_registrar_general",
   });
 
 // These are fictional review acknowledgements, not verified official evidence.
@@ -241,6 +348,106 @@ export const remoteReviewChecks:
       "Confirm sample trade category and responsible council",
       "Review supporting records and applicable inspections",
       "Explain council review and official fees; no licence issued",
+    ]),
+    "national-id": Object.freeze([
+      "Check fictional NIC category",
+      "Review sample DRP form and identity evidence",
+      "Explain certifying officer and identity verification",
+    ]),
+    "driving-licence": Object.freeze([
+      "Check fictional driving licence category",
+      "Review sample identification and medical certificate",
+      "Explain official medical, written and practical requirements",
+    ]),
+    "birth-registration": Object.freeze([
+      "Check fictional birth registration category",
+      "Review sample birth evidence and delayed registration requirements",
+      "Explain registrar attendance and registration",
+    ]),
+    "vehicle-transfer": Object.freeze([
+      "Check fictional vehicle transfer category",
+      "Review sample MTA 6 and MTA 8 supporting records",
+      "Explain DMT submission and ownership verification",
+    ]),
+    "land-transfer": Object.freeze([
+      "Check fictional land registry procedure",
+      "Review sample title and notarial instrument preparation",
+      "Explain authorized notary and registry submission",
+    ]),
+    "statutory-declarations": Object.freeze([
+      "Check fictional declaration purpose",
+      "Review sample declaration and identity evidence",
+      "Explain authorized signature, oath or attestation",
+    ]),
+    "residence-certificate": Object.freeze([
+      "Check fictional residence certification purpose",
+      "Review sample residence evidence requirements",
+      "Explain GN certification and DS attestation if required",
+    ]),
+    "business-name-registration": Object.freeze([
+      "Check fictional business type and provincial route",
+      "Review sample business form and supporting records",
+      "Explain designated registration authority",
+    ]),
+    "nic-endorsement": Object.freeze([
+      "Check fictional NIC endorsement category",
+      "Review sample form, photograph and category evidence",
+      "Explain certifying officer and DS countersignature",
+    ]),
+    "street-building-line": Object.freeze([
+      "Check fictional street or building line request",
+      "Review sample survey and property evidence",
+      "Explain council verification and certificate process",
+    ]),
+    "building-plan-approval": Object.freeze([
+      "Check fictional planning jurisdiction",
+      "Review sample plans, property documents and clearances",
+      "Explain technical review, inspection and official permit",
+    ]),
+    "certificate-of-conformity": Object.freeze([
+      "Check fictional approved plan and completion category",
+      "Review sample completion confirmations and supporting records",
+      "Explain official conformity inspection",
+    ]),
+    "disability-assistance": Object.freeze([
+      "Check fictional assistance programme and routing",
+      "Review sample social services evidence requirements",
+      "Explain official assessment; no eligibility decision",
+    ]),
+    "educational-assistance": Object.freeze([
+      "Check fictional educational assistance programme",
+      "Review sample education and income evidence",
+      "Explain official assessment and attendance if required",
+    ]),
+    "cemetery-permission": Object.freeze([
+      "Check fictional council and cemetery permission category",
+      "Review sample permission record requirements",
+      "Explain council permission before activity",
+    ]),
+    "lost-passport": Object.freeze([
+      "Check fictional lost passport replacement category",
+      "Review sample loss report and identity evidence",
+      "Explain official loss reporting and identity verification",
+    ]),
+    "passport-amendment": Object.freeze([
+      "Check fictional passport amendment category",
+      "Review sample alteration and supporting evidence",
+      "Explain Immigration decision and submission",
+    ]),
+    "driving-licence-duplicate": Object.freeze([
+      "Check fictional duplicate driving licence category",
+      "Review sample identity and lost or damaged licence evidence",
+      "Explain DMT replacement verification",
+    ]),
+    "marriage-registration": Object.freeze([
+      "Check fictional marriage registration category",
+      "Review sample notice and civil status evidence",
+      "Explain official notice and authorized registrar",
+    ]),
+    "marriage-certificate-correction": Object.freeze([
+      "Check fictional marriage correction category",
+      "Review sample certificate, correction evidence and court requirements",
+      "Explain applicable court or registrar procedure",
     ]),
   });
 

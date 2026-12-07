@@ -3691,7 +3691,11 @@
       "digital_followup": "Digital status / follow-up only",
       "sampleEvidence": "This sample record represents a fictional supporting record bundle for officer review. No actual documents are uploaded or verified.",
       "completionTitle": "Sample service completion summary — not a certificate or licence",
-      "downloadCompletion": "Download demonstration summary"
+      "downloadCompletion": "Download demonstration summary",
+      "attendance_precheck": "Fictional preparation and authority follow-up",
+      "authority_followup": "Authority follow-up / attendance if required",
+      "hybridPrecheckInfo": "Complete a fictional preparation review here. The actual authority must still carry out required identity checks, examinations, legal procedures or inspections. No appointment is booked and no official approval is issued.",
+      "hybridDone": "Preparation review complete. Follow the service's physical or authority instructions below; this is not an official approval or appointment."
     },
     "si": {
       "heading": "ආදර්ශ මාර්ගගත ඉල්ලීමක් අරඹන්න",
@@ -3753,7 +3757,11 @@
       "digital_followup": "ඩිජිටල් තත්ත්වය / පසු විපරම පමණි",
       "sampleEvidence": "මෙම ආදර්ශ වාර්තාව නිලධාරි සමාලෝචනය සඳහා මනඃකල්පිත ආධාරක වාර්තා නියෝජනය කරයි. සැබෑ ලේඛන උඩුගත හෝ තහවුරු නොකෙරේ.",
       "completionTitle": "ආදර්ශ සේවා සම්පූර්ණ කිරීමේ සාරාංශය — සහතිකයක් හෝ බලපත්‍රයක් නොවේ",
-      "downloadCompletion": "ආදර්ශ සාරාංශය බාගන්න"
+      "downloadCompletion": "ආදර්ශ සාරාංශය බාගන්න",
+      "attendance_precheck": "මනඃකල්පිත සූදානම් කිරීම සහ අධිකාරි පසු විපරම",
+      "authority_followup": "අධිකාරි පසු විපරම / අවශ්‍ය විට පැමිණීම",
+      "hybridPrecheckInfo": "මෙහි මනඃකල්පිත සූදානම් කිරීමේ සමාලෝචනය සම්පූර්ණ කරන්න. අදාළ අධිකාරිය අවශ්‍ය අනන්‍යතා තහවුරු කිරීම්, විභාග, නීතිමය ක්‍රියාපටිපාටි හෝ පරීක්ෂණ සිදු කළ යුතුය. හමුවීමක් වෙන් නොකෙරෙන අතර නිල අනුමැතියක් නිකුත් නොවේ.",
+      "hybridDone": "සූදානම් කිරීමේ සමාලෝචනය අවසන්. පහත සේවාවේ භෞතික හෝ අධිකාරි උපදෙස් අනුගමනය කරන්න. මෙය නිල අනුමැතියක් හෝ හමුවීමක් නොවේ."
     },
     "ta": {
       "heading": "மாதிரி இணையக் கோரிக்கையைத் தொடங்கவும்",
@@ -3815,7 +3823,11 @@
       "digital_followup": "டிஜிட்டல் நிலை / தொடர் நடவடிக்கை மட்டும்",
       "sampleEvidence": "இந்த மாதிரிப் பதிவு அலுவலர் பரிசீலனைக்கான கற்பனை ஆதாரப் பதிவுகளைக் குறிக்கிறது. உண்மையான ஆவணங்கள் பதிவேற்றப்படவோ சரிபார்க்கப்படவோ மாட்டாது.",
       "completionTitle": "மாதிரிச் சேவை நிறைவுச் சுருக்கம் — சான்றிதழ் அல்லது உரிமம் அல்ல",
-      "downloadCompletion": "மாதிரிச் சுருக்கத்தைப் பதிவிறக்கவும்"
+      "downloadCompletion": "மாதிரிச் சுருக்கத்தைப் பதிவிறக்கவும்",
+      "attendance_precheck": "கற்பனைத் தயாரிப்பு மற்றும் அதிகார அமைப்பின் தொடர் நடவடிக்கை",
+      "authority_followup": "அதிகார அமைப்பின் தொடர் நடவடிக்கை / தேவைப்பட்டால் நேரில் வருகை",
+      "hybridPrecheckInfo": "இங்கே கற்பனைத் தயாரிப்புப் பரிசீலனையை நிறைவு செய்யுங்கள். தேவையான அடையாளச் சரிபார்ப்புகள், தேர்வுகள், சட்ட நடைமுறைகள் அல்லது ஆய்வுகளை உரிய அதிகார அமைப்பே செய்ய வேண்டும். சந்திப்பு முன்பதிவு செய்யப்படவில்லை; அதிகாரப்பூர்வ அனுமதி வழங்கப்படவில்லை.",
+      "hybridDone": "தயாரிப்புப் பரிசீலனை நிறைவடைந்தது. கீழே உள்ள சேவையின் நேரடி அல்லது அதிகார அமைப்பின் வழிமுறைகளைப் பின்பற்றுங்கள். இது அதிகாரப்பூர்வ அனுமதியோ சந்திப்போ அல்ல."
     }
   },
   "procedureUi": {
@@ -3902,6 +3914,86 @@
       "trade-licence": [
         "Business premises record",
         "Sample inspection preparation record"
+      ],
+      "national-id": [
+        "Applicable DRP form, birth record and prescribed photograph acknowledgement.",
+        "Lost card: police complaint. Amendment: existing card and supporting evidence."
+      ],
+      "driving-licence": [
+        "NIC or accepted identification and required birth record.",
+        "Current NTMI medical certificate within the prescribed validity period."
+      ],
+      "birth-registration": [
+        "Birth evidence such as hospital record; other registrar-specified documents.",
+        "Delayed or corrected records may need additional evidence."
+      ],
+      "vehicle-transfer": [
+        "MTA 6 and MTA 8, registration certificate and valid revenue licence.",
+        "Transferee NIC, required certified photograph and consent records; mortgage or lease release if applicable."
+      ],
+      "land-transfer": [
+        "Existing deed or title records and supporting records requested by the notary.",
+        "Instrument prepared and attested by authorized notary."
+      ],
+      "statutory-declarations": [
+        "Ask receiving authority which declaration and identity evidence are required.",
+        "Complete signature, oath or attestation through authorized person; HARIMAGA cannot attest."
+      ],
+      "residence-certificate": [
+        "Confirm residence evidence accepted by GN and any required DS certification.",
+        "Request appropriate GN certification; arrange DS attestation if needed."
+      ],
+      "business-name-registration": [
+        "Applicable business-name form and business particulars.",
+        "Confirm required local evidence and GN recommendation."
+      ],
+      "nic-endorsement": [
+        "DRP form and originals for selected category.",
+        "Photo acknowledgement and category-specific evidence."
+      ],
+      "street-building-line": [
+        "Survey plan and relevant property documents as specified.",
+        "Submit application and plans; arrange verification as directed."
+      ],
+      "building-plan-approval": [
+        "Completed application, professional building plans, survey/property documents.",
+        "Applicable clearances specified by authority."
+      ],
+      "certificate-of-conformity": [
+        "Approved plan or permit and completion confirmations.",
+        "Required supporting certificates and records."
+      ],
+      "disability-assistance": [
+        "Relevant application and evidence requested by social services.",
+        "Medical evidence where required; never upload actual medical data here."
+      ],
+      "educational-assistance": [
+        "Confirm education, income and programme-specific evidence.",
+        "Attend designated office only if required; follow official review instructions."
+      ],
+      "cemetery-permission": [
+        "Ask council which permission and records are required.",
+        "Obtain required council permission before activity."
+      ],
+      "lost-passport": [
+        "Loss complaint form and requested police or identity records.",
+        "Available lost passport information."
+      ],
+      "passport-amendment": [
+        "Existing passport, alteration application, originals/copies of evidence for requested change.",
+        "Submit to Immigration; alterations are entered only if department accepts request."
+      ],
+      "driving-licence-duplicate": [
+        "Confirm prescribed identification and lost/damaged licence evidence.",
+        "For name change, applicable birth, marriage, divorce or other evidence."
+      ],
+      "marriage-registration": [
+        "Applicable notice and identity/civil-status documents specified by registrar.",
+        "Divorce, death or foreign civil-status evidence where applicable."
+      ],
+      "marriage-certificate-correction": [
+        "Existing certificate and evidence for correction.",
+        "Court records where required."
       ]
     },
     "si": {
@@ -3940,6 +4032,86 @@
       "trade-licence": [
         "ව්‍යාපාර පරිශ්‍ර වාර්තාව",
         "ආදර්ශ පරීක්ෂණ සූදානම් වාර්තාව"
+      ],
+      "national-id": [
+        "අදාළ පුද්ගලයන් ලියාපදිංචි කිරීමේ දෙපාර්තමේන්තු (DRP) පෝරමය, උප්පැන්න වාර්තාව සහ නියමිත ඡායාරූප ලදුපත.",
+        "නැතිවූ හැඳුනුම්පත: පොලිස් පැමිණිල්ල. සංශෝධනය: දැනට ඇති හැඳුනුම්පත හා ආධාරක සාක්ෂි."
+      ],
+      "driving-licence": [
+        "ජාතික හැඳුනුම්පත හෝ පිළිගත් අනන්‍යතා ලේඛනය සහ අවශ්‍ය උප්පැන්න වාර්තාව.",
+        "නියමිත වලංගු කාලය තුළ පවතින NTMI වෛද්‍ය සහතිකය."
+      ],
+      "birth-registration": [
+        "රෝහල් වාර්තාව වැනි උපත් සාක්ෂි හා රෙජිස්ට්‍රාර් නියම කරන අනෙකුත් ලේඛන.",
+        "ප්‍රමාද හෝ නිවැරදි කරන වාර්තාවලට අමතර සාක්ෂි අවශ්‍ය විය හැක."
+      ],
+      "vehicle-transfer": [
+        "MTA 6 හා MTA 8 පෝරම, ලියාපදිංචි සහතිකය හා වලංගු ආදායම් බලපත්‍රය.",
+        "අයිතිය ලබන්නාගේ හැඳුනුම්පත, අවශ්‍ය සහතික කළ ඡායාරූපය හා කැමැත්තේ ලේඛන; අදාළ විට උකස් හෝ ලීසිං නිදහස් කිරීම."
+      ],
+      "land-transfer": [
+        "දැනට ඇති ඔප්පු හෝ හිමිකම් වාර්තා සහ නොතාරිස් ඉල්ලන ආධාරක ලේඛන.",
+        "බලයලත් නොතාරිස්වරයකු සකස් කර සහතික කළ ලේඛනය."
+      ],
+      "statutory-declarations": [
+        "අවශ්‍ය ප්‍රකාශය හා අනන්‍යතා සාක්ෂි ගැන භාරගන්නා අධිකාරියෙන් අසන්න.",
+        "බලයලත් පුද්ගලයා හරහා අත්සන, දිවුරුම හෝ සහතික කිරීම සම්පූර්ණ කරන්න; HARIMAGA හට සහතික කළ නොහැක."
+      ],
+      "residence-certificate": [
+        "ග්‍රාම නිලධාරි පිළිගන්නා පදිංචි සාක්ෂි හා අවශ්‍ය ප්‍රාදේශීය ලේකම් සහතික තහවුරු කරන්න.",
+        "අදාළ ග්‍රාම නිලධාරි සහතිකය ඉල්ලා අවශ්‍ය නම් ප්‍රාදේශීය ලේකම් සහතික කිරීම සූදානම් කරන්න."
+      ],
+      "business-name-registration": [
+        "අදාළ ව්‍යාපාර නාම පෝරමය හා ව්‍යාපාර විස්තර.",
+        "අවශ්‍ය දේශීය සාක්ෂි හා ග්‍රාම නිලධාරි නිර්දේශය තහවුරු කරන්න."
+      ],
+      "nic-endorsement": [
+        "තෝරාගත් වර්ගයට අදාළ DRP පෝරමය හා මුල් ලේඛන.",
+        "ඡායාරූප ලදුපත හා අයදුම් වර්ගයට අදාළ සාක්ෂි."
+      ],
+      "street-building-line": [
+        "නියම කර ඇති මිනින්දෝරු සැලැස්ම හා අදාළ දේපළ ලේඛන.",
+        "අයදුම්පත හා සැලසුම් භාරදී උපදෙස් අනුව තහවුරු කිරීම සූදානම් කරන්න."
+      ],
+      "building-plan-approval": [
+        "සම්පූර්ණ අයදුම්පත, වෘත්තීය ගොඩනැගිලි සැලසුම්, මිනින්දෝරු/දේපළ ලේඛන.",
+        "අධිකාරිය නියම කරන අදාළ අනුමැති."
+      ],
+      "certificate-of-conformity": [
+        "අනුමත සැලැස්ම හෝ බලපත්‍රය හා වැඩ අවසන් බව තහවුරු කිරීම්.",
+        "අවශ්‍ය ආධාරක සහතික හා වාර්තා."
+      ],
+      "disability-assistance": [
+        "අදාළ අයදුම්පත හා සමාජ සේවා අංශය ඉල්ලන සාක්ෂි.",
+        "අවශ්‍ය විට වෛද්‍ය සාක්ෂි; සැබෑ වෛද්‍ය දත්ත මෙහි කිසිවිට උඩුගත නොකරන්න."
+      ],
+      "educational-assistance": [
+        "අධ්‍යාපන, ආදායම් හා වැඩසටහනට අදාළ සාක්ෂි තහවුරු කරන්න.",
+        "අවශ්‍ය නම් පමණක් නියමිත කාර්යාලයට පැමිණ නිල සමාලෝචන උපදෙස් අනුගමනය කරන්න."
+      ],
+      "cemetery-permission": [
+        "අවශ්‍ය අවසරය හා ලේඛන ගැන සභාවෙන් අසන්න.",
+        "කටයුත්තට පෙර අවශ්‍ය සභා අවසරය ලබාගන්න."
+      ],
+      "lost-passport": [
+        "නැතිවීමේ පැමිණිලි පෝරමය හා ඉල්ලන පොලිස් හෝ අනන්‍යතා ලේඛන.",
+        "නැතිවූ ගමන් බලපත්‍රයේ තිබෙන තොරතුරු."
+      ],
+      "passport-amendment": [
+        "දැනට ඇති ගමන් බලපත්‍රය, සංශෝධන අයදුම්පත හා ඉල්ලන වෙනසට අදාළ සාක්ෂිවල මුල් ලේඛන/පිටපත්.",
+        "ආගමන හා විගමන දෙපාර්තමේන්තුවට භාර දෙන්න; දෙපාර්තමේන්තුව ඉල්ලීම පිළිගතහොත් පමණක් වෙනස්කම් ඇතුළත් කෙරේ."
+      ],
+      "driving-licence-duplicate": [
+        "නියමිත අනන්‍යතා ලේඛන හා නැතිවූ/හානි වූ බලපත්‍රයට අදාළ සාක්ෂි තහවුරු කරන්න.",
+        "නම වෙනස් කිරීම සඳහා අදාළ උප්පැන්න, විවාහ, දික්කසාද හෝ වෙනත් සාක්ෂි."
+      ],
+      "marriage-registration": [
+        "රෙජිස්ට්‍රාර් නියම කරන අදාළ දැනුම්දීම හා අනන්‍යතා/සිවිල් තත්ත්ව ලේඛන.",
+        "අදාළ විට දික්කසාද, මරණ හෝ විදේශීය සිවිල් තත්ත්ව සාක්ෂි."
+      ],
+      "marriage-certificate-correction": [
+        "දැනට ඇති සහතිකය හා නිවැරදි කිරීමේ සාක්ෂි.",
+        "අවශ්‍ය විට අධිකරණ වාර්තා."
       ]
     },
     "ta": {
@@ -3978,6 +4150,86 @@
       "trade-licence": [
         "வணிக வளாகப் பதிவு",
         "மாதிரி ஆய்வுத் தயாரிப்புப் பதிவு"
+      ],
+      "national-id": [
+        "பொருத்தமான ஆட்பதிவுத் திணைக்கள (DRP) படிவம், பிறப்புப் பதிவு மற்றும் நிர்ணயிக்கப்பட்ட புகைப்பட ஒப்புகை.",
+        "தொலைந்த அட்டை: பொலிஸ் முறைப்பாடு. திருத்தம்: தற்போதைய அட்டை மற்றும் ஆதாரங்கள்."
+      ],
+      "driving-licence": [
+        "தேசிய அடையாள அட்டை அல்லது ஏற்றுக்கொள்ளப்பட்ட அடையாள ஆவணம் மற்றும் தேவையான பிறப்புப் பதிவு.",
+        "நிர்ணயிக்கப்பட்ட செல்லுபடிக் காலத்திற்குள் உள்ள NTMI மருத்துவச் சான்றிதழ்."
+      ],
+      "birth-registration": [
+        "மருத்துவமனைப் பதிவு போன்ற பிறப்பு ஆதாரம் மற்றும் பதிவாளர் குறிப்பிடும் மற்ற ஆவணங்கள்.",
+        "தாமதமான அல்லது திருத்தப்பட்ட பதிவுகளுக்கு மேலதிக ஆதாரங்கள் தேவைப்படலாம்."
+      ],
+      "vehicle-transfer": [
+        "MTA 6 மற்றும் MTA 8, பதிவுச் சான்றிதழ் மற்றும் செல்லுபடியான வருமான அனுமதிப்பத்திரம்.",
+        "பெறுநரின் அடையாள அட்டை, தேவையான சான்றளிக்கப்பட்ட புகைப்படம் மற்றும் ஒப்புதல் பதிவுகள்; பொருந்துமிடத்தில் அடமானம் அல்லது குத்தகை விடுவிப்பு."
+      ],
+      "land-transfer": [
+        "தற்போதைய உறுதி அல்லது உரித்துப் பதிவுகள் மற்றும் நொத்தாரிசு கோரும் ஆதார ஆவணங்கள்.",
+        "அங்கீகரிக்கப்பட்ட நொத்தாரிசு தயாரித்து சான்றளித்த சட்ட ஆவணம்."
+      ],
+      "statutory-declarations": [
+        "எந்தப் பிரகடனமும் அடையாள ஆதாரமும் தேவை எனப் பெறும் அதிகார அமைப்பிடம் கேட்கவும்.",
+        "அங்கீகரிக்கப்பட்ட நபர் மூலம் கையொப்பம், சத்தியப்பிரமாணம் அல்லது சான்றளிப்பை நிறைவு செய்யவும்; HARIMAGA சான்றளிக்க முடியாது."
+      ],
+      "residence-certificate": [
+        "கிராம அலுவலர் ஏற்கும் வசிப்பிட ஆதாரத்தையும் தேவையான பிரதேச செயலாளர் சான்றளிப்பையும் உறுதிசெய்யவும்.",
+        "பொருத்தமான கிராம அலுவலர் சான்றைக் கோரி, தேவைப்பட்டால் பிரதேச செயலாளர் அத்தாட்சிப்படுத்தலை ஏற்பாடு செய்யவும்."
+      ],
+      "business-name-registration": [
+        "பொருத்தமான வணிகப் பெயர்ப் படிவம் மற்றும் வணிக விவரங்கள்.",
+        "தேவையான உள்ளூர் ஆதாரத்தையும் கிராம அலுவலர் பரிந்துரையையும் உறுதிசெய்யவும்."
+      ],
+      "nic-endorsement": [
+        "தேர்ந்தெடுக்கப்பட்ட வகைக்குரிய DRP படிவமும் அசல் ஆவணங்களும்.",
+        "புகைப்பட ஒப்புகையும் வகைக்குரிய ஆதாரங்களும்."
+      ],
+      "street-building-line": [
+        "குறிப்பிடப்பட்ட நில அளவை வரைபடமும் பொருத்தமான சொத்து ஆவணங்களும்.",
+        "விண்ணப்பத்தையும் வரைபடங்களையும் சமர்ப்பித்து அறிவுறுத்தலின்படி சரிபார்ப்பை ஏற்பாடு செய்யவும்."
+      ],
+      "building-plan-approval": [
+        "பூர்த்திசெய்யப்பட்ட விண்ணப்பம், தொழில்முறை கட்டட வரைபடங்கள், நில அளவை/சொத்து ஆவணங்கள்.",
+        "அதிகார அமைப்பு குறிப்பிடும் பொருத்தமான அனுமதிகள்."
+      ],
+      "certificate-of-conformity": [
+        "அங்கீகரிக்கப்பட்ட வரைபடம் அல்லது அனுமதிப்பத்திரம் மற்றும் பணி நிறைவு உறுதிப்படுத்தல்கள்.",
+        "தேவையான ஆதாரச் சான்றிதழ்களும் பதிவுகளும்."
+      ],
+      "disability-assistance": [
+        "பொருத்தமான விண்ணப்பமும் சமூக சேவைகள் கோரும் ஆதாரங்களும்.",
+        "தேவைப்படும்போது மருத்துவ ஆதாரம்; உண்மையான மருத்துவத் தரவுகளை இங்கு ஒருபோதும் பதிவேற்ற வேண்டாம்."
+      ],
+      "educational-assistance": [
+        "கல்வி, வருமானம் மற்றும் திட்டத்திற்குரிய ஆதாரங்களை உறுதிசெய்யவும்.",
+        "தேவைப்பட்டால் மட்டுமே நியமிக்கப்பட்ட அலுவலகத்திற்குச் சென்று அதிகாரப்பூர்வ பரிசீலனை வழிமுறைகளைப் பின்பற்றவும்."
+      ],
+      "cemetery-permission": [
+        "எந்த அனுமதியும் ஆவணங்களும் தேவை எனச் சபையிடம் கேட்கவும்.",
+        "செயற்பாட்டிற்கு முன் தேவையான சபை அனுமதியைப் பெறவும்."
+      ],
+      "lost-passport": [
+        "இழப்பு முறைப்பாட்டுப் படிவம் மற்றும் கோரப்படும் பொலிஸ் அல்லது அடையாள ஆவணங்கள்.",
+        "தொலைந்த கடவுச்சீட்டின் கிடைக்கும் தகவல்கள்."
+      ],
+      "passport-amendment": [
+        "தற்போதைய கடவுச்சீட்டு, மாற்ற விண்ணப்பம், கோரிய மாற்றத்திற்கான ஆதாரங்களின் அசல்/நகல்கள்.",
+        "குடிவரவு குடியகல்வுத் திணைக்களத்திற்குச் சமர்ப்பிக்கவும்; திணைக்களம் ஏற்றுக்கொண்டால் மட்டுமே மாற்றங்கள் பதிவு செய்யப்படும்."
+      ],
+      "driving-licence-duplicate": [
+        "நிர்ணயிக்கப்பட்ட அடையாள ஆவணங்களையும் தொலைந்த/சேதமடைந்த உரிம ஆதாரத்தையும் உறுதிசெய்யவும்.",
+        "பெயர் மாற்றத்திற்கு பொருத்தமான பிறப்பு, திருமணம், விவாகரத்து அல்லது பிற ஆதாரங்கள்."
+      ],
+      "marriage-registration": [
+        "பதிவாளர் குறிப்பிடும் பொருத்தமான அறிவித்தல் மற்றும் அடையாள/குடியியல் நிலை ஆவணங்கள்.",
+        "பொருந்துமிடத்தில் விவாகரத்து, இறப்பு அல்லது வெளிநாட்டு குடியியல் நிலை ஆதாரம்."
+      ],
+      "marriage-certificate-correction": [
+        "தற்போதைய சான்றிதழ் மற்றும் திருத்தத்திற்கான ஆதாரம்.",
+        "தேவைப்படும்போது நீதிமன்றப் பதிவுகள்."
       ]
     }
   }

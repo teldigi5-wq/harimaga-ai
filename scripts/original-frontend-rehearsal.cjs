@@ -54,9 +54,9 @@ async function main(){
   }
   const citizen=await create("citizen"),officer=await create("officer");
   const remoteOfficers=[];
-  for(const department of ["department_police","department_inland_revenue","department_provincial_revenue","department_divisional_secretariat","department_local_government","department_registrar_general"])remoteOfficers.push({department,...await create("officer",department)});
+  for(const department of ["department_police","department_inland_revenue","department_provincial_revenue","department_divisional_secretariat","department_local_government","department_motor_traffic","department_registration_persons","department_justice","department_registrar_general"])remoteOfficers.push({department,...await create("officer",department)});
   if(mode==="--smoke"){
-   console.log("REHEARSAL_SMOKE: PASS (pinned source, fresh emulators, eight synthetic accounts; no credentials displayed)");
+   console.log("REHEARSAL_SMOKE: PASS (pinned source, fresh emulators, eleven synthetic accounts; no credentials displayed)");
   }else{
    phase="MANUAL_REHEARSAL";
    console.log("\nHARIMAGA AI — LOCAL REHEARSAL ONLY\nOpen "+origin+"/ in a fresh private browser window.");
@@ -78,7 +78,7 @@ async function main(){
   if(server?.listening){server.closeAllConnections();await new Promise(resolve=>server.close(resolve));}
   try{
    for(const uid of users){assert.ok(uid.startsWith("competition-rehearsal-"));for(const snapshot of (await db.collection("remoteDemoRequests").doc(uid).collection("services").get()).docs)await snapshot.ref.delete();for(const service of ["traffic-fines","assessment-tax","birth-certificate","marriage-certificate","death-certificate","land-deed-copy","police-clearance","vehicle-revenue-licence"])await db.collection("remoteDemoPayments").doc(uid).collection("bills").doc(service).delete();await db.collection("officers").doc(uid).delete();await auth.deleteUser(uid);}
-   for(const department of ["department_police","department_inland_revenue","department_provincial_revenue","department_divisional_secretariat","department_local_government","department_registrar_general"])for(const snapshot of (await db.collection("remoteDemoQueues").doc(department).collection("pending").get()).docs)await snapshot.ref.delete();
+   for(const department of ["department_immigration_emigration","department_police","department_inland_revenue","department_provincial_revenue","department_divisional_secretariat","department_local_government","department_motor_traffic","department_registration_persons","department_justice","department_registrar_general"])for(const snapshot of (await db.collection("remoteDemoQueues").doc(department).collection("pending").get()).docs)await snapshot.ref.delete();
    for(const snapshot of (await db.collection("remoteDemoReviewAudit").get()).docs)await snapshot.ref.delete();
    assert.equal((await auth.listUsers(1)).users.length,0,"synthetic accounts cleaned");
    cleanupOK=true;

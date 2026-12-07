@@ -4,7 +4,7 @@ const {parseRemoteInput:parse,advanceRemoteRequest:advance,validateRemoteRecord:
 const {demoRecordChoices,demoDeliveryChoices}=require("../lib/remote/remoteRequestModel.js");
 const details=service=>({sampleRecord:demoRecordChoices(service)[0],delivery:demoDeliveryChoices(service)[0]});
 for(const service of remoteServices)test(service+" lifecycle",()=>{
- const single={"police-clearance":"clearance","tin-registration":"tax_registration","vehicle-revenue-licence":"revenue_renewal","income-certificate":"income_precheck","trade-licence":"trade_precheck"}[service];
+ const single={"police-clearance":"clearance","tin-registration":"tax_registration","vehicle-revenue-licence":"revenue_renewal","income-certificate":"income_precheck","trade-licence":"trade_precheck","national-id":"attendance_precheck","driving-licence":"attendance_precheck","birth-registration":"attendance_precheck","vehicle-transfer":"attendance_precheck","land-transfer":"attendance_precheck","statutory-declarations":"attendance_precheck","residence-certificate":"attendance_precheck","business-name-registration":"attendance_precheck","nic-endorsement":"attendance_precheck","street-building-line":"attendance_precheck","building-plan-approval":"attendance_precheck","certificate-of-conformity":"attendance_precheck","disability-assistance":"attendance_precheck","educational-assistance":"attendance_precheck","cemetery-permission":"attendance_precheck","lost-passport":"attendance_precheck","passport-amendment":"attendance_precheck","driving-licence-duplicate":"attendance_precheck","marriage-registration":"attendance_precheck","marriage-certificate-correction":"attendance_precheck"}[service];
  const input={service,action:"submit",kind:single||(service==="land-deed-copy"?"extract":"certificate"),copies:single?1:2,ack:true,...details(service)};
  if(single)assert.throws(()=>parse({...input,copies:2}));
  const first=advance(parse(input),null);
@@ -35,7 +35,7 @@ for(const service of remoteServices)test(service+" lifecycle",()=>{
  assert.ok(Object.isFrozen(checks));assert.equal(checks.length,3);
  for(const invalid of [undefined,[],checks.slice(0,2),[checks[0],checks[0],checks[2]],[...checks].reverse(),["forged",checks[1],checks[2]]])assert.throws(()=>completeRemoteReview(reviewing,remoteDepartments[service],invalid,1));
  const done=completeRemoteReview(nextReview,remoteDepartments[service],checks,4);
- assert.throws(()=>completeRemoteReview(reviewing,"department_immigration_emigration",checks,1));
+ assert.throws(()=>completeRemoteReview(reviewing,"department_other",checks,1));
  assert.throws(()=>completeRemoteReview(done,remoteDepartments[service],checks,5));
  const {hasDemoFee,completeRemotePayment,demoPaymentBill,settleDemoPayment,validateDemoPayment}=require("../lib/remote/remoteRequestModel.js");
  assert.equal(done.status,hasDemoFee(service)?"awaiting_payment":"demo_completed");
@@ -170,7 +170,7 @@ test("only fictional gateway tokens authorize; real card fields rejected",()=>{
 test("each sample record is service-bound; no arbitrary identifiers or delivery data",()=>{
  for(const service of remoteServices){
   const choices=demoRecordChoices(service),delivery=demoDeliveryChoices(service)[0];
-  const single={"police-clearance":"clearance","tin-registration":"tax_registration","vehicle-revenue-licence":"revenue_renewal","income-certificate":"income_precheck","trade-licence":"trade_precheck"}[service];
+  const single={"police-clearance":"clearance","tin-registration":"tax_registration","vehicle-revenue-licence":"revenue_renewal","income-certificate":"income_precheck","trade-licence":"trade_precheck","national-id":"attendance_precheck","driving-licence":"attendance_precheck","birth-registration":"attendance_precheck","vehicle-transfer":"attendance_precheck","land-transfer":"attendance_precheck","statutory-declarations":"attendance_precheck","residence-certificate":"attendance_precheck","business-name-registration":"attendance_precheck","nic-endorsement":"attendance_precheck","street-building-line":"attendance_precheck","building-plan-approval":"attendance_precheck","certificate-of-conformity":"attendance_precheck","disability-assistance":"attendance_precheck","educational-assistance":"attendance_precheck","cemetery-permission":"attendance_precheck","lost-passport":"attendance_precheck","passport-amendment":"attendance_precheck","driving-licence-duplicate":"attendance_precheck","marriage-registration":"attendance_precheck","marriage-certificate-correction":"attendance_precheck"}[service];
   const input={service,action:"submit",kind:single||(service==="land-deed-copy"?"deed":"certificate"),copies:1,ack:true,sampleRecord:choices[0],delivery};
   for(const other of remoteServices.filter(x=>x!==service))assert.throws(()=>parse({...input,sampleRecord:demoRecordChoices(other)[0]}));
   for(const invalid of [{...input,sampleRecord:""},{...input,address:"fictional street"},{...input,delivery:"other"}])assert.throws(()=>parse(invalid));
@@ -185,4 +185,19 @@ test("evidence bundle is bound to the selected synthetic record",()=>{
   assert.deepEqual(demoEvidenceIds({service,sampleRecord}),[sampleRecord+"-A",sampleRecord+"-B"]);
   assert.throws(()=>demoEvidenceIds({service,sampleRecord:"REAL-RECORD"}));
  }
+});
+
+test("all remaining hybrid services stay preparation-only",()=>{
+ const {hybridPreparationServices,hasDemoFee}=require("../lib/remote/remoteRequestModel.js");
+ const data=require("../../../Frontend/data/services.json");
+ const expected=data.services.filter(s=>s.guidance.mode==="hybrid"&&!["passport","income-certificate","trade-licence"].includes(s.id)).map(s=>s.id).sort();
+ assert.deepEqual([...hybridPreparationServices].sort(),expected);
+ assert.equal(remoteServices.length,29);
+ for(const service of hybridPreparationServices){
+  assert.equal(data.services.find(s=>s.id===service).guidance.remoteRoute,false);
+  assert.equal(hasDemoFee(service),false);
+  assert.deepEqual(demoDeliveryChoices(service),["authority_followup"]);
+  assert.throws(()=>parse({service,action:"submit",kind:"attendance_precheck",copies:1,ack:true,sampleRecord:demoRecordChoices(service)[0],delivery:"post"}));
+ }
+ for(const lang of ["en","si","ta"])assert.deepEqual(Object.keys(data.remoteEvidence[lang]).sort(),[...remoteServices].sort());
 });
