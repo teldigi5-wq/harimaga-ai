@@ -9,6 +9,8 @@ import {
   isRemoteListRequest, remoteServices, remoteDepartments,
   parseOfficerRemoteInput, completeRemoteReview, transitionRemoteReview,
   RemoteService, RemoteRecord,
+  parseDemoPaymentInput, demoPaymentServices, demoPaymentBill,
+  validateDemoPayment, settleDemoPayment,
 } from "./remoteRequestModel";
 
 export const manageRemoteDemoRequest = onCall({
@@ -28,7 +30,9 @@ export const manageRemoteDemoRequest = onCall({
   const identity = await verifyDemoCallableIdentity(request);
   const officer = parseOfficerRemoteInput(request.data);
   const list = isRemoteListRequest(request.data);
-  const input = list || officer ? null : parseRemoteInput(request.data);
+  const payment = parseDemoPaymentInput(request.data);
+  const input = list || officer || payment ? null :
+    parseRemoteInput(request.data);
   const result = await db.runTransaction(async (transaction) => {
     const grant = await readAuthorizationGrant(
       identity.uid, identity.claimedRole, identity.claimedVersion, transaction
@@ -98,6 +102,26 @@ export const manageRemoteDemoRequest = onCall({
       return {prototype: true, record: next};
     }
     requireAuthorizedRole(grant, "citizen");
+    if (payment) {
+      const bills = db.collection("remoteDemoPayments").doc(identity.uid)
+        .collection("bills");
+      if (payment.action === "payment_list") {
+        const snapshots = await transaction.getAll(
+          ...demoPaymentServices.map((service) => bills.doc(service))
+        );
+        return {prototype: true, payments: snapshots.map((snapshot, i) =>
+          snapshot.exists ?
+            validateDemoPayment(snapshot.data(), demoPaymentServices[i]) :
+            demoPaymentBill(demoPaymentServices[i]))};
+      }
+      const ref = bills.doc(payment.service);
+      const snapshot = await transaction.get(ref);
+      const previous = snapshot.exists ?
+        validateDemoPayment(snapshot.data(), payment.service) : null;
+      const next = settleDemoPayment(payment.service, previous);
+      if (!previous) transaction.create(ref, next);
+      return {prototype: true, payment: next};
+    }
     const services = db.collection("remoteDemoRequests").doc(identity.uid)
       .collection("services");
     if (!input) {

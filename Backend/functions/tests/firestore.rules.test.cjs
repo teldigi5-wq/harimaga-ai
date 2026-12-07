@@ -267,6 +267,7 @@ test("RBAC Rules: future protected collections remain denied", async () => {
     "assessmentRateLimits/alice",
     "remoteDemoQueues/department_registrar_general/pending/example",
     "remoteDemoReviewAudit/example",
+    "remoteDemoPayments/alice/bills/traffic-fines",
   ];
 
   await testEnv.withSecurityRulesDisabled(async (context) => {

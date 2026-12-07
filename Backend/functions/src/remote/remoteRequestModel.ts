@@ -282,3 +282,71 @@ export function transitionRemoteReview(
   }
   throw new HttpsError("failed-precondition", "Invalid review transition.");
 }
+
+export const demoPaymentServices = Object.freeze([
+  "traffic-fines", "assessment-tax",
+] as const);
+export type DemoPaymentService = typeof demoPaymentServices[number];
+
+const demoBills = Object.freeze({
+  "traffic-fines": Object.freeze({bill: "SAMPLE-FINE-001", amount: 2500}),
+  "assessment-tax": Object.freeze({bill: "SAMPLE-TAX-001", amount: 1500}),
+});
+export interface DemoPayment {
+  service: DemoPaymentService;
+  bill: string;
+  amount: number;
+  currency: "LKR";
+  status: "unpaid" | "demo_paid";
+  receipt: string | null;
+  paidAtMs: number | null;
+  prototype: true;
+}
+type DemoPaymentInput = {action: "payment_list"} |
+  {action: "payment_confirm"; service: DemoPaymentService; bill: string};
+
+export function parseDemoPaymentInput(raw: unknown): DemoPaymentInput | null {
+  if (!raw || typeof raw !== "object" ||
+      Object.getPrototypeOf(raw) !== Object.prototype) return null;
+  const v = raw as Record<string, unknown>;
+  if (v.action !== "payment_list" && v.action !== "payment_confirm") {
+    return null;
+  }
+  if (v.action === "payment_list" && Reflect.ownKeys(v).length === 1) {
+    return {action: "payment_list"};
+  }
+  const service = v.service as DemoPaymentService;
+  if (v.action !== "payment_confirm" || Reflect.ownKeys(v).length !== 4 ||
+      !demoPaymentServices.includes(service) || v.ack !== true ||
+      v.bill !== demoBills[service].bill) return invalid();
+  return {action: "payment_confirm", service, bill: v.bill as string};
+}
+export function demoPaymentBill(service: DemoPaymentService): DemoPayment {
+  return {service, ...demoBills[service], currency: "LKR",
+    status: "unpaid", receipt: null, paidAtMs: null, prototype: true};
+}
+export function validateDemoPayment(
+  raw: unknown, service: DemoPaymentService
+): DemoPayment {
+  const v = raw as DemoPayment;
+  const bill = demoPaymentBill(service);
+  if (!v || typeof v !== "object" ||
+      Object.getPrototypeOf(v) !== Object.prototype ||
+      Object.keys(v).length !== 8 || v.service !== service ||
+      v.bill !== bill.bill || v.amount !== bill.amount ||
+      v.currency !== "LKR" || v.prototype !== true ||
+      v.status !== "demo_paid" || typeof v.receipt !== "string" ||
+      !/^DEMO-PAY-[a-f0-9-]{36}$/.test(v.receipt) ||
+      typeof v.paidAtMs !== "number" || !Number.isSafeInteger(v.paidAtMs) ||
+      v.paidAtMs <= 0) {
+    throw new HttpsError("data-loss", "Demo payment record invalid.");
+  }
+  return v;
+}
+export function settleDemoPayment(
+  service: DemoPaymentService, previous: DemoPayment | null
+): DemoPayment {
+  if (previous) return validateDemoPayment(previous, service);
+  return {...demoPaymentBill(service), status: "demo_paid",
+    receipt: "DEMO-PAY-" + randomUUID(), paidAtMs: Date.now()};
+}

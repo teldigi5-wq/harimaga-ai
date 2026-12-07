@@ -50,7 +50,7 @@ function mountRemoteDemo(panel,svc,remoteUi){
  const refresh=createEl("button",{id:"remoteDemoRefresh",type:"button",className:"btn btn-outline"},[t("refresh")]);
  const receipt=createEl("div",{id:"remoteDemoReceipt",className:"surface-card mt-3",hidden:""});
  const form=createEl("div",{hidden:""},[createEl("label",{className:"form-label",for:"remoteDemoKind"},[t("kind")]),kind,createEl("label",{className:"form-label mt-3",for:"remoteDemoCopies"},[t(single?"requests":"copies")]),copies,createEl("label",{className:"form-label svc-guide-check"},[ack,createEl("span",{},[t("ack")])]),createEl("div",{className:"svc-guide-actions"},[submit,cancel,refresh]),receipt]);
- section.append(heading,info,preliminaryInfo,signIn,form,status);document.getElementById('remoteDemoPanel')?.remove();panel.after(section);
+ section.append(heading,info,preliminaryInfo,signIn,form,status);document.getElementById('remoteDemoPanel')?.remove();panel.before(section);
  let api,account,busy=false,record=null,ready=false,disposed=false;
  const current=()=>!disposed&&section.isConnected&&account?.role==="citizen"&&sameSession(account,api?.getSession());
  const sync=()=>{
@@ -128,7 +128,11 @@ async function showGuide(){
    const checks=steps.map((item,i)=>{const box=createEl("input",{type:"checkbox"});box.checked=selections[i];box.addEventListener("change",()=>{selections[i]=box.checked;update();});return {box,label:createEl("label",{className:"form-label svc-guide-check"},[box,createEl("span",{},[item])])};});
    update();
    const actions=createEl("div",{className:"svc-guide-actions"},[createEl("a",{className:"btn btn-primary",href:link,target:"_blank",rel:"noopener noreferrer"},[ui.open]),createEl("button",{className:"btn btn-outline",type:"button",onClick:()=>{selections.fill(false);checks.forEach(x=>x.box.checked=false);update();}},[ui.clear])]);
-   if(svc.id==="passport"&&localDemo)actions.append(createEl("a",{className:"btn btn-outline",href:"detail.html?id=passport&mode=demo"},[ui.demo]));
+   if(localDemo&&(remoteDemoIds.has(svc.id)||["traffic-fines","assessment-tax"].includes(svc.id)||svc.id==="passport")){
+    const labels={en:"Start inside HARIMAGA",si:"HARIMAGA තුළ ආරම්භ කරන්න",ta:"HARIMAGA இல் தொடங்கவும்"};
+    const external=actions.firstElementChild;external.className="btn btn-outline";external.textContent=detail.source;
+    actions.prepend(createEl("a",{className:"btn btn-primary",href:svc.id==="passport"?"detail.html?id=passport&mode=demo":remoteDemoIds.has(svc.id)?"#remoteDemoPanel":"#demoPaymentPanel"},[labels[lang]]));
+   }
    const review=detail[svc.procedure.status==="source_reviewed"?"reviewed":svc.procedure.status==="partial"?"partial":"pending"];
    const evidence=createEl("p",{id:"procedureReview",className:"text-sm mb-3"},[review," ",createEl("a",{href:reference,target:"_blank",rel:"noopener noreferrer"},[detail.source])," · "+svc.procedure.checkedOn]);
    panel.setAttribute("aria-labelledby","guideHeading");
@@ -140,6 +144,10 @@ async function showGuide(){
   get("svcGuideJump").addEventListener("click",e=>{e.preventDefault();get("guideHeading")?.focus();});
   render();
   if(localDemo&&remoteDemoIds.has(svc.id))mountRemoteDemo(panel,svc,data.remoteUi);
+  if(localDemo&&["traffic-fines","assessment-tax"].includes(svc.id)){
+   const {mountDemoPayments}=await import("../pages/payments.js");
+   const host=createEl("section",{id:"demoPaymentPanel",className:"surface-card mt-4"});panel.before(host);mountDemoPayments(host,svc.id);
+  }
   addEventListener("hm:languagechange",render);
   addEventListener("pagehide",()=>removeEventListener("hm:languagechange",render),{once:true});
  }catch{get("svcTitle").textContent="Service unavailable";get("svcSummary").textContent="Choose a listed service. No application has been opened.";panel.replaceChildren(createEl("p",{role:"status"},["Service guidance unavailable."]),createEl("a",{className:"btn btn-outline",href:"../index.html"},["Browse services"]));}

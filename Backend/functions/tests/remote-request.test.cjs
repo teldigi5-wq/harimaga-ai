@@ -97,3 +97,20 @@ test("correction preserves reference, permits validated edits and rejects stale 
  assert.throws(()=>transitionRemoteReview(correction,department,2,"officer_start"));
  assert.throws(()=>validate({...updated,revision:-1},service));
 });
+
+test("synthetic payments use fixed server bills and immutable receipts",()=>{
+ const {parseDemoPaymentInput:parsePayment,demoPaymentServices,demoPaymentBill,validateDemoPayment,settleDemoPayment}=require("../lib/remote/remoteRequestModel.js");
+ assert.deepEqual(parsePayment({action:"payment_list"}),{action:"payment_list"});
+ assert.equal(parsePayment({action:"status"}),null);
+ for(const service of demoPaymentServices){
+  const bill=demoPaymentBill(service);
+  const input={action:"payment_confirm",service,bill:bill.bill,ack:true};
+  assert.equal(parsePayment(input).bill,bill.bill);
+  for(const bad of [{...input,amount:1},{...input,ownerUid:"other"},{...input,bill:"REAL-001"},{...input,ack:false},{...input,service:"passport"},{action:"payment_list",ownerUid:"other"}])assert.throws(()=>parsePayment(bad));
+  assert.equal(bill.status,"unpaid");assert.equal(bill.receipt,null);
+  const paid=settleDemoPayment(service,null);
+  assert.equal(paid.amount,bill.amount);assert.equal(paid.currency,"LKR");assert.equal(paid.prototype,true);assert.equal(paid.status,"demo_paid");assert.match(paid.receipt,/^DEMO-PAY-/);
+  assert.equal(settleDemoPayment(service,paid),paid);
+  for(const bad of [{...paid,amount:1},{...paid,receipt:"REAL-001"},{...paid,status:"unpaid"},{...paid,paidAtMs:0}])assert.throws(()=>validateDemoPayment(bad,service));
+ }
+});

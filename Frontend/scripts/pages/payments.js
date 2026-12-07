@@ -1,62 +1,100 @@
-/**
- * HARI MAGA | RIGHT PATH
- * Government Payment Management UI Controller
- * File: scripts/pages/payments.js
- */
-
 import { bootPlatform } from "../core/app.js";
-import { setFieldError } from "../utils/validation.js";
+import { createEl } from "../utils/dom.js";
+import { resolveRootUrl } from "../core/config.js";
+import { sameSession } from "../../js/integration/role-navigation.mjs";
 
-function bindTabs() {
-    const buttons = document.querySelectorAll("[data-pay-tab]");
-    buttons.forEach((btn) => {
-        btn.addEventListener("click", () => {
-            const target = btn.dataset.payTab;
-            buttons.forEach((b) => b.classList.toggle("is-active", b === btn));
-            ["overview", "history", "failed", "reconciliation"].forEach((id) => {
-                const panel = document.getElementById(`payPanel-${id}`);
-                if (panel) panel.hidden = id !== target;
-            });
-        });
-    });
+const localDemo=location.protocol==="http:"&&["127.0.0.1","localhost"].includes(location.hostname);
+const bills=Object.freeze({"traffic-fines":["SAMPLE-FINE-001",2500],"assessment-tax":["SAMPLE-TAX-001",1500]});
+const words={
+ en:{heading:"Pay inside HARIMAGA",notice:"Demonstration only. No money is transferred. Amounts and bills are fictional.",signIn:"Sign in to pay",loading:"Loading your sample bills…",ready:"Sample bills verified",error:"Payment status unavailable. Refresh to check before confirming again.",refresh:"Refresh status",fine:"Sample traffic fine",tax:"Sample council assessment tax",fineDetail:"Fictional speeding offence · Sample police division",taxDetail:"Fictional property assessment · Sample municipal council",unpaid:"Awaiting sample payment",paid:"Sample payment completed",ack:"I confirm this is a fictional payment. No real money will move.",pay:"Confirm sample payment",receipt:"DEMONSTRATION RECEIPT — NOT VALID FOR OFFICIAL USE",bill:"Bill reference",amount:"Amount",date:"Paid at",ref:"Receipt reference",print:"Print sample receipt"},
+ si:{heading:"HARIMAGA තුළ ගෙවන්න",notice:"ආදර්ශයක් පමණි. මුදල් හුවමාරු නොවේ. මුදල් ප්‍රමාණ හා බිල්පත් මනඃකල්පිතය.",signIn:"ගෙවීමට පිවිසෙන්න",loading:"ආදර්ශ බිල්පත් පූරණය වේ…",ready:"ආදර්ශ බිල්පත් තහවුරු විය",error:"ගෙවීම් තත්ත්වය ලබාගත නොහැක. නැවත තහවුරු කිරීමට පෙර තත්ත්වය පරීක්ෂා කරන්න.",refresh:"තත්ත්වය පරීක්ෂා කරන්න",fine:"ආදර්ශ රථවාහන දඩය",tax:"ආදර්ශ සභා වරිපනම",fineDetail:"මනඃකල්පිත අධික වේග වරද · ආදර්ශ පොලිස් කොට්ඨාසය",taxDetail:"මනඃකල්පිත දේපළ වරිපනම · ආදර්ශ නගර සභාව",unpaid:"ආදර්ශ ගෙවීම බලාපොරොත්තුවෙන්",paid:"ආදර්ශ ගෙවීම සම්පූර්ණයි",ack:"මෙය මනඃකල්පිත ගෙවීමක් බව තහවුරු කරමි. සැබෑ මුදල් හුවමාරු නොවේ.",pay:"ආදර්ශ ගෙවීම තහවුරු කරන්න",receipt:"ආදර්ශ ලදුපත — නිල භාවිතයට වලංගු නොවේ",bill:"බිල්පත් යොමු අංකය",amount:"මුදල",date:"ගෙවූ වේලාව",ref:"ලදුපත් යොමු අංකය",print:"ආදර්ශ ලදුපත මුද්‍රණය කරන්න"},
+ ta:{heading:"HARIMAGA இல் செலுத்தவும்",notice:"முன்மாதிரி மட்டும். பணம் பரிமாறப்படாது. தொகைகளும் கட்டணப் பட்டியல்களும் கற்பனையானவை.",signIn:"செலுத்த உள்நுழையவும்",loading:"மாதிரிக் கட்டணங்கள் ஏற்றப்படுகின்றன…",ready:"மாதிரிக் கட்டணங்கள் சரிபார்க்கப்பட்டன",error:"கட்டண நிலை கிடைக்கவில்லை. மீண்டும் உறுதிசெய்யும் முன் நிலையைப் புதுப்பிக்கவும்.",refresh:"நிலையைப் புதுப்பிக்கவும்",fine:"மாதிரிப் போக்குவரத்து அபராதம்",tax:"மாதிரிச் சபை ஆதன வரி",fineDetail:"கற்பனையான வேக மீறல் · மாதிரிப் பொலிஸ் பிரிவு",taxDetail:"கற்பனையான ஆதன வரி · மாதிரி மாநகர சபை",unpaid:"மாதிரிக் கட்டணம் நிலுவையில்",paid:"மாதிரிக் கட்டணம் நிறைவடைந்தது",ack:"இது கற்பனைக் கட்டணம் என உறுதிசெய்கிறேன். உண்மையான பணம் பரிமாறப்படாது.",pay:"மாதிரிக் கட்டணத்தை உறுதிசெய்யவும்",receipt:"மாதிரி ரசீது — அதிகாரப்பூர்வ பயன்பாட்டுக்குச் செல்லாது",bill:"கட்டணக் குறிப்பு",amount:"தொகை",date:"செலுத்திய நேரம்",ref:"ரசீதுக் குறிப்பு",print:"மாதிரி ரசீதை அச்சிடவும்"}
+};
+export function validateDemoPayments(result){
+ if(result?.prototype!==true||Object.keys(result).length!==2||!Array.isArray(result.payments)||result.payments.length!==2||new Set(result.payments.map(v=>v?.service)).size!==2)throw Error("Invalid payment list");
+ for(const v of result.payments){
+  const bill=Object.hasOwn(bills,v?.service)?bills[v.service]:null;
+  if(!bill||Object.keys(v).length!==8||v.bill!==bill[0]||v.amount!==bill[1]||v.currency!=="LKR"||v.prototype!==true||!(v.status==="unpaid"&&v.receipt===null&&v.paidAtMs===null||v.status==="demo_paid"&&typeof v.receipt==="string"&&/^DEMO-PAY-[a-f0-9-]{36}$/.test(v.receipt)&&Number.isSafeInteger(v.paidAtMs)&&v.paidAtMs>0&&v.paidAtMs<=8640000000000000))throw Error("Invalid sample bill");
+ }
+ return result.payments;
 }
-
-function bindForms() {
-    document.getElementById("payLookupForm")?.addEventListener("submit", (e) => {
-        e.preventDefault();
-        const input = document.getElementById("payRefInput");
-        const status = document.getElementById("payLookupStatus");
-        if (!input.value.trim()) {
-            setFieldError(input, "Enter a payment reference number.");
-            return;
-        }
-        setFieldError(input);
-        if (status) {
-            status.hidden = false;
-            status.textContent = "Payment Verification Unavailable: Live payment gateway and reconciliation backend are not connected.";
-        }
-    });
-
-    document.getElementById("refundTrackForm")?.addEventListener("submit", (e) => {
-        e.preventDefault();
-        const input = document.getElementById("refundRefInput");
-        const status = document.getElementById("refundTrackStatus");
-        if (!input.value.trim()) {
-            setFieldError(input, "Enter a transaction or refund reference.");
-            return;
-        }
-        setFieldError(input);
-        if (status) {
-            status.hidden = false;
-            status.textContent = "Refund Tracking Unavailable: Official treasury refund service is not connected.";
-        }
-    });
+export function mountDemoPayments(host,service=null,onRows=()=>{}){
+ if(!localDemo||!host)return;
+ let api,account,rows=[],busy=false,ready=false,disposed=false,state="loading";
+ const selected=new Set();
+ const lang=()=>words[document.documentElement.lang]||words.en;
+ const current=()=>!disposed&&host.isConnected&&account?.role==="citizen"&&sameSession(account,api?.getSession());
+ const node=(tag,attrs,children)=>createEl(tag,attrs,children);
+ const p=(text)=>node("p",{className:"text-sm mb-2"},[text]);
+ function render(){
+  const w=lang();
+  const status=node("p",{id:"demoPaymentStatus",role:"status","aria-live":"polite"},[w[state]]);
+  const children=[node("h2",{className:"detail-panel-title"},[w.heading]),p(w.notice),status];
+  if(!current())children.push(node("a",{className:"btn btn-primary",href:resolveRootUrl("pages/authentication/signin.html")},[w.signIn]));
+  if(current()){
+   const refresh=node("button",{id:"demoPaymentRefresh",type:"button",className:"btn btn-outline",onClick:()=>void load()},[w.refresh]);refresh.disabled=busy;children.push(refresh);
+   for(const v of rows.filter(x=>!service||x.service===service)){
+    const suffix=v.service==="traffic-fines"?"Fine":"Tax",paid=v.status==="demo_paid";
+    const card=node("article",{className:"surface-card mt-3",id:"demoPayment"+suffix},[node("h3",{},[v.service==="traffic-fines"?w.fine:w.tax]),p(v.service==="traffic-fines"?w.fineDetail:w.taxDetail),p(w.bill+": "+v.bill),p(w.amount+": LKR "+v.amount.toLocaleString()),p(paid?w.paid:w.unpaid)]);
+    if(paid){card.append(node("h4",{},[w.receipt]),p(w.ref+": "+v.receipt),p(w.date+": "+new Date(v.paidAtMs).toLocaleString()));}
+    else{
+     const ack=node("input",{type:"checkbox",id:"demoPaymentAck"+suffix});ack.checked=selected.has(v.service);ack.disabled=busy||!ready;
+     const button=node("button",{type:"button",id:"demoPaymentPay"+suffix,className:"btn btn-primary",onClick:()=>void confirm(v)},[w.pay]);button.disabled=busy||!ready||!ack.checked;
+     ack.addEventListener("change",()=>{if(ack.checked)selected.add(v.service);else selected.delete(v.service);button.disabled=busy||!ready||!ack.checked;});
+     card.append(node("label",{className:"form-label svc-guide-check"},[ack,node("span",{},[w.ack])]),button);
+    }
+    children.push(card);
+   }
+  }
+  host.replaceChildren(...children);
+ }
+ async function load(){
+  if(!current()||busy)return;busy=true;ready=false;state="loading";render();
+  try{const result=await api.call("manageRemoteDemoRequest",{action:"payment_list"});if(!current())return;rows=validateDemoPayments(result);ready=true;state="ready";onRows(rows);}
+  catch{if(current()){rows=[];state="error";onRows([]);}}
+  finally{busy=false;render();}
+ }
+ async function confirm(v){
+  if(!current()||busy||!ready||!selected.has(v.service)||v.status!=="unpaid")return;
+  busy=true;ready=false;selected.clear();state="loading";render();
+  try{
+   const result=await api.call("manageRemoteDemoRequest",{action:"payment_confirm",service:v.service,bill:v.bill,ack:true});
+   if(!current())return;
+   if(result?.prototype!==true||Object.keys(result).length!==2||result.payment?.service!==v.service||result.payment?.status!=="demo_paid")throw Error();
+   rows=validateDemoPayments({prototype:true,payments:rows.map(x=>x.service===v.service?result.payment:x)});
+   ready=true;state="ready";onRows(rows);
+  }catch{if(current()){rows=[];state="error";onRows([]);}}
+  finally{busy=false;render();}
+ }
+ addEventListener("hm:languagechange",render);
+ addEventListener("pagehide",()=>{disposed=true;account=null;rows=[];selected.clear();removeEventListener("hm:languagechange",render);host.replaceChildren();},{once:true});
+ addEventListener("pageshow",e=>{if(e.persisted)location.reload();});
+ render();
+ void (async()=>{try{api=(await import("../../js/integration/page-bootstrap.mjs")).client;account=await api.restoreSession();if(disposed)return;if(current())await load();else{state="signIn";render();}}catch{if(!disposed){state="error";render();}}})();
 }
-
-async function initPaymentsPage() {
-    await bootPlatform();
-    bindTabs();
-    bindForms();
+async function init(){
+ await bootPlatform();
+ const buttons=document.querySelectorAll("[data-pay-tab]");
+ for(const btn of buttons)btn.addEventListener("click",()=>{
+  for(const b of buttons)b.classList.toggle("is-active",b===btn);
+  for(const id of ["overview","history","failed","reconciliation"]){const panel=document.getElementById("payPanel-"+id);if(panel)panel.hidden=id!==btn.dataset.payTab;}
+ });
+ if(!localDemo)return;
+ const host=document.getElementById("payDemoHost");if(!host)return;
+ document.getElementById("payDemoFallback").hidden=true;
+ document.getElementById("payDemoHero").textContent="Sample payments";
+ document.getElementById("payDemoIntro").textContent="Pay fictional bills and view demonstration receipts. No real money is transferred.";
+ document.getElementById("payDemoAction").hidden=true;
+ document.getElementById("payDemoBadge").textContent="Local payment sandbox";
+ document.getElementById("payDemoSidebar").textContent="Sample payments available";
+ document.getElementById("payDemoHistoryNote").textContent="These receipts represent fictional settlements only. View the receipt details in Payment Overview.";
+ document.getElementById("payDemoReceiptTemplate").hidden=true;
+ mountDemoPayments(host,null,rows=>{
+  const paid=rows.filter(v=>v.status==="demo_paid");
+  document.getElementById("payDemoCount").textContent=String(paid.length);
+  document.getElementById("payDemoReceipts").textContent=String(paid.length);
+  const body=document.querySelector("#payPanel-history tbody");
+  body.replaceChildren(...(paid.length?paid.map(v=>createEl("tr",{},[v.receipt,v.service,new Date(v.paidAtMs).toLocaleString(),String(v.amount),"Demo paid","Not official"].map(x=>createEl("td",{},[x])))):[createEl("tr",{},[createEl("td",{colspan:"6"},["No sample payments recorded."])])]));
+ });
 }
-
-initPaymentsPage();
+if(document.body.dataset.page==="payments")void init();

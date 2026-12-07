@@ -11,7 +11,7 @@ const active=()=>!disposed&&session?.role==="citizen"&&sameSession(session,clien
 const remoteIds=["birth-certificate","marriage-certificate","death-certificate","land-deed-copy","police-clearance","tin-registration","vehicle-revenue-licence","income-certificate","trade-licence"];
 const localDemo=location.protocol==="http:"&&["127.0.0.1","localhost"].includes(location.hostname);
 function clear(){
-  remoteRows=null;remoteCatalog=null;remoteState="dashSignin";renderRemote();
+  remoteRows=null;remoteCatalog=null;remoteState="dashSignin";renderRemote();set("dashPaymentSummary","Sign in to view sample payments.");
   if(get("dashRemotePanel"))get("dashRemotePanel").hidden=!localDemo;
   for(const id of ["dashApplicationsCount","dashWalletCount","dashAppointmentsCount","dashNotificationsCount","dashSessionCount"])set(id,"—");
   set("dashAccountState","Sign in required");set("dashProfileState","Not verified");set("dashProfileTitle","No citizen session");
@@ -49,8 +49,15 @@ async function init(){
       if(!active())return;session=null;clear();
       try{await client.signOut();if(!client.getSession())location.replace("../authentication/signin.html");else throw Error();}catch{set("dashSessionStatus","Sign-out not confirmed. Reload before continuing.");}
     });
-    const results=await Promise.allSettled([fetchJson("data/services.json"),client.call("listMyApplications",{limit:10,cursor:null}),client.call("getMyAppointment",{}),localDemo?client.call("manageRemoteDemoRequest",{action:"list"}):Promise.resolve(null)]);
+    const results=await Promise.allSettled([fetchJson("data/services.json"),client.call("listMyApplications",{limit:10,cursor:null}),client.call("getMyAppointment",{}),localDemo?client.call("manageRemoteDemoRequest",{action:"list"}):Promise.resolve(null),localDemo?client.call("manageRemoteDemoRequest",{action:"payment_list"}):Promise.resolve(null)]);
     if(!active())return;
+    if(localDemo){try{
+      if(results[4].status!=="fulfilled")throw Error();
+      const {validateDemoPayments}=await import("./payments.js");
+      if(!active())return;
+      const paid=validateDemoPayments(results[4].value).filter(v=>v.status==="demo_paid");
+      set("dashPaymentSummary",paid.length+" sample payments completed. View demonstration receipts in Payments.");
+    }catch{if(active())set("dashPaymentSummary","Sample payment status unavailable.");}}
     try{
       if(results[0].status!=="fulfilled")throw Error();
       const rows=results[0].value.services.filter(s=>s.popular&&s.guidance);

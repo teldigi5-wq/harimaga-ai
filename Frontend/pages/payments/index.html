@@ -24,7 +24,7 @@
             <aside class="dash-sidebar" aria-label="Payment Management Navigation">
                 <div class="portal-pill is-warning">
                     <i class="fa-solid fa-plug-circle-xmark" aria-hidden="true"></i>
-                    <span>Payment Gateway Not Connected</span>
+                    <span id="payDemoSidebar">Payment Gateway Not Connected</span>
                 </div>
                 <nav class="dash-nav">
                     <button type="button" class="dash-nav-btn is-active" data-pay-tab="overview"><span class="dash-nav-label"><i class="fa-solid fa-chart-pie" aria-hidden="true"></i> Payment Overview</span></button>
@@ -40,10 +40,10 @@
             <div class="dash-main">
                 <header class="dash-hero-bar">
                     <div>
-                        <h1>Payment Guidance</h1>
-                        <p>Find official payment information. This independent student project does not process payments or verify receipts.</p>
+                        <h1 id="payDemoHero">Payment Guidance</h1>
+                        <p id="payDemoIntro">Find official payment information. This independent student project does not process payments or verify receipts.</p>
                     </div>
-                    <button type="button" class="btn btn-sm hm-hero-btn-light" disabled title="Payment gateway integration required">
+                    <button id="payDemoAction" type="button" class="btn btn-sm hm-hero-btn-light" disabled title="Payment gateway integration required">
                         <i class="fa-solid fa-lock" aria-hidden="true"></i>
                         <span>Pay Online (Gateway Offline)</span>
                     </button>
@@ -52,11 +52,11 @@
                 <div class="dash-kpi-grid">
                     <div class="dash-kpi-card">
                         <small>Total Transactions</small>
-                        <strong>0</strong>
+                        <strong id="payDemoCount">0</strong>
                     </div>
                     <div class="dash-kpi-card">
-                        <small>Verified Receipts</small>
-                        <strong>0</strong>
+                        <small>Sample Receipts</small>
+                        <strong id="payDemoReceipts">0</strong>
                     </div>
                     <div class="dash-kpi-card">
                         <small>Failed Payments</small>
@@ -72,10 +72,11 @@
                 <section id="payPanel-overview" class="dash-panel">
                     <div class="dash-panel-header">
                         <h2 class="dash-panel-title"><i class="fa-solid fa-money-check-dollar" aria-hidden="true"></i> Payment Overview &amp; Reference Lookup</h2>
-                        <span class="unverified-pill">Gateway Disconnected</span>
+                        <span id="payDemoBadge" class="unverified-pill">Gateway Disconnected</span>
                     </div>
 
-                    <div class="surface-card mb-4"><p class="text-sm mb-3">No payment references, credentials or money are collected by this student prototype. Use an authorized payment channel.</p><a href="https://govpay.lk/en" class="btn btn-primary btn-sm" target="_blank" rel="noopener noreferrer">Open official GovPay information</a></div>
+                    <div id="payDemoHost"></div>
+                    <div id="payDemoFallback" class="surface-card mb-4"><p class="text-sm mb-3">No payment references, credentials or money are collected by this student prototype. Use an authorized payment channel.</p><a href="https://govpay.lk/en" class="btn btn-primary btn-sm" target="_blank" rel="noopener noreferrer">Open official GovPay information</a></div>
                     <div id="payLookupStatus" class="alert alert-warning text-xs mb-4" hidden role="status"></div>
 
                     <div class="hm-grid-2">
@@ -118,8 +119,8 @@
 
                     <div class="surface-card">
                         <h3 class="mb-2">Digital Receipt Preview Template</h3>
-                        <p class="text-xs text-muted mb-3">Official digital receipts display Treasury reference numbers, department codes, and verification timestamps once settled.</p>
-                        <div class="empty-state">
+                        <p id="payDemoHistoryNote" class="text-xs text-muted mb-3">Official digital receipts display Treasury reference numbers, department codes, and verification timestamps once settled.</p>
+                        <div id="payDemoReceiptTemplate" class="empty-state">
                             <p>Select a verified payment record to inspect or print an official digital receipt.</p>
                         </div>
                     </div>

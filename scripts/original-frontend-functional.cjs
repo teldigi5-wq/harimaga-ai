@@ -218,6 +218,26 @@ async function main(){
   }
   console.log("FUNCTIONAL_PASS: "+stage);
   stage="CITIZEN_SIGN_IN";await login(citizen,"citizen");await wait(id("dashServiceShortcuts")+".children.length>0","dashboard service data");console.log("FUNCTIONAL_PASS: "+stage);
+  stage="IN_APP_DEMO_PAYMENTS";
+  for(const [service,suffix] of [["traffic-fines","Fine"],["assessment-tax","Tax"]]){
+   await go("/pages/services/online/detail.html?id="+service);
+   await contains("demoPaymentStatus","Sample bills verified");
+   check(await evaluate(id("demoPaymentPay"+suffix)+".disabled"),"payment consent required");
+   await click("demoPaymentAck"+suffix);await click("demoPaymentPay"+suffix);
+   await contains("demoPayment"+suffix,"DEMONSTRATION RECEIPT");
+   const ref=db.collection("remoteDemoPayments").doc(citizen.uid).collection("bills").doc(service);
+   const paid=(await ref.get()).data();check(paid?.status==="demo_paid"&&paid.prototype===true&&paid.receipt.startsWith("DEMO-PAY-"),"persisted sample settlement");
+   await go("/pages/services/online/detail.html?id="+service);
+   await contains("demoPayment"+suffix,paid.receipt);
+   const payload={action:"payment_confirm",service,bill:paid.bill,ack:true};
+   const repeat=await evaluate("(async()=>{const m=await import("+JSON.stringify(origin+"/js/integration/page-bootstrap.mjs")+");return m.client.call('manageRemoteDemoRequest',"+JSON.stringify(payload)+")})()");
+   const tampered={...payload,amount:1};check(await evaluate("(async()=>{try{const m=await import("+JSON.stringify(origin+"/js/integration/page-bootstrap.mjs")+");await m.client.call('manageRemoteDemoRequest',"+JSON.stringify(tampered)+");return false}catch(e){return e.code==='functions/invalid-argument'}})()"),"client amount rejected");
+   check(repeat?.payment?.receipt===paid.receipt&&repeat.payment.paidAtMs===paid.paidAtMs,"idempotent settlement");
+  }
+  await go("/pages/payments/index.html");await contains("demoPaymentFine","DEMONSTRATION RECEIPT");await contains("demoPaymentTax","DEMONSTRATION RECEIPT");
+  await go("/pages/dashboard/index.html");await contains("dashPaymentSummary","2 sample payments completed");
+  await logout();await login(other,"citizen");await go("/pages/services/online/detail.html?id=traffic-fines");await contains("demoPaymentFine","Awaiting sample payment");
+  await logout();await login(citizen,"citizen");console.log("FUNCTIONAL_PASS: "+stage);
   stage="REMOTE_CERTIFICATE_REQUESTS";
   for(const service of ["birth-certificate","marriage-certificate","death-certificate","land-deed-copy","police-clearance","tin-registration","vehicle-revenue-licence","income-certificate","trade-licence"]){
    await go("/pages/services/online/detail.html?id="+service);
@@ -418,7 +438,7 @@ async function main(){
   if(pipe){try{await Promise.race([pipe.send("Browser.close").catch(()=>{}),sleep(2000)]);}catch{}pipe.stop();}
   if(child?.pid&&child.exitCode===null&&child.signalCode===null){await Promise.race([exit,sleep(4000)]);if(child.exitCode===null&&child.signalCode===null){child.kill();await Promise.race([exit,sleep(4000)]);}}
   if(server?.listening)await new Promise(resolve=>server.close(resolve));
-  try{for(const uid of users){await db.collection("officers").doc(uid).delete();for(const service of ["birth-certificate","marriage-certificate","death-certificate","land-deed-copy","police-clearance","tin-registration","vehicle-revenue-licence","income-certificate","trade-licence"])await db.collection("remoteDemoRequests").doc(uid).collection("services").doc(service).delete();await auth.deleteUser(uid);}for(const snap of (await db.collection("remoteDemoReviewAudit").get()).docs)await snap.ref.delete();for(const department of ["department_police","department_inland_revenue","department_provincial_revenue","department_divisional_secretariat","department_local_government","department_registrar_general"])for(const snap of (await db.collection("remoteDemoQueues").doc(department).collection("pending").get()).docs)await snap.ref.delete();}finally{await deleteApp(admin);}
+  try{for(const uid of users){await db.collection("officers").doc(uid).delete();for(const service of ["traffic-fines","assessment-tax"])await db.collection("remoteDemoPayments").doc(uid).collection("bills").doc(service).delete();for(const service of ["birth-certificate","marriage-certificate","death-certificate","land-deed-copy","police-clearance","tin-registration","vehicle-revenue-licence","income-certificate","trade-licence"])await db.collection("remoteDemoRequests").doc(uid).collection("services").doc(service).delete();await auth.deleteUser(uid);}for(const snap of (await db.collection("remoteDemoReviewAudit").get()).docs)await snap.ref.delete();for(const department of ["department_police","department_inland_revenue","department_provincial_revenue","department_divisional_secretariat","department_local_government","department_registrar_general"])for(const snap of (await db.collection("remoteDemoQueues").doc(department).collection("pending").get()).docs)await snap.ref.delete();}finally{await deleteApp(admin);}
   if(child?.pid&&child.exitCode===null&&child.signalCode===null)throw Error("BROWSER_CLEANUP_FAILED");
   fs.rmSync(profile,{recursive:true,force:true,maxRetries:5,retryDelay:300});
  }
