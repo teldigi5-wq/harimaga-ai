@@ -56,24 +56,27 @@ function mountRemoteDemo(panel,svc,remoteUi){
  const sync=()=>{
   const active=ready&&current()&&!busy;
   form.hidden=!current();signIn.hidden=!!current();
-  kind.disabled=copies.disabled=ack.disabled=!active||!!record;
-  submit.disabled=!active||!!record||!ack.checked;
-  cancel.disabled=!active||record?.status!=="received";
+  const editable=!record||record.status==="correction_requested";
+  kind.disabled=copies.disabled=ack.disabled=!active||!editable;
+  submit.disabled=!active||!editable||!ack.checked;
+  submit.textContent=t(record?.status==="correction_requested"?"resubmit":"submit");
+  cancel.disabled=!active||!["received","in_review","correction_requested"].includes(record?.status);
   refresh.disabled=!current()||busy;
   receipt.hidden=!current()||!record;
   if(!current()){receipt.replaceChildren();} 
-  if(current()&&record)receipt.replaceChildren(createEl("h4",{},[t("receipt")]),createEl("p",{},[t("reference")+record.reference]),createEl("p",{},[t(single?"requests":"copies")+": "+record.copies]),createEl("p",{},[t("status")+t(record.status)]),createEl("p",{className:"text-sm"},[record.status==="received"?t("officerWaiting"):t("noOfficial")]));
+  if(current()&&record)receipt.replaceChildren(createEl("h4",{},[t("receipt")]),createEl("p",{},[t("reference")+record.reference]),createEl("p",{},[t(single?"requests":"copies")+": "+record.copies]),createEl("p",{},[t("status")+t(record.status)]),createEl("p",{className:"text-sm"},[record.status==="correction_requested"?t("correctionHelp"):["received","in_review"].includes(record.status)?t("officerWaiting"):t("noOfficial")]));
  };
  async function run(action){
   if(!current()||busy||(!ready&&action!=="status"))return;
   busy=true;sync();
   try{
    const payload={service:svc.id,action};
-   if(action==="submit"){if(!ack.checked)return;Object.assign(payload,{kind:kind.value,copies:Number(copies.value),ack:true});}
+   if(action==="submit"||action==="resubmit"){if(!ack.checked)return;Object.assign(payload,{kind:kind.value,copies:Number(copies.value),ack:true});if(action==="resubmit")payload.revision=record.revision;}
    const result=await api.call("manageRemoteDemoRequest",payload);
    if(!current())return;
    const v=result?.record;
-   if(result?.prototype!==true||Object.keys(result).length!==2||!(v===null||(v?.prototype===true&&v.service===svc.id&&Object.keys(v).length===6&&(single?v.kind===single[0]&&v.copies===1:svc.id==="land-deed-copy"?["deed","extract"].includes(v.kind):v.kind==="certificate")&&typeof v.reference==="string"&&/^DEMO-[a-f0-9-]{36}$/.test(v.reference)&&[1,2,3].includes(v.copies)&&["received","demo_completed","cancelled"].includes(v.status))))throw Error();
+   if(result?.prototype!==true||Object.keys(result).length!==2||!(v===null||(v?.prototype===true&&v.service===svc.id&&Object.keys(v).length===7&&Number.isInteger(v.revision)&&v.revision>=0&&v.revision<=100&&(single?v.kind===single[0]&&v.copies===1:svc.id==="land-deed-copy"?["deed","extract"].includes(v.kind):v.kind==="certificate")&&typeof v.reference==="string"&&/^DEMO-[a-f0-9-]{36}$/.test(v.reference)&&[1,2,3].includes(v.copies)&&["received","in_review","correction_requested","demo_completed","cancelled"].includes(v.status))))throw Error();
+   if(record?.revision!==v?.revision)ack.checked=false;
    record=v;ready=true;if(record){kind.value=record.kind;copies.value=String(record.copies);}
    statusKey=v?"loaded":"ready";status.textContent=t(statusKey);
   }catch{if(current()){ready=false;statusKey="error";status.textContent=t(statusKey);}}
@@ -93,7 +96,7 @@ function mountRemoteDemo(panel,svc,remoteUi){
  addEventListener("pagehide",()=>{removeEventListener("hm:languagechange",localize);disposed=true;account=null;record=null;ready=false;receipt.replaceChildren();ack.checked=false;sync();},{once:true});
  addEventListener("pageshow",e=>{if(e.persisted)location.reload();});
  ack.addEventListener("change",sync);
- submit.addEventListener("click",()=>void run("submit"));
+ submit.addEventListener("click",()=>void run(record?.status==="correction_requested"?"resubmit":"submit"));
  cancel.addEventListener("click",()=>void run("cancel"));
  refresh.addEventListener("click",()=>void run("status"));
  sync();

@@ -7,7 +7,8 @@ import {resolveApplicationRuntimeMode} from "../security/runtimeMode";
 import {
   advanceRemoteRequest, parseRemoteInput, validateRemoteRecord,
   isRemoteListRequest, remoteServices, remoteDepartments,
-  parseOfficerRemoteInput, completeRemoteReview, RemoteService, RemoteRecord,
+  parseOfficerRemoteInput, completeRemoteReview, transitionRemoteReview,
+  RemoteService, RemoteRecord,
 } from "./remoteRequestModel";
 
 export const manageRemoteDemoRequest = onCall({
@@ -60,7 +61,8 @@ export const manageRemoteDemoRequest = onCall({
         const record = validateRemoteRecord(
           (await transaction.get(ref)).data(), entry.service
         );
-        if (record.reference !== snapshot.id || record.status !== "received") {
+        if (record.reference !== snapshot.id ||
+            !["received", "in_review"].includes(record.status)) {
           throw new HttpsError("data-loss", "Invalid pending request.");
         }
         return {record, ref};
@@ -78,13 +80,21 @@ export const manageRemoteDemoRequest = onCall({
         throw new HttpsError("not-found", "Pending request not found.");
       }
       const {record, ref} = await resolveEntry(pending);
-      const next = completeRemoteReview(record, department, officer.checks);
+      const next = officer.action === "officer_complete" ?
+        completeRemoteReview(record, department, officer.checks,
+          officer.revision) :
+        transitionRemoteReview(record, department, officer.revision,
+          officer.action);
       transaction.set(ref, next);
-      transaction.delete(pending.ref);
+      if (next.status !== "in_review") transaction.delete(pending.ref);
+      const auditId = next.status === "demo_completed" ? record.reference :
+        record.reference + "-" + next.revision;
       transaction.create(db.collection("remoteDemoReviewAudit")
-        .doc(record.reference), {officerUid: identity.uid, department,
-        service: record.service, prototype: true, outcome: "demo_completed",
-        checks: [...officer.checks]});
+        .doc(auditId), {officerUid: identity.uid, department,
+        service: record.service, prototype: true, outcome: next.status,
+        revision: next.revision,
+        checks: officer.action === "officer_complete" ?
+          [...officer.checks] : []});
       return {prototype: true, record: next};
     }
     requireAuthorizedRole(grant, "citizen");
@@ -108,7 +118,7 @@ export const manageRemoteDemoRequest = onCall({
       const pending = db.collection("remoteDemoQueues")
         .doc(remoteDepartments[input.service]).collection("pending")
         .doc(next.reference);
-      if (!previous) {
+      if (!previous || input.action === "resubmit") {
         transaction.create(pending, {ownerUid: identity.uid,
           service: input.service});
       } else {

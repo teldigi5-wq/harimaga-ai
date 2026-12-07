@@ -157,7 +157,9 @@ function mountRemoteReview({doc,client,isActive}){
  if(!Array.isArray(assigned))return ()=>{};
  const reviewChecks=Object.freeze({"birth-certificate":["Check fictional birth registration reference","Review sample copy count and payment instructions","Explain postal delivery or registrar collection"],"marriage-certificate":["Check fictional marriage registration reference","Review sample copy count and payment instructions","Explain postal delivery or registrar collection"],"death-certificate":["Check fictional death registration reference","Review sample copy count and payment instructions","Explain postal delivery or registrar collection"],"land-deed-copy":["Check fictional registry reference and deed or extract type","Review sample copy count and payment instructions","Explain speed post or land registry collection"],"police-clearance":["Check fictional clearance application category","Review sample police report verification requirements","Explain official payment and clearance tracking"],"tin-registration":["Check fictional taxpayer registration category","Review sample supporting evidence requirements","Explain IRD confirmation and official registration"],"vehicle-revenue-licence":["Check fictional vehicle and insurance requirements","Review emissions and fitness requirements where applicable","Explain provincial renewal and official fee instructions"],"income-certificate":["Confirm sample purpose and relevant divisional secretariat","Review possible evidence with local requirements unconfirmed","Explain mandatory authority review; no income certificate issued"],"trade-licence":["Confirm sample trade category and responsible council","Review supporting records and applicable inspections","Explain council review and official fees; no licence issued"]});
  const checklist=doc.createElement("fieldset");checklist.id="remoteOfficerChecks";checklist.hidden=true;
- detail.after(checklist);
+ const start=doc.createElement("button");start.id="remoteOfficerStart";start.type="button";start.className="btn btn-primary";start.textContent="Start sample review";
+ const correct=doc.createElement("button");correct.id="remoteOfficerCorrect";correct.type="button";correct.className="btn btn-outline";correct.textContent="Request sample corrections";
+ detail.after(start,checklist,correct);
  let selectedReference=null,boxes=[];
  let rows=[],busy=false,stopped=false;
  const active=()=>!stopped&&isActive();
@@ -165,9 +167,10 @@ function mountRemoteReview({doc,client,isActive}){
   load.disabled=!active()||busy;
   select.disabled=ack.disabled=!active()||busy||!rows.length;
   const chosen=active()?rows.find(r=>r.reference===select.value):null;
-  if((chosen?.reference??null)!==selectedReference){
-   selectedReference=chosen?.reference??null;ack.checked=false;boxes=[];checklist.replaceChildren();
-   if(chosen){
+  const key=chosen?chosen.reference+":"+chosen.revision:null;
+  if(key!==selectedReference){
+   selectedReference=key;ack.checked=false;boxes=[];checklist.replaceChildren();
+   if(chosen?.status==="in_review"){
     const legend=doc.createElement("legend");legend.textContent="Confirm each fictional review checkpoint";checklist.append(legend);
     for(const text of reviewChecks[chosen.service]){
      const label=doc.createElement("label");label.className="form-label";label.style.display="block";
@@ -176,25 +179,34 @@ function mountRemoteReview({doc,client,isActive}){
     }
    }
   }
-  checklist.hidden=!chosen;checklist.disabled=!active()||busy;
-  complete.disabled=!active()||busy||!ack.checked||!chosen||boxes.length!==3||!boxes.every(box=>box.checked);
-  detail.textContent=chosen?("Service: "+chosen.service.replaceAll("-"," ")+" · Sample type: "+chosen.kind.replaceAll("_"," ")+" · Quantity: "+chosen.copies+" · Reference: "+chosen.reference):"";
+  const reviewing=chosen?.status==="in_review";
+  start.disabled=!active()||busy||chosen?.status!=="received"||!ack.checked;
+  correct.disabled=!active()||busy||!reviewing||!ack.checked;
+  checklist.hidden=!reviewing;checklist.disabled=!active()||busy;
+  complete.disabled=!active()||busy||!ack.checked||!reviewing||boxes.length!==3||!boxes.every(box=>box.checked);
+  detail.textContent=chosen?("Service: "+chosen.service.replaceAll("-"," ")+" · Sample type: "+chosen.kind.replaceAll("_"," ")+" · Quantity: "+chosen.copies+" · Status: "+chosen.status.replaceAll("_"," ")+" · Reference: "+chosen.reference):"";
  }
  function clear(){rows=[];select.replaceChildren();ack.checked=false;sync();}
- function valid(r){return r&&Object.keys(r).length===6&&r.prototype===true&&assigned.includes(r.service)&&typeof r.reference==="string"&&/^DEMO-[a-f0-9-]{36}$/.test(r.reference)&&r.status==="received"&&[1,2,3].includes(r.copies)&&(kinds[r.service]?r.kind===kinds[r.service]&&r.copies===1:r.service==="land-deed-copy"?["deed","extract"].includes(r.kind):r.kind==="certificate");}
- async function run(review){
+ function valid(r){return r&&Object.keys(r).length===7&&Number.isInteger(r.revision)&&r.revision>=0&&r.revision<=100&&r.prototype===true&&assigned.includes(r.service)&&typeof r.reference==="string"&&/^DEMO-[a-f0-9-]{36}$/.test(r.reference)&&["received","in_review"].includes(r.status)&&[1,2,3].includes(r.copies)&&(kinds[r.service]?r.kind===kinds[r.service]&&r.copies===1:r.service==="land-deed-copy"?["deed","extract"].includes(r.kind):r.kind==="certificate");}
+ async function run(action){
   if(!active()||busy)return;
-  const reference=select.value;
-  if(review&&(!ack.checked||!rows.some(r=>r.reference===reference)||boxes.length!==3||!boxes.every(box=>box.checked)))return;
+  const reference=select.value,chosen=rows.find(r=>r.reference===reference);
+  if(action!=="officer_list"&&(!chosen||!ack.checked))return;
+  if(action==="officer_start"&&chosen.status!=="received")return;
+  if(action==="officer_correct"&&chosen.status!=="in_review")return;
+  if(action==="officer_complete"&&(chosen.status!=="in_review"||boxes.length!==3||!boxes.every(box=>box.checked)))return;
   const checks=boxes.map(box=>box.value);
   busy=true;sync();
   try{
-   const result=await client.call("manageRemoteDemoRequest",review?{action:"officer_complete",reference,ack:true,checks}:{action:"officer_list"});
+   const result=await client.call("manageRemoteDemoRequest",action==="officer_list"?{action}:{action,reference,ack:true,revision:chosen.revision,...(action==="officer_complete"?{checks}:{})});
    if(!active())return;
    if(result?.prototype!==true||Object.keys(result).length!==2)throw Error();
-   if(review){
-    if(result.record?.reference!==reference||result.record?.status!=="demo_completed"||!valid({...result.record,status:"received"}))throw Error();
-    clear();status.textContent="Internal sample review completed. Refresh pending requests.";
+   if(action!=="officer_list"){
+    const expected={officer_start:"in_review",officer_correct:"correction_requested",officer_complete:"demo_completed"}[action];
+    const record=result.record;
+    if(record?.reference!==reference||record.service!==chosen.service||record.revision!==chosen.revision+1||record.status!==expected||!valid({...record,status:"received"}))throw Error();
+    if(action==="officer_start"){rows=rows.map(r=>r.reference===reference?record:r);ack.checked=false;status.textContent="Sample review started.";}
+    else{clear();status.textContent=action==="officer_correct"?"Sample corrections requested. Refresh pending requests.":"Internal sample review completed. Refresh pending requests.";}
    }else{
     if(!Array.isArray(result.records)||result.records.length>25||!result.records.every(valid)||new Set(result.records.map(r=>r.reference)).size!==result.records.length)throw Error();
     clear();rows=result.records;
@@ -204,8 +216,10 @@ function mountRemoteReview({doc,client,isActive}){
   }catch{if(active()){clear();status.textContent="Department request operation unavailable or denied. Refresh to verify.";}}
   finally{busy=false;if(active())sync();else clear();}
  }
- load.addEventListener("click",()=>void run(false));
- complete.addEventListener("click",()=>void run(true));
+ load.addEventListener("click",()=>void run("officer_list"));
+ start.addEventListener("click",()=>void run("officer_start"));
+ correct.addEventListener("click",()=>void run("officer_correct"));
+ complete.addEventListener("click",()=>void run("officer_complete"));
  select.addEventListener("change",()=>{ack.checked=false;sync();});
  ack.addEventListener("change",sync);
  panel.hidden=false;sync();

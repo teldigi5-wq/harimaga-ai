@@ -8,7 +8,7 @@ export const remoteServices = Object.freeze([
   "income-certificate", "trade-licence",
 ] as const);
 export type RemoteService = typeof remoteServices[number];
-type Action = "status" | "submit" | "cancel";
+type Action = "status" | "submit" | "cancel" | "resubmit";
 type CopyKind = "certificate" | "deed" | "extract" |
   "clearance" | "tax_registration" | "revenue_renewal" |
   "income_precheck" | "trade_precheck";
@@ -24,18 +24,26 @@ export interface RemoteInput {
   action: Action;
   kind?: CopyKind;
   copies?: number;
+  revision?: number;
 }
 export interface RemoteRecord {
   reference: string;
   service: RemoteService;
   kind: CopyKind;
   copies: number;
-  status: "received" | "demo_completed" | "cancelled";
+  status: "received" | "in_review" | "correction_requested" |
+    "demo_completed" | "cancelled";
+  revision: number;
   prototype: true;
 }
 const invalid = (): never => {
   throw new HttpsError("invalid-argument", "Invalid demo request.");
 };
+function validRevision(value: unknown): value is number {
+  return typeof value === "number" && Number.isSafeInteger(value) &&
+    value >= 0 && value <= 100;
+}
+
 export function parseRemoteInput(raw: unknown): RemoteInput {
   if (!raw || typeof raw !== "object" ||
       Object.getPrototypeOf(raw) !== Object.prototype) return invalid();
@@ -43,15 +51,17 @@ export function parseRemoteInput(raw: unknown): RemoteInput {
   const service = v.service as RemoteService;
   const action = v.action as Action;
   if (!remoteServices.includes(service) ||
-      !["status", "submit", "cancel"].includes(action)) {
+      !["status", "submit", "cancel", "resubmit"].includes(action)) {
     return invalid();
   }
   const keys = Reflect.ownKeys(v);
-  if (action !== "submit") {
+  if (action !== "submit" && action !== "resubmit") {
     if (keys.length !== 2) return invalid();
     return {service, action};
   }
-  if (keys.length !== 5 || v.ack !== true ||
+  if (keys.length !== (action === "resubmit" ? 6 : 5) ||
+      (action === "resubmit" && !validRevision(v.revision)) ||
+      v.ack !== true ||
       !Number.isInteger(v.copies) ||
       ![1, 2, 3].includes(v.copies as number)) return invalid();
   const kind = v.kind as CopyKind;
@@ -61,7 +71,8 @@ export function parseRemoteInput(raw: unknown): RemoteInput {
   if (!allowedKinds.includes(kind) || (singleKind && v.copies !== 1)) {
     return invalid();
   }
-  return {service, action, kind, copies: v.copies as number};
+  return {service, action, kind, copies: v.copies as number,
+    ...(action === "resubmit" ? {revision: v.revision as number} : {})};
 }
 
 export function isRemoteListRequest(raw: unknown): boolean {
@@ -77,11 +88,12 @@ export function validateRemoteRecord(
   const v = raw as RemoteRecord;
   if (!v || typeof v !== "object" ||
       Object.getPrototypeOf(v) !== Object.prototype ||
-      Object.keys(v).length !== 6 ||
+      Object.keys(v).length !== 7 || !validRevision(v.revision) ||
       v.service !== service || v.prototype !== true ||
       typeof v.reference !== "string" ||
       !/^DEMO-[a-f0-9-]{36}$/.test(v.reference) ||
-      !["received", "demo_completed", "cancelled"].includes(v.status)) {
+      !["received", "in_review", "correction_requested",
+        "demo_completed", "cancelled"].includes(v.status)) {
     throw new HttpsError("data-loss", "Demo record invalid.");
   }
   parseRemoteInput({service, action: "submit",
@@ -93,6 +105,15 @@ export function advanceRemoteRequest(
   input: RemoteInput, previous: RemoteRecord | null
 ): RemoteRecord | null {
   if (input.action === "status") return previous;
+  if (input.action === "resubmit") {
+    if (!previous || previous.status !== "correction_requested" ||
+        previous.revision !== input.revision) {
+      throw new HttpsError("failed-precondition", "Refresh demo request.");
+    }
+    return {...previous, kind: input.kind as CopyKind,
+      copies: input.copies as number, status: "received",
+      revision: nextRevision(previous)};
+  }
   if (input.action === "submit") {
     if (previous) {
       if (previous.kind !== input.kind ||
@@ -103,15 +124,17 @@ export function advanceRemoteRequest(
     }
     return {reference: "DEMO-" + randomUUID(), service: input.service,
       kind: input.kind as CopyKind, copies: input.copies as number,
-      status: "received", prototype: true};
+      status: "received", revision: 0, prototype: true};
   }
   if (!previous) throw new HttpsError("not-found", "No demo request.");
   const status = "cancelled" as const;
   if (previous.status === status) return previous;
-  if (previous.status !== "received") {
+  if (!["received", "in_review", "correction_requested"].includes(
+    previous.status
+  )) {
     throw new HttpsError("failed-precondition", "Demo request closed.");
   }
-  return {...previous, status};
+  return {...previous, status, revision: nextRevision(previous)};
 }
 
 export const remoteDepartments: Readonly<Record<RemoteService, string>> =
@@ -177,44 +200,85 @@ export const remoteReviewChecks:
     ]),
   });
 
+function nextRevision(record: RemoteRecord): number {
+  if (record.revision >= 100) {
+    throw new HttpsError("resource-exhausted", "Demo revision limit.");
+  }
+  return record.revision + 1;
+}
+
 export function parseOfficerRemoteInput(raw: unknown):
   {action: "officer_list"} |
-  {action: "officer_complete"; reference: string; checks: string[]} | null {
+  {action: "officer_start" | "officer_correct"; reference: string;
+    revision: number} |
+  {action: "officer_complete"; reference: string; revision: number;
+    checks: string[]} | null {
   if (!raw || typeof raw !== "object" ||
       Object.getPrototypeOf(raw) !== Object.prototype) return null;
   const v = raw as Record<string, unknown>;
-  if (v.action !== "officer_list" && v.action !== "officer_complete") {
+  if (!["officer_list", "officer_start", "officer_correct",
+    "officer_complete"].includes(v.action as string)) {
     return null;
   }
   if (v.action === "officer_list" && Reflect.ownKeys(v).length === 1) {
     return {action: "officer_list"};
   }
-  if (v.action === "officer_complete" && Reflect.ownKeys(v).length === 4 &&
-      v.ack === true && typeof v.reference === "string" &&
-      /^DEMO-[a-f0-9-]{36}$/.test(v.reference) &&
+  if (v.ack !== true || typeof v.reference !== "string" ||
+      !/^DEMO-[a-f0-9-]{36}$/.test(v.reference) ||
+      !validRevision(v.revision)) return invalid();
+  if ((v.action === "officer_start" || v.action === "officer_correct") &&
+      Reflect.ownKeys(v).length === 4) {
+    return {action: v.action, reference: v.reference, revision: v.revision};
+  }
+  if (v.action === "officer_complete" && Reflect.ownKeys(v).length === 5 &&
       Array.isArray(v.checks) && v.checks.length === 3 &&
       Array.from(v.checks).every((check) =>
         typeof check === "string" && check.length > 0 && check.length <= 128
       )) {
     return {action: "officer_complete", reference: v.reference,
-      checks: [...v.checks]};
+      revision: v.revision, checks: [...v.checks]};
   }
   return invalid();
 }
 
 export function completeRemoteReview(
-  record: RemoteRecord, department: string, checks: readonly string[]
+  record: RemoteRecord, department: string, checks: readonly string[],
+  revision: number
 ): RemoteRecord {
-  if (remoteDepartments[record.service] !== department) {
-    throw new HttpsError("permission-denied", "Department access denied.");
-  }
-  if (record.status !== "received") {
-    throw new HttpsError("failed-precondition", "Demo request closed.");
+  requireReviewRevision(record, department, revision);
+  if (record.status !== "in_review") {
+    throw new HttpsError("failed-precondition", "Start review first.");
   }
   const required = remoteReviewChecks[record.service];
   if (!Array.isArray(checks) || checks.length !== required.length ||
       !required.every((check, index) => checks[index] === check)) {
     throw new HttpsError("failed-precondition", "Review checks incomplete.");
   }
-  return {...record, status: "demo_completed"};
+  return {...record, status: "demo_completed", revision: nextRevision(record)};
+}
+
+function requireReviewRevision(
+  record: RemoteRecord, department: string, revision: number
+): void {
+  if (remoteDepartments[record.service] !== department) {
+    throw new HttpsError("permission-denied", "Department access denied.");
+  }
+  if (record.revision !== revision) {
+    throw new HttpsError("failed-precondition", "Refresh demo request.");
+  }
+}
+
+export function transitionRemoteReview(
+  record: RemoteRecord, department: string, revision: number,
+  action: "officer_start" | "officer_correct"
+): RemoteRecord {
+  requireReviewRevision(record, department, revision);
+  if (action === "officer_start" && record.status === "received") {
+    return {...record, status: "in_review", revision: nextRevision(record)};
+  }
+  if (action === "officer_correct" && record.status === "in_review") {
+    return {...record, status: "correction_requested",
+      revision: nextRevision(record)};
+  }
+  throw new HttpsError("failed-precondition", "Invalid review transition.");
 }

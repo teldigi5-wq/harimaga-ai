@@ -239,15 +239,31 @@ async function main(){
   const foreignRef=(await db.collection("remoteDemoRequests").doc(citizen.uid).collection("services").doc("birth-certificate").get()).data().reference;
   const denied=async payload=>await evaluate("(async()=>{try{const m=await import("+JSON.stringify(origin+"/js/integration/page-bootstrap.mjs")+");await m.client.call(\"manageRemoteDemoRequest\","+JSON.stringify(payload)+");return false}catch(e){return [\"functions/permission-denied\",\"functions/not-found\",\"functions/invalid-argument\"].includes(e.code)}})()");
   const birthChecks=["Check fictional birth registration reference","Review sample copy count and payment instructions","Explain postal delivery or registrar collection"];
-  check(await denied({action:"officer_complete",reference:foreignRef,ack:true,checks:birthChecks}),"citizen cannot invoke officer completion");
+  check(await denied({action:"officer_complete",reference:foreignRef,ack:true,revision:0,checks:birthChecks}),"citizen cannot invoke officer completion");
   check(await denied({action:"complete_demo",service:"birth-certificate"}),"legacy self-completion denied");
   await logout();await login(officer,"officer");
   check(await evaluate(id("remoteOfficerPanel")+".hidden"),"unrelated officer cannot access remote review UI");
   check(await denied({action:"officer_list"}),"unrelated officer denied by backend");
+  // Exercise the complete correction loop on a multi-copy service.
+  const correctionRef=db.collection("remoteDemoRequests").doc(citizen.uid).collection("services").doc("land-deed-copy");
+  const original=(await correctionRef.get()).data();
+  await logout();await login(remoteOfficers.department_registrar_general,"officer");
+  await click("remoteOfficerLoad");await wait(id("remoteOfficerSelect")+".options.length===3","correction desk ready");
+  await select("remoteOfficerSelect",original.reference);await click("remoteOfficerAck");await click("remoteOfficerStart");await contains("remoteOfficerStatus","Sample review started");
+  await click("remoteOfficerAck");await click("remoteOfficerCorrect");await contains("remoteOfficerStatus","Sample corrections requested");
+  const corrected=(await correctionRef.get()).data();check(corrected.status==="correction_requested"&&corrected.revision===2,"persistent correction state");
+  const correctionQueue=db.collection("remoteDemoQueues").doc("department_registrar_general").collection("pending").doc(original.reference);
+  check(!(await correctionQueue.get()).exists,"correction removed from pending queue");
+  await logout();await login(citizen,"citizen");await go("/pages/services/online/detail.html?id=land-deed-copy");
+  await contains("remoteDemoReceipt",guideData.remoteUi.en.correction_requested);
+  check(await evaluate(id("remoteDemoSubmit")+".disabled"),"fresh correction acknowledgement required");
+  await select("remoteDemoCopies","3");await click("remoteDemoAck");await click("remoteDemoSubmit");await contains("remoteDemoReceipt",guideData.remoteUi.en.received);
+  const resubmitted=(await correctionRef.get()).data();check(resubmitted.reference===original.reference&&resubmitted.revision===3&&resubmitted.copies===3&&resubmitted.status==="received","same-reference corrected resubmission");
+  check((await correctionQueue.get()).exists,"resubmission restores department queue");
   for(const [department,account] of Object.entries(remoteOfficers)){
    await logout();await login(account,"officer");
    if(department!=="department_registrar_general"){
-    check(await denied({action:"officer_complete",reference:foreignRef,ack:true,checks:birthChecks}),"foreign department reference denied");
+    check(await denied({action:"officer_complete",reference:foreignRef,ack:true,revision:0,checks:birthChecks}),"foreign department reference denied");
     check((await db.collection("remoteDemoRequests").doc(citizen.uid).collection("services").doc("birth-certificate").get()).data().status==="received","foreign attempt did not modify pending request");
    }
    await click("remoteOfficerLoad");
@@ -255,15 +271,19 @@ async function main(){
    const refs=await evaluate("Array.from("+id("remoteOfficerSelect")+".options).map(o=>o.value)");
    check(refs.length===(department==="department_registrar_general"?3:1),"department isolated queue");
    for(const reference of refs){await select("remoteOfficerSelect",reference);await contains("remoteOfficerDetails",reference);await click("remoteOfficerAck");
+    await click("remoteOfficerStart");await contains("remoteOfficerStatus","Sample review started");
+    await contains("remoteOfficerDetails","in review");
+    await click("remoteOfficerAck");
     check(await evaluate(id("remoteOfficerComplete")+".disabled"),"review cannot complete before checkpoints");
     const checks=await evaluate("Array.from(document.querySelectorAll(\"#remoteOfficerChecks input\")).map(e=>e.value)");
     check(checks.length===3&&new Set(checks).size===3,"three service-specific checkpoints");
     check(await denied({action:"officer_complete",reference,ack:true}),"legacy generic completion denied");
-    const incomplete=await evaluate("(async()=>{try{const m=await import("+JSON.stringify(origin+"/js/integration/page-bootstrap.mjs")+");await m.client.call(\"manageRemoteDemoRequest\","+JSON.stringify({action:"officer_complete",reference,ack:true,checks:[checks[0],checks[0],checks[2]]})+");return false}catch(e){return e.code===\"functions/failed-precondition\"}})()");
+    const reviewRevision=reference===original.reference?4:1;
+    const incomplete=await evaluate("(async()=>{try{const m=await import("+JSON.stringify(origin+"/js/integration/page-bootstrap.mjs")+");await m.client.call(\"manageRemoteDemoRequest\","+JSON.stringify({action:"officer_complete",reference,ack:true,revision:reviewRevision,checks:[checks[0],checks[0],checks[2]]})+");return false}catch(e){return e.code===\"functions/failed-precondition\"}})()");
     check(incomplete,"server rejects forged review checks");
     await evaluate("Array.from(document.querySelectorAll(\"#remoteOfficerChecks input\")).forEach(e=>e.click())");
     await click("remoteOfficerComplete");await contains("remoteOfficerStatus","Internal sample review completed");
-    const audit=(await db.collection("remoteDemoReviewAudit").doc(reference).get()).data();check(audit?.officerUid===account.uid&&audit.department===department&&audit.prototype===true&&JSON.stringify(audit.checks)===JSON.stringify(checks),"officer audit identity and checkpoints");
+    const audit=(await db.collection("remoteDemoReviewAudit").doc(reference).get()).data();check(audit?.officerUid===account.uid&&audit.department===department&&audit.prototype===true&&audit.revision===reviewRevision+1&&JSON.stringify(audit.checks)===JSON.stringify(checks),"officer audit identity and checkpoints");
     await click("remoteOfficerLoad");await wait(id("remoteOfficerLoad")+".disabled===false","queue refreshed");}
    await contains("remoteOfficerStatus","No pending sample requests");
   }

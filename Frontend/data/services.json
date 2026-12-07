@@ -2686,7 +2686,11 @@
       "trade_precheck": "Trade licence preparation review",
       "precheckHeading": "Request a fictional preparation review",
       "precheckInfo": "This is a preliminary sample review, not an application for a certificate or licence. Any official verification and inspection still takes place through your authority.",
-      "officerWaiting": "Waiting for an authorized project officer. Refresh to see the latest status."
+      "officerWaiting": "Waiting for an authorized project officer. Refresh to see the latest status.",
+      "in_review": "Sample departmental review in progress",
+      "correction_requested": "Sample corrections requested",
+      "resubmit": "Resubmit sample request",
+      "correctionHelp": "Review the fictional record type and quantity, then acknowledge and resubmit. Do not enter real information."
     },
     "si": {
       "heading": "ආදර්ශ මාර්ගගත ඉල්ලීමක් අරඹන්න",
@@ -2733,7 +2737,11 @@
       "trade_precheck": "වෙළඳ බලපත්‍රය සඳහා සූදානම සමාලෝචනය",
       "precheckHeading": "කල්පිත සූදානම් සමාලෝචනයක් ඉල්ලන්න",
       "precheckInfo": "මෙය මූලික ආදර්ශ සමාලෝචනයක් පමණි. සහතිකයක් හෝ බලපත්‍රයක් සඳහා නිල අයදුමක් නොවේ. නිල තහවුරු කිරීම් සහ පරීක්ෂණ අදාළ අධිකාරිය මගින් සිදු වේ.",
-      "officerWaiting": "බලයලත් ව්‍යාපෘති නිලධාරියෙකු බලාපොරොත්තුවෙන්. නවතම තත්ත්වය බැලීමට යාවත්කාලීන කරන්න."
+      "officerWaiting": "බලයලත් ව්‍යාපෘති නිලධාරියෙකු බලාපොරොත්තුවෙන්. නවතම තත්ත්වය බැලීමට යාවත්කාලීන කරන්න.",
+      "in_review": "ආදර්ශ දෙපාර්තමේන්තු සමාලෝචනය සිදු වෙමින් පවතී",
+      "correction_requested": "ආදර්ශ නිවැරදි කිරීම් ඉල්ලා ඇත",
+      "resubmit": "ආදර්ශ ඉල්ලීම නැවත යවන්න",
+      "correctionHelp": "කල්පිත වාර්තා වර්ගය සහ ගණන පරීක්ෂා කර තහවුරු කිරීමෙන් පසු නැවත යවන්න. සැබෑ තොරතුරු ඇතුළත් නොකරන්න."
     },
     "ta": {
       "heading": "மாதிரி இணையக் கோரிக்கையைத் தொடங்கவும்",
@@ -2780,7 +2788,11 @@
       "trade_precheck": "வர்த்தக உரிமத் தயாரிப்பு பரிசீலனை",
       "precheckHeading": "கற்பனைத் தயாரிப்பு பரிசீலனையைக் கோரவும்",
       "precheckInfo": "இது ஆரம்ப மாதிரிப் பரிசீலனை மட்டுமே; சான்றிதழ் அல்லது உரிமத்துக்கான அதிகாரப்பூர்வ விண்ணப்பம் அல்ல. அதிகாரப்பூர்வ சரிபார்ப்பு மற்றும் ஆய்வுகள் சம்பந்தப்பட்ட அதிகார அமைப்பின் பொறுப்பு.",
-      "officerWaiting": "அங்கீகரிக்கப்பட்ட திட்ட அலுவலருக்காகக் காத்திருக்கிறது. சமீபத்திய நிலையைப் பார்க்க புதுப்பிக்கவும்."
+      "officerWaiting": "அங்கீகரிக்கப்பட்ட திட்ட அலுவலருக்காகக் காத்திருக்கிறது. சமீபத்திய நிலையைப் பார்க்க புதுப்பிக்கவும்.",
+      "in_review": "மாதிரித் துறை பரிசீலனை நடைபெறுகிறது",
+      "correction_requested": "மாதிரித் திருத்தங்கள் கோரப்பட்டுள்ளன",
+      "resubmit": "மாதிரிக் கோரிக்கையை மீண்டும் சமர்ப்பிக்கவும்",
+      "correctionHelp": "கற்பனைப் பதிவு வகையையும் எண்ணிக்கையையும் சரிபார்த்து உறுதிப்படுத்தி மீண்டும் சமர்ப்பிக்கவும். உண்மையான தகவல்களை உள்ளிட வேண்டாம்."
     }
   },
   "procedureUi": {
