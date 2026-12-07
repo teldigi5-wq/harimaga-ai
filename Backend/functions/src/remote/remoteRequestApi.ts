@@ -6,7 +6,8 @@ import {requireAuthorizedRole} from "../security/authorizationGuards";
 import {resolveApplicationRuntimeMode} from "../security/runtimeMode";
 import {
   advanceRemoteRequest, parseRemoteInput, validateRemoteRecord,
-  isRemoteListRequest, remoteServices,
+  isRemoteListRequest, remoteServices, remoteDepartments,
+  parseOfficerRemoteInput, completeRemoteReview, RemoteService, RemoteRecord,
 } from "./remoteRequestModel";
 
 export const manageRemoteDemoRequest = onCall({
@@ -24,12 +25,67 @@ export const manageRemoteDemoRequest = onCall({
     throw new HttpsError("failed-precondition", "Local demonstration only.");
   }
   const identity = await verifyDemoCallableIdentity(request);
+  const officer = parseOfficerRemoteInput(request.data);
   const list = isRemoteListRequest(request.data);
-  const input = list ? null : parseRemoteInput(request.data);
+  const input = list || officer ? null : parseRemoteInput(request.data);
   const result = await db.runTransaction(async (transaction) => {
     const grant = await readAuthorizationGrant(
       identity.uid, identity.claimedRole, identity.claimedVersion, transaction
     );
+    if (officer) {
+      requireAuthorizedRole(grant, "officer");
+      if (grant.role !== "officer" ||
+          !Object.values(remoteDepartments).includes(grant.departmentId)) {
+        throw new HttpsError("permission-denied", "Department access denied.");
+      }
+      const department = grant.departmentId;
+      const queue = db.collection("remoteDemoQueues").doc(department)
+        .collection("pending");
+      const resolveEntry = async (
+        snapshot: FirebaseFirestore.DocumentSnapshot
+      ): Promise<{
+        record: RemoteRecord;
+        ref: FirebaseFirestore.DocumentReference;
+      }> => {
+        const entry = snapshot.data();
+        if (!entry || Object.keys(entry).length !== 2 ||
+            typeof entry.ownerUid !== "string" ||
+            !/^[A-Za-z0-9_-]{1,128}$/.test(entry.ownerUid) ||
+            !remoteServices.includes(entry.service as RemoteService) ||
+            remoteDepartments[entry.service as RemoteService] !== department) {
+          throw new HttpsError("data-loss", "Invalid queue entry.");
+        }
+        const ref = db.collection("remoteDemoRequests").doc(entry.ownerUid)
+          .collection("services").doc(entry.service);
+        const record = validateRemoteRecord(
+          (await transaction.get(ref)).data(), entry.service
+        );
+        if (record.reference !== snapshot.id || record.status !== "received") {
+          throw new HttpsError("data-loss", "Invalid pending request.");
+        }
+        return {record, ref};
+      };
+      if (officer.action === "officer_list") {
+        const snapshots = await transaction.get(queue.limit(25));
+        const records = [];
+        for (const snapshot of snapshots.docs) {
+          records.push((await resolveEntry(snapshot)).record);
+        }
+        return {prototype: true, records};
+      }
+      const pending = await transaction.get(queue.doc(officer.reference));
+      if (!pending.exists) {
+        throw new HttpsError("not-found", "Pending request not found.");
+      }
+      const {record, ref} = await resolveEntry(pending);
+      const next = completeRemoteReview(record, department);
+      transaction.set(ref, next);
+      transaction.delete(pending.ref);
+      transaction.create(db.collection("remoteDemoReviewAudit")
+        .doc(record.reference), {officerUid: identity.uid, department,
+        service: record.service, prototype: true, outcome: "demo_completed"});
+      return {prototype: true, record: next};
+    }
     requireAuthorizedRole(grant, "citizen");
     const services = db.collection("remoteDemoRequests").doc(identity.uid)
       .collection("services");
@@ -47,7 +103,18 @@ export const manageRemoteDemoRequest = onCall({
     const previous = snapshot.exists ?
       validateRemoteRecord(snapshot.data(), input.service) : null;
     const next = advanceRemoteRequest(input, previous);
-    if (next && next !== previous) transaction.set(ref, next);
+    if (next && next !== previous) {
+      const pending = db.collection("remoteDemoQueues")
+        .doc(remoteDepartments[input.service]).collection("pending")
+        .doc(next.reference);
+      if (!previous) {
+        transaction.create(pending, {ownerUid: identity.uid,
+          service: input.service});
+      } else {
+        transaction.delete(pending);
+      }
+      transaction.set(ref, next);
+    }
     return {prototype: true, record: next};
   });
   request.rawRequest.res?.setHeader("Cache-Control", "no-store");

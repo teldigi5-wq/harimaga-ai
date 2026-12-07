@@ -29,7 +29,7 @@ async function main(){
  const users=[];let server,phase="FRESHNESS",cleanupOK=false;
  try{
   assert.equal((await auth.listUsers(1)).users.length,0,"fresh Auth emulator required");
-  for(const name of ["applications","officers","administrators","appointmentBookings","appointmentSlots","lifePathLiveBudget"]){
+  for(const name of ["applications","officers","administrators","appointmentBookings","appointmentSlots","lifePathLiveBudget","remoteDemoReviewAudit"]){
    assert.equal((await db.collection(name).limit(1).get()).size,0,"fresh Firestore emulator required");
   }
   phase="SOURCE_INTEGRITY";
@@ -40,12 +40,12 @@ async function main(){
   assert.equal(page.status,200);assert.equal(page.headers.get("cache-control"),"no-store");
   assert.ok((await page.text()).includes("scripts/pages/home.js"));
   phase="ACCOUNTS";
-  async function create(role){
+  async function create(role,departmentId="department_immigration_emigration"){
    const uid="competition-rehearsal-"+randomUUID(),email=uid+"@example.com",password=randomUUID();
    await auth.createUser({uid,email,password,emailVerified:true});users.push(uid);
    if(role==="officer"){
     await auth.setCustomUserClaims(uid,{role:"officer",authorizationVersion:1});
-    await db.collection("officers").doc(uid).set({role:"officer",active:true,departmentId:"department_immigration_emigration",authorizationVersion:1});
+    await db.collection("officers").doc(uid).set({role:"officer",active:true,departmentId,authorizationVersion:1});
    }
    const record=await auth.getUser(uid);
    assert.equal(record.emailVerified,true);
@@ -53,14 +53,17 @@ async function main(){
    return {email,password};
   }
   const citizen=await create("citizen"),officer=await create("officer");
+  const remoteOfficers=[];
+  for(const department of ["department_police","department_inland_revenue","department_provincial_revenue","department_divisional_secretariat","department_local_government","department_registrar_general"])remoteOfficers.push({department,...await create("officer",department)});
   if(mode==="--smoke"){
-   console.log("REHEARSAL_SMOKE: PASS (pinned source, fresh emulators, two synthetic accounts; no credentials displayed)");
+   console.log("REHEARSAL_SMOKE: PASS (pinned source, fresh emulators, eight synthetic accounts; no credentials displayed)");
   }else{
    phase="MANUAL_REHEARSAL";
    console.log("\nHARIMAGA AI — LOCAL REHEARSAL ONLY\nOpen "+origin+"/ in a fresh private browser window.");
    console.log("Do not share or paste these disposable local credentials. No real data, live AI or official transactions.");
    console.log("\nCitizen email: "+citizen.email+"\nCitizen password: "+citizen.password);
    console.log("\nOfficer email: "+officer.email+"\nOfficer password: "+officer.password);
+   for(const account of remoteOfficers)console.log("\n"+account.department+" officer email: "+account.email+"\nOfficer password: "+account.password);
    console.log("\nSign out before switching accounts. Press Enter here to finish, or the session expires after 45 minutes.");
    await new Promise(resolve=>{
     let done=false;
@@ -74,7 +77,9 @@ async function main(){
  finally{
   if(server?.listening){server.closeAllConnections();await new Promise(resolve=>server.close(resolve));}
   try{
-   for(const uid of users){assert.ok(uid.startsWith("competition-rehearsal-"));await db.collection("officers").doc(uid).delete();await auth.deleteUser(uid);}
+   for(const uid of users){assert.ok(uid.startsWith("competition-rehearsal-"));for(const snapshot of (await db.collection("remoteDemoRequests").doc(uid).collection("services").get()).docs)await snapshot.ref.delete();await db.collection("officers").doc(uid).delete();await auth.deleteUser(uid);}
+   for(const department of ["department_police","department_inland_revenue","department_provincial_revenue","department_divisional_secretariat","department_local_government","department_registrar_general"])for(const snapshot of (await db.collection("remoteDemoQueues").doc(department).collection("pending").get()).docs)await snapshot.ref.delete();
+   for(const snapshot of (await db.collection("remoteDemoReviewAudit").get()).docs)await snapshot.ref.delete();
    assert.equal((await auth.listUsers(1)).users.length,0,"synthetic accounts cleaned");
    cleanupOK=true;
   }finally{await deleteApp(app);}

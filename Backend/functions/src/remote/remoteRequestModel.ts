@@ -5,15 +5,19 @@ export const remoteServices = Object.freeze([
   "birth-certificate", "marriage-certificate",
   "death-certificate", "land-deed-copy",
   "police-clearance", "tin-registration", "vehicle-revenue-licence",
+  "income-certificate", "trade-licence",
 ] as const);
 export type RemoteService = typeof remoteServices[number];
-type Action = "status" | "submit" | "complete_demo" | "cancel";
+type Action = "status" | "submit" | "cancel";
 type CopyKind = "certificate" | "deed" | "extract" |
-  "clearance" | "tax_registration" | "revenue_renewal";
+  "clearance" | "tax_registration" | "revenue_renewal" |
+  "income_precheck" | "trade_precheck";
 const singleRequestKinds: Partial<Record<RemoteService, CopyKind>> = {
   "police-clearance": "clearance",
   "tin-registration": "tax_registration",
   "vehicle-revenue-licence": "revenue_renewal",
+  "income-certificate": "income_precheck",
+  "trade-licence": "trade_precheck",
 };
 export interface RemoteInput {
   service: RemoteService;
@@ -39,7 +43,7 @@ export function parseRemoteInput(raw: unknown): RemoteInput {
   const service = v.service as RemoteService;
   const action = v.action as Action;
   if (!remoteServices.includes(service) ||
-      !["status", "submit", "complete_demo", "cancel"].includes(action)) {
+      !["status", "submit", "cancel"].includes(action)) {
     return invalid();
   }
   const keys = Reflect.ownKeys(v);
@@ -102,10 +106,55 @@ export function advanceRemoteRequest(
       status: "received", prototype: true};
   }
   if (!previous) throw new HttpsError("not-found", "No demo request.");
-  const status = input.action === "cancel" ? "cancelled" : "demo_completed";
+  const status = "cancelled" as const;
   if (previous.status === status) return previous;
   if (previous.status !== "received") {
     throw new HttpsError("failed-precondition", "Demo request closed.");
   }
   return {...previous, status};
+}
+
+export const remoteDepartments: Readonly<Record<RemoteService, string>> =
+  Object.freeze({
+    "birth-certificate": "department_registrar_general",
+    "marriage-certificate": "department_registrar_general",
+    "death-certificate": "department_registrar_general",
+    "land-deed-copy": "department_registrar_general",
+    "police-clearance": "department_police",
+    "tin-registration": "department_inland_revenue",
+    "vehicle-revenue-licence": "department_provincial_revenue",
+    "income-certificate": "department_divisional_secretariat",
+    "trade-licence": "department_local_government",
+  });
+
+export function parseOfficerRemoteInput(raw: unknown):
+  {action: "officer_list"} |
+  {action: "officer_complete"; reference: string} | null {
+  if (!raw || typeof raw !== "object" ||
+      Object.getPrototypeOf(raw) !== Object.prototype) return null;
+  const v = raw as Record<string, unknown>;
+  if (v.action !== "officer_list" && v.action !== "officer_complete") {
+    return null;
+  }
+  if (v.action === "officer_list" && Reflect.ownKeys(v).length === 1) {
+    return {action: "officer_list"};
+  }
+  if (v.action === "officer_complete" && Reflect.ownKeys(v).length === 3 &&
+      v.ack === true && typeof v.reference === "string" &&
+      /^DEMO-[a-f0-9-]{36}$/.test(v.reference)) {
+    return {action: "officer_complete", reference: v.reference};
+  }
+  return invalid();
+}
+
+export function completeRemoteReview(
+  record: RemoteRecord, department: string
+): RemoteRecord {
+  if (remoteDepartments[record.service] !== department) {
+    throw new HttpsError("permission-denied", "Department access denied.");
+  }
+  if (record.status !== "received") {
+    throw new HttpsError("failed-precondition", "Demo request closed.");
+  }
+  return {...record, status: "demo_completed"};
 }

@@ -29,7 +29,7 @@ test("isolated hosted layout has exact static inventory and disabled gateway",{t
     assert.equal(b.policy,hashes.size?CSP.replace("script-src 'self'","script-src 'self' "+[...hashes].sort().join(" ")):CSP);
     assert.ok(!b.policy.split(";").find(x=>x.trim().startsWith("script-src")).includes("'unsafe-inline'"));
     const services=read(path.join(b.staticRoot,"data","services.json"));
-    assert.equal(services.services.length,16);
+    assert.equal(services.services.length,25);
     for(const service of services.services)assert.ok(service.guidance?.officialUrl&&service.translations?.si&&service.translations?.ta);
     assert.ok(fs.existsSync(path.join(b.staticRoot,"pages","dashboard","index.html")));
     assert.ok(!fs.existsSync(path.join(b.staticRoot,"pages","portal","citizen.html")));

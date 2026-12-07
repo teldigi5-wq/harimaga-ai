@@ -51,6 +51,7 @@ export async function mountPortal({
     let stopOfficerReview = () => {};
     let stopSmartAccess = () => {};
     let stopOfficerQueue = () => {};
+    let stopRemoteReview = () => {};
 
     function lock(message) {
         stopCatalog();
@@ -59,6 +60,7 @@ export async function mountPortal({
         stopOfficerReview();
         stopSmartAccess();
         stopOfficerQueue();
+        stopRemoteReview();
         content.hidden = true;
         logout.disabled = true;
         back.hidden = false;
@@ -127,6 +129,8 @@ export async function mountPortal({
             stopSmartAccess = mountSmartAccess({doc, client, isActive: () =>
                 !disposed && !busy && sameSession(session, client.getSession())});
         } else if (role === "officer") {
+            if (!hosted) stopRemoteReview = mountRemoteReview({doc, client, isActive: () =>
+                !disposed && !busy && sameSession(session, client.getSession())});
             stopOfficerReview = mountOfficerReview({doc, client, isActive: () =>
                 !disposed && !busy && sameSession(session, client.getSession())});
             stopOfficerQueue = mountOfficerQueue({doc, client, isActive: () =>
@@ -140,4 +144,53 @@ export async function mountPortal({
 
 if (typeof document !== "undefined" && document.getElementById("portalContent")) {
     void mountPortal();
+}
+
+function mountRemoteReview({doc,client,isActive}){
+ const panel=doc.getElementById("remoteOfficerPanel");
+ if(!panel)return ()=>{};
+ const load=doc.getElementById("remoteOfficerLoad"),select=doc.getElementById("remoteOfficerSelect"),ack=doc.getElementById("remoteOfficerAck"),complete=doc.getElementById("remoteOfficerComplete"),status=doc.getElementById("remoteOfficerStatus");
+ const services=Object.freeze({department_registrar_general:["birth-certificate","marriage-certificate","death-certificate","land-deed-copy"],department_police:["police-clearance"],department_inland_revenue:["tin-registration"],department_provincial_revenue:["vehicle-revenue-licence"],department_divisional_secretariat:["income-certificate"],department_local_government:["trade-licence"]});
+ const assigned=services[client.getSession()?.departmentId];
+ const detail=doc.getElementById("remoteOfficerDetails");
+ const kinds={"police-clearance":"clearance","tin-registration":"tax_registration","vehicle-revenue-licence":"revenue_renewal","income-certificate":"income_precheck","trade-licence":"trade_precheck"};
+ if(!Array.isArray(assigned))return ()=>{};
+ let rows=[],busy=false,stopped=false;
+ const active=()=>!stopped&&isActive();
+ function sync(){
+  load.disabled=!active()||busy;
+  select.disabled=ack.disabled=!active()||busy||!rows.length;
+  const chosen=active()?rows.find(r=>r.reference===select.value):null;
+  complete.disabled=!active()||busy||!ack.checked||!chosen;
+  detail.textContent=chosen?("Service: "+chosen.service.replaceAll("-"," ")+" · Sample type: "+chosen.kind.replaceAll("_"," ")+" · Quantity: "+chosen.copies+" · Reference: "+chosen.reference):"";
+ }
+ function clear(){rows=[];select.replaceChildren();ack.checked=false;sync();}
+ function valid(r){return r&&Object.keys(r).length===6&&r.prototype===true&&assigned.includes(r.service)&&typeof r.reference==="string"&&/^DEMO-[a-f0-9-]{36}$/.test(r.reference)&&r.status==="received"&&[1,2,3].includes(r.copies)&&(kinds[r.service]?r.kind===kinds[r.service]&&r.copies===1:r.service==="land-deed-copy"?["deed","extract"].includes(r.kind):r.kind==="certificate");}
+ async function run(review){
+  if(!active()||busy)return;
+  const reference=select.value;
+  if(review&&(!ack.checked||!rows.some(r=>r.reference===reference)))return;
+  busy=true;sync();
+  try{
+   const result=await client.call("manageRemoteDemoRequest",review?{action:"officer_complete",reference,ack:true}:{action:"officer_list"});
+   if(!active())return;
+   if(result?.prototype!==true||Object.keys(result).length!==2)throw Error();
+   if(review){
+    if(result.record?.reference!==reference||result.record?.status!=="demo_completed"||!valid({...result.record,status:"received"}))throw Error();
+    clear();status.textContent="Internal sample review completed. Refresh pending requests.";
+   }else{
+    if(!Array.isArray(result.records)||result.records.length>25||!result.records.every(valid)||new Set(result.records.map(r=>r.reference)).size!==result.records.length)throw Error();
+    clear();rows=result.records;
+    for(const r of rows){const o=doc.createElement("option");o.value=r.reference;o.textContent=r.service.replaceAll("-"," ")+" · "+r.reference;select.append(o);}
+    status.textContent=rows.length?rows.length+" pending sample requests.":"No pending sample requests.";
+   }
+  }catch{if(active()){clear();status.textContent="Department request operation unavailable or denied. Refresh to verify.";}}
+  finally{busy=false;if(active())sync();else clear();}
+ }
+ load.addEventListener("click",()=>void run(false));
+ complete.addEventListener("click",()=>void run(true));
+ select.addEventListener("change",()=>{ack.checked=false;sync();});
+ ack.addEventListener("change",sync);
+ panel.hidden=false;sync();
+ return ()=>{stopped=true;clear();panel.hidden=true;status.textContent="Session ended.";};
 }

@@ -79,7 +79,7 @@ function renderCatalog() {
         const ui=guideUi?.[language()]||guideUi?.en;
         const hybrid=svc.guidance?.mode==="hybrid";
         const remote=svc.guidance?.remoteRoute===true;
-        const localRequest=location.protocol==="http:"&&["127.0.0.1","localhost"].includes(location.hostname)&&["birth-certificate","marriage-certificate","death-certificate","land-deed-copy","police-clearance","tin-registration","vehicle-revenue-licence"].includes(svc.id);
+        const localRequest=location.protocol==="http:"&&["127.0.0.1","localhost"].includes(location.hostname)&&["birth-certificate","marriage-certificate","death-certificate","land-deed-copy","police-clearance","tin-registration","vehicle-revenue-licence","income-certificate","trade-licence"].includes(svc.id);
         const onlineHref = resolveRootUrl(`pages/services/online/detail.html?id=${encodeURIComponent(svc.id)}`);
         const physicalHref = svc.dedicatedPhysicalPage
             ? resolveRootUrl(svc.dedicatedPhysicalPage)

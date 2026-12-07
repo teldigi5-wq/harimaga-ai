@@ -8,7 +8,7 @@ const get=id=>document.getElementById(id);
 const set=(id,value)=>{const n=get(id);if(n)n.textContent=value;};
 let disposed=false,client,session,remoteWords,remoteRows=null,remoteCatalog=null,remoteState="dashSignin";
 const active=()=>!disposed&&session?.role==="citizen"&&sameSession(session,client?.getSession());
-const remoteIds=["birth-certificate","marriage-certificate","death-certificate","land-deed-copy","police-clearance","tin-registration","vehicle-revenue-licence"];
+const remoteIds=["birth-certificate","marriage-certificate","death-certificate","land-deed-copy","police-clearance","tin-registration","vehicle-revenue-licence","income-certificate","trade-licence"];
 const localDemo=location.protocol==="http:"&&["127.0.0.1","localhost"].includes(location.hostname);
 function clear(){
   remoteRows=null;remoteCatalog=null;remoteState="dashSignin";renderRemote();
@@ -70,7 +70,7 @@ async function init(){
         if(results[3].status!=="fulfilled"||results[0].status!=="fulfilled")throw Error();
         const result=results[3].value,rows=result?.records;
         if(result?.prototype!==true||Object.keys(result).length!==2||!Array.isArray(rows)||rows.length>remoteIds.length||new Set(rows.map(r=>r?.service)).size!==rows.length)throw Error();
-        const kinds={"police-clearance":"clearance","tin-registration":"tax_registration","vehicle-revenue-licence":"revenue_renewal"};
+        const kinds={"police-clearance":"clearance","tin-registration":"tax_registration","vehicle-revenue-licence":"revenue_renewal","income-certificate":"income_precheck","trade-licence":"trade_precheck"};
         const catalog=results[0].value.services;
         for(const r of rows){
           const single=kinds[r?.service];

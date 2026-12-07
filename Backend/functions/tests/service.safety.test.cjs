@@ -13,7 +13,7 @@ const allow = isServiceOperationAllowed;
 const policies = listServiceSafetyPolicies();
 
 test("policy inventory is unique and complete", () => {
-  assert.equal(policies.length, 21);
+  assert.equal(policies.length, 30);
 
   const keys = policies.map(entry =>
     entry.serviceId + ":" + entry.categoryId
@@ -194,7 +194,7 @@ test("expanded public guides remain non-transactional", () => {
   const fs = require("node:fs");
   const path = require("node:path");
   const data = JSON.parse(fs.readFileSync(path.resolve(__dirname, "../../../Frontend/data/services.json"), "utf8"));
-  assert.equal(data.services.length, 16);
+  assert.equal(data.services.length, 25);
   assert.equal(new Set(data.services.map(s => s.id)).size, data.services.length);
   for (const service of data.services) {
     const g = service.guidance;
@@ -223,6 +223,6 @@ test("remote catalogue excludes hybrid and unconfirmed medical guidance", () => 
   const fs = require("node:fs");
   const path = require("node:path");
   const data = JSON.parse(fs.readFileSync(path.resolve(__dirname, "../../../Frontend/data/services.json"), "utf8"));
-  assert.deepEqual(data.services.filter(s => s.guidance.remoteRoute).map(s => s.id).sort(), ["birth-certificate","death-certificate","land-deed-copy","marriage-certificate","police-clearance","tin-registration","traffic-fines","vehicle-revenue-licence"].sort());
+  assert.deepEqual(data.services.filter(s => s.guidance.remoteRoute).map(s => s.id).sort(), ["assessment-tax","birth-certificate","death-certificate","land-deed-copy","marriage-certificate","police-clearance","tin-registration","traffic-fines","vehicle-revenue-licence"].sort());
   assert.ok(data.services.every(s => typeof s.guidance.remoteRoute === "boolean" && (s.guidance.mode !== "hybrid" || !s.guidance.remoteRoute)));
 });

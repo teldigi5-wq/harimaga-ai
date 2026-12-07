@@ -46,17 +46,18 @@ async function main(){
  let naturalPosts=0,naturalRejected=0,fixturePosts=0;
  const naturalEndpoint="http://127.0.0.1:5001/"+PROJECT+"/asia-south1/planNaturalLifePath";
  const check=(value,label)=>{assert.ok(value,label);checks++;};
- async function makeUser(role){
+ async function makeUser(role,departmentId="department_immigration_emigration"){
   const uid="competition-browser-"+randomUUID(),user={uid,email:uid+"@example.com",password:randomUUID()};
   await auth.createUser({...user,emailVerified:true});users.push(uid);
   if(role==="officer"){
    await auth.setCustomUserClaims(uid,{role:"officer",authorizationVersion:1});
-   await db.collection("officers").doc(uid).set({role:"officer",active:true,departmentId:"department_immigration_emigration",authorizationVersion:1});
+   await db.collection("officers").doc(uid).set({role:"officer",active:true,departmentId,authorizationVersion:1});
   }
   return user;
  }
  try{
   const citizen=await makeUser("citizen"),other=await makeUser("citizen"),officer=await makeUser("officer");
+  const remoteOfficers={};for(const d of ["department_police","department_inland_revenue","department_provincial_revenue","department_divisional_secretariat","department_local_government","department_registrar_general"])remoteOfficers[d]=await makeUser("officer",d);
   server=createCompetitionDemoServer();server.listen(0,"127.0.0.1");await once(server,"listening");
   const origin="http://127.0.0.1:"+server.address().port;
   stage="BROWSER_START";
@@ -133,12 +134,12 @@ async function main(){
   }
   await send("Emulation.setDeviceMetricsOverride",{width:1280,height:900,deviceScaleFactor:1,mobile:false});
   await go("/pages/services/index.html?mode=remote");
-  await wait("document.querySelectorAll('#svcCatalogGrid .svc-card').length===8","remote-only catalogue");
+  await wait("document.querySelectorAll('#svcCatalogGrid .svc-card').length===9","remote-only catalogue");
   check(await evaluate("!Array.from(document.querySelectorAll('#svcCatalogGrid h3')).some(e=>e.textContent==='Sri Lankan Passport'||e.textContent==='National Identity Card (NIC)')"),"hybrid excluded from remote route");
   console.log("FUNCTIONAL_PASS: "+stage);
   stage="PUBLIC_SERVICE_GUIDES";
   const guideData=JSON.parse(fs.readFileSync(path.resolve(__dirname,"../Frontend/data/services.json"),"utf8"));
-  check(guideData.services.length===16,"public guidance inventory");
+  check(guideData.services.length===25,"public guidance inventory");
   for(const service of guideData.services){
    await go("/pages/services/online/detail.html?id="+encodeURIComponent(service.id));
    await wait("document.getElementById('svcTitle')?.textContent==="+JSON.stringify(service.title),"correct service title");
@@ -169,7 +170,7 @@ async function main(){
   stage="MOBILE_GUIDE_ACCESSIBILITY";
   await send("Emulation.setDeviceMetricsOverride",{width:390,height:844,deviceScaleFactor:1,mobile:true});
   await go("/pages/services/index.html");
-  await wait("document.querySelectorAll('#svcCatalogGrid .svc-card').length===16","mobile catalogue loaded");
+  await wait("document.querySelectorAll('#svcCatalogGrid .svc-card').length===25","mobile catalogue loaded");
   check(await evaluate("document.getElementById('svcResultCount').getAttribute('role')==='status'"),"accessible catalogue count");
   check(await evaluate("Array.from(document.querySelectorAll('#svcCatalogGrid .svc-card-actions a')).every(a=>a.getAttribute('aria-label')&&a.getBoundingClientRect().height>=44)"),"named mobile touch targets");
   await go("/pages/services/online/detail.html?id=passport");
@@ -188,12 +189,12 @@ async function main(){
   console.log("FUNCTIONAL_PASS: "+stage);
   stage="CITIZEN_SIGN_IN";await login(citizen,"citizen");await wait(id("dashServiceShortcuts")+".children.length>0","dashboard service data");console.log("FUNCTIONAL_PASS: "+stage);
   stage="REMOTE_CERTIFICATE_REQUESTS";
-  for(const service of ["birth-certificate","marriage-certificate","death-certificate","land-deed-copy","police-clearance","tin-registration","vehicle-revenue-licence"]){
+  for(const service of ["birth-certificate","marriage-certificate","death-certificate","land-deed-copy","police-clearance","tin-registration","vehicle-revenue-licence","income-certificate","trade-licence"]){
    await go("/pages/services/online/detail.html?id="+service);
    await contains("remoteDemoStatus","Ready to submit");
    check(await evaluate(id("remoteDemoSubmit")+".disabled"),"fictional acknowledgement required");
    if(service==="land-deed-copy")await select("remoteDemoKind","extract");
-   const single=["police-clearance","tin-registration","vehicle-revenue-licence"].includes(service);
+   const single=["police-clearance","tin-registration","vehicle-revenue-licence","income-certificate","trade-licence"].includes(service);
    await select("remoteDemoCopies",single?"1":"2");
    await click("remoteDemoAck");
    if(service==="birth-certificate"){
@@ -215,20 +216,45 @@ async function main(){
     for(const lang of ["si","ta","en"]){
      await evaluate("(()=>{const e=document.getElementById(\"hmLanguageSelect\");e.value="+JSON.stringify(lang)+";e.dispatchEvent(new Event(\"change\",{bubbles:true}));return true})()");
      await contains("remoteDemoReceipt",guideData.remoteUi[lang].received);
-     check(await evaluate(id("remoteDemoReceipt")+".textContent.includes("+JSON.stringify(record.reference)+")&&!"+id("remoteDemoComplete")+".disabled"),"translation preserves receipt and action");
+     check(await evaluate(id("remoteDemoReceipt")+".textContent.includes("+JSON.stringify(record.reference)+")&&!"+id("remoteDemoCancel")+".disabled"),"translation preserves receipt and action");
     }
    }
    if(service==="death-certificate"){await click("remoteDemoCancel");await contains("remoteDemoReceipt","Sample request cancelled");}
-   else{await click("remoteDemoComplete");await contains("remoteDemoReceipt","Sample processing completed");}
-   check((await ref.get()).data().status===(service==="death-certificate"?"cancelled":"demo_completed"),"server transition");
+   else{check(await evaluate("!document.getElementById(\"remoteDemoComplete\")"),"citizen cannot complete request");}
+   check((await ref.get()).data().status===(service==="death-certificate"?"cancelled":"received"),"server transition");
   }
+  const foreignRef=(await db.collection("remoteDemoRequests").doc(citizen.uid).collection("services").doc("birth-certificate").get()).data().reference;
+  const denied=async payload=>await evaluate("(async()=>{try{const m=await import("+JSON.stringify(origin+"/js/integration/page-bootstrap.mjs")+");await m.client.call(\"manageRemoteDemoRequest\","+JSON.stringify(payload)+");return false}catch(e){return [\"functions/permission-denied\",\"functions/not-found\",\"functions/invalid-argument\"].includes(e.code)}})()");
+  check(await denied({action:"officer_complete",reference:foreignRef,ack:true}),"citizen cannot invoke officer completion");
+  check(await denied({action:"complete_demo",service:"birth-certificate"}),"legacy self-completion denied");
+  await logout();await login(officer,"officer");
+  check(await evaluate(id("remoteOfficerPanel")+".hidden"),"unrelated officer cannot access remote review UI");
+  check(await denied({action:"officer_list"}),"unrelated officer denied by backend");
+  for(const [department,account] of Object.entries(remoteOfficers)){
+   await logout();await login(account,"officer");
+   if(department!=="department_registrar_general"){
+    check(await denied({action:"officer_complete",reference:foreignRef,ack:true}),"foreign department reference denied");
+    check((await db.collection("remoteDemoRequests").doc(citizen.uid).collection("services").doc("birth-certificate").get()).data().status==="received","foreign attempt did not modify pending request");
+   }
+   await click("remoteOfficerLoad");
+   await wait(id("remoteOfficerSelect")+".options.length>0","department pending requests");
+   const refs=await evaluate("Array.from("+id("remoteOfficerSelect")+".options).map(o=>o.value)");
+   check(refs.length===(department==="department_registrar_general"?3:1),"department isolated queue");
+   for(const reference of refs){await select("remoteOfficerSelect",reference);await contains("remoteOfficerDetails",reference);await click("remoteOfficerAck");await click("remoteOfficerComplete");await contains("remoteOfficerStatus","Internal sample review completed");
+    const audit=(await db.collection("remoteDemoReviewAudit").doc(reference).get()).data();check(audit?.officerUid===account.uid&&audit.department===department&&audit.prototype===true,"officer audit identity");
+    await click("remoteOfficerLoad");await wait(id("remoteOfficerLoad")+".disabled===false","queue refreshed");}
+   await contains("remoteOfficerStatus","No pending sample requests");
+  }
+  await logout();await login(citizen,"citizen");
+  await go("/pages/services/online/detail.html?id=birth-certificate");await contains("remoteDemoReceipt","Sample processing completed");
+  await click("remoteDemoRefresh");await contains("remoteDemoReceipt","Sample processing completed");
   await go("/pages/dashboard/index.html");
-  await wait("document.querySelectorAll(\"#dashRemoteRequests [data-remote-service]\").length===7","seven remote dashboard records");
-  await contains("dashRemoteStatus","7 sample requests");
+  await wait("document.querySelectorAll(\"#dashRemoteRequests [data-remote-service]\").length===9","nine remote and preparation dashboard records");
+  await contains("dashRemoteStatus","9 sample requests");
   for(const lang of ["si","ta","en"]){
    await evaluate("(()=>{const e=document.getElementById(\"hmLanguageSelect\");e.value="+JSON.stringify(lang)+";e.dispatchEvent(new Event(\"change\",{bubbles:true}));return true})()");
    await wait(id("dashRemoteHeadingText")+".textContent==="+JSON.stringify(guideData.remoteUi[lang].dashHeading),"localized remote dashboard");
-   check(await evaluate(id("dashRemoteRequests")+".children.length===7"),"language preserves owned records");
+   check(await evaluate(id("dashRemoteRequests")+".children.length===9"),"language preserves owned records");
   }
   await logout();await login(other,"citizen");
   await contains("dashRemoteStatus","No remote sample requests yet.");
@@ -327,7 +353,7 @@ async function main(){
   if(pipe){try{await Promise.race([pipe.send("Browser.close").catch(()=>{}),sleep(2000)]);}catch{}pipe.stop();}
   if(child?.pid&&child.exitCode===null&&child.signalCode===null){await Promise.race([exit,sleep(4000)]);if(child.exitCode===null&&child.signalCode===null){child.kill();await Promise.race([exit,sleep(4000)]);}}
   if(server?.listening)await new Promise(resolve=>server.close(resolve));
-  try{for(const uid of users){await db.collection("officers").doc(uid).delete();for(const service of ["birth-certificate","marriage-certificate","death-certificate","land-deed-copy","police-clearance","tin-registration","vehicle-revenue-licence"])await db.collection("remoteDemoRequests").doc(uid).collection("services").doc(service).delete();await auth.deleteUser(uid);}}finally{await deleteApp(admin);}
+  try{for(const uid of users){await db.collection("officers").doc(uid).delete();for(const service of ["birth-certificate","marriage-certificate","death-certificate","land-deed-copy","police-clearance","tin-registration","vehicle-revenue-licence","income-certificate","trade-licence"])await db.collection("remoteDemoRequests").doc(uid).collection("services").doc(service).delete();await auth.deleteUser(uid);}for(const snap of (await db.collection("remoteDemoReviewAudit").get()).docs)await snap.ref.delete();for(const department of ["department_police","department_inland_revenue","department_provincial_revenue","department_divisional_secretariat","department_local_government","department_registrar_general"])for(const snap of (await db.collection("remoteDemoQueues").doc(department).collection("pending").get()).docs)await snap.ref.delete();}finally{await deleteApp(admin);}
   if(child?.pid&&child.exitCode===null&&child.signalCode===null)throw Error("BROWSER_CLEANUP_FAILED");
   fs.rmSync(profile,{recursive:true,force:true,maxRetries:5,retryDelay:300});
  }

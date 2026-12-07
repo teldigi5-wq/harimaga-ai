@@ -42,6 +42,18 @@
       "name": "Health Services",
       "icon": "fa-heart-pulse",
       "description": "Official service preparation and information."
+    },
+    {
+      "id": "ds-gn",
+      "name": "Divisional Secretariat & Grama Niladhari",
+      "icon": "fa-building",
+      "description": "Local certificates, endorsements and business registration guidance."
+    },
+    {
+      "id": "local-government",
+      "name": "Local Government",
+      "icon": "fa-city",
+      "description": "Council taxes, trade licensing and building service preparation."
     }
   ],
   "services": [
@@ -1093,6 +1105,599 @@
           ]
         }
       }
+    },
+    {
+      "id": "residence-certificate",
+      "title": "GN Residence Certificate",
+      "category": "ds-gn",
+      "categoryLabel": "Divisional Secretariat & Grama Niladhari",
+      "department": "Grama Niladhari / Divisional Secretariat",
+      "popular": false,
+      "modes": [
+        "online",
+        "physical"
+      ],
+      "image": null,
+      "summary": "Ask your GN which residence certification is appropriate for your purpose.",
+      "feeNote": "Check official source",
+      "timelineNote": "Check official source",
+      "eligibility": [
+        "Confirm current eligibility with the responsible authority."
+      ],
+      "requiredDocuments": [
+        "Review the official document list; do not upload real documents here."
+      ],
+      "onlineSteps": [
+        "Ask your GN which residence certification is appropriate for your purpose.",
+        "Confirm supporting residence evidence with the relevant officer.",
+        "Arrange GN certification and DS attestation where required."
+      ],
+      "physicalSteps": [
+        "Confirm attendance requirements with the responsible authority."
+      ],
+      "keywords": [
+        "gn residence certificate",
+        "පදිංචි සහතිකය",
+        "வதிவிடச் சான்றிதழ்",
+        "Divisional Secretariat & Grama Niladhari"
+      ],
+      "guidance": {
+        "serviceId": "residence_certificate_service",
+        "categoryId": "preparation_guidance",
+        "mode": "hybrid",
+        "officialUrl": "https://www.mfa.gov.lk/grama-niladari-certificates",
+        "checklist": [
+          "Ask your GN which residence certification is appropriate for your purpose.",
+          "Confirm supporting residence evidence with the relevant officer.",
+          "Arrange GN certification and DS attestation where required."
+        ],
+        "remoteRoute": false
+      },
+      "translations": {
+        "si": {
+          "title": "පදිංචි සහතිකය",
+          "checklist": [
+            "ඔබේ අවශ්‍යතාවට සුදුසු පදිංචි සහතිකය ගැන ග්‍රාම නිලධාරියාගෙන් විමසන්න.",
+            "අදාළ නිලධාරියා සමඟ පදිංචි සාක්ෂි තහවුරු කරන්න.",
+            "අවශ්‍ය නම් ග්‍රාම නිලධාරී සහ ප්‍රාදේශීය ලේකම් සහතික කිරීම සූදානම් කරන්න."
+          ]
+        },
+        "ta": {
+          "title": "வதிவிடச் சான்றிதழ்",
+          "checklist": [
+            "உங்கள் தேவைக்கான வதிவிடச் சான்றிதழைப் பற்றி கிராம அலுவலரிடம் கேளுங்கள்.",
+            "சம்பந்தப்பட்ட அலுவலரிடம் வதிவிட ஆதாரங்களை உறுதிப்படுத்தவும்.",
+            "தேவைப்பட்டால் கிராம அலுவலர் மற்றும் பிரதேச செயலாளர் சான்றளிப்புக்கு ஏற்பாடு செய்யவும்."
+          ]
+        }
+      }
+    },
+    {
+      "id": "income-certificate",
+      "title": "DS Income Certificate",
+      "category": "ds-gn",
+      "categoryLabel": "Divisional Secretariat & Grama Niladhari",
+      "department": "Divisional Secretariat",
+      "popular": false,
+      "modes": [
+        "online",
+        "physical"
+      ],
+      "image": null,
+      "summary": "Identify your local Divisional Secretariat and the certificate purpose.",
+      "feeNote": "Check official source",
+      "timelineNote": "Check official source",
+      "eligibility": [
+        "Confirm current eligibility with the responsible authority."
+      ],
+      "requiredDocuments": [
+        "Review the official document list; do not upload real documents here."
+      ],
+      "onlineSteps": [
+        "Identify your local Divisional Secretariat and the certificate purpose.",
+        "Ask the office about the required evidence and GN recommendation.",
+        "Confirm the applicable submission and review process; the linked charter is an example from Haputale."
+      ],
+      "physicalSteps": [
+        "Confirm attendance requirements with the responsible authority."
+      ],
+      "keywords": [
+        "ds income certificate",
+        "ආදායම් සහතිකය",
+        "வருமானச் சான்றிதழ்",
+        "Divisional Secretariat & Grama Niladhari"
+      ],
+      "guidance": {
+        "serviceId": "income_certificate_service",
+        "categoryId": "preparation_guidance",
+        "mode": "hybrid",
+        "officialUrl": "https://www.haputale.ds.gov.lk/index.php/en/",
+        "checklist": [
+          "Identify your local Divisional Secretariat and the certificate purpose.",
+          "Ask the office about the required evidence and GN recommendation.",
+          "Confirm the applicable submission and review process; the linked charter is an example from Haputale."
+        ],
+        "remoteRoute": false
+      },
+      "translations": {
+        "si": {
+          "title": "ආදායම් සහතිකය",
+          "checklist": [
+            "ඔබේ ප්‍රාදේශීය ලේකම් කාර්යාලය සහ සහතිකයේ අරමුණ හඳුනාගන්න.",
+            "අවශ්‍ය සාක්ෂි සහ ග්‍රාම නිලධාරී නිර්දේශය ගැන විමසන්න.",
+            "ඉදිරිපත් කිරීමේ ක්‍රමය තහවුරු කරන්න. සබැඳිය හපුතලේ කාර්යාලයේ උදාහරණයකි."
+          ]
+        },
+        "ta": {
+          "title": "வருமானச் சான்றிதழ்",
+          "checklist": [
+            "உங்கள் பிரதேச செயலகத்தையும் சான்றிதழின் நோக்கத்தையும் கண்டறியவும்.",
+            "தேவையான ஆதாரங்கள் மற்றும் கிராம அலுவலர் பரிந்துரை குறித்து கேட்கவும்.",
+            "சமர்ப்பிக்கும் முறையை உறுதிப்படுத்தவும். இணைப்பு ஹப்புத்தளை செயலகத்தின் எடுத்துக்காட்டு."
+          ]
+        }
+      }
+    },
+    {
+      "id": "business-name-registration",
+      "title": "Business Name Registration",
+      "category": "ds-gn",
+      "categoryLabel": "Divisional Secretariat & Grama Niladhari",
+      "department": "Provincial business registration authority / DS",
+      "popular": false,
+      "modes": [
+        "online",
+        "physical"
+      ],
+      "image": null,
+      "summary": "Identify the province and the Divisional Secretariat where the business is located.",
+      "feeNote": "Check official source",
+      "timelineNote": "Check official source",
+      "eligibility": [
+        "Confirm current eligibility with the responsible authority."
+      ],
+      "requiredDocuments": [
+        "Review the official document list; do not upload real documents here."
+      ],
+      "onlineSteps": [
+        "Identify the province and the Divisional Secretariat where the business is located.",
+        "Check the province-specific registration process and GN documentation.",
+        "Confirm the official application route; the linked guidance applies to Central Province."
+      ],
+      "physicalSteps": [
+        "Confirm attendance requirements with the responsible authority."
+      ],
+      "keywords": [
+        "business name registration",
+        "ව්‍යාපාර නාම ලියාපදිංචිය",
+        "வணிகப் பெயர் பதிவு",
+        "Divisional Secretariat & Grama Niladhari"
+      ],
+      "guidance": {
+        "serviceId": "business_name_registration_service",
+        "categoryId": "preparation_guidance",
+        "mode": "hybrid",
+        "officialUrl": "https://tourism.cp.gov.lk/en/tourism-business-registration",
+        "checklist": [
+          "Identify the province and the Divisional Secretariat where the business is located.",
+          "Check the province-specific registration process and GN documentation.",
+          "Confirm the official application route; the linked guidance applies to Central Province."
+        ],
+        "remoteRoute": false
+      },
+      "translations": {
+        "si": {
+          "title": "ව්‍යාපාර නාම ලියාපදිංචිය",
+          "checklist": [
+            "ව්‍යාපාරය පිහිටි පළාත සහ ප්‍රාදේශීය ලේකම් කාර්යාලය හඳුනාගන්න.",
+            "පළාතට අදාළ ලියාපදිංචි ක්‍රමය සහ ග්‍රාම නිලධාරී ලේඛන බලන්න.",
+            "නිල අයදුම් ක්‍රමය තහවුරු කරන්න. සබැඳිය මධ්‍යම පළාතට අදාළයි."
+          ]
+        },
+        "ta": {
+          "title": "வணிகப் பெயர் பதிவு",
+          "checklist": [
+            "வணிகம் அமைந்துள்ள மாகாணத்தையும் பிரதேச செயலகத்தையும் கண்டறியவும்.",
+            "மாகாணத்திற்குரிய பதிவு நடைமுறை மற்றும் கிராம அலுவலர் ஆவணங்களைப் பார்க்கவும்.",
+            "அதிகாரப்பூர்வ விண்ணப்ப முறையை உறுதிப்படுத்தவும். இணைப்பு மத்திய மாகாணத்துக்குரியது."
+          ]
+        }
+      }
+    },
+    {
+      "id": "nic-endorsement",
+      "title": "GN / DS NIC Endorsement",
+      "category": "ds-gn",
+      "categoryLabel": "Divisional Secretariat & Grama Niladhari",
+      "department": "Grama Niladhari / Divisional Secretariat / DRP",
+      "popular": false,
+      "modes": [
+        "online",
+        "physical"
+      ],
+      "image": null,
+      "summary": "Identify whether the NIC application requires certification by the GN or another authorized official.",
+      "feeNote": "Check official source",
+      "timelineNote": "Check official source",
+      "eligibility": [
+        "Confirm current eligibility with the responsible authority."
+      ],
+      "requiredDocuments": [
+        "Review the official document list; do not upload real documents here."
+      ],
+      "onlineSteps": [
+        "Identify whether the NIC application requires certification by the GN or another authorized official.",
+        "Check the DRP requirements for your application category.",
+        "Arrange the required certification through the appropriate official; do not submit real identity data here."
+      ],
+      "physicalSteps": [
+        "Confirm attendance requirements with the responsible authority."
+      ],
+      "keywords": [
+        "gn / ds nic endorsement",
+        "හැඳුනුම්පත සඳහා GN / DS සහතික කිරීම",
+        "அடையாள அட்டைக்கான கிராம அலுவலர் / பிரதேச செயலாளர் சான்றளிப்பு",
+        "Divisional Secretariat & Grama Niladhari"
+      ],
+      "guidance": {
+        "serviceId": "nic_endorsement_service",
+        "categoryId": "preparation_guidance",
+        "mode": "hybrid",
+        "officialUrl": "https://drp.gov.lk/en/normal.php",
+        "checklist": [
+          "Identify whether the NIC application requires certification by the GN or another authorized official.",
+          "Check the DRP requirements for your application category.",
+          "Arrange the required certification through the appropriate official; do not submit real identity data here."
+        ],
+        "remoteRoute": false
+      },
+      "translations": {
+        "si": {
+          "title": "හැඳුනුම්පත සඳහා GN / DS සහතික කිරීම",
+          "checklist": [
+            "හැඳුනුම්පත් අයදුම්පතට ග්‍රාම නිලධාරී හෝ වෙනත් බලයලත් නිලධාරී සහතිකයක් අවශ්‍යදැයි බලන්න.",
+            "අදාළ DRP අයදුම් කාණ්ඩයේ අවශ්‍යතා පරීක්ෂා කරන්න.",
+            "අදාළ නිලධාරියා හරහා සහතික කිරීම සූදානම් කරන්න. සැබෑ හැඳුනුම් තොරතුරු මෙහි යවන්න එපා."
+          ]
+        },
+        "ta": {
+          "title": "அடையாள அட்டைக்கான கிராம அலுவலர் / பிரதேச செயலாளர் சான்றளிப்பு",
+          "checklist": [
+            "அடையாள அட்டை விண்ணப்பத்திற்கு கிராம அலுவலர் அல்லது அங்கீகரிக்கப்பட்ட அலுவலர் சான்றளிப்பு தேவையா எனக் கண்டறியவும்.",
+            "உங்கள் விண்ணப்ப வகைக்கான ஆட்பதிவுத் திணைக்களத் தேவைகளைப் பார்க்கவும்.",
+            "சம்பந்தப்பட்ட அலுவலரின் சான்றளிப்புக்கு ஏற்பாடு செய்யவும். உண்மையான அடையாளத் தகவலை இங்கு சமர்ப்பிக்க வேண்டாம்."
+          ]
+        }
+      }
+    },
+    {
+      "id": "assessment-tax",
+      "title": "Council Assessment Tax Payment",
+      "category": "local-government",
+      "categoryLabel": "Local Government",
+      "department": "Municipal / Urban Council / Pradeshiya Sabha",
+      "popular": false,
+      "modes": [
+        "online"
+      ],
+      "image": null,
+      "summary": "Find e-Local Government assessment tax payment in the official services directory.",
+      "feeNote": "Check official source",
+      "timelineNote": "Check official source",
+      "eligibility": [
+        "Confirm current eligibility with the responsible authority."
+      ],
+      "requiredDocuments": [
+        "Review the official document list; do not upload real documents here."
+      ],
+      "onlineSteps": [
+        "Find e-Local Government assessment tax payment in the official services directory.",
+        "Confirm that your council and assessment account support online payment.",
+        "Pay and obtain the official receipt through the authorized channel only."
+      ],
+      "physicalSteps": [
+        "Confirm attendance requirements with the responsible authority."
+      ],
+      "keywords": [
+        "council assessment tax payment",
+        "වරිපනම් බදු ගෙවීම",
+        "மதிப்பீட்டு வரி செலுத்துதல்",
+        "Local Government"
+      ],
+      "guidance": {
+        "serviceId": "assessment_tax_service",
+        "categoryId": "preparation_guidance",
+        "mode": "online",
+        "officialUrl": "https://www.gov.lk/government/eservices",
+        "checklist": [
+          "Find e-Local Government assessment tax payment in the official services directory.",
+          "Confirm that your council and assessment account support online payment.",
+          "Pay and obtain the official receipt through the authorized channel only."
+        ],
+        "remoteRoute": true
+      },
+      "translations": {
+        "si": {
+          "title": "වරිපනම් බදු ගෙවීම",
+          "checklist": [
+            "නිල සේවා නාමාවලියෙන් විද්‍යුත් පළාත් පාලන වරිපනම් ගෙවීම් සේවාව සොයන්න.",
+            "ඔබේ සභාව සහ වරිපනම් ගිණුම මාර්ගගත ගෙවීම් සඳහා සහාය දක්වන බව තහවුරු කරන්න.",
+            "බලයලත් මාර්ගයෙන් පමණක් ගෙවා නිල ලදුපත ලබාගන්න."
+          ]
+        },
+        "ta": {
+          "title": "மதிப்பீட்டு வரி செலுத்துதல்",
+          "checklist": [
+            "அதிகாரப்பூர்வ சேவைப் பட்டியலில் மின் உள்ளூராட்சி மதிப்பீட்டு வரி செலுத்தும் சேவையைக் கண்டறியவும்.",
+            "உங்கள் சபையும் மதிப்பீட்டுக் கணக்கும் இணையக் கட்டணத்தை ஆதரிக்கின்றனவா என உறுதிப்படுத்தவும்.",
+            "அங்கீகரிக்கப்பட்ட வழியில் மட்டும் செலுத்தி அதிகாரப்பூர்வ ரசீதைப் பெறவும்."
+          ]
+        }
+      }
+    },
+    {
+      "id": "trade-licence",
+      "title": "Trade Licence Application & Renewal",
+      "category": "local-government",
+      "categoryLabel": "Local Government",
+      "department": "Relevant local authority",
+      "popular": false,
+      "modes": [
+        "online",
+        "physical"
+      ],
+      "image": null,
+      "summary": "Identify the council responsible for your business premises.",
+      "feeNote": "Check official source",
+      "timelineNote": "Check official source",
+      "eligibility": [
+        "Confirm current eligibility with the responsible authority."
+      ],
+      "requiredDocuments": [
+        "Review the official document list; do not upload real documents here."
+      ],
+      "onlineSteps": [
+        "Identify the council responsible for your business premises.",
+        "Ask about the relevant trade category and health, fire or planning checks.",
+        "Arrange the official review or inspection; the linked procedure is specific to Colombo Municipal Council."
+      ],
+      "physicalSteps": [
+        "Confirm attendance requirements with the responsible authority."
+      ],
+      "keywords": [
+        "trade licence application & renewal",
+        "වෙළඳ බලපත්‍ර අයදුම්පත් හා අලුත් කිරීම",
+        "வர்த்தக உரிம விண்ணப்பம் மற்றும் புதுப்பித்தல்",
+        "Local Government"
+      ],
+      "guidance": {
+        "serviceId": "trade_licence_service",
+        "categoryId": "preparation_guidance",
+        "mode": "hybrid",
+        "officialUrl": "https://www.colombo.mc.gov.lk/obtain-trade-license.php",
+        "checklist": [
+          "Identify the council responsible for your business premises.",
+          "Ask about the relevant trade category and health, fire or planning checks.",
+          "Arrange the official review or inspection; the linked procedure is specific to Colombo Municipal Council."
+        ],
+        "remoteRoute": false
+      },
+      "translations": {
+        "si": {
+          "title": "වෙළඳ බලපත්‍ර අයදුම්පත් හා අලුත් කිරීම",
+          "checklist": [
+            "ව්‍යාපාර ස්ථානයට අදාළ පළාත් පාලන සභාව හඳුනාගන්න.",
+            "වෙළඳ කාණ්ඩය සහ සෞඛ්‍ය, ගිනි ආරක්ෂණ හෝ සැලසුම් පරීක්ෂණ ගැන විමසන්න.",
+            "නිල සමාලෝචනය හෝ පරීක්ෂාව සූදානම් කරන්න. සබැඳිය කොළඹ මහ නගර සභාවට අදාළයි."
+          ]
+        },
+        "ta": {
+          "title": "வர்த்தக உரிம விண்ணப்பம் மற்றும் புதுப்பித்தல்",
+          "checklist": [
+            "வணிக வளாகத்திற்குப் பொறுப்பான உள்ளூராட்சி சபையைக் கண்டறியவும்.",
+            "வர்த்தக வகை மற்றும் சுகாதார, தீயணைப்பு அல்லது திட்டமிடல் சரிபார்ப்புகள் பற்றி கேட்கவும்.",
+            "அதிகாரப்பூர்வ பரிசீலனை அல்லது ஆய்வுக்கு ஏற்பாடு செய்யவும். இணைப்பு கொழும்பு மாநகர சபைக்குரியது."
+          ]
+        }
+      }
+    },
+    {
+      "id": "street-building-line",
+      "title": "Street Line & Building Line Certificates",
+      "category": "local-government",
+      "categoryLabel": "Local Government",
+      "department": "Relevant local authority",
+      "popular": false,
+      "modes": [
+        "online",
+        "physical"
+      ],
+      "image": null,
+      "summary": "Identify the council responsible for the property.",
+      "feeNote": "Check official source",
+      "timelineNote": "Check official source",
+      "eligibility": [
+        "Confirm current eligibility with the responsible authority."
+      ],
+      "requiredDocuments": [
+        "Review the official document list; do not upload real documents here."
+      ],
+      "onlineSteps": [
+        "Identify the council responsible for the property.",
+        "Confirm the survey plan and supporting information required by that council.",
+        "Use the council's official certificate process; the linked example is for Colombo."
+      ],
+      "physicalSteps": [
+        "Confirm attendance requirements with the responsible authority."
+      ],
+      "keywords": [
+        "street line & building line certificates",
+        "වීදි රේඛා සහ ගොඩනැගිලි සීමා සහතික",
+        "வீதி எல்லை மற்றும் கட்டட எல்லைச் சான்றிதழ்கள்",
+        "Local Government"
+      ],
+      "guidance": {
+        "serviceId": "street_building_line_service",
+        "categoryId": "preparation_guidance",
+        "mode": "hybrid",
+        "officialUrl": "https://www.colombo.mc.gov.lk/building-application.php",
+        "checklist": [
+          "Identify the council responsible for the property.",
+          "Confirm the survey plan and supporting information required by that council.",
+          "Use the council's official certificate process; the linked example is for Colombo."
+        ],
+        "remoteRoute": false
+      },
+      "translations": {
+        "si": {
+          "title": "වීදි රේඛා සහ ගොඩනැගිලි සීමා සහතික",
+          "checklist": [
+            "දේපළට අදාළ පළාත් පාලන සභාව හඳුනාගන්න.",
+            "එම සභාව ඉල්ලා ඇති මිනුම් සැලැස්ම සහ අදාළ තොරතුරු තහවුරු කරන්න.",
+            "සභාවේ නිල සහතික ක්‍රමය භාවිත කරන්න. සබැඳිය කොළඹ උදාහරණයකි."
+          ]
+        },
+        "ta": {
+          "title": "வீதி எல்லை மற்றும் கட்டட எல்லைச் சான்றிதழ்கள்",
+          "checklist": [
+            "சொத்துக்குப் பொறுப்பான உள்ளூராட்சி சபையைக் கண்டறியவும்.",
+            "அந்த சபை கோரும் அளவைத் திட்டம் மற்றும் ஆதாரத் தகவலை உறுதிப்படுத்தவும்.",
+            "சபையின் அதிகாரப்பூர்வ சான்றிதழ் நடைமுறையைப் பயன்படுத்தவும். இணைப்பு கொழும்புக்கான எடுத்துக்காட்டு."
+          ]
+        }
+      }
+    },
+    {
+      "id": "building-plan-approval",
+      "title": "Building Plan Approval",
+      "category": "local-government",
+      "categoryLabel": "Local Government",
+      "department": "Relevant local authority / planning authority",
+      "popular": false,
+      "modes": [
+        "online",
+        "physical"
+      ],
+      "image": null,
+      "summary": "Find the planning authority responsible for the site.",
+      "feeNote": "Check official source",
+      "timelineNote": "Check official source",
+      "eligibility": [
+        "Confirm current eligibility with the responsible authority."
+      ],
+      "requiredDocuments": [
+        "Review the official document list; do not upload real documents here."
+      ],
+      "onlineSteps": [
+        "Find the planning authority responsible for the site.",
+        "Consult a qualified professional about the required plans and supporting documents.",
+        "Submit only through the official planning process; approval and inspections remain with the authority."
+      ],
+      "physicalSteps": [
+        "Confirm attendance requirements with the responsible authority."
+      ],
+      "keywords": [
+        "building plan approval",
+        "ගොඩනැගිලි සැලසුම් අනුමැතිය",
+        "கட்டடத் திட்ட அங்கீகாரம்",
+        "Local Government"
+      ],
+      "guidance": {
+        "serviceId": "building_plan_approval_service",
+        "categoryId": "preparation_guidance",
+        "mode": "hybrid",
+        "officialUrl": "https://www.colombo.mc.gov.lk/engineering-services.php",
+        "checklist": [
+          "Find the planning authority responsible for the site.",
+          "Consult a qualified professional about the required plans and supporting documents.",
+          "Submit only through the official planning process; approval and inspections remain with the authority."
+        ],
+        "remoteRoute": false
+      },
+      "translations": {
+        "si": {
+          "title": "ගොඩනැගිලි සැලසුම් අනුමැතිය",
+          "checklist": [
+            "ස්ථානයට අදාළ සැලසුම් අධිකාරිය හඳුනාගන්න.",
+            "අවශ්‍ය සැලසුම් සහ ලේඛන ගැන සුදුසුකම් ලත් වෘත්තිකයෙකුගෙන් විමසන්න.",
+            "නිල සැලසුම් ක්‍රමය හරහා පමණක් ඉදිරිපත් කරන්න. අනුමැතිය සහ පරීක්ෂණ අධිකාරිය සතුය."
+          ]
+        },
+        "ta": {
+          "title": "கட்டடத் திட்ட அங்கீகாரம்",
+          "checklist": [
+            "இடத்திற்குப் பொறுப்பான திட்டமிடல் அதிகார அமைப்பைக் கண்டறியவும்.",
+            "தேவையான திட்டங்கள் மற்றும் ஆதார ஆவணங்கள் குறித்து தகுதிபெற்ற நிபுணரை அணுகவும்.",
+            "அதிகாரப்பூர்வ திட்டமிடல் நடைமுறையில் மட்டும் சமர்ப்பிக்கவும். அங்கீகாரமும் ஆய்வும் அதிகார அமைப்பின் பொறுப்பு."
+          ]
+        }
+      }
+    },
+    {
+      "id": "certificate-of-conformity",
+      "title": "Building Certificate of Conformity",
+      "category": "local-government",
+      "categoryLabel": "Local Government",
+      "department": "Relevant local authority / planning authority",
+      "popular": false,
+      "modes": [
+        "online",
+        "physical"
+      ],
+      "image": null,
+      "summary": "Identify the authority that approved the building plan.",
+      "feeNote": "Check official source",
+      "timelineNote": "Check official source",
+      "eligibility": [
+        "Confirm current eligibility with the responsible authority."
+      ],
+      "requiredDocuments": [
+        "Review the official document list; do not upload real documents here."
+      ],
+      "onlineSteps": [
+        "Identify the authority that approved the building plan.",
+        "Ask about the conformity certificate and evidence or inspection requirements.",
+        "Complete the authority's official verification; HARIMAGA cannot certify conformity."
+      ],
+      "physicalSteps": [
+        "Confirm attendance requirements with the responsible authority."
+      ],
+      "keywords": [
+        "building certificate of conformity",
+        "ගොඩනැගිලි අනුකූලතා සහතිකය",
+        "கட்டட இணக்கச் சான்றிதழ்",
+        "Local Government"
+      ],
+      "guidance": {
+        "serviceId": "certificate_of_conformity_service",
+        "categoryId": "preparation_guidance",
+        "mode": "hybrid",
+        "officialUrl": "https://www.colombo.mc.gov.lk/ensure-get-license.php",
+        "checklist": [
+          "Identify the authority that approved the building plan.",
+          "Ask about the conformity certificate and evidence or inspection requirements.",
+          "Complete the authority's official verification; HARIMAGA cannot certify conformity."
+        ],
+        "remoteRoute": false
+      },
+      "translations": {
+        "si": {
+          "title": "ගොඩනැගිලි අනුකූලතා සහතිකය",
+          "checklist": [
+            "ගොඩනැගිලි සැලැස්ම අනුමත කළ අධිකාරිය හඳුනාගන්න.",
+            "අනුකූලතා සහතිකය සහ සාක්ෂි හෝ පරීක්ෂණ අවශ්‍යතා ගැන විමසන්න.",
+            "අධිකාරියේ නිල තහවුරු කිරීම සම්පූර්ණ කරන්න. HARIMAGA අනුකූලතාව සහතික නොකරයි."
+          ]
+        },
+        "ta": {
+          "title": "கட்டட இணக்கச் சான்றிதழ்",
+          "checklist": [
+            "கட்டடத் திட்டத்தை அங்கீகரித்த அதிகார அமைப்பைக் கண்டறியவும்.",
+            "இணக்கச் சான்றிதழ் மற்றும் ஆதாரம் அல்லது ஆய்வுத் தேவைகள் குறித்து கேட்கவும்.",
+            "அதிகார அமைப்பின் சரிபார்ப்பை முடிக்கவும். HARIMAGA இணக்கத்தைச் சான்றளிக்காது."
+          ]
+        }
+      }
     }
   ],
   "guideUi": {
@@ -1203,7 +1808,13 @@
       "dashView": "View sample request",
       "dashEmpty": "No remote sample requests yet.",
       "dashCount": "{n} sample requests — {pending} awaiting simulated processing.",
-      "dashError": "Remote request status unavailable."
+      "dashError": "Remote request status unavailable.",
+      "refresh": "Refresh request status",
+      "income_precheck": "Income certificate preparation review",
+      "trade_precheck": "Trade licence preparation review",
+      "precheckHeading": "Request a fictional preparation review",
+      "precheckInfo": "This is a preliminary sample review, not an application for a certificate or licence. Any official verification and inspection still takes place through your authority.",
+      "officerWaiting": "Waiting for an authorized project officer. Refresh to see the latest status."
     },
     "si": {
       "heading": "ආදර්ශ මාර්ගගත ඉල්ලීමක් අරඹන්න",
@@ -1244,7 +1855,13 @@
       "dashView": "ආදර්ශ ඉල්ලීම බලන්න",
       "dashEmpty": "තවම මාර්ගගත ආදර්ශ ඉල්ලීම් නැත.",
       "dashCount": "ආදර්ශ ඉල්ලීම් {n} ක් — {pending} ක් ආදර්ශ සැකසීම බලාපොරොත්තුවෙන්.",
-      "dashError": "මාර්ගගත ඉල්ලීම් තත්ත්වය ලබාගත නොහැක."
+      "dashError": "මාර්ගගත ඉල්ලීම් තත්ත්වය ලබාගත නොහැක.",
+      "refresh": "ඉල්ලීමේ තත්ත්වය යාවත්කාලීන කරන්න",
+      "income_precheck": "ආදායම් සහතිකය සඳහා සූදානම සමාලෝචනය",
+      "trade_precheck": "වෙළඳ බලපත්‍රය සඳහා සූදානම සමාලෝචනය",
+      "precheckHeading": "කල්පිත සූදානම් සමාලෝචනයක් ඉල්ලන්න",
+      "precheckInfo": "මෙය මූලික ආදර්ශ සමාලෝචනයක් පමණි. සහතිකයක් හෝ බලපත්‍රයක් සඳහා නිල අයදුමක් නොවේ. නිල තහවුරු කිරීම් සහ පරීක්ෂණ අදාළ අධිකාරිය මගින් සිදු වේ.",
+      "officerWaiting": "බලයලත් ව්‍යාපෘති නිලධාරියෙකු බලාපොරොත්තුවෙන්. නවතම තත්ත්වය බැලීමට යාවත්කාලීන කරන්න."
     },
     "ta": {
       "heading": "மாதிரி இணையக் கோரிக்கையைத் தொடங்கவும்",
@@ -1285,7 +1902,13 @@
       "dashView": "மாதிரிக் கோரிக்கையைப் பார்க்கவும்",
       "dashEmpty": "இதுவரை இணைய மாதிரிக் கோரிக்கைகள் இல்லை.",
       "dashCount": "{n} மாதிரிக் கோரிக்கைகள் — {pending} மாதிரிச் செயலாக்கத்திற்காகக் காத்திருக்கின்றன.",
-      "dashError": "இணையக் கோரிக்கைகளின் நிலை கிடைக்கவில்லை."
+      "dashError": "இணையக் கோரிக்கைகளின் நிலை கிடைக்கவில்லை.",
+      "refresh": "கோரிக்கையின் நிலையைப் புதுப்பிக்கவும்",
+      "income_precheck": "வருமானச் சான்றிதழ் தயாரிப்பு பரிசீலனை",
+      "trade_precheck": "வர்த்தக உரிமத் தயாரிப்பு பரிசீலனை",
+      "precheckHeading": "கற்பனைத் தயாரிப்பு பரிசீலனையைக் கோரவும்",
+      "precheckInfo": "இது ஆரம்ப மாதிரிப் பரிசீலனை மட்டுமே; சான்றிதழ் அல்லது உரிமத்துக்கான அதிகாரப்பூர்வ விண்ணப்பம் அல்ல. அதிகாரப்பூர்வ சரிபார்ப்பு மற்றும் ஆய்வுகள் சம்பந்தப்பட்ட அதிகார அமைப்பின் பொறுப்பு.",
+      "officerWaiting": "அங்கீகரிக்கப்பட்ட திட்ட அலுவலருக்காகக் காத்திருக்கிறது. சமீபத்திய நிலையைப் பார்க்க புதுப்பிக்கவும்."
     }
   }
 }

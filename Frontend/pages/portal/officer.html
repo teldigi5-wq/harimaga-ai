@@ -31,6 +31,8 @@
 <p aria-live="polite" id="reviewStatus" role="status" style="white-space:pre-wrap;overflow-wrap:anywhere;margin-block:.75rem;">Load department applications after signing in.</p>
 <p aria-live="polite" id="reviewResult" role="status" style="white-space:pre-wrap;overflow-wrap:anywhere;margin-block:.75rem;"></p>
 </article>
+<article class="dash-panel" id="remoteOfficerPanel" hidden>
+<h3 class="dash-panel-title">Remote sample requests</h3><p>Review fictional requests routed to your department. No official approval or issuance.</p><button id="remoteOfficerLoad" class="btn btn-primary" type="button" disabled>Load pending requests</button><label for="remoteOfficerSelect" class="form-label">Pending request</label><select id="remoteOfficerSelect" class="form-input" disabled></select><p id="remoteOfficerDetails" class="text-sm" role="status"></p><label class="form-label"><input id="remoteOfficerAck" type="checkbox" disabled> I confirm internal sample processing only.</label><button id="remoteOfficerComplete" class="btn btn-primary" type="button" disabled>Complete internal sample review</button><p id="remoteOfficerStatus" role="status" aria-live="polite">Load requests for your department.</p></article>
 <article class="dash-panel">
 <p class="hm-workflow-kicker">03 · Synthetic queue</p><h3 class="dash-panel-title">Smart Access — Officer counter</h3>
 <p>Immigration and Emigration synthetic schedule only. Select a slot in Sri Lanka time, then retrieve the authoritative queue. Counter calls do not establish inspection or approval.</p>

@@ -21,32 +21,36 @@ function update(){
  get("wfGoTo3").disabled=!active()||!get("walletRecords").children.length||get("readinessCheck").disabled;
  if(get("submissionResult").textContent.startsWith("Submitted for internal review.")){get("wfReceiptState").textContent="Submitted for internal review";if(step!==4)setStep(4);}
 }
-const officialHosts=new Set(["www.immigration.gov.lk","drp.gov.lk","online.ebmd.rgd.gov.lk","dmtappointments.dmt.gov.lk","www.gov.lk","web.erl2.gov.lk","www.rgd.gov.lk","www.dmt.gov.lk","rgd.gov.lk","online.land.rgd.gov.lk","govpay.lk","sjgh.health.gov.lk","moj.gov.lk","eservices.police.lk","www.ird.gov.lk"]);
+const officialHosts=new Set(["www.immigration.gov.lk","drp.gov.lk","online.ebmd.rgd.gov.lk","dmtappointments.dmt.gov.lk","www.gov.lk","web.erl2.gov.lk","www.rgd.gov.lk","www.dmt.gov.lk","rgd.gov.lk","online.land.rgd.gov.lk","govpay.lk","sjgh.health.gov.lk","moj.gov.lk","eservices.police.lk","www.ird.gov.lk","www.mfa.gov.lk","www.haputale.ds.gov.lk","tourism.cp.gov.lk","www.colombo.mc.gov.lk"]);
 function officialLink(value){
  try{const u=new URL(value);return u.protocol==="https:"&&!u.username&&!u.password&&!u.port&&officialHosts.has(u.hostname)?u.href:null;}catch{return null;}
 }
 function list(id,items){get(id).replaceChildren(...items.map(text=>createEl("li",{},[text])));}
-const remoteDemoIds=new Set(["birth-certificate","marriage-certificate","death-certificate","land-deed-copy","police-clearance","tin-registration","vehicle-revenue-licence"]);
-const remoteSingleKinds=Object.freeze({"police-clearance":["clearance","Sample clearance request"],"tin-registration":["tax_registration","Sample taxpayer registration"],"vehicle-revenue-licence":["revenue_renewal","Sample revenue licence renewal"]});
+const remoteDemoIds=new Set(["birth-certificate","marriage-certificate","death-certificate","land-deed-copy","police-clearance","tin-registration","vehicle-revenue-licence","income-certificate","trade-licence"]);
+const remoteSingleKinds=Object.freeze({"police-clearance":["clearance","Sample clearance request"],"tin-registration":["tax_registration","Sample taxpayer registration"],"vehicle-revenue-licence":["revenue_renewal","Sample revenue licence renewal"],"income-certificate":["income_precheck","Income preparation review"],"trade-licence":["trade_precheck","Trade preparation review"]});
 function mountRemoteDemo(panel,svc,remoteUi){
  const words=()=>remoteUi[document.documentElement.lang]||remoteUi.en;
  const t=key=>words()[key];
  let statusKey="checking";
  const single=remoteSingleKinds[svc.id];
+ const preliminary=["income-certificate","trade-licence"].includes(svc.id);
+ const headingKey=preliminary?"precheckHeading":single?"heading":"copyHeading";
  const section=createEl("section",{id:"remoteDemoPanel",className:"surface-card mt-4"});
- const heading=createEl("h3",{},[t(single?"heading":"copyHeading")]);
+ const heading=createEl("h3",{},[t(headingKey)]);
  const info=createEl("p",{className:"text-sm mb-3"},[t("privacy")]);
+ const preliminaryInfo=createEl("p",{className:"text-sm mb-3",hidden:preliminary?null:""},[t("precheckInfo")]);
+ preliminaryInfo.hidden=!preliminary;
  const status=createEl("p",{id:"remoteDemoStatus",role:"status","aria-live":"polite",className:"text-sm mt-3"},[t("checking")]);
  const signIn=createEl("a",{href:"../../authentication/signin.html",className:"btn btn-outline"},[t("signin")]);
  const kind=createEl("select",{id:"remoteDemoKind",className:"form-select"},(svc.id==="land-deed-copy"?[["deed","Sample deed"],["extract","Sample extract"]]:single?[single]:[["certificate","Sample certificate"]]).map(([v])=>createEl("option",{value:v},[t(v)])));
  const copies=createEl("select",{id:"remoteDemoCopies",className:"form-select"},(single?[1]:[1,2,3]).map(n=>createEl("option",{value:String(n)},[String(n)])));
  const ack=createEl("input",{id:"remoteDemoAck",type:"checkbox"});
  const submit=createEl("button",{id:"remoteDemoSubmit",type:"button",className:"btn btn-primary"},[t("submit")]);
- const complete=createEl("button",{id:"remoteDemoComplete",type:"button",className:"btn btn-outline"},[t("complete")]);
  const cancel=createEl("button",{id:"remoteDemoCancel",type:"button",className:"btn btn-outline"},[t("cancel")]);
+ const refresh=createEl("button",{id:"remoteDemoRefresh",type:"button",className:"btn btn-outline"},[t("refresh")]);
  const receipt=createEl("div",{id:"remoteDemoReceipt",className:"surface-card mt-3",hidden:""});
- const form=createEl("div",{hidden:""},[createEl("label",{className:"form-label",for:"remoteDemoKind"},[t("kind")]),kind,createEl("label",{className:"form-label mt-3",for:"remoteDemoCopies"},[t(single?"requests":"copies")]),copies,createEl("label",{className:"form-label svc-guide-check"},[ack,createEl("span",{},[t("ack")])]),createEl("div",{className:"svc-guide-actions"},[submit,complete,cancel]),receipt]);
- section.append(heading,info,signIn,form,status);document.getElementById('remoteDemoPanel')?.remove();panel.after(section);
+ const form=createEl("div",{hidden:""},[createEl("label",{className:"form-label",for:"remoteDemoKind"},[t("kind")]),kind,createEl("label",{className:"form-label mt-3",for:"remoteDemoCopies"},[t(single?"requests":"copies")]),copies,createEl("label",{className:"form-label svc-guide-check"},[ack,createEl("span",{},[t("ack")])]),createEl("div",{className:"svc-guide-actions"},[submit,cancel,refresh]),receipt]);
+ section.append(heading,info,preliminaryInfo,signIn,form,status);document.getElementById('remoteDemoPanel')?.remove();panel.after(section);
  let api,account,busy=false,record=null,ready=false,disposed=false;
  const current=()=>!disposed&&section.isConnected&&account?.role==="citizen"&&sameSession(account,api?.getSession());
  const sync=()=>{
@@ -54,10 +58,11 @@ function mountRemoteDemo(panel,svc,remoteUi){
   form.hidden=!current();signIn.hidden=!!current();
   kind.disabled=copies.disabled=ack.disabled=!active||!!record;
   submit.disabled=!active||!!record||!ack.checked;
-  complete.disabled=cancel.disabled=!active||record?.status!=="received";
+  cancel.disabled=!active||record?.status!=="received";
+  refresh.disabled=!current()||busy;
   receipt.hidden=!current()||!record;
   if(!current()){receipt.replaceChildren();} 
-  if(current()&&record)receipt.replaceChildren(createEl("h4",{},[t("receipt")]),createEl("p",{},[t("reference")+record.reference]),createEl("p",{},[t(single?"requests":"copies")+": "+record.copies]),createEl("p",{},[t("status")+t(record.status)]),createEl("p",{className:"text-sm"},[t("noOfficial")]));
+  if(current()&&record)receipt.replaceChildren(createEl("h4",{},[t("receipt")]),createEl("p",{},[t("reference")+record.reference]),createEl("p",{},[t(single?"requests":"copies")+": "+record.copies]),createEl("p",{},[t("status")+t(record.status)]),createEl("p",{className:"text-sm"},[record.status==="received"?t("officerWaiting"):t("noOfficial")]));
  };
  async function run(action){
   if(!current()||busy||(!ready&&action!=="status"))return;
@@ -75,13 +80,13 @@ function mountRemoteDemo(panel,svc,remoteUi){
   finally{busy=false;sync();}
  }
  const localize=()=>{
-  heading.textContent=t(single?"heading":"copyHeading");info.textContent=t("privacy");
+  heading.textContent=t(headingKey);info.textContent=t("privacy");preliminaryInfo.textContent=t("precheckInfo");
   status.textContent=t(statusKey);signIn.textContent=t("signin");
   for(const option of kind.options)option.textContent=t(option.value);
   form.querySelector('label[for="remoteDemoKind"]').textContent=t("kind");
   form.querySelector('label[for="remoteDemoCopies"]').textContent=t(single?"requests":"copies");
   ack.parentElement.querySelector("span").textContent=t("ack");
-  submit.textContent=t("submit");complete.textContent=t("complete");cancel.textContent=t("cancel");
+  submit.textContent=t("submit");cancel.textContent=t("cancel");refresh.textContent=t("refresh");
   sync();
  };
  addEventListener("hm:languagechange",localize);
@@ -89,8 +94,8 @@ function mountRemoteDemo(panel,svc,remoteUi){
  addEventListener("pageshow",e=>{if(e.persisted)location.reload();});
  ack.addEventListener("change",sync);
  submit.addEventListener("click",()=>void run("submit"));
- complete.addEventListener("click",()=>void run("complete_demo"));
  cancel.addEventListener("click",()=>void run("cancel"));
+ refresh.addEventListener("click",()=>void run("status"));
  sync();
  void (async()=>{try{api=(await import("../../js/integration/page-bootstrap.mjs")).client;const restored=await api.restoreSession();if(disposed)return;account=restored;if(current())await run("status");else if(section.isConnected){statusKey="needSignin";status.textContent=t(statusKey);}}catch{if(section.isConnected){statusKey="unavailable";status.textContent=t(statusKey);}}})();
 }

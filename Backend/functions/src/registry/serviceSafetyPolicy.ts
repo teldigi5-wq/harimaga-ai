@@ -199,6 +199,69 @@ const POLICIES: readonly ServiceSafetyPolicy[] =
       true,
       ["guidance"]
     ),
+    createPolicy(
+      "residence_certificate_service",
+      "preparation_guidance",
+      "official_record",
+      true,
+      ["guidance"]
+    ),
+    createPolicy(
+      "income_certificate_service",
+      "preparation_guidance",
+      "official_record",
+      true,
+      ["guidance"]
+    ),
+    createPolicy(
+      "business_name_registration_service",
+      "preparation_guidance",
+      "regulated_service",
+      true,
+      ["guidance"]
+    ),
+    createPolicy(
+      "nic_endorsement_service",
+      "preparation_guidance",
+      "identity_high_assurance",
+      true,
+      ["guidance"]
+    ),
+    createPolicy(
+      "assessment_tax_service",
+      "preparation_guidance",
+      "regulated_service",
+      false,
+      ["guidance"]
+    ),
+    createPolicy(
+      "trade_licence_service",
+      "preparation_guidance",
+      "regulated_service",
+      true,
+      ["guidance"]
+    ),
+    createPolicy(
+      "street_building_line_service",
+      "preparation_guidance",
+      "official_record",
+      true,
+      ["guidance"]
+    ),
+    createPolicy(
+      "building_plan_approval_service",
+      "preparation_guidance",
+      "regulated_service",
+      true,
+      ["guidance"]
+    ),
+    createPolicy(
+      "certificate_of_conformity_service",
+      "preparation_guidance",
+      "official_record",
+      true,
+      ["guidance"]
+    ),
   ]);
 
 // Guidance-only identifiers do not register new
