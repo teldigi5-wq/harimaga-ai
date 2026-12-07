@@ -178,6 +178,23 @@ async function main(){
    await wait("document.documentElement.lang==="+JSON.stringify(language)+"&&document.getElementById('svcTitle')?.textContent==="+JSON.stringify(title),"translated guide title");
    check(await evaluate("Array.from(document.querySelectorAll('#onlineWorkflowPanel label')).map(e=>e.textContent).join('|')==="+JSON.stringify(steps.join("|"))),"translated checklist");
    check(await evaluate("document.querySelector('#onlineWorkflowPanel input[type=checkbox]').checked"),"language switch preserves local selection");
+   const procedure=language==="en"?service:service.translations[language];
+   for(const [field,node] of [["eligibility","svcEligibilityList"],["requiredDocuments","catalogRequirements"],["onlineSteps","svcStepsList"]]){
+    check(await evaluate("document.getElementById("+JSON.stringify(node)+").lang==="+JSON.stringify(language)+"&&document.getElementById("+JSON.stringify(node)+").textContent==="+JSON.stringify(procedure[field].join(""))),"translated online "+field);
+   }
+  }
+  for(const service of guideData.services.filter(s=>["national-id","birth-certificate","vehicle-transfer","trade-licence","income-certificate"].includes(s.id))){
+   await go("/pages/services/physical/detail.html?id="+service.id);await wait("document.getElementById('physTitle')?.textContent==="+JSON.stringify(service.title),"physical translation guide ready");
+   for(const language of ["si","ta","en"]){
+    await evaluate("(()=>{const s=document.getElementById('hmLanguageSelect');s.value="+JSON.stringify(language)+";s.dispatchEvent(new Event('change',{bubbles:true}));return true})()");
+    const procedure=language==="en"?service:service.translations[language];
+    const title=language==="en"?service.title:procedure.title;
+    await wait("document.documentElement.lang==="+JSON.stringify(language)+"&&document.getElementById('physTitle')?.textContent==="+JSON.stringify(title),"translated physical title");
+    for(const [field,node] of [["eligibility","physEligibilityList"],["requiredDocuments","physDocsList"],["physicalSteps","physStepsList"]]){
+     check(await evaluate("document.getElementById("+JSON.stringify(node)+").lang==="+JSON.stringify(language)+"&&Array.from(document.querySelectorAll("+JSON.stringify("#"+node+" li span")+")).map(e=>e.textContent).join('|')==="+JSON.stringify(procedure[field].join("|"))),"translated physical "+field);
+    }
+    check(await evaluate("document.getElementById('physOfficialSource').href==="+JSON.stringify(new URL(service.procedure.source).href)),"physical official source remains unchanged");
+   }
   }
   console.log("FUNCTIONAL_PASS: "+stage);
   stage="MOBILE_GUIDE_ACCESSIBILITY";

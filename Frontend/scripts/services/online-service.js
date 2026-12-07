@@ -119,8 +119,10 @@ async function showGuide(){
    get("svcTitle").textContent=title;get("svcBreadcrumbTitle").textContent=title;get("svcSummary").textContent=hybrid?ui.hybridSummary:svc.guidance.remoteRoute?ui.remoteSummary:ui.directSummary;
    get("svcDept").textContent=svc.department;get("svcCategory").textContent=hybrid?ui.hybrid:svc.guidance.remoteRoute?ui.remote:ui.direct;
    get("svcFee").textContent=ui.source;get("svcTimeline").textContent=ui.source;
-   list("svcEligibilityList",svc.eligibility);list("catalogRequirements",svc.requiredDocuments);list("svcStepsList",svc.onlineSteps);
-   for(const id of ["svcEligibilityList","catalogRequirements","svcStepsList"])get(id).lang="en";
+   const procedure=lang==="en"?svc:translation;
+   for(const [id,field,heading] of [["svcEligibilityList","eligibility","eligibility"],["catalogRequirements","requiredDocuments","documents"],["svcStepsList","onlineSteps","steps"]]){
+    list(id,procedure[field]);get(id).lang=lang;get(id).previousElementSibling.lastChild.textContent=" "+detail[heading];get(id).previousElementSibling.lang=lang;
+   }
    const status=createEl("p",{id:"guideProgress",className:"text-sm mt-3",role:"status","aria-live":"polite","aria-atomic":"true"});
    const update=()=>{status.textContent=ui.progress.replace("{n}",String(selections.filter(Boolean).length)).replace("{total}",String(selections.length));};
    const checks=steps.map((item,i)=>{const box=createEl("input",{type:"checkbox"});box.checked=selections[i];box.addEventListener("change",()=>{selections[i]=box.checked;update();});return {box,label:createEl("label",{className:"form-label svc-guide-check"},[box,createEl("span",{},[item])])};});
@@ -130,7 +132,7 @@ async function showGuide(){
    const review=detail[svc.procedure.status==="source_reviewed"?"reviewed":svc.procedure.status==="partial"?"partial":"pending"];
    const evidence=createEl("p",{id:"procedureReview",className:"text-sm mb-3"},[review," ",createEl("a",{href:reference,target:"_blank",rel:"noopener noreferrer"},[detail.source])," · "+svc.procedure.checkedOn]);
    panel.setAttribute("aria-labelledby","guideHeading");
-   panel.replaceChildren(createEl("h2",{id:"guideHeading",className:"detail-panel-title",tabindex:"-1"},[ui.heading]),createEl("p",{className:"text-sm mb-4"},[ui.privacy]),evidence,...(lang==="en"?[]:[createEl("p",{className:"text-sm",lang},[detail.english])]),...checks.map(x=>x.label),status,actions);
+   panel.replaceChildren(createEl("h2",{id:"guideHeading",className:"detail-panel-title",tabindex:"-1"},[ui.heading]),createEl("p",{className:"text-sm mb-4"},[ui.privacy]),evidence,...(lang==="en"?[]:[createEl("p",{className:"text-sm",lang},[detail.translationNotice])]),...checks.map(x=>x.label),status,actions);
    const jump=get("svcGuideJump");jump.hidden=false;jump.textContent=ui.start;
    get("svcPhysicalSwitchLink").href="../physical/detail.html?id="+encodeURIComponent(svc.id);get("svcPhysicalSwitchLink").removeAttribute("target");get("svcPhysicalSwitchLink").removeAttribute("rel");get("svcPhysicalSwitchLink").textContent=detail.office;
   };

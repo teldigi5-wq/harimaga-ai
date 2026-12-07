@@ -155,11 +155,11 @@ async function initPhysicalPages() {
             get("physCategory").textContent=svc.categoryLabel;
             get("physFee").textContent=ui.source;
             get("physTimeline").textContent=ui.source;
-            populateList(get("physEligibilityList"),svc.eligibility);
-            populateList(get("physDocsList"),svc.requiredDocuments);
-            populateList(get("physStepsList"),svc.physicalSteps);
-            for(const id of ["physEligibilityList","physDocsList","physStepsList"])get(id).lang="en";
-            get("physProcedureReview").textContent=detail[svc.procedure.status==="source_reviewed"?"reviewed":svc.procedure.status==="partial"?"partial":"pending"]+" · "+svc.procedure.checkedOn+(lang==="en"?"":" · "+detail.english);
+            const procedure=lang==="en"?svc:svc.translations[lang];
+            for(const [id,field,heading] of [["physEligibilityList","eligibility","eligibility"],["physDocsList","requiredDocuments","bring"],["physStepsList","physicalSteps","visit"]]){
+                populateList(get(id),procedure[field]);get(id).lang=lang;get(id).previousElementSibling.lastChild.textContent=" "+detail[heading];get(id).previousElementSibling.lang=lang;
+            }
+            get("physProcedureReview").textContent=detail[svc.procedure.status==="source_reviewed"?"reviewed":svc.procedure.status==="partial"?"partial":"pending"]+" · "+svc.procedure.checkedOn+(lang==="en"?"":" · "+detail.translationNotice);
             get("physOfficeNotice").textContent=detail.notice;
             const source=get("physOfficialSource"),url=new URL(svc.procedure.source);
             if(url.protocol!=="https:"||url.username||url.password||url.port||!(/^(?:[a-z0-9-]+\.)*gov\.lk$/.test(url.hostname)||["govpay.lk","eservices.police.lk","www.police.lk"].includes(url.hostname)))throw Error("Invalid procedure source");

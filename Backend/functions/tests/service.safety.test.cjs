@@ -259,7 +259,14 @@ test("all 35 services share explicit procedure evidence and distinct visit steps
   assert.equal(source.protocol,"https:");
   assert.equal(source.username+source.password+source.port,"");
   assert.ok(/^(?:[a-z0-9-]+\.)*gov\.lk$/.test(source.hostname)||["govpay.lk","eservices.police.lk","www.police.lk"].includes(source.hostname),service.id+": "+source.hostname);
-  for(const field of ["eligibility","requiredDocuments","onlineSteps","physicalSteps"])assert.ok(service[field].length&&service[field].every(x=>typeof x==="string"&&x.trim()),service.id+field);
+  for(const field of ["eligibility","requiredDocuments","onlineSteps","physicalSteps"]){
+   assert.ok(service[field].length&&service[field].every(x=>typeof x==="string"&&x.trim()),service.id+field);
+   for(const lang of ["si","ta"]){
+    const entries=service.translations[lang][field];
+    assert.equal(entries.length,service[field].length,service.id+lang+field);
+    assert.ok(entries.every(x=>typeof x==="string"&&x.trim()&&(lang==="si"?/[\u0d80-\u0dff]/:/[\u0b80-\u0bff]/).test(x)),service.id+lang+field);
+   }
+  }
  }
  const by=id=>data.services.find(s=>s.id===id);
  assert.equal(new URL(by("police-clearance").procedure.source).hostname,"www.police.lk");
