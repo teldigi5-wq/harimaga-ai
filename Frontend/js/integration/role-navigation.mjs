@@ -155,13 +155,29 @@ function mountRemoteReview({doc,client,isActive}){
  const detail=doc.getElementById("remoteOfficerDetails");
  const kinds={"police-clearance":"clearance","tin-registration":"tax_registration","vehicle-revenue-licence":"revenue_renewal","income-certificate":"income_precheck","trade-licence":"trade_precheck"};
  if(!Array.isArray(assigned))return ()=>{};
+ const reviewChecks=Object.freeze({"birth-certificate":["Check fictional birth registration reference","Review sample copy count and payment instructions","Explain postal delivery or registrar collection"],"marriage-certificate":["Check fictional marriage registration reference","Review sample copy count and payment instructions","Explain postal delivery or registrar collection"],"death-certificate":["Check fictional death registration reference","Review sample copy count and payment instructions","Explain postal delivery or registrar collection"],"land-deed-copy":["Check fictional registry reference and deed or extract type","Review sample copy count and payment instructions","Explain speed post or land registry collection"],"police-clearance":["Check fictional clearance application category","Review sample police report verification requirements","Explain official payment and clearance tracking"],"tin-registration":["Check fictional taxpayer registration category","Review sample supporting evidence requirements","Explain IRD confirmation and official registration"],"vehicle-revenue-licence":["Check fictional vehicle and insurance requirements","Review emissions and fitness requirements where applicable","Explain provincial renewal and official fee instructions"],"income-certificate":["Confirm sample purpose and relevant divisional secretariat","Review possible evidence with local requirements unconfirmed","Explain mandatory authority review; no income certificate issued"],"trade-licence":["Confirm sample trade category and responsible council","Review supporting records and applicable inspections","Explain council review and official fees; no licence issued"]});
+ const checklist=doc.createElement("fieldset");checklist.id="remoteOfficerChecks";checklist.hidden=true;
+ detail.after(checklist);
+ let selectedReference=null,boxes=[];
  let rows=[],busy=false,stopped=false;
  const active=()=>!stopped&&isActive();
  function sync(){
   load.disabled=!active()||busy;
   select.disabled=ack.disabled=!active()||busy||!rows.length;
   const chosen=active()?rows.find(r=>r.reference===select.value):null;
-  complete.disabled=!active()||busy||!ack.checked||!chosen;
+  if((chosen?.reference??null)!==selectedReference){
+   selectedReference=chosen?.reference??null;ack.checked=false;boxes=[];checklist.replaceChildren();
+   if(chosen){
+    const legend=doc.createElement("legend");legend.textContent="Confirm each fictional review checkpoint";checklist.append(legend);
+    for(const text of reviewChecks[chosen.service]){
+     const label=doc.createElement("label");label.className="form-label";label.style.display="block";
+     const box=doc.createElement("input");box.type="checkbox";box.value=text;box.addEventListener("change",sync);boxes.push(box);
+     label.append(box,doc.createTextNode(" "+text));checklist.append(label);
+    }
+   }
+  }
+  checklist.hidden=!chosen;checklist.disabled=!active()||busy;
+  complete.disabled=!active()||busy||!ack.checked||!chosen||boxes.length!==3||!boxes.every(box=>box.checked);
   detail.textContent=chosen?("Service: "+chosen.service.replaceAll("-"," ")+" · Sample type: "+chosen.kind.replaceAll("_"," ")+" · Quantity: "+chosen.copies+" · Reference: "+chosen.reference):"";
  }
  function clear(){rows=[];select.replaceChildren();ack.checked=false;sync();}
@@ -169,10 +185,11 @@ function mountRemoteReview({doc,client,isActive}){
  async function run(review){
   if(!active()||busy)return;
   const reference=select.value;
-  if(review&&(!ack.checked||!rows.some(r=>r.reference===reference)))return;
+  if(review&&(!ack.checked||!rows.some(r=>r.reference===reference)||boxes.length!==3||!boxes.every(box=>box.checked)))return;
+  const checks=boxes.map(box=>box.value);
   busy=true;sync();
   try{
-   const result=await client.call("manageRemoteDemoRequest",review?{action:"officer_complete",reference,ack:true}:{action:"officer_list"});
+   const result=await client.call("manageRemoteDemoRequest",review?{action:"officer_complete",reference,ack:true,checks}:{action:"officer_list"});
    if(!active())return;
    if(result?.prototype!==true||Object.keys(result).length!==2)throw Error();
    if(review){

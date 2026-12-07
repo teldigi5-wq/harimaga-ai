@@ -78,12 +78,13 @@ export const manageRemoteDemoRequest = onCall({
         throw new HttpsError("not-found", "Pending request not found.");
       }
       const {record, ref} = await resolveEntry(pending);
-      const next = completeRemoteReview(record, department);
+      const next = completeRemoteReview(record, department, officer.checks);
       transaction.set(ref, next);
       transaction.delete(pending.ref);
       transaction.create(db.collection("remoteDemoReviewAudit")
         .doc(record.reference), {officerUid: identity.uid, department,
-        service: record.service, prototype: true, outcome: "demo_completed"});
+        service: record.service, prototype: true, outcome: "demo_completed",
+        checks: [...officer.checks]});
       return {prototype: true, record: next};
     }
     requireAuthorizedRole(grant, "citizen");

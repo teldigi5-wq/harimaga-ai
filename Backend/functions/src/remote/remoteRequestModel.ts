@@ -127,9 +127,59 @@ export const remoteDepartments: Readonly<Record<RemoteService, string>> =
     "trade-licence": "department_local_government",
   });
 
+// These are fictional review acknowledgements, not verified official evidence.
+export const remoteReviewChecks:
+  Readonly<Record<RemoteService, readonly string[]>> = Object.freeze({
+    "birth-certificate": Object.freeze([
+      "Check fictional birth registration reference",
+      "Review sample copy count and payment instructions",
+      "Explain postal delivery or registrar collection",
+    ]),
+    "marriage-certificate": Object.freeze([
+      "Check fictional marriage registration reference",
+      "Review sample copy count and payment instructions",
+      "Explain postal delivery or registrar collection",
+    ]),
+    "death-certificate": Object.freeze([
+      "Check fictional death registration reference",
+      "Review sample copy count and payment instructions",
+      "Explain postal delivery or registrar collection",
+    ]),
+    "land-deed-copy": Object.freeze([
+      "Check fictional registry reference and deed or extract type",
+      "Review sample copy count and payment instructions",
+      "Explain speed post or land registry collection",
+    ]),
+    "police-clearance": Object.freeze([
+      "Check fictional clearance application category",
+      "Review sample police report verification requirements",
+      "Explain official payment and clearance tracking",
+    ]),
+    "tin-registration": Object.freeze([
+      "Check fictional taxpayer registration category",
+      "Review sample supporting evidence requirements",
+      "Explain IRD confirmation and official registration",
+    ]),
+    "vehicle-revenue-licence": Object.freeze([
+      "Check fictional vehicle and insurance requirements",
+      "Review emissions and fitness requirements where applicable",
+      "Explain provincial renewal and official fee instructions",
+    ]),
+    "income-certificate": Object.freeze([
+      "Confirm sample purpose and relevant divisional secretariat",
+      "Review possible evidence with local requirements unconfirmed",
+      "Explain mandatory authority review; no income certificate issued",
+    ]),
+    "trade-licence": Object.freeze([
+      "Confirm sample trade category and responsible council",
+      "Review supporting records and applicable inspections",
+      "Explain council review and official fees; no licence issued",
+    ]),
+  });
+
 export function parseOfficerRemoteInput(raw: unknown):
   {action: "officer_list"} |
-  {action: "officer_complete"; reference: string} | null {
+  {action: "officer_complete"; reference: string; checks: string[]} | null {
   if (!raw || typeof raw !== "object" ||
       Object.getPrototypeOf(raw) !== Object.prototype) return null;
   const v = raw as Record<string, unknown>;
@@ -139,22 +189,32 @@ export function parseOfficerRemoteInput(raw: unknown):
   if (v.action === "officer_list" && Reflect.ownKeys(v).length === 1) {
     return {action: "officer_list"};
   }
-  if (v.action === "officer_complete" && Reflect.ownKeys(v).length === 3 &&
+  if (v.action === "officer_complete" && Reflect.ownKeys(v).length === 4 &&
       v.ack === true && typeof v.reference === "string" &&
-      /^DEMO-[a-f0-9-]{36}$/.test(v.reference)) {
-    return {action: "officer_complete", reference: v.reference};
+      /^DEMO-[a-f0-9-]{36}$/.test(v.reference) &&
+      Array.isArray(v.checks) && v.checks.length === 3 &&
+      Array.from(v.checks).every((check) =>
+        typeof check === "string" && check.length > 0 && check.length <= 128
+      )) {
+    return {action: "officer_complete", reference: v.reference,
+      checks: [...v.checks]};
   }
   return invalid();
 }
 
 export function completeRemoteReview(
-  record: RemoteRecord, department: string
+  record: RemoteRecord, department: string, checks: readonly string[]
 ): RemoteRecord {
   if (remoteDepartments[record.service] !== department) {
     throw new HttpsError("permission-denied", "Department access denied.");
   }
   if (record.status !== "received") {
     throw new HttpsError("failed-precondition", "Demo request closed.");
+  }
+  const required = remoteReviewChecks[record.service];
+  if (!Array.isArray(checks) || checks.length !== required.length ||
+      !required.every((check, index) => checks[index] === check)) {
+    throw new HttpsError("failed-precondition", "Review checks incomplete.");
   }
   return {...record, status: "demo_completed"};
 }

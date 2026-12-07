@@ -72,7 +72,7 @@ const FILES = Object.freeze({
   "js/integration/officer-review.mjs": "d2928a00f2934285a25d1e4a12c5c649ecc282ac",
   "js/integration/page-bootstrap.mjs": "32bb421b0021b8050f176d638c3f7a43fd42ecbb",
   "js/integration/page-environment.mjs": "0554a81ca89e6cce9cda62f1ac924d231632267f",
-  "js/integration/role-navigation.mjs": "c1e51a1f2d5ab3a81e7462f6e3abccf659cc9f25",
+  "js/integration/role-navigation.mjs": "9bbbae7681e317b1eee6d057eaf1e454b39b8b52",
   "js/integration/service-catalog.mjs": "e6b21d2ec0e4aa484797b91bbcc279d47965a837",
   "js/integration/signin-page.mjs": "48c0b034dfc8716fc407132865fc14a241b8bfb5",
   "js/integration/smart-access.mjs": "3c8467dffab1386a88072436775c10d013de2615",

@@ -1,6 +1,6 @@
 "use strict";
 const test=require("node:test"),assert=require("node:assert/strict");
-const {parseRemoteInput:parse,advanceRemoteRequest:advance,validateRemoteRecord:validate,remoteServices,isRemoteListRequest,remoteDepartments,parseOfficerRemoteInput,completeRemoteReview}=require("../lib/remote/remoteRequestModel.js");
+const {parseRemoteInput:parse,advanceRemoteRequest:advance,validateRemoteRecord:validate,remoteServices,isRemoteListRequest,remoteDepartments,parseOfficerRemoteInput,completeRemoteReview,remoteReviewChecks}=require("../lib/remote/remoteRequestModel.js");
 for(const service of remoteServices)test(service+" lifecycle",()=>{
  const single={"police-clearance":"clearance","tin-registration":"tax_registration","vehicle-revenue-licence":"revenue_renewal","income-certificate":"income_precheck","trade-licence":"trade_precheck"}[service];
  const input={service,action:"submit",kind:single||(service==="land-deed-copy"?"extract":"certificate"),copies:single?1:2,ack:true};
@@ -10,9 +10,12 @@ for(const service of remoteServices)test(service+" lifecycle",()=>{
  assert.equal(advance(parse(input),first),first);
  assert.equal(validate(first,service),first);
  assert.throws(()=>parse({service,action:"complete_demo"}));
- const done=completeRemoteReview(first,remoteDepartments[service]);
- assert.throws(()=>completeRemoteReview(first,"department_immigration_emigration"));
- assert.throws(()=>completeRemoteReview(done,remoteDepartments[service]));
+ const checks=remoteReviewChecks[service];
+ assert.ok(Object.isFrozen(checks));assert.equal(checks.length,3);
+ for(const invalid of [undefined,[],checks.slice(0,2),[checks[0],checks[0],checks[2]],[...checks].reverse(),["forged",checks[1],checks[2]]])assert.throws(()=>completeRemoteReview(first,remoteDepartments[service],invalid));
+ const done=completeRemoteReview(first,remoteDepartments[service],checks);
+ assert.throws(()=>completeRemoteReview(first,"department_immigration_emigration",checks));
+ assert.throws(()=>completeRemoteReview(done,remoteDepartments[service],checks));
  assert.equal(done.status,"demo_completed");
  assert.equal(advance(parse({service,action:"status"}),done),done);
  assert.throws(()=>advance(parse({service,action:"cancel"}),done));
@@ -50,6 +53,17 @@ test("remote UI translations have identical nonempty key sets",()=>{
 test("officer operations are explicit and cannot select owner or department",()=>{
  assert.deepEqual(parseOfficerRemoteInput({action:"officer_list"}),{action:"officer_list"});
  const reference="DEMO-12345678-1234-1234-1234-123456789abc";
- assert.deepEqual(parseOfficerRemoteInput({action:"officer_complete",reference,ack:true}),{action:"officer_complete",reference});
+ const checks=remoteReviewChecks["birth-certificate"];
+ assert.deepEqual(parseOfficerRemoteInput({action:"officer_complete",reference,ack:true,checks}),{action:"officer_complete",reference,checks});
+ assert.throws(()=>parseOfficerRemoteInput({action:"officer_complete",reference,ack:true}));
+ for(const invalid of [[],[1,2,3],Array(3),["a","b",""],[...checks,"extra"]])assert.throws(()=>parseOfficerRemoteInput({action:"officer_complete",reference,ack:true,checks:invalid}));
  for(const payload of [{action:"officer_list",department:"other"},{action:"officer_complete",reference,ack:false},{action:"officer_complete",reference,ack:true,ownerUid:"other"}])assert.throws(()=>parseOfficerRemoteInput(payload));
+});
+
+test("department review checkpoints are unique and service bound",()=>{
+ assert.ok(Object.isFrozen(remoteReviewChecks));
+ assert.deepEqual(Object.keys(remoteReviewChecks).sort(),[...remoteServices].sort());
+ assert.equal(new Set(Object.values(remoteReviewChecks).map(x=>JSON.stringify(x))).size,remoteServices.length);
+ const first=advance(parse({service:"birth-certificate",action:"submit",kind:"certificate",copies:1,ack:true}),null);
+ assert.throws(()=>completeRemoteReview(first,remoteDepartments[first.service],remoteReviewChecks["marriage-certificate"]));
 });
