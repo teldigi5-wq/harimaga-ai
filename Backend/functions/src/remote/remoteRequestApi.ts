@@ -9,8 +9,9 @@ import {
   isRemoteListRequest, remoteServices, remoteDepartments,
   parseOfficerRemoteInput, completeRemoteReview, transitionRemoteReview,
   RemoteService, RemoteRecord,
-  parseDemoPaymentInput, demoPaymentServices, demoPaymentBill,
-  validateDemoPayment, settleDemoPayment,
+  parseDemoPaymentInput, allDemoPaymentServices, demoPaymentBill,
+  validateDemoPayment, settleDemoPayment, hasDemoFee, completeRemotePayment,
+  DemoPaymentService,
 } from "./remoteRequestModel";
 
 export const manageRemoteDemoRequest = onCall({
@@ -91,7 +92,7 @@ export const manageRemoteDemoRequest = onCall({
           officer.action);
       transaction.set(ref, next);
       if (next.status !== "in_review") transaction.delete(pending.ref);
-      const auditId = next.status === "demo_completed" ? record.reference :
+      const auditId = officer.action === "officer_complete" ? record.reference :
         record.reference + "-" + next.revision;
       transaction.create(db.collection("remoteDemoReviewAudit")
         .doc(auditId), {officerUid: identity.uid, department,
@@ -102,28 +103,59 @@ export const manageRemoteDemoRequest = onCall({
       return {prototype: true, record: next};
     }
     requireAuthorizedRole(grant, "citizen");
+    const services = db.collection("remoteDemoRequests").doc(identity.uid)
+      .collection("services");
     if (payment) {
       const bills = db.collection("remoteDemoPayments").doc(identity.uid)
         .collection("bills");
+      const readBill = async (service: DemoPaymentService) => {
+        const ref = bills.doc(service);
+        const snapshot = await transaction.get(ref);
+        const recordRef = services.doc(service);
+        let record: RemoteRecord | undefined;
+        if (hasDemoFee(service)) {
+          const requestSnapshot = await transaction.get(recordRef);
+          if (requestSnapshot.exists) {
+            record = validateRemoteRecord(requestSnapshot.data(), service);
+          }
+          if (!record || !["awaiting_payment", "demo_completed"].includes(
+            record.status
+          )) {
+            if (snapshot.exists) {
+              throw new HttpsError("data-loss", "Unexpected sample payment.");
+            }
+            return null;
+          }
+          if ((record.status === "demo_completed") !== snapshot.exists) {
+            throw new HttpsError("data-loss", "Sample settlement mismatch.");
+          }
+        }
+        const bill = snapshot.exists ?
+          validateDemoPayment(snapshot.data(), service, record) :
+          demoPaymentBill(service, record);
+        return {ref, recordRef, record, bill};
+      };
       if (payment.action === "payment_list") {
-        const snapshots = await transaction.getAll(
-          ...demoPaymentServices.map((service) => bills.doc(service))
+        const entries = await Promise.all(
+          allDemoPaymentServices.map(readBill)
         );
-        return {prototype: true, payments: snapshots.map((snapshot, i) =>
-          snapshot.exists ?
-            validateDemoPayment(snapshot.data(), demoPaymentServices[i]) :
-            demoPaymentBill(demoPaymentServices[i]))};
+        return {prototype: true, payments: entries.flatMap((entry) =>
+          entry ? [entry.bill] : [])};
       }
-      const ref = bills.doc(payment.service);
-      const snapshot = await transaction.get(ref);
-      const previous = snapshot.exists ?
-        validateDemoPayment(snapshot.data(), payment.service) : null;
-      const next = settleDemoPayment(payment.service, previous);
-      if (!previous) transaction.create(ref, next);
+      const entry = await readBill(payment.service);
+      if (!entry || entry.bill.bill !== payment.bill) {
+        throw new HttpsError("failed-precondition", "No approved sample fee.");
+      }
+      if (entry.bill.status === "demo_paid") {
+        return {prototype: true, payment: entry.bill};
+      }
+      const next = settleDemoPayment(payment.service, null, entry.record);
+      transaction.create(entry.ref, next);
+      if (entry.record) {
+        transaction.set(entry.recordRef, completeRemotePayment(entry.record));
+      }
       return {prototype: true, payment: next};
     }
-    const services = db.collection("remoteDemoRequests").doc(identity.uid)
-      .collection("services");
     if (!input) {
       const snapshots = await transaction.getAll(
         ...remoteServices.map((service) => services.doc(service))

@@ -26,9 +26,10 @@ function officialLink(value){
  try{const u=new URL(value);return u.protocol==="https:"&&!u.username&&!u.password&&!u.port&&officialHosts.has(u.hostname)?u.href:null;}catch{return null;}
 }
 function list(id,items){get(id).replaceChildren(...items.map(text=>createEl("li",{},[text])));}
+const feeServices=new Set(["birth-certificate","marriage-certificate","death-certificate","land-deed-copy","police-clearance","vehicle-revenue-licence"]);
 const remoteDemoIds=new Set(["birth-certificate","marriage-certificate","death-certificate","land-deed-copy","police-clearance","tin-registration","vehicle-revenue-licence","income-certificate","trade-licence"]);
 const remoteSingleKinds=Object.freeze({"police-clearance":["clearance","Sample clearance request"],"tin-registration":["tax_registration","Sample taxpayer registration"],"vehicle-revenue-licence":["revenue_renewal","Sample revenue licence renewal"],"income-certificate":["income_precheck","Income preparation review"],"trade-licence":["trade_precheck","Trade preparation review"]});
-function mountRemoteDemo(panel,svc,remoteUi){
+function mountRemoteDemo(panel,svc,remoteUi,connect){
  const words=()=>remoteUi[document.documentElement.lang]||remoteUi.en;
  const t=key=>words()[key];
  let statusKey="checking";
@@ -64,7 +65,7 @@ function mountRemoteDemo(panel,svc,remoteUi){
   refresh.disabled=!current()||busy;
   receipt.hidden=!current()||!record;
   if(!current()){receipt.replaceChildren();} 
-  if(current()&&record)receipt.replaceChildren(createEl("h4",{},[t("receipt")]),createEl("p",{},[t("reference")+record.reference]),createEl("p",{},[t(single?"requests":"copies")+": "+record.copies]),createEl("p",{},[t("status")+t(record.status)]),createEl("p",{className:"text-sm"},[record.status==="correction_requested"?t("correctionHelp"):["received","in_review"].includes(record.status)?t("officerWaiting"):t("noOfficial")]));
+  if(current()&&record)receipt.replaceChildren(createEl("h4",{},[t("receipt")]),createEl("p",{},[t("reference")+record.reference]),createEl("p",{},[t(single?"requests":"copies")+": "+record.copies]),createEl("p",{},[t("status")+t(record.status)]),createEl("p",{className:"text-sm"},[record.status==="awaiting_payment"?t("paymentHelp"):record.status==="correction_requested"?t("correctionHelp"):["received","in_review"].includes(record.status)?t("officerWaiting"):t("noOfficial")]));
  };
  async function run(action){
   if(!current()||busy||(!ready&&action!=="status"))return;
@@ -75,10 +76,12 @@ function mountRemoteDemo(panel,svc,remoteUi){
    const result=await api.call("manageRemoteDemoRequest",payload);
    if(!current())return;
    const v=result?.record;
-   if(result?.prototype!==true||Object.keys(result).length!==2||!(v===null||(v?.prototype===true&&v.service===svc.id&&Object.keys(v).length===7&&Number.isInteger(v.revision)&&v.revision>=0&&v.revision<=100&&(single?v.kind===single[0]&&v.copies===1:svc.id==="land-deed-copy"?["deed","extract"].includes(v.kind):v.kind==="certificate")&&typeof v.reference==="string"&&/^DEMO-[a-f0-9-]{36}$/.test(v.reference)&&[1,2,3].includes(v.copies)&&["received","in_review","correction_requested","demo_completed","cancelled"].includes(v.status))))throw Error();
-   if(record?.revision!==v?.revision)ack.checked=false;
+   if(result?.prototype!==true||Object.keys(result).length!==2||!(v===null||(v?.prototype===true&&v.service===svc.id&&Object.keys(v).length===7&&Number.isInteger(v.revision)&&v.revision>=0&&v.revision<=100&&(single?v.kind===single[0]&&v.copies===1:svc.id==="land-deed-copy"?["deed","extract"].includes(v.kind):v.kind==="certificate")&&typeof v.reference==="string"&&/^DEMO-[a-f0-9-]{36}$/.test(v.reference)&&[1,2,3].includes(v.copies)&&["received","in_review","correction_requested","awaiting_payment","demo_completed","cancelled"].includes(v.status))))throw Error();
+   const changed=record?.revision!==v?.revision;
+   if(changed)ack.checked=false;
    record=v;ready=true;if(record){kind.value=record.kind;copies.value=String(record.copies);}
    statusKey=v?"loaded":"ready";status.textContent=t(statusKey);
+   if(changed&&feeServices.has(svc.id))dispatchEvent(new Event("hm:sample-request"));
   }catch{if(current()){ready=false;statusKey="error";status.textContent=t(statusKey);}}
   finally{busy=false;sync();}
  }
@@ -99,8 +102,9 @@ function mountRemoteDemo(panel,svc,remoteUi){
  submit.addEventListener("click",()=>void run(record?.status==="correction_requested"?"resubmit":"submit"));
  cancel.addEventListener("click",()=>void run("cancel"));
  refresh.addEventListener("click",()=>void run("status"));
+ addEventListener("hm:sample-payment",()=>{if(current())void run("status");});
  sync();
- void (async()=>{try{api=(await import("../../js/integration/page-bootstrap.mjs")).client;const restored=await api.restoreSession();if(disposed)return;account=restored;if(current())await run("status");else if(section.isConnected){statusKey="needSignin";status.textContent=t(statusKey);}}catch{if(section.isConnected){statusKey="unavailable";status.textContent=t(statusKey);}}})();
+ void (async()=>{try{const restored=await connect();if(disposed)return;api=restored.api;account=restored.account;if(current())await run("status");else if(section.isConnected){statusKey="needSignin";status.textContent=t(statusKey);}}catch{if(section.isConnected){statusKey="unavailable";status.textContent=t(statusKey);}}})();
 }
 async function showGuide(){
  void bootPlatform().catch(()=>{});
@@ -143,10 +147,12 @@ async function showGuide(){
   await bootPlatform();
   get("svcGuideJump").addEventListener("click",e=>{e.preventDefault();get("guideHeading")?.focus();});
   render();
-  if(localDemo&&remoteDemoIds.has(svc.id))mountRemoteDemo(panel,svc,data.remoteUi);
-  if(localDemo&&["traffic-fines","assessment-tax"].includes(svc.id)){
+  let connection;
+  const connect=()=>connection??=(async()=>{const api=(await import("../../js/integration/page-bootstrap.mjs")).client;const account=await api.restoreSession();return {api,account};})();
+  if(localDemo&&remoteDemoIds.has(svc.id))mountRemoteDemo(panel,svc,data.remoteUi,connect);
+  if(localDemo&&(["traffic-fines","assessment-tax"].includes(svc.id)||feeServices.has(svc.id))){
    const {mountDemoPayments}=await import("../pages/payments.js");
-   const host=createEl("section",{id:"demoPaymentPanel",className:"surface-card mt-4"});panel.before(host);mountDemoPayments(host,svc.id);
+   const host=createEl("section",{id:"demoPaymentPanel",className:"surface-card mt-4"});panel.before(host);mountDemoPayments(host,svc.id,()=>{},connect);
   }
   addEventListener("hm:languagechange",render);
   addEventListener("pagehide",()=>removeEventListener("hm:languagechange",render),{once:true});

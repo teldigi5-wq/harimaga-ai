@@ -30,7 +30,22 @@ for(const service of remoteServices)test(service+" lifecycle",()=>{
  const done=completeRemoteReview(nextReview,remoteDepartments[service],checks,4);
  assert.throws(()=>completeRemoteReview(reviewing,"department_immigration_emigration",checks,1));
  assert.throws(()=>completeRemoteReview(done,remoteDepartments[service],checks,5));
- assert.equal(done.status,"demo_completed");
+ const {hasDemoFee,completeRemotePayment,demoPaymentBill,settleDemoPayment,validateDemoPayment}=require("../lib/remote/remoteRequestModel.js");
+ assert.equal(done.status,hasDemoFee(service)?"awaiting_payment":"demo_completed");
+ if(hasDemoFee(service)){
+  assert.throws(()=>demoPaymentBill(service,first));
+  const quote=demoPaymentBill(service,done);
+  assert.equal(quote.bill,done.reference);
+  assert.equal(quote.status,"unpaid");
+  const payment=settleDemoPayment(service,null,done);
+  const completed=completeRemotePayment(done);
+  assert.equal(completed.status,"demo_completed");
+  assert.equal(completed.revision,done.revision+1);
+  assert.equal(validateDemoPayment(payment,service,completed),payment);
+  assert.throws(()=>validateDemoPayment({...payment,amount:1},service,done));
+  assert.throws(()=>completeRemotePayment(first));
+  assert.throws(()=>completeRemotePayment(completed));
+ }else assert.throws(()=>completeRemotePayment(done));
  assert.equal(advance(parse({service,action:"status"}),done),done);
  assert.throws(()=>advance(parse({service,action:"cancel"}),done));
  assert.equal(advance(parse({service,action:"cancel"}),first).status,"cancelled");
@@ -112,5 +127,17 @@ test("synthetic payments use fixed server bills and immutable receipts",()=>{
   assert.equal(paid.amount,bill.amount);assert.equal(paid.currency,"LKR");assert.equal(paid.prototype,true);assert.equal(paid.status,"demo_paid");assert.match(paid.receipt,/^DEMO-PAY-/);
   assert.equal(settleDemoPayment(service,paid),paid);
   for(const bad of [{...paid,amount:1},{...paid,receipt:"REAL-001"},{...paid,status:"unpaid"},{...paid,paidAtMs:0}])assert.throws(()=>validateDemoPayment(bad,service));
+ }
+});
+
+test("application fee references cannot be replaced with arbitrary bills",()=>{
+ const {parseDemoPaymentInput,hasDemoFee,demoFeeServices}=require("../lib/remote/remoteRequestModel.js");
+ assert.equal(demoFeeServices.length,6);
+ assert.equal(hasDemoFee("tin-registration"),false);
+ for(const service of demoFeeServices){
+  const payload={action:"payment_confirm",service,bill:"DEMO-12345678-1234-1234-1234-123456789abc",ack:true};
+  assert.equal(parseDemoPaymentInput(payload).service,service);
+  assert.throws(()=>parseDemoPaymentInput({...payload,bill:"SAMPLE-FINE-001"}));
+  assert.throws(()=>parseDemoPaymentInput({...payload,amount:1}));
  }
 });

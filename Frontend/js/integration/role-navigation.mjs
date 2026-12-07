@@ -202,7 +202,7 @@ function mountRemoteReview({doc,client,isActive}){
    if(!active())return;
    if(result?.prototype!==true||Object.keys(result).length!==2)throw Error();
    if(action!=="officer_list"){
-    const expected={officer_start:"in_review",officer_correct:"correction_requested",officer_complete:"demo_completed"}[action];
+    const expected={officer_start:"in_review",officer_correct:"correction_requested",officer_complete:["birth-certificate","marriage-certificate","death-certificate","land-deed-copy","police-clearance","vehicle-revenue-licence"].includes(chosen.service)?"awaiting_payment":"demo_completed"}[action];
     const record=result.record;
     if(record?.reference!==reference||record.service!==chosen.service||record.revision!==chosen.revision+1||record.status!==expected||!valid({...record,status:"received"}))throw Error();
     if(action==="officer_start"){rows=rows.map(r=>r.reference===reference?record:r);ack.checked=false;status.textContent="Sample review started.";}

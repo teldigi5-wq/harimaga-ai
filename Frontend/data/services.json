@@ -3680,7 +3680,10 @@
       "in_review": "Sample departmental review in progress",
       "correction_requested": "Sample corrections requested",
       "resubmit": "Resubmit sample request",
-      "correctionHelp": "Review the fictional record type and quantity, then acknowledge and resubmit. Do not enter real information."
+      "correctionHelp": "Review the fictional record type and quantity, then acknowledge and resubmit. Do not enter real information.",
+      "awaiting_payment": "Sample review complete — payment required",
+      "paymentHelp": "Confirm the sample application fee below to complete the request.",
+      "paymentDone": "Sample fee paid. Internal request completed."
     },
     "si": {
       "heading": "ආදර්ශ මාර්ගගත ඉල්ලීමක් අරඹන්න",
@@ -3731,7 +3734,10 @@
       "in_review": "ආදර්ශ දෙපාර්තමේන්තු සමාලෝචනය සිදු වෙමින් පවතී",
       "correction_requested": "ආදර්ශ නිවැරදි කිරීම් ඉල්ලා ඇත",
       "resubmit": "ආදර්ශ ඉල්ලීම නැවත යවන්න",
-      "correctionHelp": "කල්පිත වාර්තා වර්ගය සහ ගණන පරීක්ෂා කර තහවුරු කිරීමෙන් පසු නැවත යවන්න. සැබෑ තොරතුරු ඇතුළත් නොකරන්න."
+      "correctionHelp": "කල්පිත වාර්තා වර්ගය සහ ගණන පරීක්ෂා කර තහවුරු කිරීමෙන් පසු නැවත යවන්න. සැබෑ තොරතුරු ඇතුළත් නොකරන්න.",
+      "awaiting_payment": "ආදර්ශ සමාලෝචනය අවසන් — ගෙවීම අවශ්‍යයි",
+      "paymentHelp": "ඉල්ලීම සම්පූර්ණ කිරීමට පහත ආදර්ශ අයදුම් ගාස්තුව තහවුරු කරන්න.",
+      "paymentDone": "ආදර්ශ ගාස්තුව ගෙවා ඇත. අභ්‍යන්තර ඉල්ලීම සම්පූර්ණයි."
     },
     "ta": {
       "heading": "மாதிரி இணையக் கோரிக்கையைத் தொடங்கவும்",
@@ -3782,7 +3788,10 @@
       "in_review": "மாதிரித் துறை பரிசீலனை நடைபெறுகிறது",
       "correction_requested": "மாதிரித் திருத்தங்கள் கோரப்பட்டுள்ளன",
       "resubmit": "மாதிரிக் கோரிக்கையை மீண்டும் சமர்ப்பிக்கவும்",
-      "correctionHelp": "கற்பனைப் பதிவு வகையையும் எண்ணிக்கையையும் சரிபார்த்து உறுதிப்படுத்தி மீண்டும் சமர்ப்பிக்கவும். உண்மையான தகவல்களை உள்ளிட வேண்டாம்."
+      "correctionHelp": "கற்பனைப் பதிவு வகையையும் எண்ணிக்கையையும் சரிபார்த்து உறுதிப்படுத்தி மீண்டும் சமர்ப்பிக்கவும். உண்மையான தகவல்களை உள்ளிட வேண்டாம்.",
+      "awaiting_payment": "மாதிரிப் பரிசீலனை நிறைவு — கட்டணம் தேவை",
+      "paymentHelp": "கோரிக்கையை நிறைவு செய்ய கீழுள்ள மாதிரி விண்ணப்பக் கட்டணத்தை உறுதிசெய்யவும்.",
+      "paymentDone": "மாதிரிக் கட்டணம் செலுத்தப்பட்டது. உள்ளகக் கோரிக்கை நிறைவடைந்தது."
     }
   },
   "procedureUi": {

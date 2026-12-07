@@ -275,6 +275,10 @@ async function main(){
   }
   const foreignRef=(await db.collection("remoteDemoRequests").doc(citizen.uid).collection("services").doc("birth-certificate").get()).data().reference;
   const denied=async payload=>await evaluate("(async()=>{try{const m=await import("+JSON.stringify(origin+"/js/integration/page-bootstrap.mjs")+");await m.client.call(\"manageRemoteDemoRequest\","+JSON.stringify(payload)+");return false}catch(e){return [\"functions/permission-denied\",\"functions/not-found\",\"functions/invalid-argument\"].includes(e.code)}})()");
+  const earlyFee={action:"payment_confirm",service:"birth-certificate",bill:foreignRef,ack:true};
+  const feeDenied=async payload=>await evaluate("(async()=>{try{const m=await import("+JSON.stringify(origin+"/js/integration/page-bootstrap.mjs")+");await m.client.call('manageRemoteDemoRequest',"+JSON.stringify(payload)+");return false}catch(e){return e.code==='functions/failed-precondition'}})()");
+  check(await feeDenied(earlyFee),"payment rejected before departmental review");
+  check(!(await db.collection("remoteDemoPayments").doc(citizen.uid).collection("bills").doc("birth-certificate").get()).exists,"no premature settlement");
   const birthChecks=["Check fictional birth registration reference","Review sample copy count and payment instructions","Explain postal delivery or registrar collection"];
   check(await denied({action:"officer_complete",reference:foreignRef,ack:true,revision:0,checks:birthChecks}),"citizen cannot invoke officer completion");
   check(await denied({action:"complete_demo",service:"birth-certificate"}),"legacy self-completion denied");
@@ -325,11 +329,30 @@ async function main(){
    await contains("remoteOfficerStatus","No pending sample requests");
   }
   await logout();await login(citizen,"citizen");
+  for(const service of ["birth-certificate","marriage-certificate","land-deed-copy","police-clearance","vehicle-revenue-licence"]){
+   await go("/pages/services/online/detail.html?id="+service);
+   await contains("remoteDemoReceipt",guideData.remoteUi.en.awaiting_payment);
+   await contains("demoPaymentStatus","Sample bills verified");
+   const suffix=service;
+   const paymentRef=db.collection("remoteDemoPayments").doc(citizen.uid).collection("bills").doc(service);
+   const requestRef=db.collection("remoteDemoRequests").doc(citizen.uid).collection("services").doc(service);
+   const before=(await requestRef.get()).data();
+   check(!(await paymentRef.get()).exists,"fee not settled by officer");
+   await contains("demoPayment"+suffix,before.reference);
+   await click("demoPaymentAck"+suffix);await click("demoPaymentPay"+suffix);
+   await contains("demoPayment"+suffix,"DEMONSTRATION RECEIPT");
+   await contains("remoteDemoReceipt","Sample processing completed");
+   const paid=(await paymentRef.get()).data(),after=(await requestRef.get()).data();
+   check(paid?.bill===before.reference&&paid.status==="demo_paid"&&after.status==="demo_completed"&&after.revision===before.revision+1,"atomic request fee settlement");
+   const expected={"birth-certificate":200,"marriage-certificate":200,"land-deed-copy":300,"police-clearance":1000,"vehicle-revenue-licence":1500}[service]*before.copies;
+   check(paid.amount===expected,"server fee uses reviewed copy count");
+  }
   await go("/pages/services/online/detail.html?id=birth-certificate");await contains("remoteDemoReceipt","Sample processing completed");
   await click("remoteDemoRefresh");await contains("remoteDemoReceipt","Sample processing completed");
   await go("/pages/dashboard/index.html");
   await wait("document.querySelectorAll(\"#dashRemoteRequests [data-remote-service]\").length===9","nine remote and preparation dashboard records");
   await contains("dashRemoteStatus","9 sample requests");
+  await contains("dashPaymentSummary","7 sample payments completed");
   for(const lang of ["si","ta","en"]){
    await evaluate("(()=>{const e=document.getElementById(\"hmLanguageSelect\");e.value="+JSON.stringify(lang)+";e.dispatchEvent(new Event(\"change\",{bubbles:true}));return true})()");
    await wait(id("dashRemoteHeadingText")+".textContent==="+JSON.stringify(guideData.remoteUi[lang].dashHeading),"localized remote dashboard");
@@ -341,6 +364,9 @@ async function main(){
   await go("/pages/services/online/detail.html?id=birth-certificate");
   await contains("remoteDemoStatus","Ready to submit");
   check(await evaluate(id("remoteDemoReceipt")+".hidden"),"other citizen cannot read receipt");
+  await contains("demoPaymentStatus","Sample bills verified");
+  check(await evaluate("!document.getElementById('demoPaymentbirth-certificate')"),"other citizen cannot read fee");
+  check(await feeDenied(earlyFee),"foreign fee settlement rejected");
   await logout();await login(citizen,"citizen");
   console.log("FUNCTIONAL_PASS: "+stage);
   stage="CITIZEN_REGISTRY";
@@ -438,7 +464,7 @@ async function main(){
   if(pipe){try{await Promise.race([pipe.send("Browser.close").catch(()=>{}),sleep(2000)]);}catch{}pipe.stop();}
   if(child?.pid&&child.exitCode===null&&child.signalCode===null){await Promise.race([exit,sleep(4000)]);if(child.exitCode===null&&child.signalCode===null){child.kill();await Promise.race([exit,sleep(4000)]);}}
   if(server?.listening)await new Promise(resolve=>server.close(resolve));
-  try{for(const uid of users){await db.collection("officers").doc(uid).delete();for(const service of ["traffic-fines","assessment-tax"])await db.collection("remoteDemoPayments").doc(uid).collection("bills").doc(service).delete();for(const service of ["birth-certificate","marriage-certificate","death-certificate","land-deed-copy","police-clearance","tin-registration","vehicle-revenue-licence","income-certificate","trade-licence"])await db.collection("remoteDemoRequests").doc(uid).collection("services").doc(service).delete();await auth.deleteUser(uid);}for(const snap of (await db.collection("remoteDemoReviewAudit").get()).docs)await snap.ref.delete();for(const department of ["department_police","department_inland_revenue","department_provincial_revenue","department_divisional_secretariat","department_local_government","department_registrar_general"])for(const snap of (await db.collection("remoteDemoQueues").doc(department).collection("pending").get()).docs)await snap.ref.delete();}finally{await deleteApp(admin);}
+  try{for(const uid of users){await db.collection("officers").doc(uid).delete();for(const service of ["traffic-fines","assessment-tax","birth-certificate","marriage-certificate","death-certificate","land-deed-copy","police-clearance","vehicle-revenue-licence"])await db.collection("remoteDemoPayments").doc(uid).collection("bills").doc(service).delete();for(const service of ["birth-certificate","marriage-certificate","death-certificate","land-deed-copy","police-clearance","tin-registration","vehicle-revenue-licence","income-certificate","trade-licence"])await db.collection("remoteDemoRequests").doc(uid).collection("services").doc(service).delete();await auth.deleteUser(uid);}for(const snap of (await db.collection("remoteDemoReviewAudit").get()).docs)await snap.ref.delete();for(const department of ["department_police","department_inland_revenue","department_provincial_revenue","department_divisional_secretariat","department_local_government","department_registrar_general"])for(const snap of (await db.collection("remoteDemoQueues").doc(department).collection("pending").get()).docs)await snap.ref.delete();}finally{await deleteApp(admin);}
   if(child?.pid&&child.exitCode===null&&child.signalCode===null)throw Error("BROWSER_CLEANUP_FAILED");
   fs.rmSync(profile,{recursive:true,force:true,maxRetries:5,retryDelay:300});
  }

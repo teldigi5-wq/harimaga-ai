@@ -32,7 +32,7 @@ export interface RemoteRecord {
   kind: CopyKind;
   copies: number;
   status: "received" | "in_review" | "correction_requested" |
-    "demo_completed" | "cancelled";
+    "awaiting_payment" | "demo_completed" | "cancelled";
   revision: number;
   prototype: true;
 }
@@ -93,7 +93,8 @@ export function validateRemoteRecord(
       typeof v.reference !== "string" ||
       !/^DEMO-[a-f0-9-]{36}$/.test(v.reference) ||
       !["received", "in_review", "correction_requested",
-        "demo_completed", "cancelled"].includes(v.status)) {
+        "awaiting_payment", "demo_completed", "cancelled"].includes(v.status) ||
+      (v.status === "awaiting_payment" && !hasDemoFee(service))) {
     throw new HttpsError("data-loss", "Demo record invalid.");
   }
   parseRemoteInput({service, action: "submit",
@@ -254,7 +255,8 @@ export function completeRemoteReview(
       !required.every((check, index) => checks[index] === check)) {
     throw new HttpsError("failed-precondition", "Review checks incomplete.");
   }
-  return {...record, status: "demo_completed", revision: nextRevision(record)};
+  return {...record, status: hasDemoFee(record.service) ?
+    "awaiting_payment" : "demo_completed", revision: nextRevision(record)};
 }
 
 function requireReviewRevision(
@@ -286,7 +288,32 @@ export function transitionRemoteReview(
 export const demoPaymentServices = Object.freeze([
   "traffic-fines", "assessment-tax",
 ] as const);
-export type DemoPaymentService = typeof demoPaymentServices[number];
+export const demoFeeServices = Object.freeze([
+  "birth-certificate", "marriage-certificate", "death-certificate",
+  "land-deed-copy", "police-clearance", "vehicle-revenue-licence",
+] as const);
+type FeeService = typeof demoFeeServices[number];
+export const allDemoPaymentServices = Object.freeze([
+  ...demoPaymentServices, ...demoFeeServices,
+]);
+export type DemoPaymentService = typeof allDemoPaymentServices[number];
+const feeAmounts: Readonly<Record<FeeService, number>> = Object.freeze({
+  "birth-certificate": 200,
+  "marriage-certificate": 200,
+  "death-certificate": 200,
+  "land-deed-copy": 300,
+  "police-clearance": 1000,
+  "vehicle-revenue-licence": 1500,
+});
+export function hasDemoFee(service: string): service is FeeService {
+  return demoFeeServices.some((id) => id === service);
+}
+export function completeRemotePayment(record: RemoteRecord): RemoteRecord {
+  if (!hasDemoFee(record.service) || record.status !== "awaiting_payment") {
+    throw new HttpsError("failed-precondition", "No approved sample fee.");
+  }
+  return {...record, status: "demo_completed", revision: nextRevision(record)};
+}
 
 const demoBills = Object.freeze({
   "traffic-fines": Object.freeze({bill: "SAMPLE-FINE-001", amount: 2500}),
@@ -317,19 +344,32 @@ export function parseDemoPaymentInput(raw: unknown): DemoPaymentInput | null {
   }
   const service = v.service as DemoPaymentService;
   if (v.action !== "payment_confirm" || Reflect.ownKeys(v).length !== 4 ||
-      !demoPaymentServices.includes(service) || v.ack !== true ||
-      v.bill !== demoBills[service].bill) return invalid();
+      !allDemoPaymentServices.includes(service) || v.ack !== true ||
+      typeof v.bill !== "string" ||
+      (hasDemoFee(service) ? !/^DEMO-[a-f0-9-]{36}$/.test(v.bill) :
+        v.bill !== demoBills[service].bill)) return invalid();
   return {action: "payment_confirm", service, bill: v.bill as string};
 }
-export function demoPaymentBill(service: DemoPaymentService): DemoPayment {
+export function demoPaymentBill(
+  service: DemoPaymentService, record?: RemoteRecord
+): DemoPayment {
+  if (hasDemoFee(service)) {
+    if (!record || record.service !== service ||
+        !["awaiting_payment", "demo_completed"].includes(record.status)) {
+      throw new HttpsError("failed-precondition", "No approved sample fee.");
+    }
+    return {service, bill: record.reference,
+      amount: feeAmounts[service] * record.copies, currency: "LKR",
+      status: "unpaid", receipt: null, paidAtMs: null, prototype: true};
+  }
   return {service, ...demoBills[service], currency: "LKR",
     status: "unpaid", receipt: null, paidAtMs: null, prototype: true};
 }
 export function validateDemoPayment(
-  raw: unknown, service: DemoPaymentService
+  raw: unknown, service: DemoPaymentService, record?: RemoteRecord
 ): DemoPayment {
   const v = raw as DemoPayment;
-  const bill = demoPaymentBill(service);
+  const bill = demoPaymentBill(service, record);
   if (!v || typeof v !== "object" ||
       Object.getPrototypeOf(v) !== Object.prototype ||
       Object.keys(v).length !== 8 || v.service !== service ||
@@ -344,9 +384,10 @@ export function validateDemoPayment(
   return v;
 }
 export function settleDemoPayment(
-  service: DemoPaymentService, previous: DemoPayment | null
+  service: DemoPaymentService, previous: DemoPayment | null,
+  record?: RemoteRecord
 ): DemoPayment {
-  if (previous) return validateDemoPayment(previous, service);
-  return {...demoPaymentBill(service), status: "demo_paid",
+  if (previous) return validateDemoPayment(previous, service, record);
+  return {...demoPaymentBill(service, record), status: "demo_paid",
     receipt: "DEMO-PAY-" + randomUUID(), paidAtMs: Date.now()};
 }
