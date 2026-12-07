@@ -247,3 +247,28 @@ test("every public service has a unique local image", () => {
     }
   }
 });
+
+test("all 35 services share explicit procedure evidence and distinct visit steps",()=>{
+ const data=require("../../../Frontend/data/services.json");
+ assert.equal(data.services.length,35);
+ for(const service of data.services){
+  const p=service.procedure;
+  assert.ok(["source_reviewed","partial","confirmation_required"].includes(p.status));
+  assert.equal(p.checkedOn,"2026-12-07");
+  const source=new URL(p.source);
+  assert.equal(source.protocol,"https:");
+  assert.equal(source.username+source.password+source.port,"");
+  assert.ok(/^(?:[a-z0-9-]+\.)*gov\.lk$/.test(source.hostname)||["govpay.lk","eservices.police.lk"].includes(source.hostname));
+  for(const field of ["eligibility","requiredDocuments","onlineSteps","physicalSteps"])assert.ok(service[field].length&&service[field].every(x=>typeof x==="string"&&x.trim()),service.id+field);
+ }
+ const by=id=>data.services.find(s=>s.id===id);
+ assert.match(by("national-id").physicalSteps.join(" "),/certifying officer/);
+ assert.match(by("vehicle-transfer").requiredDocuments.join(" "),/MTA 6 and MTA 8/);
+ assert.match(by("driving-licence").physicalSteps.join(" "),/practical test/);
+ assert.match(by("birth-certificate").physicalSteps.join(" "),/Overseas/);
+ assert.match(by("passport").onlineSteps.join(" "),/maintenance notice/);
+ assert.equal(by("income-certificate").procedure.status,"confirmation_required");
+ assert.equal(by("vehicle-revenue-licence").procedure.status,"partial");
+ assert.equal(by("trade-licence").procedure.scope,"local");
+ for(const lang of ["si","ta"])assert.deepEqual(Object.keys(data.procedureUi[lang]).sort(),Object.keys(data.procedureUi.en).sort());
+});

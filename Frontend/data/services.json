@@ -72,20 +72,19 @@
       "summary": "Prepare for the official procedure. Required verification remains with the authority.",
       "feeNote": "Check official source",
       "timelineNote": "Check official source",
-      "dedicatedPhysicalPage": "pages/services/physical/passport.html",
       "eligibility": [
-        "Confirm current eligibility with the responsible authority."
+        "Sri Lankan citizens; minors, renewals and overseas applicants have separate requirements."
       ],
       "requiredDocuments": [
-        "Review the official document list; do not upload real documents here."
+        "Original birth certificate and copy; NIC and copy where applicable; approved studio photo acknowledgement; existing passport if held."
       ],
       "onlineSteps": [
-        "Check the official application instructions",
-        "Prepare the originals and photograph arrangements required by the department",
-        "Confirm appointment and biometric requirements"
+        "Check official appointment availability; the online appointment page carries a maintenance notice.",
+        "Prepare the applicable application and original records."
       ],
       "physicalSteps": [
-        "Confirm attendance requirements with the responsible authority."
+        "Attend the designated passport office or authorized collection point.",
+        "Provide originals and fingerprints where required; follow official payment and dispatch instructions."
       ],
       "keywords": [
         "passport",
@@ -127,6 +126,12 @@
             "நேர ஒதுக்கீடு மற்றும் உயிரளவியல் தேவைகளை உறுதிப்படுத்தவும்"
           ]
         }
+      },
+      "procedure": {
+        "source": "https://www.immigration.gov.lk/pages_e.php?id=8",
+        "scope": "national",
+        "status": "source_reviewed",
+        "checkedOn": "2026-12-07"
       }
     },
     {
@@ -145,18 +150,18 @@
       "feeNote": "Check official source",
       "timelineNote": "Check official source",
       "eligibility": [
-        "Confirm current eligibility with the responsible authority."
+        "Select first issue, lost-card replacement or amendment; certifying officer depends on applicant category."
       ],
       "requiredDocuments": [
-        "Review the official document list; do not upload real documents here."
+        "Applicable DRP form, birth record and prescribed photograph acknowledgement.",
+        "Lost card: police complaint. Amendment: existing card and supporting evidence."
       ],
       "onlineSteps": [
-        "Identify whether you need a first card, replacement or amendment",
-        "Review DRP instructions and required certification",
-        "Arrange originals and contact the authorized local official"
+        "Read DRP category instructions and prepare records; online preparation does not issue an NIC."
       ],
       "physicalSteps": [
-        "Confirm attendance requirements with the responsible authority."
+        "Use the appropriate school, GN or estate certifying officer.",
+        "Obtain the DS countersignature where required; normal service forwards the application for DRP processing and postal delivery."
       ],
       "keywords": [
         "nic",
@@ -196,6 +201,12 @@
             "அசல் ஆவணங்களைத் தயார் செய்து அங்கீகரிக்கப்பட்ட உள்ளூர் அதிகாரியை அணுகவும்"
           ]
         }
+      },
+      "procedure": {
+        "source": "https://drp.gov.lk/en/normal.php",
+        "scope": "national",
+        "status": "source_reviewed",
+        "checkedOn": "2026-12-07"
       }
     },
     {
@@ -213,18 +224,19 @@
       "feeNote": "Check official source",
       "timelineNote": "Check official source",
       "eligibility": [
-        "Confirm current eligibility with the responsible authority."
+        "Request an existing registered birth record; overseas applicants follow the mission procedure."
       ],
       "requiredDocuments": [
-        "Review the official document list; do not upload real documents here."
+        "Birth registration details, division and available certificate reference.",
+        "Contact and delivery details required by eBMD."
       ],
       "onlineSteps": [
-        "Review the official certificate-copy service",
-        "Have the registration district and available reference ready for the official portal",
-        "Check delivery options and official fees"
+        "Choose birth certificate copy and enter registration details in eBMD.",
+        "Wait for official payment instructions, pay through the authorized channel and choose post or collection."
       ],
       "physicalSteps": [
-        "Confirm attendance requirements with the responsible authority."
+        "Collect from the designated Registrar Division if selected.",
+        "Overseas applicants confirm availability online and follow mission payment and collection instructions."
       ],
       "keywords": [
         "birth",
@@ -263,6 +275,12 @@
             "பெறுவதற்கான முறைகளையும் அதிகாரப்பூர்வ கட்டணங்களையும் சரிபார்க்கவும்"
           ]
         }
+      },
+      "procedure": {
+        "source": "https://www.rgd.gov.lk/web/index.php/en/e-services/e-bmd/request-certified-copies-of-birth-marriage-and-death-certificates-online",
+        "scope": "domestic",
+        "status": "source_reviewed",
+        "checkedOn": "2026-12-07"
       }
     },
     {
@@ -281,18 +299,19 @@
       "feeNote": "Check official source",
       "timelineNote": "Check official source",
       "eligibility": [
-        "Confirm current eligibility with the responsible authority."
+        "New light-vehicle licence: written test from age 17; practical from age 18 and at least three months after learner permit. Other classes and renewals differ."
       ],
       "requiredDocuments": [
-        "Review the official document list; do not upload real documents here."
+        "NIC or accepted identification and required birth record.",
+        "Current NTMI medical certificate within the prescribed validity period."
       ],
       "onlineSteps": [
-        "Check requirements for your licence category",
-        "Arrange required medical examination and tests",
-        "Use the official appointment service where available"
+        "Check first-time or renewal requirements and official appointment availability.",
+        "Arrange medical examination; online preparation cannot replace examinations."
       ],
       "physicalSteps": [
-        "Confirm attendance requirements with the responsible authority."
+        "For a new light-vehicle licence, pass the written test to obtain the learner permit.",
+        "After meeting the age and waiting-period requirements, pass the practical test. Follow separate renewal instructions when renewing."
       ],
       "keywords": [
         "driving",
@@ -334,6 +353,12 @@
             "கிடைக்கும் இடங்களில் அதிகாரப்பூர்வ நேர ஒதுக்கீட்டுச் சேவையைப் பயன்படுத்தவும்"
           ]
         }
+      },
+      "procedure": {
+        "source": "https://dmt.gov.lk/index.php?id=48&lang=en&option=com_content&view=article",
+        "scope": "national",
+        "status": "source_reviewed",
+        "checkedOn": "2026-12-07"
       }
     },
     {
@@ -351,18 +376,19 @@
       "feeNote": "Check official source",
       "timelineNote": "Check official source",
       "eligibility": [
-        "Confirm current eligibility with the responsible authority."
+        "Request an existing registered marriage; overseas applicants follow the mission procedure."
       ],
       "requiredDocuments": [
-        "Review the official document list; do not upload real documents here."
+        "Marriage registration details, division and available reference.",
+        "Contact and delivery details required by eBMD."
       ],
       "onlineSteps": [
-        "Review the official copy service",
-        "Prepare the available registration reference for the official portal",
-        "Check delivery options"
+        "Choose marriage certificate copy and enter registration details in eBMD.",
+        "Follow official payment instructions and select post or collection."
       ],
       "physicalSteps": [
-        "Confirm attendance requirements with the responsible authority."
+        "Collect from the designated Registrar Division if selected.",
+        "Overseas applicants follow mission payment and collection instructions."
       ],
       "keywords": [
         "marriage",
@@ -401,6 +427,12 @@
             "பெறுவதற்கான முறைகளைச் சரிபார்க்கவும்"
           ]
         }
+      },
+      "procedure": {
+        "source": "https://www.rgd.gov.lk/web/index.php/en/e-services/e-bmd/request-certified-copies-of-birth-marriage-and-death-certificates-online",
+        "scope": "domestic",
+        "status": "source_reviewed",
+        "checkedOn": "2026-12-07"
       }
     },
     {
@@ -418,18 +450,18 @@
       "feeNote": "Check official source",
       "timelineNote": "Check official source",
       "eligibility": [
-        "Confirm current eligibility with the responsible authority."
+        "Applicants needing Sri Lankan police clearance; verify the applicable application category."
       ],
       "requiredDocuments": [
-        "Review the official document list; do not upload real documents here."
+        "NIC or foreign passport as applicable.",
+        "Accurate identity and residence details requested by the Police website."
       ],
       "onlineSteps": [
-        "Find police clearance in the official directory",
-        "Read the authority’s requirements",
-        "Submit information only through the official service"
+        "Use Police e-Services to submit the correct application type.",
+        "Follow official payment and tracking instructions; Police obtains reports before issuance."
       ],
       "physicalSteps": [
-        "Confirm attendance requirements with the responsible authority."
+        "Contact the Clearance Branch if further verification or corrections are requested."
       ],
       "keywords": [
         "police",
@@ -468,6 +500,12 @@
             "தகவல்களை அதிகாரப்பூர்வ சேவையின் மூலம் மட்டுமே சமர்ப்பிக்கவும்"
           ]
         }
+      },
+      "procedure": {
+        "source": "https://www.police.lk/?p=21493",
+        "scope": "national",
+        "status": "source_reviewed",
+        "checkedOn": "2026-12-07"
       }
     },
     {
@@ -485,18 +523,18 @@
       "feeNote": "Check official source",
       "timelineNote": "Check official source",
       "eligibility": [
-        "Confirm current eligibility with the responsible authority."
+        "Individuals or entities seeking taxpayer registration; tax-type registration may be separate."
       ],
       "requiredDocuments": [
-        "Review the official document list; do not upload real documents here."
+        "Applicable NIC or passport and supporting identity/address evidence.",
+        "Entity registration and representative documents where applicable."
       ],
       "onlineSteps": [
-        "Find Inland Revenue in the official directory",
-        "Review registration requirements",
-        "Enter tax details only on the official service"
+        "Choose Taxpayer Registration in IRD e-Services and the correct taxpayer type.",
+        "Submit required evidence to IRD and follow its confirmation instructions."
       ],
       "physicalSteps": [
-        "Confirm attendance requirements with the responsible authority."
+        "Use IRD's in-person or postal route if online registration cannot be completed."
       ],
       "keywords": [
         "tin",
@@ -536,6 +574,12 @@
             "வரித் தகவல்களை அதிகாரப்பூர்வ சேவையில் மட்டுமே உள்ளிடவும்"
           ]
         }
+      },
+      "procedure": {
+        "source": "https://www.ird.gov.lk/en/eservices/sitepages/registration.aspx",
+        "scope": "national",
+        "status": "source_reviewed",
+        "checkedOn": "2026-12-07"
       }
     },
     {
@@ -553,18 +597,19 @@
       "feeNote": "Check official source",
       "timelineNote": "Check official source",
       "eligibility": [
-        "Confirm current eligibility with the responsible authority."
+        "Eligible vehicle categories and participating renewal arrangements; verify service availability."
       ],
       "requiredDocuments": [
-        "Review the official document list; do not upload real documents here."
+        "Vehicle registration details and valid insurance.",
+        "Emission and fitness certificates where applicable."
       ],
       "onlineSteps": [
-        "Check vehicle and province eligibility",
-        "Check insurance and emission requirements",
-        "Confirm service availability before paying"
+        "Confirm vehicle details and certificate validity through eRevenue Licence.",
+        "Confirm the fee and payment options; retain the official receipt or licence."
       ],
       "physicalSteps": [
-        "Confirm attendance requirements with the responsible authority."
+        "Obtain missing emissions or fitness certification first.",
+        "Contact the relevant provincial revenue authority if online renewal is unavailable."
       ],
       "keywords": [
         "vehicle",
@@ -604,6 +649,12 @@
             "பணம் செலுத்தும் முன் சேவை கிடைப்பதை உறுதிப்படுத்தவும்"
           ]
         }
+      },
+      "procedure": {
+        "source": "https://web.erl2.gov.lk/Faq?ln=en",
+        "scope": "indexed",
+        "status": "partial",
+        "checkedOn": "2026-12-07"
       }
     },
     {
@@ -622,18 +673,19 @@
       "feeNote": "Check official source",
       "timelineNote": "Check official source",
       "eligibility": [
-        "Confirm current eligibility with the responsible authority."
+        "Depends on place, timing and whether registration or correction is sought."
       ],
       "requiredDocuments": [
-        "Review the official document list; do not upload real documents here."
+        "Birth evidence such as hospital record; other registrar-specified documents.",
+        "Delayed or corrected records may need additional evidence."
       ],
       "onlineSteps": [
-        "Contact the registrar about registration or correction",
-        "Check required supporting records and certifications",
-        "Arrange official attendance or review"
+        "Identify birth registration division and correct category.",
+        "Read RGD instructions before attendance."
       ],
       "physicalSteps": [
-        "Confirm attendance requirements with the responsible authority."
+        "Contact Birth Registrar or Additional District Registrar.",
+        "Present evidence and follow applicable registration or correction procedure."
       ],
       "keywords": [
         "birth registration & amendments"
@@ -667,6 +719,12 @@
             "அதிகாரப்பூர்வ வருகை அல்லது பரிசீலனைக்கு ஏற்பாடு செய்யவும்"
           ]
         }
+      },
+      "procedure": {
+        "source": "https://www.rgd.gov.lk/web/index.php/en/services/civil-registration/birth",
+        "scope": "national",
+        "status": "source_reviewed",
+        "checkedOn": "2026-12-07"
       }
     },
     {
@@ -685,18 +743,19 @@
       "feeNote": "Check official source",
       "timelineNote": "Check official source",
       "eligibility": [
-        "Confirm current eligibility with the responsible authority."
+        "Registered vehicle transfer; supporting documents depend on ownership, lease and transfer circumstances."
       ],
       "requiredDocuments": [
-        "Review the official document list; do not upload real documents here."
+        "MTA 6 and MTA 8, registration certificate and valid revenue licence.",
+        "Transferee NIC, required certified photograph and consent records; mortgage or lease release if applicable."
       ],
       "onlineSteps": [
-        "Check the official transfer instructions",
-        "Confirm required originals and signatures",
-        "Complete ownership verification through the official process"
+        "Read DMT transfer instructions and prepare signed copies.",
+        "Check the responsible transfer counter and applicable supporting evidence."
       ],
       "physicalSteps": [
-        "Confirm attendance requirements with the responsible authority."
+        "Transferor forwards required MTA 6 copy; transferee submits relevant MTA 6 and MTA 8 copies to DMT.",
+        "Obtain official acknowledgement and await departmental processing."
       ],
       "keywords": [
         "vehicle ownership transfer"
@@ -730,6 +789,12 @@
             "அதிகாரப்பூர்வ நடைமுறையில் உரிமைச் சரிபார்ப்பை முடிக்கவும்"
           ]
         }
+      },
+      "procedure": {
+        "source": "https://dmt.gov.lk/index.php?Itemid=148&id=24&lang=en&option=com_content&view=article",
+        "scope": "national",
+        "status": "source_reviewed",
+        "checkedOn": "2026-12-07"
       }
     },
     {
@@ -748,18 +813,19 @@
       "feeNote": "Check official source",
       "timelineNote": "Check official source",
       "eligibility": [
-        "Confirm current eligibility with the responsible authority."
+        "Deed and title registration differ; linked instructions concern title-registered land."
       ],
       "requiredDocuments": [
-        "Review the official document list; do not upload real documents here."
+        "Existing deed or title records and supporting records requested by the notary.",
+        "Instrument prepared and attested by authorized notary."
       ],
       "onlineSteps": [
-        "Identify the relevant land or title authority",
-        "Consult an authorized notary about the transaction",
-        "Complete signing and registration through authorized channels"
+        "Determine applicable registry procedure with a notary.",
+        "Prepare legally required instrument through that professional."
       ],
       "physicalSteps": [
-        "Confirm attendance requirements with the responsible authority."
+        "Complete applicable execution and attestation.",
+        "Submit through the relevant registry as directed by the notary."
       ],
       "keywords": [
         "land ownership transfer"
@@ -793,6 +859,12 @@
             "அங்கீகரிக்கப்பட்ட வழிகளில் கையொப்பமிடுதல் மற்றும் பதிவை முடிக்கவும்"
           ]
         }
+      },
+      "procedure": {
+        "source": "https://rgd.gov.lk/web/index.php/en/services/document-land-registration/title/transactions",
+        "scope": "national",
+        "status": "source_reviewed",
+        "checkedOn": "2026-12-07"
       }
     },
     {
@@ -810,18 +882,19 @@
       "feeNote": "Check official source",
       "timelineNote": "Check official source",
       "eligibility": [
-        "Confirm current eligibility with the responsible authority."
+        "Request an existing registered death record; overseas applicants follow the mission procedure."
       ],
       "requiredDocuments": [
-        "Review the official document list; do not upload real documents here."
+        "Death registration details and available certificate reference.",
+        "Contact and delivery details required by eBMD."
       ],
       "onlineSteps": [
-        "Review the official certificate-copy service",
-        "Have available registration details ready for the official portal",
-        "Confirm delivery options and fees"
+        "Choose death certificate copy and enter requested details.",
+        "Follow official payment instructions and choose post or collection."
       ],
       "physicalSteps": [
-        "Confirm attendance requirements with the responsible authority."
+        "Collect from the relevant Registrar Division if selected.",
+        "Overseas applicants follow mission instructions; domestic online payment is not the overseas procedure."
       ],
       "keywords": [
         "death certificate certified copy"
@@ -855,6 +928,12 @@
             "பெறுவதற்கான முறைகளையும் கட்டணங்களையும் உறுதிப்படுத்தவும்"
           ]
         }
+      },
+      "procedure": {
+        "source": "https://www.rgd.gov.lk/web/index.php/en/e-services/e-bmd/request-certified-copies-of-birth-marriage-and-death-certificates-online",
+        "scope": "domestic",
+        "status": "source_reviewed",
+        "checkedOn": "2026-12-07"
       }
     },
     {
@@ -872,18 +951,19 @@
       "feeNote": "Check official source",
       "timelineNote": "Check official source",
       "eligibility": [
-        "Confirm current eligibility with the responsible authority."
+        "Request copies of existing deeds or extracts, not a transfer of ownership."
       ],
       "requiredDocuments": [
-        "Review the official document list; do not upload real documents here."
+        "Document type and available land registration reference.",
+        "Contact and delivery information requested by the official portal."
       ],
       "onlineSteps": [
-        "Identify the deed or extract copy you need",
-        "Locate the registration reference for the official portal",
-        "Review official delivery options"
+        "Choose the relevant registry and document type in the Land portal.",
+        "Submit details, follow official payment notice and choose speed post or registry collection."
       ],
       "physicalSteps": [
-        "Confirm attendance requirements with the responsible authority."
+        "Collect from the receiving Land Registry if selected.",
+        "Contact the registry if the record reference is missing."
       ],
       "keywords": [
         "land deed & extract copies"
@@ -917,6 +997,12 @@
             "அதிகாரப்பூர்வ பெறும் முறைகளைப் பார்க்கவும்"
           ]
         }
+      },
+      "procedure": {
+        "source": "https://www.rgd.gov.lk/web/index.php/en/e-services/e-bmd/request-deed-and-extract-copies-via-online-platform",
+        "scope": "national",
+        "status": "source_reviewed",
+        "checkedOn": "2026-12-07"
       }
     },
     {
@@ -934,18 +1020,18 @@
       "feeNote": "Check official source",
       "timelineNote": "Check official source",
       "eligibility": [
-        "Confirm current eligibility with the responsible authority."
+        "Only Police traffic spot fines supported by GovPay."
       ],
       "requiredDocuments": [
-        "Review the official document list; do not upload real documents here."
+        "Official fine notice and reference.",
+        "Participating bank or payment app; never enter bank credentials in HARIMAGA."
       ],
       "onlineSteps": [
-        "Check whether your fine and police division are supported",
-        "Read official GovPay instructions",
-        "Pay only via an authorized payment channel"
+        "In the participating bank/payment app, select GovPay under payments.",
+        "Choose Sri Lanka Police and Traffic Fine, enter requested details, verify and pay."
       ],
       "physicalSteps": [
-        "Confirm attendance requirements with the responsible authority."
+        "Follow Police instructions for any remaining licence collection or unsupported fine procedure."
       ],
       "keywords": [
         "traffic fine payment guidance"
@@ -979,6 +1065,12 @@
             "அங்கீகரிக்கப்பட்ட கட்டண வழியில் மட்டுமே பணம் செலுத்தவும்"
           ]
         }
+      },
+      "procedure": {
+        "source": "https://govpay.lk/en/spot-fine",
+        "scope": "national",
+        "status": "source_reviewed",
+        "checkedOn": "2026-12-07"
       }
     },
     {
@@ -996,18 +1088,17 @@
       "feeNote": "Check official source",
       "timelineNote": "Check official source",
       "eligibility": [
-        "Confirm current eligibility with the responsible authority."
+        "Hospital-specific booking and attendance; remote booking not verified."
       ],
       "requiredDocuments": [
-        "Review the official document list; do not upload real documents here."
+        "Ask hospital about booking information or referral."
       ],
       "onlineSteps": [
-        "Contact the hospital to confirm appointment options",
-        "Check availability and booking conditions",
-        "Use hospital channels for bookings and medical information"
+        "Confirm availability through hospital's published channel.",
+        "Do not enter medical data here."
       ],
       "physicalSteps": [
-        "Confirm attendance requirements with the responsible authority."
+        "Attend hospital if booked; follow its instructions."
       ],
       "keywords": [
         "medical appointment guidance"
@@ -1041,6 +1132,12 @@
             "முன்பதிவு மற்றும் மருத்துவத் தகவல்களுக்கு மருத்துவமனையின் அதிகாரப்பூர்வ வழிகளைப் பயன்படுத்தவும்"
           ]
         }
+      },
+      "procedure": {
+        "source": "https://sjgh.health.gov.lk/terms-conditions.php",
+        "scope": "pending",
+        "status": "confirmation_required",
+        "checkedOn": "2026-12-07"
       }
     },
     {
@@ -1059,18 +1156,17 @@
       "feeNote": "Check official source",
       "timelineNote": "Check official source",
       "eligibility": [
-        "Confirm current eligibility with the responsible authority."
+        "Ministry source concerns commissioners; specific declaration depends on purpose."
       ],
       "requiredDocuments": [
-        "Review the official document list; do not upload real documents here."
+        "Ask receiving authority which declaration and identity evidence are required."
       ],
       "onlineSteps": [
-        "Discuss the declaration with an authorized professional",
-        "Check who may authenticate it",
-        "Complete witnessing or attestation through authorized channels"
+        "Confirm declaration and authorized person.",
+        "Prepare content with appropriate professional."
       ],
       "physicalSteps": [
-        "Confirm attendance requirements with the responsible authority."
+        "Complete signature, oath or attestation through authorized person; HARIMAGA cannot attest."
       ],
       "keywords": [
         "statutory declarations & affidavits"
@@ -1104,6 +1200,12 @@
             "அங்கீகரிக்கப்பட்ட வழிகளில் சாட்சியமிடுதல் அல்லது சான்றளிப்பை முடிக்கவும்"
           ]
         }
+      },
+      "procedure": {
+        "source": "https://moj.gov.lk/index.php/en/statutory-appointments/commissioner-for-oaths",
+        "scope": "limited",
+        "status": "partial",
+        "checkedOn": "2026-12-07"
       }
     },
     {
@@ -1122,18 +1224,17 @@
       "feeNote": "Check official source",
       "timelineNote": "Check official source",
       "eligibility": [
-        "Confirm current eligibility with the responsible authority."
+        "Linked guidance concerns consular authentication, not every local issuance case."
       ],
       "requiredDocuments": [
-        "Review the official document list; do not upload real documents here."
+        "Confirm residence evidence accepted by GN and any required DS certification."
       ],
       "onlineSteps": [
-        "Ask your GN which residence certification is appropriate for your purpose.",
-        "Confirm supporting residence evidence with the relevant officer.",
-        "Arrange GN certification and DS attestation where required."
+        "Identify GN division and purpose.",
+        "Confirm evidence and local procedure."
       ],
       "physicalSteps": [
-        "Confirm attendance requirements with the responsible authority."
+        "Request appropriate GN certification; arrange DS attestation if needed."
       ],
       "keywords": [
         "gn residence certificate",
@@ -1170,6 +1271,12 @@
             "தேவைப்பட்டால் கிராம அலுவலர் மற்றும் பிரதேச செயலாளர் சான்றளிப்புக்கு ஏற்பாடு செய்யவும்."
           ]
         }
+      },
+      "procedure": {
+        "source": "https://www.mfa.gov.lk/grama-niladari-certificates",
+        "scope": "limited",
+        "status": "partial",
+        "checkedOn": "2026-12-07"
       }
     },
     {
@@ -1188,18 +1295,17 @@
       "feeNote": "Check official source",
       "timelineNote": "Check official source",
       "eligibility": [
-        "Confirm current eligibility with the responsible authority."
+        "Detailed local eligibility and requirements remain unverified."
       ],
       "requiredDocuments": [
-        "Review the official document list; do not upload real documents here."
+        "Ask DS which income evidence and GN recommendation are required."
       ],
       "onlineSteps": [
-        "Identify your local Divisional Secretariat and the certificate purpose.",
-        "Ask the office about the required evidence and GN recommendation.",
-        "Confirm the applicable submission and review process; the linked charter is an example from Haputale."
+        "Identify local DS and purpose.",
+        "Confirm form and acceptable income evidence."
       ],
       "physicalSteps": [
-        "Confirm attendance requirements with the responsible authority."
+        "Arrange official submission and review; a prototype preparation review is not an income certificate."
       ],
       "keywords": [
         "ds income certificate",
@@ -1236,6 +1342,12 @@
             "சமர்ப்பிக்கும் முறையை உறுதிப்படுத்தவும். இணைப்பு ஹப்புத்தளை செயலகத்தின் எடுத்துக்காட்டு."
           ]
         }
+      },
+      "procedure": {
+        "source": "https://www.haputale.ds.gov.lk/index.php/en/",
+        "scope": "pending",
+        "status": "confirmation_required",
+        "checkedOn": "2026-12-07"
       }
     },
     {
@@ -1254,18 +1366,19 @@
       "feeNote": "Check official source",
       "timelineNote": "Check official source",
       "eligibility": [
-        "Confirm current eligibility with the responsible authority."
+        "Central Province example; provinces and entity types differ."
       ],
       "requiredDocuments": [
-        "Review the official document list; do not upload real documents here."
+        "Applicable business-name form and business particulars.",
+        "Confirm required local evidence and GN recommendation."
       ],
       "onlineSteps": [
-        "Identify the province and the Divisional Secretariat where the business is located.",
-        "Check the province-specific registration process and GN documentation.",
-        "Confirm the official application route; the linked guidance applies to Central Province."
+        "Identify correct provincial authority and business type.",
+        "Obtain application and confirm records."
       ],
       "physicalSteps": [
-        "Confirm attendance requirements with the responsible authority."
+        "Submit to provincial authority or designated DS channel.",
+        "Follow official review and certificate collection instructions."
       ],
       "keywords": [
         "business name registration",
@@ -1302,6 +1415,12 @@
             "அதிகாரப்பூர்வ விண்ணப்ப முறையை உறுதிப்படுத்தவும். இணைப்பு மத்திய மாகாணத்துக்குரியது."
           ]
         }
+      },
+      "procedure": {
+        "source": "https://tourism.cp.gov.lk/en/tourism-business-registration",
+        "scope": "local",
+        "status": "source_reviewed",
+        "checkedOn": "2026-12-07"
       }
     },
     {
@@ -1320,18 +1439,19 @@
       "feeNote": "Check official source",
       "timelineNote": "Check official source",
       "eligibility": [
-        "Confirm current eligibility with the responsible authority."
+        "NIC applicants requiring authorized certification."
       ],
       "requiredDocuments": [
-        "Review the official document list; do not upload real documents here."
+        "DRP form and originals for selected category.",
+        "Photo acknowledgement and category-specific evidence."
       ],
       "onlineSteps": [
-        "Identify whether the NIC application requires certification by the GN or another authorized official.",
-        "Check the DRP requirements for your application category.",
-        "Arrange the required certification through the appropriate official; do not submit real identity data here."
+        "Confirm category and appropriate certifying officer.",
+        "Prepare records for certification."
       ],
       "physicalSteps": [
-        "Confirm attendance requirements with the responsible authority."
+        "Meet certifying officer and obtain DS countersignature where applicable.",
+        "Follow official forwarding and identity verification procedure."
       ],
       "keywords": [
         "gn / ds nic endorsement",
@@ -1368,6 +1488,12 @@
             "சம்பந்தப்பட்ட அலுவலரின் சான்றளிப்புக்கு ஏற்பாடு செய்யவும். உண்மையான அடையாளத் தகவலை இங்கு சமர்ப்பிக்க வேண்டாம்."
           ]
         }
+      },
+      "procedure": {
+        "source": "https://drp.gov.lk/en/normal.php",
+        "scope": "national",
+        "status": "source_reviewed",
+        "checkedOn": "2026-12-07"
       }
     },
     {
@@ -1385,18 +1511,18 @@
       "feeNote": "Check official source",
       "timelineNote": "Check official source",
       "eligibility": [
-        "Confirm current eligibility with the responsible authority."
+        "Only councils and accounts supporting online assessment payments."
       ],
       "requiredDocuments": [
-        "Review the official document list; do not upload real documents here."
+        "Assessment notice and council account reference.",
+        "Colombo example additionally requests street and assessment number."
       ],
       "onlineSteps": [
-        "Find e-Local Government assessment tax payment in the official services directory.",
-        "Confirm that your council and assessment account support online payment.",
-        "Pay and obtain the official receipt through the authorized channel only."
+        "Select the relevant council payment service from the official directory.",
+        "Verify account and amount, pay through the authorized channel and retain official receipt."
       ],
       "physicalSteps": [
-        "Confirm attendance requirements with the responsible authority."
+        "Contact council revenue section for discrepancies or unsupported accounts."
       ],
       "keywords": [
         "council assessment tax payment",
@@ -1433,6 +1559,12 @@
             "அங்கீகரிக்கப்பட்ட வழியில் மட்டும் செலுத்தி அதிகாரப்பூர்வ ரசீதைப் பெறவும்."
           ]
         }
+      },
+      "procedure": {
+        "source": "https://www.gov.lk/government/eservices",
+        "scope": "local",
+        "status": "source_reviewed",
+        "checkedOn": "2026-12-07"
       }
     },
     {
@@ -1451,18 +1583,19 @@
       "feeNote": "Check official source",
       "timelineNote": "Check official source",
       "eligibility": [
-        "Confirm current eligibility with the responsible authority."
+        "Colombo example only; verify council, premises and trade category."
       ],
       "requiredDocuments": [
-        "Review the official document list; do not upload real documents here."
+        "Council application and business/premises records.",
+        "Health, fire, planning or other clearances where applicable."
       ],
       "onlineSteps": [
-        "Identify the council responsible for your business premises.",
-        "Ask about the relevant trade category and health, fire or planning checks.",
-        "Arrange the official review or inspection; the linked procedure is specific to Colombo Municipal Council."
+        "Identify council and trade category; obtain its application.",
+        "Prepare supporting records; online submission does not replace inspections."
       ],
       "physicalSteps": [
-        "Confirm attendance requirements with the responsible authority."
+        "Submit to council and arrange required inspections.",
+        "Pay official licence fee and collect licence as directed after approval."
       ],
       "keywords": [
         "trade licence application & renewal",
@@ -1499,6 +1632,12 @@
             "அதிகாரப்பூர்வ பரிசீலனை அல்லது ஆய்வுக்கு ஏற்பாடு செய்யவும். இணைப்பு கொழும்பு மாநகர சபைக்குரியது."
           ]
         }
+      },
+      "procedure": {
+        "source": "https://www.colombo.mc.gov.lk/obtain-trade-license.php",
+        "scope": "local",
+        "status": "source_reviewed",
+        "checkedOn": "2026-12-07"
       }
     },
     {
@@ -1517,18 +1656,17 @@
       "feeNote": "Check official source",
       "timelineNote": "Check official source",
       "eligibility": [
-        "Confirm current eligibility with the responsible authority."
+        "Colombo example; council jurisdiction and requirements vary."
       ],
       "requiredDocuments": [
-        "Review the official document list; do not upload real documents here."
+        "Survey plan and relevant property documents as specified."
       ],
       "onlineSteps": [
-        "Identify the council responsible for the property.",
-        "Confirm the survey plan and supporting information required by that council.",
-        "Use the council's official certificate process; the linked example is for Colombo."
+        "Identify council and obtain applicable form.",
+        "Confirm plan requirements and fee."
       ],
       "physicalSteps": [
-        "Confirm attendance requirements with the responsible authority."
+        "Submit application and plans; arrange verification as directed."
       ],
       "keywords": [
         "street line & building line certificates",
@@ -1565,6 +1703,12 @@
             "சபையின் அதிகாரப்பூர்வ சான்றிதழ் நடைமுறையைப் பயன்படுத்தவும். இணைப்பு கொழும்புக்கான எடுத்துக்காட்டு."
           ]
         }
+      },
+      "procedure": {
+        "source": "https://www.colombo.mc.gov.lk/building-application.php",
+        "scope": "local",
+        "status": "source_reviewed",
+        "checkedOn": "2026-12-07"
       }
     },
     {
@@ -1583,18 +1727,19 @@
       "feeNote": "Check official source",
       "timelineNote": "Check official source",
       "eligibility": [
-        "Confirm current eligibility with the responsible authority."
+        "Colombo example; planning jurisdiction depends on development."
       ],
       "requiredDocuments": [
-        "Review the official document list; do not upload real documents here."
+        "Completed application, professional building plans, survey/property documents.",
+        "Applicable clearances specified by authority."
       ],
       "onlineSteps": [
-        "Find the planning authority responsible for the site.",
-        "Consult a qualified professional about the required plans and supporting documents.",
-        "Submit only through the official planning process; approval and inspections remain with the authority."
+        "Confirm planning jurisdiction, obtain plans and check clearances.",
+        "Use official submission route; preparation is not approval."
       ],
       "physicalSteps": [
-        "Confirm attendance requirements with the responsible authority."
+        "Submit records and respond to technical review or inspections.",
+        "Obtain official permit before work requiring it."
       ],
       "keywords": [
         "building plan approval",
@@ -1631,6 +1776,12 @@
             "அதிகாரப்பூர்வ திட்டமிடல் நடைமுறையில் மட்டும் சமர்ப்பிக்கவும். அங்கீகாரமும் ஆய்வும் அதிகார அமைப்பின் பொறுப்பு."
           ]
         }
+      },
+      "procedure": {
+        "source": "https://www.colombo.mc.gov.lk/building-permit.php",
+        "scope": "local",
+        "status": "source_reviewed",
+        "checkedOn": "2026-12-07"
       }
     },
     {
@@ -1649,18 +1800,19 @@
       "feeNote": "Check official source",
       "timelineNote": "Check official source",
       "eligibility": [
-        "Confirm current eligibility with the responsible authority."
+        "Colombo example; authority determines conformity."
       ],
       "requiredDocuments": [
-        "Review the official document list; do not upload real documents here."
+        "Approved plan or permit and completion confirmations.",
+        "Required supporting certificates and records."
       ],
       "onlineSteps": [
-        "Identify the authority that approved the building plan.",
-        "Ask about the conformity certificate and evidence or inspection requirements.",
-        "Complete the authority's official verification; HARIMAGA cannot certify conformity."
+        "Check conformity application and completion documentation.",
+        "Arrange required professional confirmations."
       ],
       "physicalSteps": [
-        "Confirm attendance requirements with the responsible authority."
+        "Submit supporting records and arrange official inspection if required.",
+        "Only authority can issue conformity certificate."
       ],
       "keywords": [
         "building certificate of conformity",
@@ -1697,6 +1849,12 @@
             "அதிகார அமைப்பின் சரிபார்ப்பை முடிக்கவும். HARIMAGA இணக்கத்தைச் சான்றளிக்காது."
           ]
         }
+      },
+      "procedure": {
+        "source": "https://www.colombo.mc.gov.lk/building-permit.php",
+        "scope": "local",
+        "status": "source_reviewed",
+        "checkedOn": "2026-12-07"
       }
     },
     {
@@ -1715,18 +1873,19 @@
       "feeNote": "Check official source",
       "timelineNote": "Check official source",
       "eligibility": [
-        "Confirm current eligibility with the responsible authority."
+        "Eligibility and evidence differ by assistance programme."
       ],
       "requiredDocuments": [
-        "Review the official document list; do not upload real documents here."
+        "Relevant application and evidence requested by social services.",
+        "Medical evidence where required; never upload actual medical data here."
       ],
       "onlineSteps": [
-        "Find the assistance programme relevant to your circumstances.",
-        "Ask your local social services officer about eligibility and supporting evidence.",
-        "Arrange official assessment and registration; do not share medical records here."
+        "Identify relevant programme.",
+        "Ask local social services officer about evidence."
       ],
       "physicalSteps": [
-        "Confirm attendance requirements with the responsible authority."
+        "Meet social services officer and complete application and registration.",
+        "Follow official assessment and approval."
       ],
       "keywords": [
         "disability assistance",
@@ -1763,6 +1922,12 @@
             "அதிகாரப்பூர்வ மதிப்பீட்டுக்கும் பதிவுக்கும் ஏற்பாடு செய்யவும். மருத்துவப் பதிவுகளை இங்கு பகிர வேண்டாம்."
           ]
         }
+      },
+      "procedure": {
+        "source": "https://nspd.gov.lk/index.php/services",
+        "scope": "national",
+        "status": "source_reviewed",
+        "checkedOn": "2026-12-07"
       }
     },
     {
@@ -1781,18 +1946,17 @@
       "feeNote": "Check official source",
       "timelineNote": "Check official source",
       "eligibility": [
-        "Confirm current eligibility with the responsible authority."
+        "Published programmes are targeted; eligibility for every student is not established."
       ],
       "requiredDocuments": [
-        "Review the official document list; do not upload real documents here."
+        "Confirm education, income and programme-specific evidence."
       ],
       "onlineSteps": [
-        "Review the President's Fund educational assistance programmes.",
-        "Ask the local Divisional Secretariat which programme and forms apply.",
-        "Submit supporting evidence only through the authorized process; no award is guaranteed."
+        "Identify relevant programme and eligibility.",
+        "Obtain official application and confirm submission channel."
       ],
       "physicalSteps": [
-        "Confirm attendance requirements with the responsible authority."
+        "Attend designated office only if required; follow official review instructions."
       ],
       "keywords": [
         "educational assistance",
@@ -1829,6 +1993,12 @@
             "அங்கீகரிக்கப்பட்ட நடைமுறையில் மட்டுமே ஆதாரங்களைச் சமர்ப்பிக்கவும். உதவி உறுதி செய்யப்படவில்லை."
           ]
         }
+      },
+      "procedure": {
+        "source": "https://www.presidentsfund.gov.lk/services/non-medical-services/",
+        "scope": "limited",
+        "status": "partial",
+        "checkedOn": "2026-12-07"
       }
     },
     {
@@ -1846,18 +2016,17 @@
       "feeNote": "Check official source",
       "timelineNote": "Check official source",
       "eligibility": [
-        "Confirm current eligibility with the responsible authority."
+        "Colombo-specific information; current schedules not independently verified."
       ],
       "requiredDocuments": [
-        "Review the official document list; do not upload real documents here."
+        "Identify local council and street using its official information."
       ],
       "onlineSteps": [
-        "Identify the local authority serving your area.",
-        "Check the collection information for your street; the linked schedule is for Colombo.",
-        "Confirm collection arrangements with your council if the published information is unclear."
+        "Check published collection information.",
+        "Contact council if schedule unavailable."
       ],
       "physicalSteps": [
-        "Confirm attendance requirements with the responsible authority."
+        "No visit is inherently needed to read information; contact council if necessary."
       ],
       "keywords": [
         "waste collection information",
@@ -1894,6 +2063,12 @@
             "வெளியிடப்பட்ட தகவல் தெளிவில்லையெனில் சபையிடம் உறுதிப்படுத்தவும்."
           ]
         }
+      },
+      "procedure": {
+        "source": "https://www.colombo.mc.gov.lk/garbage-collection.php",
+        "scope": "pending",
+        "status": "confirmation_required",
+        "checkedOn": "2026-12-07"
       }
     },
     {
@@ -1911,18 +2086,17 @@
       "feeNote": "Check official source",
       "timelineNote": "Check official source",
       "eligibility": [
-        "Confirm current eligibility with the responsible authority."
+        "Council-specific reporting channel; current operation not verified."
       ],
       "requiredDocuments": [
-        "Review the official document list; do not upload real documents here."
+        "Identify issue and location; submit actual details only to authorized council."
       ],
       "onlineSteps": [
-        "Identify the council responsible for the issue, such as waste collection or street lighting.",
-        "Check the council's official reporting channel; the linked example is Thanamalvila Pradeshiya Sabha.",
-        "Report directly through your council's official channel; do not enter personal information in HARIMAGA."
+        "Confirm responsible council and reporting option.",
+        "Follow council instructions."
       ],
       "physicalSteps": [
-        "Confirm attendance requirements with the responsible authority."
+        "Contact council if online reporting unavailable or inspection required."
       ],
       "keywords": [
         "civic maintenance reporting",
@@ -1959,6 +2133,12 @@
             "சபையின் அதிகாரப்பூர்வ வழியில் புகாரளிக்கவும். HARIMAGA-வில் தனிப்பட்ட தகவலை உள்ளிட வேண்டாம்."
           ]
         }
+      },
+      "procedure": {
+        "source": "https://www.madulla.ps.gov.lk/thanamalvila-ps/complaint",
+        "scope": "pending",
+        "status": "confirmation_required",
+        "checkedOn": "2026-12-07"
       }
     },
     {
@@ -1977,18 +2157,17 @@
       "feeNote": "Check official source",
       "timelineNote": "Check official source",
       "eligibility": [
-        "Confirm current eligibility with the responsible authority."
+        "Council and cemetery-specific permissions; current requirements unverified."
       ],
       "requiredDocuments": [
-        "Review the official document list; do not upload real documents here."
+        "Ask council which permission and records are required."
       ],
       "onlineSteps": [
-        "Identify the council and cemetery responsible for the requested service.",
-        "Ask the council about the specific permission and required documents; the linked example is Kotte.",
-        "Obtain authorization directly from the council before carrying out any work."
+        "Identify relevant cemetery and council.",
+        "Confirm official application and payment requirements."
       ],
       "physicalSteps": [
-        "Confirm attendance requirements with the responsible authority."
+        "Obtain required council permission before activity."
       ],
       "keywords": [
         "cemetery permission guidance",
@@ -2025,6 +2204,12 @@
             "எந்தப் பணியையும் செய்வதற்கு முன் சபையின் அதிகாரப்பூர்வ அனுமதியைப் பெறவும்."
           ]
         }
+      },
+      "procedure": {
+        "source": "https://kotte.mc.gov.lk/index.php?Itemid=171&id=21&lang=en&option=com_content&view=article",
+        "scope": "pending",
+        "status": "confirmation_required",
+        "checkedOn": "2026-12-07"
       }
     },
     {
@@ -2043,18 +2228,18 @@
       "feeNote": "Check official source",
       "timelineNote": "Check official source",
       "eligibility": [
-        "Confirm current eligibility with the responsible authority."
+        "Lost or stolen passport; domestic and overseas reporting differ."
       ],
       "requiredDocuments": [
-        "Review the official document list; do not upload real documents here."
+        "Loss complaint form and requested police or identity records.",
+        "Available lost passport information."
       ],
       "onlineSteps": [
-        "Read the department's lost or stolen passport instructions.",
-        "Contact the appropriate authority or Sri Lankan mission if overseas.",
-        "Follow the official reporting and replacement process; do not upload identity records here."
+        "Read loss-reporting instructions and obtain relevant form.",
+        "If overseas contact Sri Lankan mission."
       ],
       "physicalSteps": [
-        "Confirm attendance requirements with the responsible authority."
+        "Report through appropriate authority; follow replacement and identity verification instructions."
       ],
       "keywords": [
         "lost or stolen passport",
@@ -2091,6 +2276,12 @@
             "அதிகாரப்பூர்வ புகார் மற்றும் மாற்றீட்டு நடைமுறையைப் பின்பற்றவும். அடையாளப் பதிவுகளை இங்கு பதிவேற்ற வேண்டாம்."
           ]
         }
+      },
+      "procedure": {
+        "source": "https://www.immigration.gov.lk/pages_e.php?id=12",
+        "scope": "national",
+        "status": "source_reviewed",
+        "checkedOn": "2026-12-07"
       }
     },
     {
@@ -2109,18 +2300,17 @@
       "feeNote": "Check official source",
       "timelineNote": "Check official source",
       "eligibility": [
-        "Confirm current eligibility with the responsible authority."
+        "Existing passport holder requesting permitted alteration."
       ],
       "requiredDocuments": [
-        "Review the official document list; do not upload real documents here."
+        "Existing passport, alteration application, originals/copies of evidence for requested change."
       ],
       "onlineSteps": [
-        "Identify the particular that needs to be amended.",
-        "Review the department's current amendment instructions and supporting records.",
-        "Complete the official verification and amendment process through the department."
+        "Identify change and review official documents and fees.",
+        "Prepare form and supporting records."
       ],
       "physicalSteps": [
-        "Confirm attendance requirements with the responsible authority."
+        "Submit to Immigration; alterations are entered only if department accepts request."
       ],
       "keywords": [
         "passport particulars amendment",
@@ -2157,6 +2347,12 @@
             "திணைக்களத்தின் மூலம் அதிகாரப்பூர்வ சரிபார்ப்பையும் திருத்தத்தையும் முடிக்கவும்."
           ]
         }
+      },
+      "procedure": {
+        "source": "https://www.immigration.gov.lk/pages_e.php?id=10",
+        "scope": "national",
+        "status": "source_reviewed",
+        "checkedOn": "2026-12-07"
       }
     },
     {
@@ -2175,18 +2371,18 @@
       "feeNote": "Check official source",
       "timelineNote": "Check official source",
       "eligibility": [
-        "Confirm current eligibility with the responsible authority."
+        "Duplicate or particulars change, not a new licence."
       ],
       "requiredDocuments": [
-        "Review the official document list; do not upload real documents here."
+        "Confirm prescribed identification and lost/damaged licence evidence.",
+        "For name change, applicable birth, marriage, divorce or other evidence."
       ],
       "onlineSteps": [
-        "Identify whether the licence was lost, damaged or needs replacement.",
-        "Review the DMT duplicate licence instructions and supporting evidence.",
-        "Arrange the official application and required verification."
+        "Identify replacement or change category.",
+        "Read DMT instructions and arrange attendance."
       ],
       "physicalSteps": [
-        "Confirm attendance requirements with the responsible authority."
+        "Present required records for DMT verification and replacement."
       ],
       "keywords": [
         "duplicate driving licence",
@@ -2223,6 +2419,12 @@
             "அதிகாரப்பூர்வ விண்ணப்பத்துக்கும் தேவையான சரிபார்ப்புக்கும் ஏற்பாடு செய்யவும்."
           ]
         }
+      },
+      "procedure": {
+        "source": "https://dmt.gov.lk/index.php?Itemid=166&id=50&lang=en&option=com_content&view=article",
+        "scope": "national",
+        "status": "source_reviewed",
+        "checkedOn": "2026-12-07"
       }
     },
     {
@@ -2241,18 +2443,18 @@
       "feeNote": "Check official source",
       "timelineNote": "Check official source",
       "eligibility": [
-        "Confirm current eligibility with the responsible authority."
+        "Requirements depend on applicable marriage law, citizenship and prior marital status."
       ],
       "requiredDocuments": [
-        "Review the official document list; do not upload real documents here."
+        "Applicable notice and identity/civil-status documents specified by registrar.",
+        "Divorce, death or foreign civil-status evidence where applicable."
       ],
       "onlineSteps": [
-        "Identify the applicable marriage registration procedure.",
-        "Contact the relevant registrar about notice, supporting documents and arrangements.",
-        "Complete the registration through the authorized registrar; this guide does not register a marriage."
+        "Identify applicable law and contact registrar about notice.",
+        "Confirm supporting records and registration arrangements."
       ],
       "physicalSteps": [
-        "Confirm attendance requirements with the responsible authority."
+        "Submit required notice and complete registration with authorized registrar."
       ],
       "keywords": [
         "marriage registration",
@@ -2289,6 +2491,12 @@
             "அங்கீகரிக்கப்பட்ட பதிவாளர் மூலம் பதிவை முடிக்கவும். இந்த வழிகாட்டி திருமணத்தைப் பதிவு செய்யாது."
           ]
         }
+      },
+      "procedure": {
+        "source": "https://www.rgd.gov.lk/web/index.php/en/services/civil-registration/marriage/marriage-registration",
+        "scope": "national",
+        "status": "source_reviewed",
+        "checkedOn": "2026-12-07"
       }
     },
     {
@@ -2307,18 +2515,18 @@
       "feeNote": "Check official source",
       "timelineNote": "Check official source",
       "eligibility": [
-        "Confirm current eligibility with the responsible authority."
+        "Correction depends on marriage law and nature of error."
       ],
       "requiredDocuments": [
-        "Review the official document list; do not upload real documents here."
+        "Existing certificate and evidence for correction.",
+        "Court records where required."
       ],
       "onlineSteps": [
-        "Identify the error and the division where the marriage was registered.",
-        "Read the Registrar General's instructions for correcting a marriage certificate.",
-        "Contact the appropriate Additional District Registrar for official review."
+        "Read correction instructions for applicable marriage law.",
+        "For general marriage registration errors, RGD specifies a request to a competent District Court."
       ],
       "physicalSteps": [
-        "Confirm attendance requirements with the responsible authority."
+        "Follow applicable court or registrar procedure and present required evidence."
       ],
       "keywords": [
         "marriage certificate correction",
@@ -2355,6 +2563,12 @@
             "அதிகாரப்பூர்வ பரிசீலனைக்கு சம்பந்தப்பட்ட மேலதிக மாவட்டப் பதிவாளரை அணுகவும்."
           ]
         }
+      },
+      "procedure": {
+        "source": "https://rgd.gov.lk/web/index.php/en/services/civil-registration/marriage/correction-of-errors-in-certificates",
+        "scope": "national",
+        "status": "source_reviewed",
+        "checkedOn": "2026-12-07"
       }
     }
   ],
@@ -2567,6 +2781,38 @@
       "precheckHeading": "கற்பனைத் தயாரிப்பு பரிசீலனையைக் கோரவும்",
       "precheckInfo": "இது ஆரம்ப மாதிரிப் பரிசீலனை மட்டுமே; சான்றிதழ் அல்லது உரிமத்துக்கான அதிகாரப்பூர்வ விண்ணப்பம் அல்ல. அதிகாரப்பூர்வ சரிபார்ப்பு மற்றும் ஆய்வுகள் சம்பந்தப்பட்ட அதிகார அமைப்பின் பொறுப்பு.",
       "officerWaiting": "அங்கீகரிக்கப்பட்ட திட்ட அலுவலருக்காகக் காத்திருக்கிறது. சமீபத்திய நிலையைப் பார்க்க புதுப்பிக்கவும்."
+    }
+  },
+  "procedureUi": {
+    "en": {
+      "reviewed": "Published procedure reviewed; confirm current requirements.",
+      "partial": "Partial source evidence; confirm the full procedure with the authority.",
+      "pending": "Detailed procedure not verified; contact the responsible authority.",
+      "source": "Procedure reference",
+      "english": "Detailed requirements are in English; translated preparation checklist is available.",
+      "office": "Office visit / verification guide",
+      "online": "Preparation and official service guide",
+      "notice": "Office directory entries are indicative. Confirm the responsible office before travel."
+    },
+    "si": {
+      "reviewed": "ප්‍රකාශිත ක්‍රමය සමාලෝචනය කර ඇත. වත්මන් අවශ්‍යතා තහවුරු කරන්න.",
+      "partial": "සම්පූර්ණ ක්‍රමය අදාළ අධිකාරියෙන් තහවුරු කරන්න.",
+      "pending": "විස්තරාත්මක ක්‍රමය තහවුරු වී නැත. අදාළ අධිකාරිය අමතන්න.",
+      "source": "ක්‍රමයට අදාළ මූලාශ්‍රය",
+      "english": "විස්තර ඉංග්‍රීසි භාෂාවෙන් ඇත. පරිවර්තනය කළ සූදානම් ලැයිස්තුව ද ඇත.",
+      "office": "කාර්යාලයට පැමිණීමේ මාර්ගෝපදේශය",
+      "online": "සූදානම් වීමේ සහ නිල සේවා මාර්ගෝපදේශය",
+      "notice": "ගමන් කිරීමට පෙර අදාළ කාර්යාලය තහවුරු කරන්න."
+    },
+    "ta": {
+      "reviewed": "வெளியிடப்பட்ட நடைமுறை பரிசீலிக்கப்பட்டது; தற்போதைய தேவைகளை உறுதிப்படுத்தவும்.",
+      "partial": "முழு நடைமுறையை அதிகார அமைப்பிடம் உறுதிப்படுத்தவும்.",
+      "pending": "விரிவான நடைமுறை சரிபார்க்கப்படவில்லை; சம்பந்தப்பட்ட அதிகார அமைப்பை அணுகவும்.",
+      "source": "நடைமுறைக்கான ஆதாரம்",
+      "english": "விவரங்கள் ஆங்கிலத்தில் உள்ளன; மொழிபெயர்க்கப்பட்ட தயாரிப்புப் பட்டியல் கிடைக்கிறது.",
+      "office": "அலுவலக வருகை வழிகாட்டி",
+      "online": "தயாரிப்பு மற்றும் அதிகாரப்பூர்வ சேவை வழிகாட்டி",
+      "notice": "பயணத்திற்கு முன் சம்பந்தப்பட்ட அலுவலகத்தை உறுதிப்படுத்தவும்."
     }
   }
 }

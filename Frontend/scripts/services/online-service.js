@@ -21,7 +21,7 @@ function update(){
  get("wfGoTo3").disabled=!active()||!get("walletRecords").children.length||get("readinessCheck").disabled;
  if(get("submissionResult").textContent.startsWith("Submitted for internal review.")){get("wfReceiptState").textContent="Submitted for internal review";if(step!==4)setStep(4);}
 }
-const officialHosts=new Set(["www.immigration.gov.lk","drp.gov.lk","online.ebmd.rgd.gov.lk","dmtappointments.dmt.gov.lk","www.gov.lk","web.erl2.gov.lk","www.rgd.gov.lk","www.dmt.gov.lk","rgd.gov.lk","online.land.rgd.gov.lk","govpay.lk","sjgh.health.gov.lk","moj.gov.lk","eservices.police.lk","www.ird.gov.lk","www.mfa.gov.lk","www.haputale.ds.gov.lk","tourism.cp.gov.lk","www.colombo.mc.gov.lk","nspd.gov.lk","www.presidentsfund.gov.lk","www.madulla.ps.gov.lk","kotte.mc.gov.lk","dmt.gov.lk"]);
+const officialHosts=new Set(["www.immigration.gov.lk","drp.gov.lk","online.ebmd.rgd.gov.lk","dmtappointments.dmt.gov.lk","www.gov.lk","web.erl2.gov.lk","www.rgd.gov.lk","www.dmt.gov.lk","rgd.gov.lk","online.land.rgd.gov.lk","govpay.lk","sjgh.health.gov.lk","moj.gov.lk","eservices.police.lk","www.police.lk","www.ird.gov.lk","www.mfa.gov.lk","www.haputale.ds.gov.lk","tourism.cp.gov.lk","www.colombo.mc.gov.lk","nspd.gov.lk","www.presidentsfund.gov.lk","www.madulla.ps.gov.lk","kotte.mc.gov.lk","dmt.gov.lk"]);
 function officialLink(value){
  try{const u=new URL(value);return u.protocol==="https:"&&!u.username&&!u.password&&!u.port&&officialHosts.has(u.hostname)?u.href:null;}catch{return null;}
 }
@@ -105,28 +105,31 @@ async function showGuide(){
  panel.replaceChildren(createEl("p",{role:"status"},["Loading public guidance…"]));panel.hidden=false;
  try{
   const data=await fetchJson("data/services.json"),svc=data.services.find(s=>s.id===requested);
-  const link=officialLink(svc?.guidance?.officialUrl);
-  if(!svc||!link||!Array.isArray(svc.guidance.checklist))throw Error();
+  const link=officialLink(svc?.guidance?.officialUrl),reference=officialLink(svc?.procedure?.source);
+  if(!svc||!link||!reference||!Array.isArray(svc.guidance.checklist))throw Error();
   const selections=svc.guidance.checklist.map(()=>false);
   const render=()=>{
    const lang=["si","ta"].includes(document.documentElement.lang)?document.documentElement.lang:"en";
-   const ui=data.guideUi[lang],translation=svc.translations?.[lang];
+   const ui=data.guideUi[lang],detail=data.procedureUi[lang],translation=svc.translations?.[lang];
    const title=translation?.title||svc.title,steps=translation?.checklist||svc.guidance.checklist;
    const hybrid=svc.guidance.mode==="hybrid";
    get("svcTitle").textContent=title;get("svcBreadcrumbTitle").textContent=title;get("svcSummary").textContent=hybrid?ui.hybridSummary:svc.guidance.remoteRoute?ui.remoteSummary:ui.directSummary;
    get("svcDept").textContent=svc.department;get("svcCategory").textContent=hybrid?ui.hybrid:svc.guidance.remoteRoute?ui.remote:ui.direct;
    get("svcFee").textContent=ui.source;get("svcTimeline").textContent=ui.source;
-   list("svcEligibilityList",[ui.eligibility]);list("catalogRequirements",[ui.documents]);list("svcStepsList",steps);
+   list("svcEligibilityList",svc.eligibility);list("catalogRequirements",svc.requiredDocuments);list("svcStepsList",svc.onlineSteps);
+   for(const id of ["svcEligibilityList","catalogRequirements","svcStepsList"])get(id).lang="en";
    const status=createEl("p",{id:"guideProgress",className:"text-sm mt-3",role:"status","aria-live":"polite","aria-atomic":"true"});
    const update=()=>{status.textContent=ui.progress.replace("{n}",String(selections.filter(Boolean).length)).replace("{total}",String(selections.length));};
    const checks=steps.map((item,i)=>{const box=createEl("input",{type:"checkbox"});box.checked=selections[i];box.addEventListener("change",()=>{selections[i]=box.checked;update();});return {box,label:createEl("label",{className:"form-label svc-guide-check"},[box,createEl("span",{},[item])])};});
    update();
    const actions=createEl("div",{className:"svc-guide-actions"},[createEl("a",{className:"btn btn-primary",href:link,target:"_blank",rel:"noopener noreferrer"},[ui.open]),createEl("button",{className:"btn btn-outline",type:"button",onClick:()=>{selections.fill(false);checks.forEach(x=>x.box.checked=false);update();}},[ui.clear])]);
    if(svc.id==="passport"&&localDemo)actions.append(createEl("a",{className:"btn btn-outline",href:"detail.html?id=passport&mode=demo"},[ui.demo]));
+   const review=detail[svc.procedure.status==="source_reviewed"?"reviewed":svc.procedure.status==="partial"?"partial":"pending"];
+   const evidence=createEl("p",{id:"procedureReview",className:"text-sm mb-3"},[review," ",createEl("a",{href:reference,target:"_blank",rel:"noopener noreferrer"},[detail.source])," · "+svc.procedure.checkedOn]);
    panel.setAttribute("aria-labelledby","guideHeading");
-   panel.replaceChildren(createEl("h2",{id:"guideHeading",className:"detail-panel-title",tabindex:"-1"},[ui.heading]),createEl("p",{className:"text-sm mb-4"},[ui.privacy]),...checks.map(x=>x.label),status,actions);
+   panel.replaceChildren(createEl("h2",{id:"guideHeading",className:"detail-panel-title",tabindex:"-1"},[ui.heading]),createEl("p",{className:"text-sm mb-4"},[ui.privacy]),evidence,...(lang==="en"?[]:[createEl("p",{className:"text-sm",lang},[detail.english])]),...checks.map(x=>x.label),status,actions);
    const jump=get("svcGuideJump");jump.hidden=false;jump.textContent=ui.start;
-   get("svcPhysicalSwitchLink").href=link;get("svcPhysicalSwitchLink").target="_blank";get("svcPhysicalSwitchLink").rel="noopener noreferrer";get("svcPhysicalSwitchLink").textContent=ui.department;
+   get("svcPhysicalSwitchLink").href="../physical/detail.html?id="+encodeURIComponent(svc.id);get("svcPhysicalSwitchLink").removeAttribute("target");get("svcPhysicalSwitchLink").removeAttribute("rel");get("svcPhysicalSwitchLink").textContent=detail.office;
   };
   await bootPlatform();
   get("svcGuideJump").addEventListener("click",e=>{e.preventDefault();get("guideHeading")?.focus();});

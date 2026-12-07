@@ -150,6 +150,15 @@ async function main(){
    check(await evaluate("!document.querySelector('#onlineWorkflowPanel form, #onlineWorkflowPanel input[type=file], #onlineWorkflowPanel input[type=password], #onlineWorkflowPanel input[type=text]')"),"no personal data collection");
    check(await evaluate("Array.from(document.querySelectorAll('#onlineWorkflowPanel a')).some(a=>a.href==="+JSON.stringify(new URL(service.guidance.officialUrl).href)+"&&a.rel.includes('noreferrer'))"),"official handoff");
    check(await evaluate("(()=>{const box=document.querySelector('#onlineWorkflowPanel input[type=checkbox]');box.click();return document.querySelector('#onlineWorkflowPanel [role=status]').textContent.includes('1 of 3')})()"),"local checklist progress");
+   check(await evaluate("document.getElementById('svcStepsList').textContent==="+JSON.stringify(service.onlineSteps.join(""))),"service-specific online steps");
+   check(await evaluate("document.getElementById('procedureReview').textContent.includes("+JSON.stringify(service.procedure.checkedOn)+")"),"procedure review date visible");
+   check(await evaluate("new URL(document.getElementById('svcPhysicalSwitchLink').href).searchParams.get('id')==="+JSON.stringify(service.id)),"physical guide handoff");
+  }
+  for(const service of guideData.services.filter(s=>["passport","national-id","driving-licence","vehicle-transfer","birth-certificate","trade-licence","income-certificate"].includes(s.id))){
+   await go("/pages/services/physical/detail.html?id="+service.id);
+   await wait("document.getElementById('physTitle').textContent==="+JSON.stringify(service.title),"physical service title");
+   check(await evaluate("Array.from(document.querySelectorAll('#physStepsList li span')).map(e=>e.textContent).join('|')==="+JSON.stringify(service.physicalSteps.join("|"))),"physical procedure matches catalogue");
+   check(await evaluate("document.getElementById('physOfficialSource').href==="+JSON.stringify(new URL(service.procedure.source).href)),"official procedure source");
   }
   await go("/pages/services/online/detail.html?id=unknown-service");
   await wait("document.getElementById('svcTitle')?.textContent==='Service unavailable'","unknown service fails closed");

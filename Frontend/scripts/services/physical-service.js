@@ -132,28 +132,46 @@ async function initPhysicalPages() {
         const id = params.get("id") || "national-id";
         const svc = allServices.find((s) => s.id === id);
 
-        if (svc) {
-            document.title = `${svc.title} — Physical Office Guide | Hari Maga`;
-            document.getElementById("physBreadcrumbTitle").textContent = svc.title;
-            document.getElementById("physTitle").textContent = svc.title;
-            document.getElementById("physSummary").textContent = svc.summary;
-            document.getElementById("physDept").textContent = svc.department;
-            document.getElementById("physCategory").textContent = svc.categoryLabel;
-            document.getElementById("physFee").textContent = svc.feeNote || "Official tariff applies";
-            document.getElementById("physTimeline").textContent = svc.timelineNote || "Verify schedule";
-
-            populateList(document.getElementById("physEligibilityList"), svc.eligibility);
-            populateList(document.getElementById("physDocsList"), svc.requiredDocuments);
-            populateList(document.getElementById("physStepsList"), svc.physicalSteps);
-
-            document.getElementById("physOnlineSwitchLink").href =
-                resolveRootUrl(`pages/services/online/detail.html?id=${encodeURIComponent(svc.id)}`);
-            document.getElementById("physAiHelpLink").href =
-                resolveRootUrl(`pages/ai-assistance/index.html?q=${encodeURIComponent(svc.title)}&context=${encodeURIComponent(svc.id)}`);
-
-            const matchingOffices = allOffices.filter((o) => (o.serviceIds || []).includes(svc.id));
-            mapController.setOffices(matchingOffices);
+        const get=id=>document.getElementById(id);
+        if (!svc?.procedure) {
+            get("physTitle").textContent="Service unavailable";
+            get("physSummary").textContent="Choose a listed service. No office or appointment has been selected.";
+            get("physOnlineSwitchLink").href="../index.html";
+            get("physOnlineSwitchLink").textContent="Browse services";
+            get("physAiHelpLink").hidden=true;
+            get("physOfficialSource").hidden=true;
+            mapController.setOffices([]);
+            return;
         }
+        const render=()=>{
+            const lang=["si","ta"].includes(document.documentElement.lang)?document.documentElement.lang:"en";
+            const detail=servicesData.procedureUi[lang],ui=servicesData.guideUi[lang];
+            const title=svc.translations?.[lang]?.title||svc.title;
+            document.title=title+" — Physical Office Guide | Hari Maga";
+            get("physBreadcrumbTitle").textContent=title;
+            get("physTitle").textContent=title;
+            get("physSummary").textContent=svc.guidance.remoteRoute?ui.remoteSummary:svc.guidance.mode==="hybrid"?ui.hybridSummary:ui.directSummary;
+            get("physDept").textContent=svc.department;
+            get("physCategory").textContent=svc.categoryLabel;
+            get("physFee").textContent=ui.source;
+            get("physTimeline").textContent=ui.source;
+            populateList(get("physEligibilityList"),svc.eligibility);
+            populateList(get("physDocsList"),svc.requiredDocuments);
+            populateList(get("physStepsList"),svc.physicalSteps);
+            for(const id of ["physEligibilityList","physDocsList","physStepsList"])get(id).lang="en";
+            get("physProcedureReview").textContent=detail[svc.procedure.status==="source_reviewed"?"reviewed":svc.procedure.status==="partial"?"partial":"pending"]+" · "+svc.procedure.checkedOn+(lang==="en"?"":" · "+detail.english);
+            get("physOfficeNotice").textContent=detail.notice;
+            const source=get("physOfficialSource"),url=new URL(svc.procedure.source);
+            if(url.protocol!=="https:"||url.username||url.password||url.port||!(/^(?:[a-z0-9-]+\.)*gov\.lk$/.test(url.hostname)||["govpay.lk","eservices.police.lk"].includes(url.hostname)))throw Error("Invalid procedure source");
+            source.href=url.href;source.textContent=detail.source;
+            get("physOnlineSwitchLink").href=resolveRootUrl("pages/services/online/detail.html?id="+encodeURIComponent(svc.id));
+            get("physOnlineSwitchLink").textContent=detail.online;
+            get("physAiHelpLink").href=resolveRootUrl("pages/ai-assistance/index.html?q="+encodeURIComponent(svc.title));
+        };
+        render();
+        addEventListener("hm:languagechange",render);
+        addEventListener("pagehide",()=>removeEventListener("hm:languagechange",render),{once:true});
+        mapController.setOffices(allOffices.filter(o=>(o.serviceIds||[]).includes(svc.id)));
         return;
     }
 
