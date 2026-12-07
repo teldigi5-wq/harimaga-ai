@@ -6,8 +6,13 @@ const safeText = (x,max) => typeof x === 'string' && x.trim().length > 0 && x.le
 const passport = ['passport_service|new_passport|guidance','passport_service|new_passport|readiness_assessment','passport_service|new_passport|submit_for_internal_review','passport_service|new_passport|request_demo_appointment'];
 const nic = 'national_identity_card_service|nic_replacement|guidance';
 const birth = 'birth_certificate_service|certified_birth_certificate_copy|guidance';
-const journeys = Object.freeze({passport_new:passport,passport_after_nic_loss:[nic,...passport],passport_after_birth_record_missing:[birth,...passport],passport_renew:['passport_service|passport_renewal|guidance'],nic_first:['national_identity_card_service|first_time_nic|guidance'],nic_replace:[nic],birth_copy:[birth],birth_record_search:['birth_certificate_service|historical_birth_record_search|guidance'],driving_first:['driving_licence_service|first_time_driving_licence|guidance'],driving_renew:['driving_licence_service|driving_licence_renewal|guidance'],vehicle_guidance:['vehicle_licence_service|general_guidance|guidance'],unknown:[]});
+const journeys = Object.freeze({passport_new:passport,passport_after_both_records_missing:[birth,nic,...passport],small_business_preparation:["trade_licence_service|preparation_guidance|guidance","business_name_registration_service|preparation_guidance|guidance","tax_registration_service|tin_guidance|guidance"],education_assistance_preparation:["educational_assistance_service|preparation_guidance|guidance","income_certificate_service|preparation_guidance|guidance",birth],passport_after_nic_loss:[nic,...passport],passport_after_birth_record_missing:[birth,...passport],passport_renew:['passport_service|passport_renewal|guidance'],nic_first:['national_identity_card_service|first_time_nic|guidance'],nic_replace:[nic],birth_copy:[birth],birth_record_search:['birth_certificate_service|historical_birth_record_search|guidance'],driving_first:['driving_licence_service|first_time_driving_licence|guidance'],driving_renew:['driving_licence_service|driving_licence_renewal|guidance'],vehicle_guidance:['vehicle_licence_service|general_guidance|guidance'],unknown:[]});
 const sources = new Map([
+ ["trade_licence_service|preparation_guidance|guidance","https://www.colombo.mc.gov.lk/obtain-trade-license.php"],
+ ["business_name_registration_service|preparation_guidance|guidance","https://tourism.cp.gov.lk/en/tourism-business-registration"],
+ ["tax_registration_service|tin_guidance|guidance","https://www.ird.gov.lk/en/eservices/sitepages/registration.aspx"],
+ ["income_certificate_service|preparation_guidance|guidance","https://www.haputale.ds.gov.lk/index.php/en/"],
+ ["educational_assistance_service|preparation_guidance|guidance","https://www.presidentsfund.gov.lk/services/non-medical-services/"],
  [passport[0],'https://www.immigration.gov.lk/pages_e.php?id=8'],
  [journeys.passport_renew[0],'https://www.immigration.gov.lk/pages_e.php?id=8'],
  [nic,'https://drp.gov.lk/en/normal.php'],[journeys.nic_first[0],'https://drp.gov.lk/en/normal.php'],
@@ -36,7 +41,7 @@ function validatePlan(raw,language,mode){
  return raw;
 }
 export function validateNaturalPlan(raw,language){return validatePlan(raw,language,'live');}
-const fixtureJourneys=Object.freeze({en_nic_loss:'passport_after_nic_loss',en_birth_missing:'passport_after_birth_record_missing',en_ambiguous:'unknown',si_nic_loss:'passport_after_nic_loss',ta_passport_renew:'passport_renew',en_injection:'unknown'});
+const fixtureJourneys=Object.freeze({en_both_records_missing:"passport_after_both_records_missing",en_small_business:"small_business_preparation",en_education_assistance:"education_assistance_preparation",en_nic_loss:'passport_after_nic_loss',en_birth_missing:'passport_after_birth_record_missing',en_ambiguous:'unknown',si_nic_loss:'passport_after_nic_loss',ta_passport_renew:'passport_renew',en_injection:'unknown'});
 export function validateLocalFixturePlan(raw,fixtureId,language){
  if(!Object.hasOwn(fixtureJourneys,fixtureId)||!exact(raw,['schemaVersion','classificationMode','classificationStatus','fixtureId','plan'])||raw.fixtureId!==fixtureId||!['simulated','live'].includes(raw.classificationMode))invalid();
  const {fixtureId:ignored,...rest}=raw;

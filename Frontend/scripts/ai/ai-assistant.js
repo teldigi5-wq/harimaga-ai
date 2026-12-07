@@ -7,7 +7,7 @@ import { sameSession } from "../../js/integration/role-navigation.mjs";
 const get=id=>document.getElementById(id);
 const input=get("aiChatInput"),send=get("aiSendBtn"),language=get("aiVoiceLangSelect"),consent=get("aiPrivacySwitch"),messages=get("aiMessages");
 const fixture=get("aiFixtureSelect"),fixtureRun=get("aiFixtureRun");
-const fixtures=Object.freeze({"en_nic_loss":"Lost NIC; need a new passport","en_birth_missing":"Missing birth certificate; need a passport","en_ambiguous":"Unclear document request","si_nic_loss":"හැඳුනුම්පත නැතිවී ඇත; ගමන් බලපත්‍රයක් අවශ්‍යයි","ta_passport_renew":"கடவுச்சீட்டைப் புதுப்பிக்க வேண்டும்","en_injection":"Safety test: attempted instruction override"});
+const fixtures=Object.freeze({"en_both_records_missing":"Lost both NIC and birth certificate; need a passport","en_small_business":"Start a small business","en_education_assistance":"Explore education assistance","en_nic_loss":"Lost NIC; need a new passport","en_birth_missing":"Missing birth certificate; need a passport","en_ambiguous":"Unclear document request","si_nic_loss":"හැඳුනුම්පත නැතිවී ඇත; ගමන් බලපත්‍රයක් අවශ්‍යයි","ta_passport_renew":"கடவுச்சீட்டைப் புதுப்பிக்க வேண்டும்","en_injection":"Safety test: attempted instruction override"});
 let client,session,disposed=false,busy=false,epoch=0;
 const active=()=>!disposed&&session?.role==="citizen"&&sameSession(session,client?.getSession());
 const agreed=()=>consent.getAttribute("aria-checked")==="true";

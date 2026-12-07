@@ -348,6 +348,12 @@ async function main(){
   await select("aiFixtureSelect","en_injection");await click("aiFixtureRun");
   await wait("Boolean(document.querySelector('#aiMessages [data-clarification]'))","unsafe scenario requests clarification");
   check(fixturePosts===2&&naturalPosts===1,"no free text submitted by fixture");
+  for(const [fixtureId,steps,guide] of [["en_both_records_missing",6,"birth-certificate"],["en_small_business",3,"trade-licence"],["en_education_assistance",3,"income-certificate"]]){
+   await wait(enabled("aiFixtureSelect"),"fixture ready");
+   await select("aiFixtureSelect",fixtureId);await click("aiFixtureRun");
+   await wait("(()=>{const lists=document.querySelectorAll('#aiMessages ol');const last=lists[lists.length-1];return !!last&&last.children.length==="+steps+"&&Array.from(last.querySelectorAll('a[data-life-path-guide]')).some(a=>new URL(a.href).searchParams.get('id')==="+JSON.stringify(guide)+")})()","expanded journey with validated guide");
+  }
+  check(fixturePosts===5&&naturalPosts===1,"expanded journeys use fixed scenario endpoint only");
   await click("aiPrivacySwitch");await contains("aiMessages","Consent withdrawn.");
   check(await evaluate(id("aiFixtureRun")+".disabled===true&&"+id("aiFixtureSelect")+".value===''&&!document.querySelector('#aiMessages ol')"),"withdrawal clears demonstration");
   await logout();await interceptions.drain();interceptions.assertIntact();check(true,"request interception intact");console.log("FUNCTIONAL_PASS: "+stage);

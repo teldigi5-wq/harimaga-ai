@@ -57,9 +57,9 @@ function unavailable(result) {
   assert.equal(result.plan.officialApprovalGranted, false);
 }
 
-test("only six frozen server-owned fixtures are accepted", () => {
-  assert.equal(LIFE_PATH_FIXTURE_IDS.length, 6);
-  assert.equal(new Set(LIFE_PATH_FIXTURE_IDS).size, 6);
+test("only nine frozen server-owned fixtures are accepted", () => {
+  assert.equal(LIFE_PATH_FIXTURE_IDS.length, 9);
+  assert.equal(new Set(LIFE_PATH_FIXTURE_IDS).size, 9);
   assert.ok(Object.isFrozen(LIFE_PATH_FIXTURE_IDS));
   for (const fixtureId of LIFE_PATH_FIXTURE_IDS) {
     assert.deepEqual(parseLifePathFixtureRequest({fixtureId}), {fixtureId});
@@ -273,4 +273,11 @@ test("original fixture boundary continues to reject natural-language input", asy
   const f = setup();
   await assert.rejects(f.classify(natural), {code: "invalid-argument"});
   assert.equal(f.requests.length, 0);
+});
+
+test("expanded fixed scenarios use the same strict classifier contract",async()=>{
+ for(const [fixtureId,journeyId] of [["en_both_records_missing","passport_after_both_records_missing"],["en_small_business","small_business_preparation"],["en_education_assistance","education_assistance_preparation"]]){
+  const f=setup(response(journeyId));const result=await f.classify({fixtureId});
+  assert.equal(result.plan.journeyId,journeyId);assert.equal(f.requests.length,1);assert.equal(result.plan.automaticallyExecuted,false);
+ }
 });
