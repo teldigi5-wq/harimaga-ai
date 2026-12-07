@@ -90,7 +90,12 @@ jobs:
         working-directory: Backend/functions
         run: node --test tests/remote-request.test.cjs
 
+      - name: Verify queue HTTP transport deadlines (offline)
+        working-directory: Backend/functions
+        run: node --test tests/queue-http.test.cjs
+
       - name: Run Firebase security and API tests
+        timeout-minutes: 15
         working-directory: Backend
         run: |
           umask 077
