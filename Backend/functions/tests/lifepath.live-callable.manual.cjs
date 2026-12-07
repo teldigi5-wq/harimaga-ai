@@ -86,6 +86,14 @@ async function main() {
     await assert.rejects(client.call("planLifePath", {fixtureId:"en_nic_loss", live:true}),
       {code:"functions/invalid-argument"});
     assert.equal((await budget.get()).exists, false);
+    // Expanded local demonstrations must not consume the live budget.
+    for (const fixtureId of ["en_both_records_missing",
+      "en_small_business", "en_education_assistance"]) {
+      phase = "live-scope-denial";
+      await assert.rejects(client.call("planLifePath", {fixtureId}),
+        {code:"functions/failed-precondition"});
+      assert.equal((await budget.get()).exists, false);
+    }
     for (const fixtureId of Object.keys(fixtures)) {
       phase = fixtureId;
       await verify(live,fixtureId,"live");

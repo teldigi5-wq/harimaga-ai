@@ -41,7 +41,11 @@ function display(language) {
     check(root.lang===language);
     check(root.textContent.includes(result.plan.localizedDisclaimer[language]));
     check(root.querySelectorAll("li").length===result.plan.steps.length);
-    check(root.querySelectorAll("a").length===result.plan.steps.filter(s=>s.officialSource!==null).length);
+    check(root.querySelectorAll("a:not([data-life-path-guide])").length===result.plan.steps.filter(s=>s.officialSource!==null).length);
+    for (const link of root.querySelectorAll("a[data-life-path-guide]")) {
+        const url = new URL(link.href);
+        check(url.origin===location.origin && url.pathname==="/pages/services/online/detail.html" && ["passport","national-id","birth-certificate"].includes(url.searchParams.get("id")));
+    }
     for (const [i,item] of [...root.querySelectorAll("li")].entries()) {
         const s=result.plan.steps[i];
         check(item.textContent.includes(s.localizedTitle[language]));
