@@ -8,6 +8,28 @@ export const remoteServices = Object.freeze([
   "income-certificate", "trade-licence",
 ] as const);
 export type RemoteService = typeof remoteServices[number];
+const recordPrefixes: Readonly<Record<RemoteService, string>> = Object.freeze({
+  "birth-certificate": "BIRTH",
+  "marriage-certificate": "MARRIAGE",
+  "death-certificate": "DEATH",
+  "land-deed-copy": "LAND",
+  "police-clearance": "POLICE",
+  "tin-registration": "TIN",
+  "vehicle-revenue-licence": "VEHICLE",
+  "income-certificate": "INCOME",
+  "trade-licence": "TRADE",
+});
+type Delivery = "post" | "collect" | "digital_followup";
+export function demoRecordChoices(service: RemoteService): readonly string[] {
+  const prefix = "SAMPLE-" + recordPrefixes[service];
+  return [prefix + "-01", prefix + "-02"];
+}
+export function demoDeliveryChoices(service: RemoteService):
+  readonly Delivery[] {
+  return ["birth-certificate", "marriage-certificate", "death-certificate",
+    "land-deed-copy"].includes(service) ?
+    ["post", "collect"] : ["digital_followup"];
+}
 type Action = "status" | "submit" | "cancel" | "resubmit";
 type CopyKind = "certificate" | "deed" | "extract" |
   "clearance" | "tax_registration" | "revenue_renewal" |
@@ -25,12 +47,16 @@ export interface RemoteInput {
   kind?: CopyKind;
   copies?: number;
   revision?: number;
+  sampleRecord?: string;
+  delivery?: Delivery;
 }
 export interface RemoteRecord {
   reference: string;
   service: RemoteService;
   kind: CopyKind;
   copies: number;
+  sampleRecord: string;
+  delivery: Delivery;
   status: "received" | "in_review" | "correction_requested" |
     "awaiting_payment" | "demo_completed" | "cancelled";
   revision: number;
@@ -59,7 +85,10 @@ export function parseRemoteInput(raw: unknown): RemoteInput {
     if (keys.length !== 2) return invalid();
     return {service, action};
   }
-  if (keys.length !== (action === "resubmit" ? 6 : 5) ||
+  if (keys.length !== (action === "resubmit" ? 8 : 7) ||
+      typeof v.sampleRecord !== "string" ||
+      !demoRecordChoices(service).includes(v.sampleRecord) ||
+      !demoDeliveryChoices(service).includes(v.delivery as Delivery) ||
       (action === "resubmit" && !validRevision(v.revision)) ||
       v.ack !== true ||
       !Number.isInteger(v.copies) ||
@@ -72,6 +101,7 @@ export function parseRemoteInput(raw: unknown): RemoteInput {
     return invalid();
   }
   return {service, action, kind, copies: v.copies as number,
+    sampleRecord: v.sampleRecord, delivery: v.delivery as Delivery,
     ...(action === "resubmit" ? {revision: v.revision as number} : {})};
 }
 
@@ -88,7 +118,7 @@ export function validateRemoteRecord(
   const v = raw as RemoteRecord;
   if (!v || typeof v !== "object" ||
       Object.getPrototypeOf(v) !== Object.prototype ||
-      Object.keys(v).length !== 7 || !validRevision(v.revision) ||
+      Object.keys(v).length !== 9 || !validRevision(v.revision) ||
       v.service !== service || v.prototype !== true ||
       typeof v.reference !== "string" ||
       !/^DEMO-[a-f0-9-]{36}$/.test(v.reference) ||
@@ -98,7 +128,8 @@ export function validateRemoteRecord(
     throw new HttpsError("data-loss", "Demo record invalid.");
   }
   parseRemoteInput({service, action: "submit",
-    kind: v.kind, copies: v.copies, ack: true});
+    kind: v.kind, copies: v.copies, sampleRecord: v.sampleRecord,
+    delivery: v.delivery, ack: true});
   return v;
 }
 
@@ -113,18 +144,24 @@ export function advanceRemoteRequest(
     }
     return {...previous, kind: input.kind as CopyKind,
       copies: input.copies as number, status: "received",
+      sampleRecord: input.sampleRecord as string,
+      delivery: input.delivery as Delivery,
       revision: nextRevision(previous)};
   }
   if (input.action === "submit") {
     if (previous) {
       if (previous.kind !== input.kind ||
-          previous.copies !== input.copies) {
+          previous.copies !== input.copies ||
+          previous.sampleRecord !== input.sampleRecord ||
+          previous.delivery !== input.delivery) {
         throw new HttpsError("already-exists", "Demo request exists.");
       }
       return previous;
     }
     return {reference: "DEMO-" + randomUUID(), service: input.service,
       kind: input.kind as CopyKind, copies: input.copies as number,
+      sampleRecord: input.sampleRecord as string,
+      delivery: input.delivery as Delivery,
       status: "received", revision: 0, prototype: true};
   }
   if (!previous) throw new HttpsError("not-found", "No demo request.");

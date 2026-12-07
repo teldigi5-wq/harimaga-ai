@@ -2,7 +2,7 @@ import { bootPlatform } from "../core/app.js";
 import { fetchJson } from "../core/config.js";
 import { createEl } from "../utils/dom.js";
 import { mountCatalog } from "../../js/integration/service-catalog.mjs";
-import { sameSession } from "../../js/integration/role-navigation.mjs";
+import { sameSession, sampleRecordChoices, sampleDeliveryChoices, validSampleRequestDetails } from "../../js/integration/role-navigation.mjs";
 const get=id=>document.getElementById(id);
 let client,session,disposed=false,stop=()=>{},step=1;
 const active=()=>!disposed&&session?.role==="citizen"&&sameSession(session,client?.getSession());
@@ -45,12 +45,15 @@ function mountRemoteDemo(panel,svc,remoteUi,connect){
  const signIn=createEl("a",{href:"../../authentication/signin.html",className:"btn btn-outline"},[t("signin")]);
  const kind=createEl("select",{id:"remoteDemoKind",className:"form-select"},(svc.id==="land-deed-copy"?[["deed","Sample deed"],["extract","Sample extract"]]:single?[single]:[["certificate","Sample certificate"]]).map(([v])=>createEl("option",{value:v},[t(v)])));
  const copies=createEl("select",{id:"remoteDemoCopies",className:"form-select"},(single?[1]:[1,2,3]).map(n=>createEl("option",{value:String(n)},[String(n)])));
+ const recordSelect=createEl("select",{id:"remoteDemoRecord",className:"form-select"},sampleRecordChoices(svc.id).map(v=>createEl("option",{value:v},[v])));
+ const delivery=createEl("select",{id:"remoteDemoDelivery",className:"form-select"},sampleDeliveryChoices(svc.id).map(v=>createEl("option",{value:v},[t(v)])));
+ const evidence=createEl("p",{id:"remoteDemoEvidence",className:"text-sm mt-2"},[t("sampleEvidence")]);
  const ack=createEl("input",{id:"remoteDemoAck",type:"checkbox"});
  const submit=createEl("button",{id:"remoteDemoSubmit",type:"button",className:"btn btn-primary"},[t("submit")]);
  const cancel=createEl("button",{id:"remoteDemoCancel",type:"button",className:"btn btn-outline"},[t("cancel")]);
  const refresh=createEl("button",{id:"remoteDemoRefresh",type:"button",className:"btn btn-outline"},[t("refresh")]);
  const receipt=createEl("div",{id:"remoteDemoReceipt",className:"surface-card mt-3",hidden:""});
- const form=createEl("div",{hidden:""},[createEl("label",{className:"form-label",for:"remoteDemoKind"},[t("kind")]),kind,createEl("label",{className:"form-label mt-3",for:"remoteDemoCopies"},[t(single?"requests":"copies")]),copies,createEl("label",{className:"form-label svc-guide-check"},[ack,createEl("span",{},[t("ack")])]),createEl("div",{className:"svc-guide-actions"},[submit,cancel,refresh]),receipt]);
+ const form=createEl("div",{hidden:""},[createEl("label",{className:"form-label",for:"remoteDemoKind"},[t("kind")]),kind,createEl("label",{className:"form-label mt-3",for:"remoteDemoCopies"},[t(single?"requests":"copies")]),copies,createEl("label",{className:"form-label mt-3",for:"remoteDemoRecord"},[t("sampleRecord")]),recordSelect,evidence,createEl("label",{className:"form-label mt-3",for:"remoteDemoDelivery"},[t("delivery")]),delivery,createEl("label",{className:"form-label svc-guide-check"},[ack,createEl("span",{},[t("ack")])]),createEl("div",{className:"svc-guide-actions"},[submit,cancel,refresh]),receipt]);
  section.append(heading,info,preliminaryInfo,signIn,form,status);document.getElementById('remoteDemoPanel')?.remove();panel.before(section);
  let api,account,busy=false,record=null,ready=false,disposed=false;
  const current=()=>!disposed&&section.isConnected&&account?.role==="citizen"&&sameSession(account,api?.getSession());
@@ -58,28 +61,28 @@ function mountRemoteDemo(panel,svc,remoteUi,connect){
   const active=ready&&current()&&!busy;
   form.hidden=!current();signIn.hidden=!!current();
   const editable=!record||record.status==="correction_requested";
-  kind.disabled=copies.disabled=ack.disabled=!active||!editable;
+  kind.disabled=copies.disabled=recordSelect.disabled=delivery.disabled=ack.disabled=!active||!editable;
   submit.disabled=!active||!editable||!ack.checked;
   submit.textContent=t(record?.status==="correction_requested"?"resubmit":"submit");
   cancel.disabled=!active||!["received","in_review","correction_requested"].includes(record?.status);
   refresh.disabled=!current()||busy;
   receipt.hidden=!current()||!record;
   if(!current()){receipt.replaceChildren();} 
-  if(current()&&record)receipt.replaceChildren(createEl("h4",{},[t("receipt")]),createEl("p",{},[t("reference")+record.reference]),createEl("p",{},[t(single?"requests":"copies")+": "+record.copies]),createEl("p",{},[t("status")+t(record.status)]),createEl("p",{className:"text-sm"},[record.status==="awaiting_payment"?t("paymentHelp"):record.status==="correction_requested"?t("correctionHelp"):["received","in_review"].includes(record.status)?t("officerWaiting"):t("noOfficial")]));
+  if(current()&&record)receipt.replaceChildren(createEl("h4",{},[t("receipt")]),createEl("p",{},[t("reference")+record.reference]),createEl("p",{},[t("sampleRecord")+": "+record.sampleRecord]),createEl("p",{},[t("delivery")+": "+t(record.delivery)]),createEl("p",{},[t(single?"requests":"copies")+": "+record.copies]),createEl("p",{},[t("status")+t(record.status)]),createEl("p",{className:"text-sm"},[record.status==="awaiting_payment"?t("paymentHelp"):record.status==="correction_requested"?t("correctionHelp"):["received","in_review"].includes(record.status)?t("officerWaiting"):t("noOfficial")]));
  };
  async function run(action){
   if(!current()||busy||(!ready&&action!=="status"))return;
   busy=true;sync();
   try{
    const payload={service:svc.id,action};
-   if(action==="submit"||action==="resubmit"){if(!ack.checked)return;Object.assign(payload,{kind:kind.value,copies:Number(copies.value),ack:true});if(action==="resubmit")payload.revision=record.revision;}
+   if(action==="submit"||action==="resubmit"){if(!ack.checked)return;Object.assign(payload,{kind:kind.value,copies:Number(copies.value),sampleRecord:recordSelect.value,delivery:delivery.value,ack:true});if(action==="resubmit")payload.revision=record.revision;}
    const result=await api.call("manageRemoteDemoRequest",payload);
    if(!current())return;
    const v=result?.record;
-   if(result?.prototype!==true||Object.keys(result).length!==2||!(v===null||(v?.prototype===true&&v.service===svc.id&&Object.keys(v).length===7&&Number.isInteger(v.revision)&&v.revision>=0&&v.revision<=100&&(single?v.kind===single[0]&&v.copies===1:svc.id==="land-deed-copy"?["deed","extract"].includes(v.kind):v.kind==="certificate")&&typeof v.reference==="string"&&/^DEMO-[a-f0-9-]{36}$/.test(v.reference)&&[1,2,3].includes(v.copies)&&["received","in_review","correction_requested","awaiting_payment","demo_completed","cancelled"].includes(v.status))))throw Error();
+   if(result?.prototype!==true||Object.keys(result).length!==2||!(v===null||(v?.prototype===true&&v.service===svc.id&&Object.keys(v).length===9&&validSampleRequestDetails(v)&&Number.isInteger(v.revision)&&v.revision>=0&&v.revision<=100&&(single?v.kind===single[0]&&v.copies===1:svc.id==="land-deed-copy"?["deed","extract"].includes(v.kind):v.kind==="certificate")&&typeof v.reference==="string"&&/^DEMO-[a-f0-9-]{36}$/.test(v.reference)&&[1,2,3].includes(v.copies)&&["received","in_review","correction_requested","awaiting_payment","demo_completed","cancelled"].includes(v.status))))throw Error();
    const changed=record?.revision!==v?.revision;
    if(changed)ack.checked=false;
-   record=v;ready=true;if(record){kind.value=record.kind;copies.value=String(record.copies);}
+   record=v;ready=true;if(record){kind.value=record.kind;copies.value=String(record.copies);recordSelect.value=record.sampleRecord;delivery.value=record.delivery;}
    statusKey=v?"loaded":"ready";status.textContent=t(statusKey);
    if(changed&&feeServices.has(svc.id))dispatchEvent(new Event("hm:sample-request"));
   }catch{if(current()){ready=false;statusKey="error";status.textContent=t(statusKey);}}
@@ -91,6 +94,10 @@ function mountRemoteDemo(panel,svc,remoteUi,connect){
   for(const option of kind.options)option.textContent=t(option.value);
   form.querySelector('label[for="remoteDemoKind"]').textContent=t("kind");
   form.querySelector('label[for="remoteDemoCopies"]').textContent=t(single?"requests":"copies");
+  form.querySelector('label[for="remoteDemoRecord"]').textContent=t("sampleRecord");
+  form.querySelector('label[for="remoteDemoDelivery"]').textContent=t("delivery");
+  for(const option of delivery.options)option.textContent=t(option.value);
+  evidence.textContent=t("sampleEvidence");
   ack.parentElement.querySelector("span").textContent=t("ack");
   submit.textContent=t("submit");cancel.textContent=t("cancel");refresh.textContent=t("refresh");
   sync();

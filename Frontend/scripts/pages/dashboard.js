@@ -3,7 +3,7 @@ import { fetchJson, resolveRootUrl } from "../core/config.js";
 import { createEl } from "../utils/dom.js";
 import { validatePage } from "../../js/integration/application-tracking.mjs";
 import { validateBooking } from "../../js/integration/smart-access.mjs";
-import { sameSession } from "../../js/integration/role-navigation.mjs";
+import { sameSession, validSampleRequestDetails } from "../../js/integration/role-navigation.mjs";
 const get=id=>document.getElementById(id);
 const set=(id,value)=>{const n=get(id);if(n)n.textContent=value;};
 let disposed=false,client,session,remoteWords,remoteRows=null,remoteCatalog=null,remoteState="dashSignin";
@@ -26,7 +26,7 @@ function renderRemote(){
  const rows=active()&&remoteRows?remoteRows:[];
  const cards=rows.map(r=>{
   const svc=remoteCatalog.find(s=>s.id===r.service);
-  return createEl("article",{className:"surface-card flex flex-col gap-2",dataset:{remoteService:r.service}},[createEl("strong",{},[svc.translations?.[lang]?.title||svc.title]),createEl("span",{className:"svc-pill"},[t[r.status]]),createEl("small",{className:"text-muted"},[r.reference]),createEl("a",{className:"btn btn-outline btn-sm",href:resolveRootUrl("pages/services/online/detail.html?id="+encodeURIComponent(r.service))},[t.dashView])]);
+  return createEl("article",{className:"surface-card flex flex-col gap-2",dataset:{remoteService:r.service}},[createEl("strong",{},[svc.translations?.[lang]?.title||svc.title]),createEl("span",{className:"svc-pill"},[t[r.status]]),createEl("small",{className:"text-muted"},[r.reference]),createEl("small",{},[r.sampleRecord+" · "+t(r.delivery)]),createEl("a",{className:"btn btn-outline btn-sm",href:resolveRootUrl("pages/services/online/detail.html?id="+encodeURIComponent(r.service))},[t.dashView])]);
  });
  get("dashRemoteRequests").replaceChildren(...cards);
  set("dashRemoteStatus",rows.length?t.dashCount.replace("{n}",String(rows.length)).replace("{pending}",String(rows.filter(r=>["received","in_review","correction_requested","awaiting_payment"].includes(r.status)).length)):t[active()?remoteState:"dashSignin"]);
@@ -81,7 +81,7 @@ async function init(){
         const catalog=results[0].value.services;
         for(const r of rows){
           const single=kinds[r?.service];
-          if(!r||Object.keys(r).length!==7||!Number.isInteger(r.revision)||r.revision<0||r.revision>100||r.prototype!==true||!remoteIds.includes(r.service)||!/^DEMO-[a-f0-9-]{36}$/.test(r.reference)||![1,2,3].includes(r.copies)||!(single?r.kind===single&&r.copies===1:r.service==="land-deed-copy"?["deed","extract"].includes(r.kind):r.kind==="certificate")||!["received","in_review","correction_requested","awaiting_payment","demo_completed","cancelled"].includes(r.status))throw Error();
+          if(!r||Object.keys(r).length!==9||!validSampleRequestDetails(r)||!Number.isInteger(r.revision)||r.revision<0||r.revision>100||r.prototype!==true||!remoteIds.includes(r.service)||!/^DEMO-[a-f0-9-]{36}$/.test(r.reference)||![1,2,3].includes(r.copies)||!(single?r.kind===single&&r.copies===1:r.service==="land-deed-copy"?["deed","extract"].includes(r.kind):r.kind==="certificate")||!["received","in_review","correction_requested","awaiting_payment","demo_completed","cancelled"].includes(r.status))throw Error();
           const svc=catalog.find(s=>s.id===r.service);if(!svc)throw Error();
         }
         remoteWords=results[0].value.remoteUi;remoteRows=rows;remoteCatalog=catalog;remoteState="dashEmpty";renderRemote();

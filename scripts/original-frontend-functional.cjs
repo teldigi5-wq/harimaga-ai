@@ -250,6 +250,10 @@ async function main(){
    if(service==="land-deed-copy")await select("remoteDemoKind","extract");
    const single=["police-clearance","tin-registration","vehicle-revenue-licence","income-certificate","trade-licence"].includes(service);
    await select("remoteDemoCopies",single?"1":"2");
+   const prefix={"birth-certificate":"BIRTH","marriage-certificate":"MARRIAGE","death-certificate":"DEATH","land-deed-copy":"LAND","police-clearance":"POLICE","tin-registration":"TIN","vehicle-revenue-licence":"VEHICLE","income-certificate":"INCOME","trade-licence":"TRADE"}[service];
+   await select("remoteDemoRecord","SAMPLE-"+prefix+"-02");
+   const delivery=["birth-certificate","marriage-certificate","death-certificate","land-deed-copy"].includes(service)?"post":"digital_followup";
+   await select("remoteDemoDelivery",delivery);
    await click("remoteDemoAck");
    if(service==="birth-certificate"){
     const words=guideData.remoteUi;
@@ -263,9 +267,10 @@ async function main(){
    await contains("remoteDemoReceipt","Sample request received");
    const ref=db.collection("remoteDemoRequests").doc(citizen.uid).collection("services").doc(service);
    const record=(await ref.get()).data();
-   check(record?.prototype===true&&record.copies===(single?1:2)&&record.status==="received","server persisted sample request");
+   check(record?.prototype===true&&record.copies===(single?1:2)&&record.status==="received"&&record.sampleRecord==="SAMPLE-"+prefix+"-02"&&record.delivery===delivery,"server persisted sample request");
    await go("/pages/services/online/detail.html?id="+service);
    await contains("remoteDemoReceipt",record.reference);
+   await contains("remoteDemoReceipt",record.sampleRecord);
    if(service==="birth-certificate"){
     for(const lang of ["si","ta","en"]){
      await evaluate("(()=>{const e=document.getElementById(\"hmLanguageSelect\");e.value="+JSON.stringify(lang)+";e.dispatchEvent(new Event(\"change\",{bubbles:true}));return true})()");
@@ -302,8 +307,8 @@ async function main(){
   await logout();await login(citizen,"citizen");await go("/pages/services/online/detail.html?id=land-deed-copy");
   await contains("remoteDemoReceipt",guideData.remoteUi.en.correction_requested);
   check(await evaluate(id("remoteDemoSubmit")+".disabled"),"fresh correction acknowledgement required");
-  await select("remoteDemoCopies","3");await click("remoteDemoAck");await click("remoteDemoSubmit");await contains("remoteDemoReceipt",guideData.remoteUi.en.received);
-  const resubmitted=(await correctionRef.get()).data();check(resubmitted.reference===original.reference&&resubmitted.revision===3&&resubmitted.copies===3&&resubmitted.status==="received","same-reference corrected resubmission");
+  await select("remoteDemoCopies","3");await select("remoteDemoRecord","SAMPLE-LAND-01");await select("remoteDemoDelivery","collect");await click("remoteDemoAck");await click("remoteDemoSubmit");await contains("remoteDemoReceipt",guideData.remoteUi.en.received);
+  const resubmitted=(await correctionRef.get()).data();check(resubmitted.reference===original.reference&&resubmitted.revision===3&&resubmitted.copies===3&&resubmitted.sampleRecord==="SAMPLE-LAND-01"&&resubmitted.delivery==="collect"&&resubmitted.status==="received","same-reference corrected resubmission");
   check((await correctionQueue.get()).exists,"resubmission restores department queue");
   for(const [department,account] of Object.entries(remoteOfficers)){
    await logout();await login(account,"officer");
@@ -315,7 +320,7 @@ async function main(){
    await wait(id("remoteOfficerSelect")+".options.length>0","department pending requests");
    const refs=await evaluate("Array.from("+id("remoteOfficerSelect")+".options).map(o=>o.value)");
    check(refs.length===(department==="department_registrar_general"?3:1),"department isolated queue");
-   for(const reference of refs){await select("remoteOfficerSelect",reference);await contains("remoteOfficerDetails",reference);await click("remoteOfficerAck");
+   for(const reference of refs){await select("remoteOfficerSelect",reference);await contains("remoteOfficerDetails",reference);await contains("remoteOfficerDetails","SAMPLE-");await click("remoteOfficerAck");
     await click("remoteOfficerStart");await contains("remoteOfficerStatus","Sample review started");
     await contains("remoteOfficerDetails","in review");
     await click("remoteOfficerAck");

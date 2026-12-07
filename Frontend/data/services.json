@@ -3683,7 +3683,13 @@
       "correctionHelp": "Review the fictional record type and quantity, then acknowledge and resubmit. Do not enter real information.",
       "awaiting_payment": "Sample review complete — payment required",
       "paymentHelp": "Confirm the sample application fee below to complete the request.",
-      "paymentDone": "Sample fee paid. Internal request completed."
+      "paymentDone": "Sample fee paid. Internal request completed.",
+      "sampleRecord": "Choose fictional registry or applicant record",
+      "delivery": "Requested delivery or follow-up",
+      "post": "Sample postal delivery",
+      "collect": "Sample office collection",
+      "digital_followup": "Digital status / follow-up only",
+      "sampleEvidence": "This sample record represents a fictional supporting record bundle for officer review. No actual documents are uploaded or verified."
     },
     "si": {
       "heading": "ආදර්ශ මාර්ගගත ඉල්ලීමක් අරඹන්න",
@@ -3737,7 +3743,13 @@
       "correctionHelp": "කල්පිත වාර්තා වර්ගය සහ ගණන පරීක්ෂා කර තහවුරු කිරීමෙන් පසු නැවත යවන්න. සැබෑ තොරතුරු ඇතුළත් නොකරන්න.",
       "awaiting_payment": "ආදර්ශ සමාලෝචනය අවසන් — ගෙවීම අවශ්‍යයි",
       "paymentHelp": "ඉල්ලීම සම්පූර්ණ කිරීමට පහත ආදර්ශ අයදුම් ගාස්තුව තහවුරු කරන්න.",
-      "paymentDone": "ආදර්ශ ගාස්තුව ගෙවා ඇත. අභ්‍යන්තර ඉල්ලීම සම්පූර්ණයි."
+      "paymentDone": "ආදර්ශ ගාස්තුව ගෙවා ඇත. අභ්‍යන්තර ඉල්ලීම සම්පූර්ණයි.",
+      "sampleRecord": "මනඃකල්පිත ලියාපදිංචි හෝ අයදුම්කරුගේ වාර්තාව තෝරන්න",
+      "delivery": "ඉල්ලන බෙදාහැරීම හෝ පසු විපරම",
+      "post": "ආදර්ශ තැපැල් බෙදාහැරීම",
+      "collect": "ආදර්ශ කාර්යාලයෙන් ලබාගැනීම",
+      "digital_followup": "ඩිජිටල් තත්ත්වය / පසු විපරම පමණි",
+      "sampleEvidence": "මෙම ආදර්ශ වාර්තාව නිලධාරි සමාලෝචනය සඳහා මනඃකල්පිත ආධාරක වාර්තා නියෝජනය කරයි. සැබෑ ලේඛන උඩුගත හෝ තහවුරු නොකෙරේ."
     },
     "ta": {
       "heading": "மாதிரி இணையக் கோரிக்கையைத் தொடங்கவும்",
@@ -3791,7 +3803,13 @@
       "correctionHelp": "கற்பனைப் பதிவு வகையையும் எண்ணிக்கையையும் சரிபார்த்து உறுதிப்படுத்தி மீண்டும் சமர்ப்பிக்கவும். உண்மையான தகவல்களை உள்ளிட வேண்டாம்.",
       "awaiting_payment": "மாதிரிப் பரிசீலனை நிறைவு — கட்டணம் தேவை",
       "paymentHelp": "கோரிக்கையை நிறைவு செய்ய கீழுள்ள மாதிரி விண்ணப்பக் கட்டணத்தை உறுதிசெய்யவும்.",
-      "paymentDone": "மாதிரிக் கட்டணம் செலுத்தப்பட்டது. உள்ளகக் கோரிக்கை நிறைவடைந்தது."
+      "paymentDone": "மாதிரிக் கட்டணம் செலுத்தப்பட்டது. உள்ளகக் கோரிக்கை நிறைவடைந்தது.",
+      "sampleRecord": "கற்பனைப் பதிவு அல்லது விண்ணப்பதாரர் பதிவைத் தேர்ந்தெடுக்கவும்",
+      "delivery": "கோரிய விநியோகம் அல்லது தொடர் நடவடிக்கை",
+      "post": "மாதிரித் தபால் விநியோகம்",
+      "collect": "மாதிரி அலுவலகப் பெறுதல்",
+      "digital_followup": "டிஜிட்டல் நிலை / தொடர் நடவடிக்கை மட்டும்",
+      "sampleEvidence": "இந்த மாதிரிப் பதிவு அலுவலர் பரிசீலனைக்கான கற்பனை ஆதாரப் பதிவுகளைக் குறிக்கிறது. உண்மையான ஆவணங்கள் பதிவேற்றப்படவோ சரிபார்க்கப்படவோ மாட்டாது."
     }
   },
   "procedureUi": {

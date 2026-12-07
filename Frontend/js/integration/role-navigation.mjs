@@ -8,6 +8,19 @@ import {mountOfficerReview} from "./officer-review.mjs";
 import {mountSmartAccess} from "./smart-access.mjs";
 import {mountOfficerQueue} from "./officer-queue.mjs";
 
+const remoteRecordPrefixes=Object.freeze({"birth-certificate":"BIRTH","marriage-certificate":"MARRIAGE","death-certificate":"DEATH","land-deed-copy":"LAND","police-clearance":"POLICE","tin-registration":"TIN","vehicle-revenue-licence":"VEHICLE","income-certificate":"INCOME","trade-licence":"TRADE"});
+export function sampleRecordChoices(service){
+ const prefix=Object.hasOwn(remoteRecordPrefixes,service)?remoteRecordPrefixes[service]:null;
+ return prefix?["SAMPLE-"+prefix+"-01","SAMPLE-"+prefix+"-02"]:[];
+}
+export function sampleDeliveryChoices(service){
+ if(!Object.hasOwn(remoteRecordPrefixes,service))return [];
+ return ["birth-certificate","marriage-certificate","death-certificate","land-deed-copy"].includes(service)?["post","collect"]:["digital_followup"];
+}
+export function validSampleRequestDetails(record){
+ return sampleRecordChoices(record?.service).includes(record?.sampleRecord)&&sampleDeliveryChoices(record?.service).includes(record?.delivery);
+}
+
 export function portalPathFor(session) {
     if (session?.authenticated !== true || typeof session.uid !== "string" ||
         !session.uid.trim()) return null;
@@ -184,10 +197,10 @@ function mountRemoteReview({doc,client,isActive}){
   correct.disabled=!active()||busy||!reviewing||!ack.checked;
   checklist.hidden=!reviewing;checklist.disabled=!active()||busy;
   complete.disabled=!active()||busy||!ack.checked||!reviewing||boxes.length!==3||!boxes.every(box=>box.checked);
-  detail.textContent=chosen?("Service: "+chosen.service.replaceAll("-"," ")+" · Sample type: "+chosen.kind.replaceAll("_"," ")+" · Quantity: "+chosen.copies+" · Status: "+chosen.status.replaceAll("_"," ")+" · Reference: "+chosen.reference):"";
+  detail.textContent=chosen?("Service: "+chosen.service.replaceAll("-"," ")+" · Sample type: "+chosen.kind.replaceAll("_"," ")+" · Quantity: "+chosen.copies+" · Status: "+chosen.status.replaceAll("_"," ")+" · Sample record: "+chosen.sampleRecord+" · Delivery preference: "+chosen.delivery.replaceAll("_"," ")+" · Reference: "+chosen.reference):"";
  }
  function clear(){rows=[];select.replaceChildren();ack.checked=false;sync();}
- function valid(r){return r&&Object.keys(r).length===7&&Number.isInteger(r.revision)&&r.revision>=0&&r.revision<=100&&r.prototype===true&&assigned.includes(r.service)&&typeof r.reference==="string"&&/^DEMO-[a-f0-9-]{36}$/.test(r.reference)&&["received","in_review"].includes(r.status)&&[1,2,3].includes(r.copies)&&(kinds[r.service]?r.kind===kinds[r.service]&&r.copies===1:r.service==="land-deed-copy"?["deed","extract"].includes(r.kind):r.kind==="certificate");}
+ function valid(r){return r&&Object.keys(r).length===9&&validSampleRequestDetails(r)&&Number.isInteger(r.revision)&&r.revision>=0&&r.revision<=100&&r.prototype===true&&assigned.includes(r.service)&&typeof r.reference==="string"&&/^DEMO-[a-f0-9-]{36}$/.test(r.reference)&&["received","in_review"].includes(r.status)&&[1,2,3].includes(r.copies)&&(kinds[r.service]?r.kind===kinds[r.service]&&r.copies===1:r.service==="land-deed-copy"?["deed","extract"].includes(r.kind):r.kind==="certificate");}
  async function run(action){
   if(!active()||busy)return;
   const reference=select.value,chosen=rows.find(r=>r.reference===reference);

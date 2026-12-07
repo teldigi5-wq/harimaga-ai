@@ -1,11 +1,17 @@
 "use strict";
 const test=require("node:test"),assert=require("node:assert/strict");
 const {parseRemoteInput:parse,advanceRemoteRequest:advance,validateRemoteRecord:validate,remoteServices,isRemoteListRequest,remoteDepartments,parseOfficerRemoteInput,completeRemoteReview,remoteReviewChecks,transitionRemoteReview}=require("../lib/remote/remoteRequestModel.js");
+const {demoRecordChoices,demoDeliveryChoices}=require("../lib/remote/remoteRequestModel.js");
+const details=service=>({sampleRecord:demoRecordChoices(service)[0],delivery:demoDeliveryChoices(service)[0]});
 for(const service of remoteServices)test(service+" lifecycle",()=>{
  const single={"police-clearance":"clearance","tin-registration":"tax_registration","vehicle-revenue-licence":"revenue_renewal","income-certificate":"income_precheck","trade-licence":"trade_precheck"}[service];
- const input={service,action:"submit",kind:single||(service==="land-deed-copy"?"extract":"certificate"),copies:single?1:2,ack:true};
+ const input={service,action:"submit",kind:single||(service==="land-deed-copy"?"extract":"certificate"),copies:single?1:2,ack:true,...details(service)};
  if(single)assert.throws(()=>parse({...input,copies:2}));
  const first=advance(parse(input),null);
+ assert.equal(first.sampleRecord,input.sampleRecord);assert.equal(first.delivery,input.delivery);
+ assert.throws(()=>parse({...input,sampleRecord:"REAL-RECORD"}));
+ assert.throws(()=>parse({...input,delivery:"home-address"}));
+ assert.throws(()=>advance(parse({...input,sampleRecord:demoRecordChoices(service)[1]}),first));
  assert.equal(first.prototype,true);assert.equal(first.status,"received");
  assert.equal(advance(parse(input),first),first);
  assert.equal(validate(first,service),first);
@@ -20,7 +26,8 @@ for(const service of remoteServices)test(service+" lifecycle",()=>{
  const correction=transitionRemoteReview(reviewing,remoteDepartments[service],1,"officer_correct");
  assert.equal(correction.status,"correction_requested");assert.equal(correction.revision,2);
  assert.throws(()=>advance(parse({...input,action:"resubmit",revision:1}),correction));
- const again=advance(parse({...input,action:"resubmit",revision:2}),correction);
+ const again=advance(parse({...input,action:"resubmit",revision:2,sampleRecord:demoRecordChoices(service)[1]}),correction);
+ assert.equal(again.sampleRecord,demoRecordChoices(service)[1]);
  assert.equal(again.reference,first.reference);assert.equal(again.status,"received");assert.equal(again.revision,3);
  const nextReview=transitionRemoteReview(again,remoteDepartments[service],3,"officer_start");
  assert.throws(()=>completeRemoteReview(nextReview,remoteDepartments[service],checks,1));
@@ -94,19 +101,19 @@ test("department review checkpoints are unique and service bound",()=>{
  assert.ok(Object.isFrozen(remoteReviewChecks));
  assert.deepEqual(Object.keys(remoteReviewChecks).sort(),[...remoteServices].sort());
  assert.equal(new Set(Object.values(remoteReviewChecks).map(x=>JSON.stringify(x))).size,remoteServices.length);
- const first=advance(parse({service:"birth-certificate",action:"submit",kind:"certificate",copies:1,ack:true}),null);
+ const first=advance(parse({service:"birth-certificate",action:"submit",kind:"certificate",copies:1,ack:true,...details("birth-certificate")}),null);
  const reviewing=transitionRemoteReview(first,remoteDepartments[first.service],0,"officer_start");
  assert.throws(()=>completeRemoteReview(reviewing,remoteDepartments[first.service],remoteReviewChecks["marriage-certificate"],1));
 });
 
 test("correction preserves reference, permits validated edits and rejects stale requests",()=>{
  const service="land-deed-copy",department=remoteDepartments[service];
- const first=advance(parse({service,action:"submit",kind:"deed",copies:1,ack:true}),null);
+ const first=advance(parse({service,action:"submit",kind:"deed",copies:1,ack:true,...details(service)}),null);
  const reviewing=transitionRemoteReview(first,department,0,"officer_start");
  const correction=transitionRemoteReview(reviewing,department,1,"officer_correct");
- const updated=advance(parse({service,action:"resubmit",kind:"extract",copies:3,ack:true,revision:2}),correction);
- assert.equal(updated.reference,first.reference);assert.equal(updated.kind,"extract");assert.equal(updated.copies,3);
- assert.throws(()=>advance(parse({service,action:"resubmit",kind:"extract",copies:3,ack:true,revision:2}),updated));
+ const updated=advance(parse({service,action:"resubmit",kind:"extract",copies:3,ack:true,revision:2,...details(service),sampleRecord:demoRecordChoices(service)[1],delivery:"collect"}),correction);
+ assert.equal(updated.reference,first.reference);assert.equal(updated.kind,"extract");assert.equal(updated.copies,3);assert.equal(updated.sampleRecord,demoRecordChoices(service)[1]);assert.equal(updated.delivery,"collect");
+ assert.throws(()=>advance(parse({service,action:"resubmit",kind:"extract",copies:3,ack:true,revision:2,...details(service),sampleRecord:demoRecordChoices(service)[1],delivery:"collect"}),updated));
  assert.equal(advance(parse({service,action:"cancel"}),correction).status,"cancelled");
  assert.equal(advance(parse({service,action:"cancel"}),reviewing).status,"cancelled");
  assert.throws(()=>transitionRemoteReview(correction,department,2,"officer_start"));
@@ -158,4 +165,15 @@ test("only fictional gateway tokens authorize; real card fields rejected",()=>{
  for(const extra of [{cardNumber:"not-a-token"},{cvv:"000"},{expiry:"00/00"},{authorization:"forged"}])assert.throws(()=>parseDemoPaymentInput({...payload,...extra}));
  const {card,...missing}=payload;assert.throws(()=>parseDemoPaymentInput(missing));
  assert.equal(parseDemoPaymentInput({...payload,card:"DEMO-CARD-DECLINE"}).card,"DEMO-CARD-DECLINE");
+});
+
+test("each sample record is service-bound; no arbitrary identifiers or delivery data",()=>{
+ for(const service of remoteServices){
+  const choices=demoRecordChoices(service),delivery=demoDeliveryChoices(service)[0];
+  const single={"police-clearance":"clearance","tin-registration":"tax_registration","vehicle-revenue-licence":"revenue_renewal","income-certificate":"income_precheck","trade-licence":"trade_precheck"}[service];
+  const input={service,action:"submit",kind:single||(service==="land-deed-copy"?"deed":"certificate"),copies:1,ack:true,sampleRecord:choices[0],delivery};
+  for(const other of remoteServices.filter(x=>x!==service))assert.throws(()=>parse({...input,sampleRecord:demoRecordChoices(other)[0]}));
+  for(const invalid of [{...input,sampleRecord:""},{...input,address:"fictional street"},{...input,delivery:"other"}])assert.throws(()=>parse(invalid));
+  const {sampleRecord,...missing}=input;assert.throws(()=>parse(missing));
+ }
 });
