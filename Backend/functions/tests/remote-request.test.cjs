@@ -37,7 +37,7 @@ for(const service of remoteServices)test(service+" lifecycle",()=>{
   const quote=demoPaymentBill(service,done);
   assert.equal(quote.bill,done.reference);
   assert.equal(quote.status,"unpaid");
-  const payment=settleDemoPayment(service,null,done);
+  const payment=settleDemoPayment(service,null,"DEMO-CARD-APPROVE",done);
   const completed=completeRemotePayment(done);
   assert.equal(completed.status,"demo_completed");
   assert.equal(completed.revision,done.revision+1);
@@ -119,14 +119,17 @@ test("synthetic payments use fixed server bills and immutable receipts",()=>{
  assert.equal(parsePayment({action:"status"}),null);
  for(const service of demoPaymentServices){
   const bill=demoPaymentBill(service);
-  const input={action:"payment_confirm",service,bill:bill.bill,ack:true};
+  const input={action:"payment_confirm",service,bill:bill.bill,ack:true,card:"DEMO-CARD-APPROVE"};
   assert.equal(parsePayment(input).bill,bill.bill);
   for(const bad of [{...input,amount:1},{...input,ownerUid:"other"},{...input,bill:"REAL-001"},{...input,ack:false},{...input,service:"passport"},{action:"payment_list",ownerUid:"other"}])assert.throws(()=>parsePayment(bad));
   assert.equal(bill.status,"unpaid");assert.equal(bill.receipt,null);
-  const paid=settleDemoPayment(service,null);
+  assert.equal(settleDemoPayment(service,null,"DEMO-CARD-DECLINE"),null);
+  const paid=settleDemoPayment(service,null,"DEMO-CARD-APPROVE");
+  assert.match(paid.authorization,/^DEMO-AUTH-[a-f0-9-]{36}$/);
   assert.equal(paid.amount,bill.amount);assert.equal(paid.currency,"LKR");assert.equal(paid.prototype,true);assert.equal(paid.status,"demo_paid");assert.match(paid.receipt,/^DEMO-PAY-/);
-  assert.equal(settleDemoPayment(service,paid),paid);
-  for(const bad of [{...paid,amount:1},{...paid,receipt:"REAL-001"},{...paid,status:"unpaid"},{...paid,paidAtMs:0}])assert.throws(()=>validateDemoPayment(bad,service));
+  assert.equal(settleDemoPayment(service,paid,"DEMO-CARD-APPROVE"),paid);
+  assert.throws(()=>settleDemoPayment(service,null,"REAL-CARD"));
+  for(const bad of [{...paid,amount:1},{...paid,receipt:"REAL-001"},{...paid,authorization:"REAL-AUTH"},{...paid,status:"unpaid"},{...paid,paidAtMs:0}])assert.throws(()=>validateDemoPayment(bad,service));
  }
 });
 
@@ -135,9 +138,24 @@ test("application fee references cannot be replaced with arbitrary bills",()=>{
  assert.equal(demoFeeServices.length,6);
  assert.equal(hasDemoFee("tin-registration"),false);
  for(const service of demoFeeServices){
-  const payload={action:"payment_confirm",service,bill:"DEMO-12345678-1234-1234-1234-123456789abc",ack:true};
+  const payload={action:"payment_confirm",service,bill:"DEMO-12345678-1234-1234-1234-123456789abc",ack:true,card:"DEMO-CARD-APPROVE"};
   assert.equal(parseDemoPaymentInput(payload).service,service);
   assert.throws(()=>parseDemoPaymentInput({...payload,bill:"SAMPLE-FINE-001"}));
   assert.throws(()=>parseDemoPaymentInput({...payload,amount:1}));
  }
+});
+
+test("only fictional gateway tokens authorize; real card fields rejected",()=>{
+ const {demoCards,authorizeSandboxCard,parseDemoPaymentInput}=require("../lib/remote/remoteRequestModel.js");
+ assert.deepEqual([...demoCards],["DEMO-CARD-APPROVE","DEMO-CARD-DECLINE"]);
+ assert.equal(authorizeSandboxCard("DEMO-CARD-DECLINE"),null);
+ assert.match(authorizeSandboxCard("DEMO-CARD-APPROVE"),/^DEMO-AUTH-[a-f0-9-]{36}$/);
+ const payload={action:"payment_confirm",service:"traffic-fines",bill:"SAMPLE-FINE-001",ack:true,card:"DEMO-CARD-APPROVE"};
+ for(const bad of [undefined,null,1234,"REAL-CARD","",{}]){
+  assert.throws(()=>authorizeSandboxCard(bad));
+  assert.throws(()=>parseDemoPaymentInput({...payload,card:bad}));
+ }
+ for(const extra of [{cardNumber:"not-a-token"},{cvv:"000"},{expiry:"00/00"},{authorization:"forged"}])assert.throws(()=>parseDemoPaymentInput({...payload,...extra}));
+ const {card,...missing}=payload;assert.throws(()=>parseDemoPaymentInput(missing));
+ assert.equal(parseDemoPaymentInput({...payload,card:"DEMO-CARD-DECLINE"}).card,"DEMO-CARD-DECLINE");
 });

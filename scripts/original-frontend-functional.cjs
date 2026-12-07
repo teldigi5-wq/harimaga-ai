@@ -223,16 +223,20 @@ async function main(){
    await go("/pages/services/online/detail.html?id="+service);
    await contains("demoPaymentStatus","Sample bills verified");
    check(await evaluate(id("demoPaymentPay"+suffix)+".disabled"),"payment consent required");
-   await click("demoPaymentAck"+suffix);await click("demoPaymentPay"+suffix);
+   await select("demoCard"+suffix,"DEMO-CARD-DECLINE");await click("demoPaymentAck"+suffix);await click("demoPaymentPay"+suffix);
+   await contains("demoPaymentStatus","Test bank declined this payment");
+   check(!(await db.collection("remoteDemoPayments").doc(citizen.uid).collection("bills").doc(service).get()).exists,"declined card creates no payment");
+   check(await evaluate("!document.getElementById("+JSON.stringify("demoPayment"+suffix)+").textContent.includes('DEMONSTRATION RECEIPT')"),"no receipt on decline");
+   await select("demoCard"+suffix,"DEMO-CARD-APPROVE");await click("demoPaymentAck"+suffix);await click("demoPaymentPay"+suffix);
    await contains("demoPayment"+suffix,"DEMONSTRATION RECEIPT");
    const ref=db.collection("remoteDemoPayments").doc(citizen.uid).collection("bills").doc(service);
    const paid=(await ref.get()).data();check(paid?.status==="demo_paid"&&paid.prototype===true&&paid.receipt.startsWith("DEMO-PAY-"),"persisted sample settlement");
    await go("/pages/services/online/detail.html?id="+service);
    await contains("demoPayment"+suffix,paid.receipt);
-   const payload={action:"payment_confirm",service,bill:paid.bill,ack:true};
+   const payload={action:"payment_confirm",service,bill:paid.bill,ack:true,card:"DEMO-CARD-APPROVE"};
    const repeat=await evaluate("(async()=>{const m=await import("+JSON.stringify(origin+"/js/integration/page-bootstrap.mjs")+");return m.client.call('manageRemoteDemoRequest',"+JSON.stringify(payload)+")})()");
    const tampered={...payload,amount:1};check(await evaluate("(async()=>{try{const m=await import("+JSON.stringify(origin+"/js/integration/page-bootstrap.mjs")+");await m.client.call('manageRemoteDemoRequest',"+JSON.stringify(tampered)+");return false}catch(e){return e.code==='functions/invalid-argument'}})()"),"client amount rejected");
-   check(repeat?.payment?.receipt===paid.receipt&&repeat.payment.paidAtMs===paid.paidAtMs,"idempotent settlement");
+   check(repeat?.payment?.receipt===paid.receipt&&repeat.payment.paidAtMs===paid.paidAtMs&&repeat.payment.authorization===paid.authorization&&/^DEMO-AUTH-/.test(paid.authorization),"idempotent settlement");
   }
   await go("/pages/payments/index.html");await contains("demoPaymentFine","DEMONSTRATION RECEIPT");await contains("demoPaymentTax","DEMONSTRATION RECEIPT");
   await go("/pages/dashboard/index.html");await contains("dashPaymentSummary","2 sample payments completed");
@@ -275,7 +279,7 @@ async function main(){
   }
   const foreignRef=(await db.collection("remoteDemoRequests").doc(citizen.uid).collection("services").doc("birth-certificate").get()).data().reference;
   const denied=async payload=>await evaluate("(async()=>{try{const m=await import("+JSON.stringify(origin+"/js/integration/page-bootstrap.mjs")+");await m.client.call(\"manageRemoteDemoRequest\","+JSON.stringify(payload)+");return false}catch(e){return [\"functions/permission-denied\",\"functions/not-found\",\"functions/invalid-argument\"].includes(e.code)}})()");
-  const earlyFee={action:"payment_confirm",service:"birth-certificate",bill:foreignRef,ack:true};
+  const earlyFee={action:"payment_confirm",service:"birth-certificate",bill:foreignRef,ack:true,card:"DEMO-CARD-APPROVE"};
   const feeDenied=async payload=>await evaluate("(async()=>{try{const m=await import("+JSON.stringify(origin+"/js/integration/page-bootstrap.mjs")+");await m.client.call('manageRemoteDemoRequest',"+JSON.stringify(payload)+");return false}catch(e){return e.code==='functions/failed-precondition'}})()");
   check(await feeDenied(earlyFee),"payment rejected before departmental review");
   check(!(await db.collection("remoteDemoPayments").doc(citizen.uid).collection("bills").doc("birth-certificate").get()).exists,"no premature settlement");
@@ -339,7 +343,10 @@ async function main(){
    const before=(await requestRef.get()).data();
    check(!(await paymentRef.get()).exists,"fee not settled by officer");
    await contains("demoPayment"+suffix,before.reference);
-   await click("demoPaymentAck"+suffix);await click("demoPaymentPay"+suffix);
+   await select("demoCard"+suffix,"DEMO-CARD-DECLINE");await click("demoPaymentAck"+suffix);await click("demoPaymentPay"+suffix);
+   await contains("demoPaymentStatus","Test bank declined this payment");
+   check(!(await paymentRef.get()).exists&&(await requestRef.get()).data().status==="awaiting_payment","declined fee preserves request");
+   await select("demoCard"+suffix,"DEMO-CARD-APPROVE");await click("demoPaymentAck"+suffix);await click("demoPaymentPay"+suffix);
    await contains("demoPayment"+suffix,"DEMONSTRATION RECEIPT");
    await contains("remoteDemoReceipt","Sample processing completed");
    const paid=(await paymentRef.get()).data(),after=(await requestRef.get()).data();

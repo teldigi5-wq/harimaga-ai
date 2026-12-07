@@ -149,7 +149,10 @@ export const manageRemoteDemoRequest = onCall({
       if (entry.bill.status === "demo_paid") {
         return {prototype: true, payment: entry.bill};
       }
-      const next = settleDemoPayment(payment.service, null, entry.record);
+      const next = settleDemoPayment(
+        payment.service, null, payment.card, entry.record
+      );
+      if (!next) return {prototype: true, declined: true};
       transaction.create(entry.ref, next);
       if (entry.record) {
         transaction.set(entry.recordRef, completeRemotePayment(entry.record));

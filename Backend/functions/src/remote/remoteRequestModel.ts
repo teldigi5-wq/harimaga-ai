@@ -326,11 +326,22 @@ export interface DemoPayment {
   currency: "LKR";
   status: "unpaid" | "demo_paid";
   receipt: string | null;
+  authorization: string | null;
   paidAtMs: number | null;
   prototype: true;
 }
+export const demoCards = Object.freeze([
+  "DEMO-CARD-APPROVE", "DEMO-CARD-DECLINE",
+] as const);
+type DemoCard = typeof demoCards[number];
 type DemoPaymentInput = {action: "payment_list"} |
-  {action: "payment_confirm"; service: DemoPaymentService; bill: string};
+  {action: "payment_confirm"; service: DemoPaymentService; bill: string;
+    card: DemoCard};
+
+export function authorizeSandboxCard(card: unknown): string | null {
+  if (!demoCards.some((value) => value === card)) return invalid();
+  return card === "DEMO-CARD-DECLINE" ? null : "DEMO-AUTH-" + randomUUID();
+}
 
 export function parseDemoPaymentInput(raw: unknown): DemoPaymentInput | null {
   if (!raw || typeof raw !== "object" ||
@@ -343,12 +354,14 @@ export function parseDemoPaymentInput(raw: unknown): DemoPaymentInput | null {
     return {action: "payment_list"};
   }
   const service = v.service as DemoPaymentService;
-  if (v.action !== "payment_confirm" || Reflect.ownKeys(v).length !== 4 ||
+  if (v.action !== "payment_confirm" || Reflect.ownKeys(v).length !== 5 ||
+      !demoCards.some((card) => card === v.card) ||
       !allDemoPaymentServices.includes(service) || v.ack !== true ||
       typeof v.bill !== "string" ||
       (hasDemoFee(service) ? !/^DEMO-[a-f0-9-]{36}$/.test(v.bill) :
         v.bill !== demoBills[service].bill)) return invalid();
-  return {action: "payment_confirm", service, bill: v.bill as string};
+  return {action: "payment_confirm", service, bill: v.bill as string,
+    card: v.card as DemoCard};
 }
 export function demoPaymentBill(
   service: DemoPaymentService, record?: RemoteRecord
@@ -360,10 +373,12 @@ export function demoPaymentBill(
     }
     return {service, bill: record.reference,
       amount: feeAmounts[service] * record.copies, currency: "LKR",
-      status: "unpaid", receipt: null, paidAtMs: null, prototype: true};
+      status: "unpaid", receipt: null, authorization: null,
+      paidAtMs: null, prototype: true};
   }
   return {service, ...demoBills[service], currency: "LKR",
-    status: "unpaid", receipt: null, paidAtMs: null, prototype: true};
+    status: "unpaid", receipt: null, authorization: null,
+    paidAtMs: null, prototype: true};
 }
 export function validateDemoPayment(
   raw: unknown, service: DemoPaymentService, record?: RemoteRecord
@@ -372,11 +387,13 @@ export function validateDemoPayment(
   const bill = demoPaymentBill(service, record);
   if (!v || typeof v !== "object" ||
       Object.getPrototypeOf(v) !== Object.prototype ||
-      Object.keys(v).length !== 8 || v.service !== service ||
+      Object.keys(v).length !== 9 || v.service !== service ||
       v.bill !== bill.bill || v.amount !== bill.amount ||
       v.currency !== "LKR" || v.prototype !== true ||
       v.status !== "demo_paid" || typeof v.receipt !== "string" ||
       !/^DEMO-PAY-[a-f0-9-]{36}$/.test(v.receipt) ||
+      typeof v.authorization !== "string" ||
+      !/^DEMO-AUTH-[a-f0-9-]{36}$/.test(v.authorization) ||
       typeof v.paidAtMs !== "number" || !Number.isSafeInteger(v.paidAtMs) ||
       v.paidAtMs <= 0) {
     throw new HttpsError("data-loss", "Demo payment record invalid.");
@@ -385,9 +402,13 @@ export function validateDemoPayment(
 }
 export function settleDemoPayment(
   service: DemoPaymentService, previous: DemoPayment | null,
-  record?: RemoteRecord
-): DemoPayment {
+  card: DemoCard, record?: RemoteRecord
+): DemoPayment | null {
+  if (!demoCards.includes(card)) return invalid();
   if (previous) return validateDemoPayment(previous, service, record);
-  return {...demoPaymentBill(service, record), status: "demo_paid",
+  const bill = demoPaymentBill(service, record);
+  const authorization = authorizeSandboxCard(card);
+  if (!authorization) return null;
+  return {...bill, status: "demo_paid", authorization,
     receipt: "DEMO-PAY-" + randomUUID(), paidAtMs: Date.now()};
 }
