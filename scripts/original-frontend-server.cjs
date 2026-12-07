@@ -7,6 +7,33 @@ const {createHash} = require('node:crypto');
 const HOST = '127.0.0.1';
 const ROOT = path.resolve(__dirname, '../Frontend');
 const FILES = Object.freeze({
+  "assets/images/services/assessment-tax-illustration.svg": "d02324694903c6736c1bb5a5ad79c82fafd8b83e",
+  "assets/images/services/birth-registration-illustration.svg": "289e33e3df10e64b32cdcde776e8e7ff54a3ac49",
+  "assets/images/services/building-plan-approval-illustration.svg": "92c38f219ba163e6d1d1ae04cc77de4a9b5d4b0f",
+  "assets/images/services/business-name-registration-illustration.svg": "37c213e2e8300faf4e84bbef5211e5ef97969070",
+  "assets/images/services/cemetery-permission-illustration.svg": "a5e8fc82f13e909212c7d9e673aad18a3f2c2852",
+  "assets/images/services/certificate-of-conformity-illustration.svg": "43fbbd83541bb352940ed548cabf989f435f0bf6",
+  "assets/images/services/civic-maintenance-report-illustration.svg": "96707e60d741531576d81c15e754479e8a4be8ad",
+  "assets/images/services/death-certificate-illustration.svg": "4aeb8fa75d5e89730fcf752d5cf4dd68af2a22aa",
+  "assets/images/services/disability-assistance-illustration.svg": "a2992da94d5c91a1f580a55e5286ea39fce03089",
+  "assets/images/services/driving-licence-duplicate-illustration.svg": "5385054e80b3fe2a41fe16308ab3b1e163e2beeb",
+  "assets/images/services/educational-assistance-illustration.svg": "f7d724210e4f7644a294d92140757987400c3d90",
+  "assets/images/services/income-certificate-illustration.svg": "247546ff7e1333c571fe150b85650a58e0e9044c",
+  "assets/images/services/land-deed-copy-illustration.svg": "3e0b5b20664463131f7178dfb298191d623059b0",
+  "assets/images/services/land-transfer-illustration.svg": "7e62389db1854be6ae6cbb074cbcb47862a602a9",
+  "assets/images/services/lost-passport-illustration.svg": "5745090b94c8ffe93db7124683a729ab013a10fa",
+  "assets/images/services/marriage-certificate-correction-illustration.svg": "89b851b4bcc8aface7a0244c9df2fd63017d9352",
+  "assets/images/services/marriage-registration-illustration.svg": "f6e766fb5ce167d40f28910fdc5ec9a7f4917970",
+  "assets/images/services/medical-appointments-illustration.svg": "01108c7a8ee4bac03b87db0afb1838fd9c6e2906",
+  "assets/images/services/nic-endorsement-illustration.svg": "b1565253ecae0f7ccec46184b5b5552fb19c3c68",
+  "assets/images/services/passport-amendment-illustration.svg": "0b1a4ddc86ff3dfa2b03f8455a07a09e2a9ff1ab",
+  "assets/images/services/residence-certificate-illustration.svg": "d22b882306527ef979eb449516ec7dd832e3f6d7",
+  "assets/images/services/statutory-declarations-illustration.svg": "6ba9657d2d5308976cd09bf244acc8964ffe809a",
+  "assets/images/services/street-building-line-illustration.svg": "0cdba1b72d908b39064d6a801399aa8f235a78bc",
+  "assets/images/services/trade-licence-illustration.svg": "a26faa677dbdb07cfb48e64d05f13302f2353e2e",
+  "assets/images/services/traffic-fines-illustration.svg": "7b95d2a4d5a411d46a8e1c39321d87635f7b110c",
+  "assets/images/services/vehicle-transfer-illustration.svg": "2d25537261d1d9964598deca181d9c41c505863f",
+  "assets/images/services/waste-collection-illustration.svg": "ce207341bcc885ae2c8dab522a595917692bf3c5",
   "assets/documents/identity/nic-application.pdf": "35257a2e2d5f3c13a7ca5e81b1e1f2862eb3cfad",
   "assets/documents/passport/passport-application.pdf": "4e64903e562626447e6dee7234694bf09ff5d9cf",
   "assets/images/footer/footer-banner.jpeg": "d427a57a3c57352f58517ae686a3fa6dac6b6ff4",
@@ -30,7 +57,7 @@ const FILES = Object.freeze({
   "components/notification-panel.html": "92c89124f9848d7165dbf88fb3838c97e6304814",
   "data/documents.json": "323a9ad73410dd2704606b8c178a21d046f30a36",
   "data/offices.json": "91fc3dbf60a80712f7735bf43130800004cb3090",
-  "data/services.json": "cd1d903cee2c10cbe7f05a3d381277dd00967561",
+  "data/services.json": "76c6659daf34921d3c8320a77b6201147b89f0e7",
   "home.html": "79037364700b1bfacefe97dbca2a7af068382651",
   "index.html": "816f28d23114e63282f4cc47ac771ae74346841c",
   "js/integration/account-actions.mjs": "6fe481c9a9ab2ea5b4ae00e07ae124b6c3bab1df",
@@ -108,10 +135,10 @@ const FILES = Object.freeze({
   "scripts/pages/signin.js": "e809083f1f8e7dd5ecbfc7ba7d95cad4768a53ef",
   "scripts/services/map-service.js": "71c9c5c42635df3bb5c893b5a35f40f3676a95c1",
   "scripts/services/office-profile.js": "b1dac4d29fe24ae61c86e191910f48acbe990f4f",
-  "scripts/services/online-service.js": "7880727a926a6fab6e8edbf17e67629ec4fb6fea",
+  "scripts/services/online-service.js": "808c98b6ff3df7b1399d52db5adafec68a79b8a1",
   "scripts/services/physical-service.js": "5976a54159b19b454964b81a5f5616ab91c38b99",
   "scripts/services/physical/passport.js": "235f316273518135a953324edb9b7d1af1039871",
-  "scripts/services/services-catalog.js": "10d9681a0dde8a3ed8a8d9adc66662a8e6f7b3cd",
+  "scripts/services/services-catalog.js": "be53b8e1744aa22e3f46ddd66f8db32b4c5dc1ea",
   "scripts/utils/dom.js": "518376a8a2e1ac90e027540e7c15dc71e85cc721",
   "scripts/utils/formatters.js": "42cc3e8a545f6fdca18bef74356e7327a9e16179",
   "scripts/utils/storage.js": "e5ca58b3ae9d8c72c52feb2b10f10a2681a8ba5e",
@@ -155,7 +182,7 @@ const FILES = Object.freeze({
   "styles/pages/services/physical/passport.css": "742b59a3b9c3bd8ffcce203eadfd8efa41862875",
   "styles/themes/themes.css": "f7723806fa1aa7f395c85db3632fc347565436e7"
 });
-const MIME = Object.freeze({'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.json':'application/json; charset=utf-8','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.glb':'model/gltf-binary','.pdf':'application/pdf'});
+const MIME = Object.freeze({'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.json':'application/json; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.glb':'model/gltf-binary','.pdf':'application/pdf'});
 const CSP = "default-src 'none'; script-src 'self' https://www.gstatic.com/firebasejs/13.4.0/; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/; img-src 'self' data: blob:; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/; connect-src 'self' http://127.0.0.1:9099 http://127.0.0.1:5001; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; form-action 'none'; base-uri 'none'; frame-ancestors 'none'";
 const HEADERS = Object.freeze({'Content-Security-Policy':CSP,'X-Content-Type-Options':'nosniff','X-Frame-Options':'DENY','Referrer-Policy':'no-referrer','Permissions-Policy':'camera=(), microphone=(), geolocation=(), payment=()','Cache-Control':'no-store','Cross-Origin-Resource-Policy':'same-origin'});
 const sha = bytes => createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex');
@@ -172,7 +199,7 @@ function loadFiles(root) {
     if(!type||data.length!==stat.size||sha(data)!==expected) throw Error('Candidate file integrity mismatch: '+name);
     files.set('/'+name,{data,type});
   }
-  if(files.size!==147) throw Error('Unexpected allowlist count');
+  if(files.size!==174) throw Error('Unexpected allowlist count');
   files.set('/',files.get('/index.html')); return files;
 }
 function routeFile(raw){

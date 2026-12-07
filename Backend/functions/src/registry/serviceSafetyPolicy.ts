@@ -262,6 +262,76 @@ const POLICIES: readonly ServiceSafetyPolicy[] =
       true,
       ["guidance"]
     ),
+    createPolicy(
+      "disability_assistance_service",
+      "preparation_guidance",
+      "regulated_service",
+      true,
+      ["guidance"]
+    ),
+    createPolicy(
+      "educational_assistance_service",
+      "preparation_guidance",
+      "regulated_service",
+      true,
+      ["guidance"]
+    ),
+    createPolicy(
+      "waste_collection_service",
+      "preparation_guidance",
+      "regulated_service",
+      false,
+      ["guidance"]
+    ),
+    createPolicy(
+      "civic_maintenance_report_service",
+      "preparation_guidance",
+      "regulated_service",
+      false,
+      ["guidance"]
+    ),
+    createPolicy(
+      "cemetery_permission_service",
+      "preparation_guidance",
+      "regulated_service",
+      true,
+      ["guidance"]
+    ),
+    createPolicy(
+      "lost_passport_service",
+      "preparation_guidance",
+      "identity_high_assurance",
+      true,
+      ["guidance"]
+    ),
+    createPolicy(
+      "passport_amendment_service",
+      "preparation_guidance",
+      "identity_high_assurance",
+      true,
+      ["guidance"]
+    ),
+    createPolicy(
+      "driving_licence_duplicate_service",
+      "preparation_guidance",
+      "regulated_service",
+      true,
+      ["guidance"]
+    ),
+    createPolicy(
+      "marriage_registration_service",
+      "preparation_guidance",
+      "official_record",
+      true,
+      ["guidance"]
+    ),
+    createPolicy(
+      "marriage_certificate_correction_service",
+      "preparation_guidance",
+      "official_record",
+      true,
+      ["guidance"]
+    ),
   ]);
 
 // Guidance-only identifiers do not register new

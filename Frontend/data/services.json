@@ -617,7 +617,7 @@
         "online",
         "physical"
       ],
-      "image": null,
+      "image": "assets/images/services/birth-registration-illustration.svg",
       "summary": "Prepare for the official procedure. Required verification remains with the authority.",
       "feeNote": "Check official source",
       "timelineNote": "Check official source",
@@ -680,7 +680,7 @@
         "online",
         "physical"
       ],
-      "image": null,
+      "image": "assets/images/services/vehicle-transfer-illustration.svg",
       "summary": "Prepare for the official procedure. Required verification remains with the authority.",
       "feeNote": "Check official source",
       "timelineNote": "Check official source",
@@ -743,7 +743,7 @@
         "online",
         "physical"
       ],
-      "image": null,
+      "image": "assets/images/services/land-transfer-illustration.svg",
       "summary": "Prepare for the official procedure. Required verification remains with the authority.",
       "feeNote": "Check official source",
       "timelineNote": "Check official source",
@@ -805,7 +805,7 @@
       "modes": [
         "online"
       ],
-      "image": null,
+      "image": "assets/images/services/death-certificate-illustration.svg",
       "summary": "Prepare for the official online service. Availability and eligibility are determined by the authority.",
       "feeNote": "Check official source",
       "timelineNote": "Check official source",
@@ -867,7 +867,7 @@
       "modes": [
         "online"
       ],
-      "image": null,
+      "image": "assets/images/services/land-deed-copy-illustration.svg",
       "summary": "Prepare for the official online service. Availability and eligibility are determined by the authority.",
       "feeNote": "Check official source",
       "timelineNote": "Check official source",
@@ -929,7 +929,7 @@
       "modes": [
         "online"
       ],
-      "image": null,
+      "image": "assets/images/services/traffic-fines-illustration.svg",
       "summary": "Prepare for the official online service. Availability and eligibility are determined by the authority.",
       "feeNote": "Check official source",
       "timelineNote": "Check official source",
@@ -991,7 +991,7 @@
       "modes": [
         "online"
       ],
-      "image": null,
+      "image": "assets/images/services/medical-appointments-illustration.svg",
       "summary": "Prepare for the official online service. Availability and eligibility are determined by the authority.",
       "feeNote": "Check official source",
       "timelineNote": "Check official source",
@@ -1054,7 +1054,7 @@
         "online",
         "physical"
       ],
-      "image": null,
+      "image": "assets/images/services/statutory-declarations-illustration.svg",
       "summary": "Prepare for the official procedure. Required verification remains with the authority.",
       "feeNote": "Check official source",
       "timelineNote": "Check official source",
@@ -1117,7 +1117,7 @@
         "online",
         "physical"
       ],
-      "image": null,
+      "image": "assets/images/services/residence-certificate-illustration.svg",
       "summary": "Ask your GN which residence certification is appropriate for your purpose.",
       "feeNote": "Check official source",
       "timelineNote": "Check official source",
@@ -1183,7 +1183,7 @@
         "online",
         "physical"
       ],
-      "image": null,
+      "image": "assets/images/services/income-certificate-illustration.svg",
       "summary": "Identify your local Divisional Secretariat and the certificate purpose.",
       "feeNote": "Check official source",
       "timelineNote": "Check official source",
@@ -1249,7 +1249,7 @@
         "online",
         "physical"
       ],
-      "image": null,
+      "image": "assets/images/services/business-name-registration-illustration.svg",
       "summary": "Identify the province and the Divisional Secretariat where the business is located.",
       "feeNote": "Check official source",
       "timelineNote": "Check official source",
@@ -1315,7 +1315,7 @@
         "online",
         "physical"
       ],
-      "image": null,
+      "image": "assets/images/services/nic-endorsement-illustration.svg",
       "summary": "Identify whether the NIC application requires certification by the GN or another authorized official.",
       "feeNote": "Check official source",
       "timelineNote": "Check official source",
@@ -1380,7 +1380,7 @@
       "modes": [
         "online"
       ],
-      "image": null,
+      "image": "assets/images/services/assessment-tax-illustration.svg",
       "summary": "Find e-Local Government assessment tax payment in the official services directory.",
       "feeNote": "Check official source",
       "timelineNote": "Check official source",
@@ -1446,7 +1446,7 @@
         "online",
         "physical"
       ],
-      "image": null,
+      "image": "assets/images/services/trade-licence-illustration.svg",
       "summary": "Identify the council responsible for your business premises.",
       "feeNote": "Check official source",
       "timelineNote": "Check official source",
@@ -1512,7 +1512,7 @@
         "online",
         "physical"
       ],
-      "image": null,
+      "image": "assets/images/services/street-building-line-illustration.svg",
       "summary": "Identify the council responsible for the property.",
       "feeNote": "Check official source",
       "timelineNote": "Check official source",
@@ -1578,7 +1578,7 @@
         "online",
         "physical"
       ],
-      "image": null,
+      "image": "assets/images/services/building-plan-approval-illustration.svg",
       "summary": "Find the planning authority responsible for the site.",
       "feeNote": "Check official source",
       "timelineNote": "Check official source",
@@ -1644,7 +1644,7 @@
         "online",
         "physical"
       ],
-      "image": null,
+      "image": "assets/images/services/certificate-of-conformity-illustration.svg",
       "summary": "Identify the authority that approved the building plan.",
       "feeNote": "Check official source",
       "timelineNote": "Check official source",
@@ -1695,6 +1695,664 @@
             "கட்டடத் திட்டத்தை அங்கீகரித்த அதிகார அமைப்பைக் கண்டறியவும்.",
             "இணக்கச் சான்றிதழ் மற்றும் ஆதாரம் அல்லது ஆய்வுத் தேவைகள் குறித்து கேட்கவும்.",
             "அதிகார அமைப்பின் சரிபார்ப்பை முடிக்கவும். HARIMAGA இணக்கத்தைச் சான்றளிக்காது."
+          ]
+        }
+      }
+    },
+    {
+      "id": "disability-assistance",
+      "title": "Disability Assistance",
+      "category": "ds-gn",
+      "categoryLabel": "Divisional Secretariat & Grama Niladhari",
+      "department": "National Secretariat for Persons with Disabilities / DS",
+      "popular": false,
+      "modes": [
+        "online",
+        "physical"
+      ],
+      "image": "assets/images/services/disability-assistance-illustration.svg",
+      "summary": "Find the assistance programme relevant to your circumstances.",
+      "feeNote": "Check official source",
+      "timelineNote": "Check official source",
+      "eligibility": [
+        "Confirm current eligibility with the responsible authority."
+      ],
+      "requiredDocuments": [
+        "Review the official document list; do not upload real documents here."
+      ],
+      "onlineSteps": [
+        "Find the assistance programme relevant to your circumstances.",
+        "Ask your local social services officer about eligibility and supporting evidence.",
+        "Arrange official assessment and registration; do not share medical records here."
+      ],
+      "physicalSteps": [
+        "Confirm attendance requirements with the responsible authority."
+      ],
+      "keywords": [
+        "disability assistance",
+        "ආබාධ සහිත පුද්ගලයන් සඳහා සහාය",
+        "மாற்றுத்திறனாளிகளுக்கான உதவி",
+        "Divisional Secretariat & Grama Niladhari"
+      ],
+      "guidance": {
+        "serviceId": "disability_assistance_service",
+        "categoryId": "preparation_guidance",
+        "mode": "hybrid",
+        "officialUrl": "https://nspd.gov.lk/index.php/services",
+        "checklist": [
+          "Find the assistance programme relevant to your circumstances.",
+          "Ask your local social services officer about eligibility and supporting evidence.",
+          "Arrange official assessment and registration; do not share medical records here."
+        ],
+        "remoteRoute": false
+      },
+      "translations": {
+        "si": {
+          "title": "ආබාධ සහිත පුද්ගලයන් සඳහා සහාය",
+          "checklist": [
+            "ඔබේ තත්ත්වයට අදාළ සහාය වැඩසටහන හඳුනාගන්න.",
+            "සුදුසුකම් සහ අවශ්‍ය සාක්ෂි ගැන ප්‍රාදේශීය සමාජ සේවා නිලධාරියාගෙන් විමසන්න.",
+            "නිල ඇගයීම සහ ලියාපදිංචිය සූදානම් කරන්න. වෛද්‍ය වාර්තා මෙහි බෙදා නොගන්න."
+          ]
+        },
+        "ta": {
+          "title": "மாற்றுத்திறனாளிகளுக்கான உதவி",
+          "checklist": [
+            "உங்கள் சூழ்நிலைக்குப் பொருத்தமான உதவித் திட்டத்தைக் கண்டறியவும்.",
+            "தகுதி மற்றும் ஆதாரங்கள் குறித்து உள்ளூர் சமூக சேவை அலுவலரிடம் கேட்கவும்.",
+            "அதிகாரப்பூர்வ மதிப்பீட்டுக்கும் பதிவுக்கும் ஏற்பாடு செய்யவும். மருத்துவப் பதிவுகளை இங்கு பகிர வேண்டாம்."
+          ]
+        }
+      }
+    },
+    {
+      "id": "educational-assistance",
+      "title": "Educational Assistance",
+      "category": "ds-gn",
+      "categoryLabel": "Divisional Secretariat & Grama Niladhari",
+      "department": "President's Fund / Divisional Secretariat",
+      "popular": false,
+      "modes": [
+        "online",
+        "physical"
+      ],
+      "image": "assets/images/services/educational-assistance-illustration.svg",
+      "summary": "Review the President's Fund educational assistance programmes.",
+      "feeNote": "Check official source",
+      "timelineNote": "Check official source",
+      "eligibility": [
+        "Confirm current eligibility with the responsible authority."
+      ],
+      "requiredDocuments": [
+        "Review the official document list; do not upload real documents here."
+      ],
+      "onlineSteps": [
+        "Review the President's Fund educational assistance programmes.",
+        "Ask the local Divisional Secretariat which programme and forms apply.",
+        "Submit supporting evidence only through the authorized process; no award is guaranteed."
+      ],
+      "physicalSteps": [
+        "Confirm attendance requirements with the responsible authority."
+      ],
+      "keywords": [
+        "educational assistance",
+        "අධ්‍යාපන ආධාර",
+        "கல்வி உதவி",
+        "Divisional Secretariat & Grama Niladhari"
+      ],
+      "guidance": {
+        "serviceId": "educational_assistance_service",
+        "categoryId": "preparation_guidance",
+        "mode": "hybrid",
+        "officialUrl": "https://www.presidentsfund.gov.lk/services/non-medical-services/",
+        "checklist": [
+          "Review the President's Fund educational assistance programmes.",
+          "Ask the local Divisional Secretariat which programme and forms apply.",
+          "Submit supporting evidence only through the authorized process; no award is guaranteed."
+        ],
+        "remoteRoute": false
+      },
+      "translations": {
+        "si": {
+          "title": "අධ්‍යාපන ආධාර",
+          "checklist": [
+            "ජනාධිපති අරමුදලේ අධ්‍යාපන ආධාර වැඩසටහන් බලන්න.",
+            "අදාළ වැඩසටහන සහ ආකෘති පත්‍ර ගැන ප්‍රාදේශීය ලේකම් කාර්යාලයෙන් විමසන්න.",
+            "බලයලත් ක්‍රමයෙන් පමණක් සාක්ෂි ඉදිරිපත් කරන්න. ආධාර ලැබීම සහතික නොවේ."
+          ]
+        },
+        "ta": {
+          "title": "கல்வி உதவி",
+          "checklist": [
+            "ஜனாதிபதி நிதியத்தின் கல்வி உதவித் திட்டங்களைப் பார்க்கவும்.",
+            "பொருத்தமான திட்டம் மற்றும் படிவங்கள் குறித்து உள்ளூர் பிரதேச செயலகத்தில் கேட்கவும்.",
+            "அங்கீகரிக்கப்பட்ட நடைமுறையில் மட்டுமே ஆதாரங்களைச் சமர்ப்பிக்கவும். உதவி உறுதி செய்யப்படவில்லை."
+          ]
+        }
+      }
+    },
+    {
+      "id": "waste-collection",
+      "title": "Waste Collection Information",
+      "category": "local-government",
+      "categoryLabel": "Local Government",
+      "department": "Relevant local authority",
+      "popular": false,
+      "modes": [
+        "online"
+      ],
+      "image": "assets/images/services/waste-collection-illustration.svg",
+      "summary": "Identify the local authority serving your area.",
+      "feeNote": "Check official source",
+      "timelineNote": "Check official source",
+      "eligibility": [
+        "Confirm current eligibility with the responsible authority."
+      ],
+      "requiredDocuments": [
+        "Review the official document list; do not upload real documents here."
+      ],
+      "onlineSteps": [
+        "Identify the local authority serving your area.",
+        "Check the collection information for your street; the linked schedule is for Colombo.",
+        "Confirm collection arrangements with your council if the published information is unclear."
+      ],
+      "physicalSteps": [
+        "Confirm attendance requirements with the responsible authority."
+      ],
+      "keywords": [
+        "waste collection information",
+        "කසළ එකතු කිරීමේ තොරතුරු",
+        "கழிவு சேகரிப்புத் தகவல்",
+        "Local Government"
+      ],
+      "guidance": {
+        "serviceId": "waste_collection_service",
+        "categoryId": "preparation_guidance",
+        "mode": "online",
+        "officialUrl": "https://www.colombo.mc.gov.lk/garbage-collection.php",
+        "checklist": [
+          "Identify the local authority serving your area.",
+          "Check the collection information for your street; the linked schedule is for Colombo.",
+          "Confirm collection arrangements with your council if the published information is unclear."
+        ],
+        "remoteRoute": false
+      },
+      "translations": {
+        "si": {
+          "title": "කසළ එකතු කිරීමේ තොරතුරු",
+          "checklist": [
+            "ඔබේ ප්‍රදේශයට සේවා සපයන පළාත් පාලන සභාව හඳුනාගන්න.",
+            "ඔබේ වීදියේ කසළ එකතු කිරීමේ තොරතුරු බලන්න. සබැඳිය කොළඹට අදාළයි.",
+            "ප්‍රකාශිත තොරතුරු අපැහැදිලි නම් සභාවෙන් තහවුරු කරන්න."
+          ]
+        },
+        "ta": {
+          "title": "கழிவு சேகரிப்புத் தகவல்",
+          "checklist": [
+            "உங்கள் பகுதிக்குச் சேவை வழங்கும் உள்ளூராட்சி சபையைக் கண்டறியவும்.",
+            "உங்கள் வீதியின் கழிவு சேகரிப்புத் தகவலைப் பார்க்கவும். இணைப்பு கொழும்புக்குரியது.",
+            "வெளியிடப்பட்ட தகவல் தெளிவில்லையெனில் சபையிடம் உறுதிப்படுத்தவும்."
+          ]
+        }
+      }
+    },
+    {
+      "id": "civic-maintenance-report",
+      "title": "Civic Maintenance Reporting",
+      "category": "local-government",
+      "categoryLabel": "Local Government",
+      "department": "Relevant local authority",
+      "popular": false,
+      "modes": [
+        "online"
+      ],
+      "image": "assets/images/services/civic-maintenance-report-illustration.svg",
+      "summary": "Identify the council responsible for the issue, such as waste collection or street lighting.",
+      "feeNote": "Check official source",
+      "timelineNote": "Check official source",
+      "eligibility": [
+        "Confirm current eligibility with the responsible authority."
+      ],
+      "requiredDocuments": [
+        "Review the official document list; do not upload real documents here."
+      ],
+      "onlineSteps": [
+        "Identify the council responsible for the issue, such as waste collection or street lighting.",
+        "Check the council's official reporting channel; the linked example is Thanamalvila Pradeshiya Sabha.",
+        "Report directly through your council's official channel; do not enter personal information in HARIMAGA."
+      ],
+      "physicalSteps": [
+        "Confirm attendance requirements with the responsible authority."
+      ],
+      "keywords": [
+        "civic maintenance reporting",
+        "පොදු පහසුකම් නඩත්තු පැමිණිලි",
+        "பொது வசதிப் பராமரிப்புப் புகார்",
+        "Local Government"
+      ],
+      "guidance": {
+        "serviceId": "civic_maintenance_report_service",
+        "categoryId": "preparation_guidance",
+        "mode": "online",
+        "officialUrl": "https://www.madulla.ps.gov.lk/thanamalvila-ps/complaint",
+        "checklist": [
+          "Identify the council responsible for the issue, such as waste collection or street lighting.",
+          "Check the council's official reporting channel; the linked example is Thanamalvila Pradeshiya Sabha.",
+          "Report directly through your council's official channel; do not enter personal information in HARIMAGA."
+        ],
+        "remoteRoute": false
+      },
+      "translations": {
+        "si": {
+          "title": "පොදු පහසුකම් නඩත්තු පැමිණිලි",
+          "checklist": [
+            "කසළ හෝ වීදි ආලෝකය වැනි ගැටලුවට වගකිවයුතු සභාව හඳුනාගන්න.",
+            "සභාවේ නිල පැමිණිලි ක්‍රමය බලන්න. සබැඳිය තණමල්විල ප්‍රාදේශීය සභාවේ උදාහරණයකි.",
+            "සභාවේ නිල මාර්ගයෙන් පැමිණිල්ල ඉදිරිපත් කරන්න. HARIMAGA තුළ පුද්ගලික තොරතුරු ඇතුළත් නොකරන්න."
+          ]
+        },
+        "ta": {
+          "title": "பொது வசதிப் பராமரிப்புப் புகார்",
+          "checklist": [
+            "கழிவு அல்லது தெருவிளக்கு போன்ற பிரச்சினைக்குப் பொறுப்பான சபையைக் கண்டறியவும்.",
+            "சபையின் அதிகாரப்பூர்வ புகார் வழியைப் பார்க்கவும். இணைப்பு தனமல்வில பிரதேச சபையின் எடுத்துக்காட்டு.",
+            "சபையின் அதிகாரப்பூர்வ வழியில் புகாரளிக்கவும். HARIMAGA-வில் தனிப்பட்ட தகவலை உள்ளிட வேண்டாம்."
+          ]
+        }
+      }
+    },
+    {
+      "id": "cemetery-permission",
+      "title": "Cemetery Permission Guidance",
+      "category": "local-government",
+      "categoryLabel": "Local Government",
+      "department": "Relevant local authority",
+      "popular": false,
+      "modes": [
+        "online",
+        "physical"
+      ],
+      "image": "assets/images/services/cemetery-permission-illustration.svg",
+      "summary": "Identify the council and cemetery responsible for the requested service.",
+      "feeNote": "Check official source",
+      "timelineNote": "Check official source",
+      "eligibility": [
+        "Confirm current eligibility with the responsible authority."
+      ],
+      "requiredDocuments": [
+        "Review the official document list; do not upload real documents here."
+      ],
+      "onlineSteps": [
+        "Identify the council and cemetery responsible for the requested service.",
+        "Ask the council about the specific permission and required documents; the linked example is Kotte.",
+        "Obtain authorization directly from the council before carrying out any work."
+      ],
+      "physicalSteps": [
+        "Confirm attendance requirements with the responsible authority."
+      ],
+      "keywords": [
+        "cemetery permission guidance",
+        "සුසාන භූමි අවසර මඟපෙන්වීම",
+        "மயான அனுமதி வழிகாட்டல்",
+        "Local Government"
+      ],
+      "guidance": {
+        "serviceId": "cemetery_permission_service",
+        "categoryId": "preparation_guidance",
+        "mode": "hybrid",
+        "officialUrl": "https://kotte.mc.gov.lk/index.php?Itemid=171&id=21&lang=en&option=com_content&view=article",
+        "checklist": [
+          "Identify the council and cemetery responsible for the requested service.",
+          "Ask the council about the specific permission and required documents; the linked example is Kotte.",
+          "Obtain authorization directly from the council before carrying out any work."
+        ],
+        "remoteRoute": false
+      },
+      "translations": {
+        "si": {
+          "title": "සුසාන භූමි අවසර මඟපෙන්වීම",
+          "checklist": [
+            "අදාළ සේවාවට වගකිවයුතු සභාව සහ සුසාන භූමිය හඳුනාගන්න.",
+            "අවසරය සහ ලේඛන ගැන සභාවෙන් විමසන්න. සබැඳිය කෝට්ටේ උදාහරණයකි.",
+            "යම් කාර්යයක් කිරීමට පෙර සභාවෙන් නිල අවසර ලබාගන්න."
+          ]
+        },
+        "ta": {
+          "title": "மயான அனுமதி வழிகாட்டல்",
+          "checklist": [
+            "கோரிய சேவைக்குப் பொறுப்பான சபையையும் மயானத்தையும் கண்டறியவும்.",
+            "அனுமதி மற்றும் தேவையான ஆவணங்கள் குறித்து சபையிடம் கேட்கவும். இணைப்பு கோட்டைக்கான எடுத்துக்காட்டு.",
+            "எந்தப் பணியையும் செய்வதற்கு முன் சபையின் அதிகாரப்பூர்வ அனுமதியைப் பெறவும்."
+          ]
+        }
+      }
+    },
+    {
+      "id": "lost-passport",
+      "title": "Lost or Stolen Passport",
+      "category": "immigration",
+      "categoryLabel": "Immigration & Passports",
+      "department": "Department of Immigration and Emigration",
+      "popular": false,
+      "modes": [
+        "online",
+        "physical"
+      ],
+      "image": "assets/images/services/lost-passport-illustration.svg",
+      "summary": "Read the department's lost or stolen passport instructions.",
+      "feeNote": "Check official source",
+      "timelineNote": "Check official source",
+      "eligibility": [
+        "Confirm current eligibility with the responsible authority."
+      ],
+      "requiredDocuments": [
+        "Review the official document list; do not upload real documents here."
+      ],
+      "onlineSteps": [
+        "Read the department's lost or stolen passport instructions.",
+        "Contact the appropriate authority or Sri Lankan mission if overseas.",
+        "Follow the official reporting and replacement process; do not upload identity records here."
+      ],
+      "physicalSteps": [
+        "Confirm attendance requirements with the responsible authority."
+      ],
+      "keywords": [
+        "lost or stolen passport",
+        "නැතිවූ හෝ සොරකම් කළ ගමන් බලපත්‍රය",
+        "தொலைந்த அல்லது திருடப்பட்ட கடவுச்சீட்டு",
+        "Immigration & Passports"
+      ],
+      "guidance": {
+        "serviceId": "lost_passport_service",
+        "categoryId": "preparation_guidance",
+        "mode": "hybrid",
+        "officialUrl": "https://www.immigration.gov.lk/pages_e.php?id=12",
+        "checklist": [
+          "Read the department's lost or stolen passport instructions.",
+          "Contact the appropriate authority or Sri Lankan mission if overseas.",
+          "Follow the official reporting and replacement process; do not upload identity records here."
+        ],
+        "remoteRoute": false
+      },
+      "translations": {
+        "si": {
+          "title": "නැතිවූ හෝ සොරකම් කළ ගමන් බලපත්‍රය",
+          "checklist": [
+            "නැතිවූ හෝ සොරකම් කළ ගමන් බලපත්‍ර පිළිබඳ දෙපාර්තමේන්තු උපදෙස් බලන්න.",
+            "අදාළ ආයතනය හෝ විදේශගත නම් ශ්‍රී ලංකා දූත කාර්යාලය අමතන්න.",
+            "නිල වාර්තා කිරීමේ සහ ප්‍රතිස්ථාපන ක්‍රමය අනුගමනය කරන්න. හැඳුනුම් ලේඛන මෙහි උඩුගත නොකරන්න."
+          ]
+        },
+        "ta": {
+          "title": "தொலைந்த அல்லது திருடப்பட்ட கடவுச்சீட்டு",
+          "checklist": [
+            "தொலைந்த அல்லது திருடப்பட்ட கடவுச்சீட்டு குறித்த திணைக்கள வழிமுறைகளைப் படிக்கவும்.",
+            "சம்பந்தப்பட்ட அதிகார அமைப்பை அல்லது வெளிநாட்டில் இலங்கைத் தூதரகத்தை அணுகவும்.",
+            "அதிகாரப்பூர்வ புகார் மற்றும் மாற்றீட்டு நடைமுறையைப் பின்பற்றவும். அடையாளப் பதிவுகளை இங்கு பதிவேற்ற வேண்டாம்."
+          ]
+        }
+      }
+    },
+    {
+      "id": "passport-amendment",
+      "title": "Passport Particulars Amendment",
+      "category": "immigration",
+      "categoryLabel": "Immigration & Passports",
+      "department": "Department of Immigration and Emigration",
+      "popular": false,
+      "modes": [
+        "online",
+        "physical"
+      ],
+      "image": "assets/images/services/passport-amendment-illustration.svg",
+      "summary": "Identify the particular that needs to be amended.",
+      "feeNote": "Check official source",
+      "timelineNote": "Check official source",
+      "eligibility": [
+        "Confirm current eligibility with the responsible authority."
+      ],
+      "requiredDocuments": [
+        "Review the official document list; do not upload real documents here."
+      ],
+      "onlineSteps": [
+        "Identify the particular that needs to be amended.",
+        "Review the department's current amendment instructions and supporting records.",
+        "Complete the official verification and amendment process through the department."
+      ],
+      "physicalSteps": [
+        "Confirm attendance requirements with the responsible authority."
+      ],
+      "keywords": [
+        "passport particulars amendment",
+        "ගමන් බලපත්‍ර තොරතුරු සංශෝධනය",
+        "கடவுச்சீட்டு விவரத் திருத்தம்",
+        "Immigration & Passports"
+      ],
+      "guidance": {
+        "serviceId": "passport_amendment_service",
+        "categoryId": "preparation_guidance",
+        "mode": "hybrid",
+        "officialUrl": "https://www.immigration.gov.lk/pages_e.php?id=10",
+        "checklist": [
+          "Identify the particular that needs to be amended.",
+          "Review the department's current amendment instructions and supporting records.",
+          "Complete the official verification and amendment process through the department."
+        ],
+        "remoteRoute": false
+      },
+      "translations": {
+        "si": {
+          "title": "ගමන් බලපත්‍ර තොරතුරු සංශෝධනය",
+          "checklist": [
+            "සංශෝධනය කළ යුතු තොරතුර හඳුනාගන්න.",
+            "දෙපාර්තමේන්තුවේ වත්මන් සංශෝධන උපදෙස් සහ සාක්ෂි ලේඛන බලන්න.",
+            "දෙපාර්තමේන්තුව හරහා නිල තහවුරු කිරීම සහ සංශෝධනය සම්පූර්ණ කරන්න."
+          ]
+        },
+        "ta": {
+          "title": "கடவுச்சீட்டு விவரத் திருத்தம்",
+          "checklist": [
+            "திருத்தப்பட வேண்டிய விவரத்தை அடையாளம் காணவும்.",
+            "திணைக்களத்தின் தற்போதைய திருத்த வழிமுறைகளையும் ஆதாரப் பதிவுகளையும் பார்க்கவும்.",
+            "திணைக்களத்தின் மூலம் அதிகாரப்பூர்வ சரிபார்ப்பையும் திருத்தத்தையும் முடிக்கவும்."
+          ]
+        }
+      }
+    },
+    {
+      "id": "driving-licence-duplicate",
+      "title": "Duplicate Driving Licence",
+      "category": "transport",
+      "categoryLabel": "Transport & Licensing",
+      "department": "Department of Motor Traffic",
+      "popular": false,
+      "modes": [
+        "online",
+        "physical"
+      ],
+      "image": "assets/images/services/driving-licence-duplicate-illustration.svg",
+      "summary": "Identify whether the licence was lost, damaged or needs replacement.",
+      "feeNote": "Check official source",
+      "timelineNote": "Check official source",
+      "eligibility": [
+        "Confirm current eligibility with the responsible authority."
+      ],
+      "requiredDocuments": [
+        "Review the official document list; do not upload real documents here."
+      ],
+      "onlineSteps": [
+        "Identify whether the licence was lost, damaged or needs replacement.",
+        "Review the DMT duplicate licence instructions and supporting evidence.",
+        "Arrange the official application and required verification."
+      ],
+      "physicalSteps": [
+        "Confirm attendance requirements with the responsible authority."
+      ],
+      "keywords": [
+        "duplicate driving licence",
+        "රියදුරු බලපත්‍රයේ අනුපිටපත",
+        "ஓட்டுநர் உரிம மாற்று நகல்",
+        "Transport & Licensing"
+      ],
+      "guidance": {
+        "serviceId": "driving_licence_duplicate_service",
+        "categoryId": "preparation_guidance",
+        "mode": "hybrid",
+        "officialUrl": "https://dmt.gov.lk/index.php?Itemid=166&id=50&lang=en&option=com_content&view=article",
+        "checklist": [
+          "Identify whether the licence was lost, damaged or needs replacement.",
+          "Review the DMT duplicate licence instructions and supporting evidence.",
+          "Arrange the official application and required verification."
+        ],
+        "remoteRoute": false
+      },
+      "translations": {
+        "si": {
+          "title": "රියදුරු බලපත්‍රයේ අනුපිටපත",
+          "checklist": [
+            "බලපත්‍රය නැතිවීද, හානිවීද හෝ ප්‍රතිස්ථාපනය අවශ්‍යදැයි හඳුනාගන්න.",
+            "DMT අනුපිටපත් බලපත්‍ර උපදෙස් සහ සාක්ෂි බලන්න.",
+            "නිල අයදුම සහ අවශ්‍ය තහවුරු කිරීම සූදානම් කරන්න."
+          ]
+        },
+        "ta": {
+          "title": "ஓட்டுநர் உரிம மாற்று நகல்",
+          "checklist": [
+            "உரிமம் தொலைந்ததா, சேதமடைந்ததா அல்லது மாற்றீடு தேவையா எனக் கண்டறியவும்.",
+            "மோட்டார் போக்குவரத்துத் திணைக்களத்தின் மாற்று உரிம வழிமுறைகளையும் ஆதாரங்களையும் பார்க்கவும்.",
+            "அதிகாரப்பூர்வ விண்ணப்பத்துக்கும் தேவையான சரிபார்ப்புக்கும் ஏற்பாடு செய்யவும்."
+          ]
+        }
+      }
+    },
+    {
+      "id": "marriage-registration",
+      "title": "Marriage Registration",
+      "category": "identity",
+      "categoryLabel": "Identity & Civil Registration",
+      "department": "Registrar General's Department",
+      "popular": false,
+      "modes": [
+        "online",
+        "physical"
+      ],
+      "image": "assets/images/services/marriage-registration-illustration.svg",
+      "summary": "Identify the applicable marriage registration procedure.",
+      "feeNote": "Check official source",
+      "timelineNote": "Check official source",
+      "eligibility": [
+        "Confirm current eligibility with the responsible authority."
+      ],
+      "requiredDocuments": [
+        "Review the official document list; do not upload real documents here."
+      ],
+      "onlineSteps": [
+        "Identify the applicable marriage registration procedure.",
+        "Contact the relevant registrar about notice, supporting documents and arrangements.",
+        "Complete the registration through the authorized registrar; this guide does not register a marriage."
+      ],
+      "physicalSteps": [
+        "Confirm attendance requirements with the responsible authority."
+      ],
+      "keywords": [
+        "marriage registration",
+        "විවාහ ලියාපදිංචිය",
+        "திருமணப் பதிவு",
+        "Identity & Civil Registration"
+      ],
+      "guidance": {
+        "serviceId": "marriage_registration_service",
+        "categoryId": "preparation_guidance",
+        "mode": "hybrid",
+        "officialUrl": "https://www.rgd.gov.lk/web/index.php/en/services/civil-registration/marriage/marriage-registration",
+        "checklist": [
+          "Identify the applicable marriage registration procedure.",
+          "Contact the relevant registrar about notice, supporting documents and arrangements.",
+          "Complete the registration through the authorized registrar; this guide does not register a marriage."
+        ],
+        "remoteRoute": false
+      },
+      "translations": {
+        "si": {
+          "title": "විවාහ ලියාපදිංචිය",
+          "checklist": [
+            "අදාළ විවාහ ලියාපදිංචි ක්‍රමය හඳුනාගන්න.",
+            "දැනුම්දීම, ලේඛන සහ කටයුතු ගැන අදාළ රෙජිස්ට්‍රාර්වරයා අමතන්න.",
+            "බලයලත් රෙජිස්ට්‍රාර්වරයා හරහා ලියාපදිංචිය කරන්න. මෙම මාර්ගෝපදේශය විවාහයක් ලියාපදිංචි නොකරයි."
+          ]
+        },
+        "ta": {
+          "title": "திருமணப் பதிவு",
+          "checklist": [
+            "பொருத்தமான திருமணப் பதிவு நடைமுறையைக் கண்டறியவும்.",
+            "அறிவித்தல், ஆவணங்கள் மற்றும் ஏற்பாடுகள் குறித்து சம்பந்தப்பட்ட பதிவாளரை அணுகவும்.",
+            "அங்கீகரிக்கப்பட்ட பதிவாளர் மூலம் பதிவை முடிக்கவும். இந்த வழிகாட்டி திருமணத்தைப் பதிவு செய்யாது."
+          ]
+        }
+      }
+    },
+    {
+      "id": "marriage-certificate-correction",
+      "title": "Marriage Certificate Correction",
+      "category": "identity",
+      "categoryLabel": "Identity & Civil Registration",
+      "department": "Registrar General's Department / DS",
+      "popular": false,
+      "modes": [
+        "online",
+        "physical"
+      ],
+      "image": "assets/images/services/marriage-certificate-correction-illustration.svg",
+      "summary": "Identify the error and the division where the marriage was registered.",
+      "feeNote": "Check official source",
+      "timelineNote": "Check official source",
+      "eligibility": [
+        "Confirm current eligibility with the responsible authority."
+      ],
+      "requiredDocuments": [
+        "Review the official document list; do not upload real documents here."
+      ],
+      "onlineSteps": [
+        "Identify the error and the division where the marriage was registered.",
+        "Read the Registrar General's instructions for correcting a marriage certificate.",
+        "Contact the appropriate Additional District Registrar for official review."
+      ],
+      "physicalSteps": [
+        "Confirm attendance requirements with the responsible authority."
+      ],
+      "keywords": [
+        "marriage certificate correction",
+        "විවාහ සහතික සංශෝධනය",
+        "திருமணச் சான்றிதழ் திருத்தம்",
+        "Identity & Civil Registration"
+      ],
+      "guidance": {
+        "serviceId": "marriage_certificate_correction_service",
+        "categoryId": "preparation_guidance",
+        "mode": "hybrid",
+        "officialUrl": "https://rgd.gov.lk/web/index.php/en/services/civil-registration/marriage/correction-of-errors-in-certificates",
+        "checklist": [
+          "Identify the error and the division where the marriage was registered.",
+          "Read the Registrar General's instructions for correcting a marriage certificate.",
+          "Contact the appropriate Additional District Registrar for official review."
+        ],
+        "remoteRoute": false
+      },
+      "translations": {
+        "si": {
+          "title": "විවාහ සහතික සංශෝධනය",
+          "checklist": [
+            "දෝෂය සහ විවාහය ලියාපදිංචි කළ කොට්ඨාසය හඳුනාගන්න.",
+            "විවාහ සහතික දෝෂ නිවැරදි කිරීම පිළිබඳ රෙජිස්ට්‍රාර් ජනරාල් උපදෙස් බලන්න.",
+            "නිල සමාලෝචනය සඳහා අදාළ අතිරේක දිස්ත්‍රික් රෙජිස්ට්‍රාර්වරයා අමතන්න."
+          ]
+        },
+        "ta": {
+          "title": "திருமணச் சான்றிதழ் திருத்தம்",
+          "checklist": [
+            "பிழையையும் திருமணம் பதிவு செய்யப்பட்ட பிரிவையும் கண்டறியவும்.",
+            "திருமணச் சான்றிதழ் பிழை திருத்தம் குறித்த பதிவாளர் நாயகத்தின் வழிமுறைகளைப் பார்க்கவும்.",
+            "அதிகாரப்பூர்வ பரிசீலனைக்கு சம்பந்தப்பட்ட மேலதிக மாவட்டப் பதிவாளரை அணுகவும்."
           ]
         }
       }

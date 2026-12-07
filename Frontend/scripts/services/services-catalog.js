@@ -87,7 +87,7 @@ function renderCatalog() {
 
         const card = createEl("article", { className: "svc-card" }, [
             createEl("div", { className: "svc-card-img" }, [
-                svc.image ? createEl("img", { src: resolveRootUrl(svc.image), alt: svc.title, loading: "lazy" }) : createEl("div",{className:"surface-card flex items-center justify-center","aria-hidden":"true"},[createEl("i",{className:"fa-solid fa-circle-info fa-2x"})])
+                svc.image ? createEl("img", { src: resolveRootUrl(svc.image), alt: "", loading: "lazy", decoding: "async" }) : createEl("div",{className:"surface-card flex items-center justify-center","aria-hidden":"true"},[createEl("i",{className:"fa-solid fa-circle-info fa-2x"})])
             ]),
             createEl("div", { className: "svc-card-body" }, [
                 createEl("div", { className: "svc-badge-row" }, [
@@ -96,7 +96,7 @@ function renderCatalog() {
                     localRequest ? createEl("span",{className:"svc-pill"},[remoteUi?.[language()]?.available||"Sample request available"]) : null
                 ]),
                 createEl("h3", {}, [translatedTitle(svc)]),
-                createEl("p", {}, [ui?(hybrid?ui.hybridSummary:ui.directSummary):svc.summary]),
+                createEl("p", {}, [ui?(hybrid?ui.hybridSummary:remote?ui.remoteSummary:ui.directSummary):svc.summary]),
                 createEl("div", { className: "svc-card-meta" }, [
                     createEl("span", {}, [svc.department]),
                     createEl("span", {}, [ui?(hybrid?ui.hybrid:remote?ui.remote:ui.direct):(hybrid?"Official verification required":remote?"Remote route available":"Official online guidance")])

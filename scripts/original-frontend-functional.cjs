@@ -139,7 +139,10 @@ async function main(){
   console.log("FUNCTIONAL_PASS: "+stage);
   stage="PUBLIC_SERVICE_GUIDES";
   const guideData=JSON.parse(fs.readFileSync(path.resolve(__dirname,"../Frontend/data/services.json"),"utf8"));
-  check(guideData.services.length===25,"public guidance inventory");
+  check(guideData.services.length===35,"public guidance inventory");
+  await go("/pages/services/index.html");
+  await wait("document.querySelectorAll(\"#svcCatalogGrid .svc-card img\").length===35","all service cards have images");
+  check(await evaluate("(async()=>{const images=Array.from(document.querySelectorAll(\"#svcCatalogGrid .svc-card img\"));for(const image of images)image.loading=\"eager\";await Promise.all(images.map(image=>image.decode()));return images.every(image=>image.naturalWidth>0&&new URL(image.src).origin===location.origin)})()"),"all service images decode locally");
   for(const service of guideData.services){
    await go("/pages/services/online/detail.html?id="+encodeURIComponent(service.id));
    await wait("document.getElementById('svcTitle')?.textContent==="+JSON.stringify(service.title),"correct service title");
@@ -170,7 +173,7 @@ async function main(){
   stage="MOBILE_GUIDE_ACCESSIBILITY";
   await send("Emulation.setDeviceMetricsOverride",{width:390,height:844,deviceScaleFactor:1,mobile:true});
   await go("/pages/services/index.html");
-  await wait("document.querySelectorAll('#svcCatalogGrid .svc-card').length===25","mobile catalogue loaded");
+  await wait("document.querySelectorAll('#svcCatalogGrid .svc-card').length===35","mobile catalogue loaded");
   check(await evaluate("document.getElementById('svcResultCount').getAttribute('role')==='status'"),"accessible catalogue count");
   check(await evaluate("Array.from(document.querySelectorAll('#svcCatalogGrid .svc-card-actions a')).every(a=>a.getAttribute('aria-label')&&a.getBoundingClientRect().height>=44)"),"named mobile touch targets");
   await go("/pages/services/online/detail.html?id=passport");

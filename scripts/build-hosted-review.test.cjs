@@ -21,7 +21,7 @@ test("isolated hosted layout has exact static inventory and disabled gateway",{t
     const config=read(path.join(b.output,"config.json"));
     assert.equal(config.version,3);assert.equal(config.routes[0].headers["Content-Security-Policy"],b.policy);
     assert.equal(config.routes[0].headers["X-Robots-Tag"],"noindex, nofollow");
-    assert.equal(Object.keys(FILES).length,147);
+    assert.equal(Object.keys(FILES).length,174);
     const hashes=new Set();
     for(const name of Object.keys(FILES).filter(n=>n.endsWith(".html"))){
       for(const match of fs.readFileSync(path.join(b.staticRoot,name),"utf8").matchAll(/<script\s+type=["']importmap["']\s*>([\s\S]*?)<\/script>/g))hashes.add("'sha256-"+createHash("sha256").update(match[1]).digest("base64")+"'");
@@ -29,8 +29,8 @@ test("isolated hosted layout has exact static inventory and disabled gateway",{t
     assert.equal(b.policy,hashes.size?CSP.replace("script-src 'self'","script-src 'self' "+[...hashes].sort().join(" ")):CSP);
     assert.ok(!b.policy.split(";").find(x=>x.trim().startsWith("script-src")).includes("'unsafe-inline'"));
     const services=read(path.join(b.staticRoot,"data","services.json"));
-    assert.equal(services.services.length,25);
-    for(const service of services.services)assert.ok(service.guidance?.officialUrl&&service.translations?.si&&service.translations?.ta);
+    assert.equal(services.services.length,35);
+    for(const service of services.services){assert.ok(service.guidance?.officialUrl&&service.translations?.si&&service.translations?.ta);assert.ok(Object.hasOwn(FILES,service.image));assert.ok(fs.existsSync(path.join(b.staticRoot,service.image)));}
     assert.ok(fs.existsSync(path.join(b.staticRoot,"pages","dashboard","index.html")));
     assert.ok(!fs.existsSync(path.join(b.staticRoot,"pages","portal","citizen.html")));
     assert.equal(config.routes[0].headers["Cache-Control"],"no-store");

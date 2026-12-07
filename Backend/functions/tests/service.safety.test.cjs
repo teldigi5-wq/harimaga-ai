@@ -13,7 +13,7 @@ const allow = isServiceOperationAllowed;
 const policies = listServiceSafetyPolicies();
 
 test("policy inventory is unique and complete", () => {
-  assert.equal(policies.length, 30);
+  assert.equal(policies.length, 40);
 
   const keys = policies.map(entry =>
     entry.serviceId + ":" + entry.categoryId
@@ -194,7 +194,7 @@ test("expanded public guides remain non-transactional", () => {
   const fs = require("node:fs");
   const path = require("node:path");
   const data = JSON.parse(fs.readFileSync(path.resolve(__dirname, "../../../Frontend/data/services.json"), "utf8"));
-  assert.equal(data.services.length, 25);
+  assert.equal(data.services.length, 35);
   assert.equal(new Set(data.services.map(s => s.id)).size, data.services.length);
   for (const service of data.services) {
     const g = service.guidance;
@@ -225,4 +225,25 @@ test("remote catalogue excludes hybrid and unconfirmed medical guidance", () => 
   const data = JSON.parse(fs.readFileSync(path.resolve(__dirname, "../../../Frontend/data/services.json"), "utf8"));
   assert.deepEqual(data.services.filter(s => s.guidance.remoteRoute).map(s => s.id).sort(), ["assessment-tax","birth-certificate","death-certificate","land-deed-copy","marriage-certificate","police-clearance","tin-registration","traffic-fines","vehicle-revenue-licence"].sort());
   assert.ok(data.services.every(s => typeof s.guidance.remoteRoute === "boolean" && (s.guidance.mode !== "hybrid" || !s.guidance.remoteRoute)));
+});
+
+
+test("every public service has a unique local image", () => {
+  const fs = require("node:fs");
+  const path = require("node:path");
+  const frontend = path.resolve(__dirname, "../../../Frontend");
+  const data = require("../../../Frontend/data/services.json");
+  const images = data.services.map(s => s.image);
+  assert.equal(new Set(images).size, 35);
+  for (const image of images) {
+    assert.match(image, /^assets\/images\/services\/[a-z0-9-]+\.(?:svg|png|jpe?g)$/);
+    const bytes = fs.readFileSync(path.join(frontend, image));
+    assert.ok(bytes.length > 0);
+    if (image.endsWith(".svg")) {
+      const svg = bytes.toString("utf8");
+      assert.match(svg, /^<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg"/);
+      assert.doesNotMatch(svg, /<script|<foreignObject|href\s*=|\son[a-z]+\s*=/i);
+      assert.ok(bytes.length < 8192);
+    }
+  }
 });

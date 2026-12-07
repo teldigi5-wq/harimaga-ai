@@ -45,7 +45,7 @@ function buildReview(){
     const fn=path.join(output,"functions","api","gateway.func");
     const backend=path.join(fn,"Backend","functions");
     fs.mkdirSync(staticRoot,{recursive:true});fs.mkdirSync(backend,{recursive:true});
-    if(Object.keys(FILES).length!==147)throw Error("Unexpected frontend inventory");
+    if(Object.keys(FILES).length!==174)throw Error("Unexpected frontend inventory");
     const inlineHashes=new Set();
     let total=0;
     for(const [name,digest] of Object.entries(FILES)){
