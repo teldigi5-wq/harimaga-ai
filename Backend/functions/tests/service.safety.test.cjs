@@ -258,10 +258,11 @@ test("all 35 services share explicit procedure evidence and distinct visit steps
   const source=new URL(p.source);
   assert.equal(source.protocol,"https:");
   assert.equal(source.username+source.password+source.port,"");
-  assert.ok(/^(?:[a-z0-9-]+\.)*gov\.lk$/.test(source.hostname)||["govpay.lk","eservices.police.lk"].includes(source.hostname));
+  assert.ok(/^(?:[a-z0-9-]+\.)*gov\.lk$/.test(source.hostname)||["govpay.lk","eservices.police.lk","www.police.lk"].includes(source.hostname),service.id+": "+source.hostname);
   for(const field of ["eligibility","requiredDocuments","onlineSteps","physicalSteps"])assert.ok(service[field].length&&service[field].every(x=>typeof x==="string"&&x.trim()),service.id+field);
  }
  const by=id=>data.services.find(s=>s.id===id);
+ assert.equal(new URL(by("police-clearance").procedure.source).hostname,"www.police.lk");
  assert.match(by("national-id").physicalSteps.join(" "),/certifying officer/);
  assert.match(by("vehicle-transfer").requiredDocuments.join(" "),/MTA 6 and MTA 8/);
  assert.match(by("driving-licence").physicalSteps.join(" "),/practical test/);

@@ -136,7 +136,7 @@ const FILES = Object.freeze({
   "scripts/services/map-service.js": "71c9c5c42635df3bb5c893b5a35f40f3676a95c1",
   "scripts/services/office-profile.js": "b1dac4d29fe24ae61c86e191910f48acbe990f4f",
   "scripts/services/online-service.js": "752f9e2db050fc404caff1d537ea31dc7084a0f8",
-  "scripts/services/physical-service.js": "02ef03edf94f2e09a6e93384ff21c5e797fe9436",
+  "scripts/services/physical-service.js": "aae244bddd9af82b7bd587b003dad609cb3d762f",
   "scripts/services/physical/passport.js": "235f316273518135a953324edb9b7d1af1039871",
   "scripts/services/services-catalog.js": "be53b8e1744aa22e3f46ddd66f8db32b4c5dc1ea",
   "scripts/utils/dom.js": "518376a8a2e1ac90e027540e7c15dc71e85cc721",

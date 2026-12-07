@@ -152,9 +152,10 @@ async function main(){
    check(await evaluate("(()=>{const box=document.querySelector('#onlineWorkflowPanel input[type=checkbox]');box.click();return document.querySelector('#onlineWorkflowPanel [role=status]').textContent.includes('1 of 3')})()"),"local checklist progress");
    check(await evaluate("document.getElementById('svcStepsList').textContent==="+JSON.stringify(service.onlineSteps.join(""))),"service-specific online steps");
    check(await evaluate("document.getElementById('procedureReview').textContent.includes("+JSON.stringify(service.procedure.checkedOn)+")"),"procedure review date visible");
+   check(await evaluate("document.querySelector('#procedureReview a')?.href==="+JSON.stringify(service.procedure.source)+"&&document.querySelector('#procedureReview a').rel.includes('noreferrer')"),"official procedure evidence link");
    check(await evaluate("new URL(document.getElementById('svcPhysicalSwitchLink').href).searchParams.get('id')==="+JSON.stringify(service.id)),"physical guide handoff");
   }
-  for(const service of guideData.services.filter(s=>["passport","national-id","driving-licence","vehicle-transfer","birth-certificate","trade-licence","income-certificate"].includes(s.id))){
+  for(const service of guideData.services.filter(s=>["passport","national-id","driving-licence","vehicle-transfer","birth-certificate","trade-licence","income-certificate","police-clearance"].includes(s.id))){
    await go("/pages/services/physical/detail.html?id="+service.id);
    await wait("document.getElementById('physTitle').textContent==="+JSON.stringify(service.title),"physical service title");
    check(await evaluate("Array.from(document.querySelectorAll('#physStepsList li span')).map(e=>e.textContent).join('|')==="+JSON.stringify(service.physicalSteps.join("|"))),"physical procedure matches catalogue");

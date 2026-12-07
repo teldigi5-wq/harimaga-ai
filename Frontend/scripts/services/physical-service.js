@@ -162,7 +162,7 @@ async function initPhysicalPages() {
             get("physProcedureReview").textContent=detail[svc.procedure.status==="source_reviewed"?"reviewed":svc.procedure.status==="partial"?"partial":"pending"]+" · "+svc.procedure.checkedOn+(lang==="en"?"":" · "+detail.english);
             get("physOfficeNotice").textContent=detail.notice;
             const source=get("physOfficialSource"),url=new URL(svc.procedure.source);
-            if(url.protocol!=="https:"||url.username||url.password||url.port||!(/^(?:[a-z0-9-]+\.)*gov\.lk$/.test(url.hostname)||["govpay.lk","eservices.police.lk"].includes(url.hostname)))throw Error("Invalid procedure source");
+            if(url.protocol!=="https:"||url.username||url.password||url.port||!(/^(?:[a-z0-9-]+\.)*gov\.lk$/.test(url.hostname)||["govpay.lk","eservices.police.lk","www.police.lk"].includes(url.hostname)))throw Error("Invalid procedure source");
             source.href=url.href;source.textContent=detail.source;
             get("physOnlineSwitchLink").href=resolveRootUrl("pages/services/online/detail.html?id="+encodeURIComponent(svc.id));
             get("physOnlineSwitchLink").textContent=detail.online;
