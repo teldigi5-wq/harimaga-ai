@@ -107,6 +107,11 @@ async function main(){
    check(await evaluate("(()=>{const n="+id(x)+";n.value="+JSON.stringify(value)+";n.dispatchEvent(new Event('change',{bubbles:true}));return true})()"),"selection: "+x);
   }
   async function contains(x,value){await wait(id(x)+"?.textContent.includes("+JSON.stringify(value)+")","status: "+x);}
+  async function verifyDownload(button,reference){
+   await wait(enabled(button),"download available: "+button);
+   const result=await evaluate("(async()=>{const create=URL.createObjectURL,click=HTMLAnchorElement.prototype.click;let blob,name;try{URL.createObjectURL=b=>{blob=b;return 'blob:test';};HTMLAnchorElement.prototype.click=function(){name=this.download;};document.getElementById("+JSON.stringify(button)+").click();return {name,text:blob?await blob.text():null};}finally{URL.createObjectURL=create;HTMLAnchorElement.prototype.click=click;}})()");
+   check(result?.name==="HARIMAGA-DEMO-"+reference+".txt"&&result.text?.startsWith("DEMONSTRATION ONLY")&&result.text.includes(reference)&&result.text.includes("NOT AN OFFICIAL GOVERNMENT DOCUMENT"),"download content and watermark");
+  }
   async function portal(role){
    await contains("portalStatus","Verified local "+role+" session.");
    await wait(id("portalContent")+"?.hidden===false&&getComputedStyle("+id("portalContent")+").display!=='none'","authorized portal visible");
@@ -233,6 +238,7 @@ async function main(){
    const paid=(await ref.get()).data();check(paid?.status==="demo_paid"&&paid.prototype===true&&paid.receipt.startsWith("DEMO-PAY-"),"persisted sample settlement");
    await go("/pages/services/online/detail.html?id="+service);
    await contains("demoPayment"+suffix,paid.receipt);
+   await verifyDownload("demoPaymentDownload"+suffix,paid.receipt);
    const payload={action:"payment_confirm",service,bill:paid.bill,ack:true,card:"DEMO-CARD-APPROVE"};
    const repeat=await evaluate("(async()=>{const m=await import("+JSON.stringify(origin+"/js/integration/page-bootstrap.mjs")+");return m.client.call('manageRemoteDemoRequest',"+JSON.stringify(payload)+")})()");
    const tampered={...payload,amount:1};check(await evaluate("(async()=>{try{const m=await import("+JSON.stringify(origin+"/js/integration/page-bootstrap.mjs")+");await m.client.call('manageRemoteDemoRequest',"+JSON.stringify(tampered)+");return false}catch(e){return e.code==='functions/invalid-argument'}})()"),"client amount rejected");
@@ -254,6 +260,8 @@ async function main(){
    await select("remoteDemoRecord","SAMPLE-"+prefix+"-02");
    const delivery=["birth-certificate","marriage-certificate","death-certificate","land-deed-copy"].includes(service)?"post":"digital_followup";
    await select("remoteDemoDelivery",delivery);
+   await contains("remoteDemoEvidence","SAMPLE-"+prefix+"-02-A");
+   check(await evaluate("!document.getElementById('remoteDemoDownload')"),"no completion output before review");
    await click("remoteDemoAck");
    if(service==="birth-certificate"){
     const words=guideData.remoteUi;
@@ -333,7 +341,7 @@ async function main(){
     check(incomplete,"server rejects forged review checks");
     await evaluate("Array.from(document.querySelectorAll(\"#remoteOfficerChecks input\")).forEach(e=>e.click())");
     await click("remoteOfficerComplete");await contains("remoteOfficerStatus","Internal sample review completed");
-    const audit=(await db.collection("remoteDemoReviewAudit").doc(reference).get()).data();check(audit?.officerUid===account.uid&&audit.department===department&&audit.prototype===true&&audit.revision===reviewRevision+1&&JSON.stringify(audit.checks)===JSON.stringify(checks),"officer audit identity and checkpoints");
+    const audit=(await db.collection("remoteDemoReviewAudit").doc(reference).get()).data();check(audit?.officerUid===account.uid&&audit.department===department&&audit.prototype===true&&audit.revision===reviewRevision+1&&typeof audit.sampleRecord==="string"&&["post","collect","digital_followup"].includes(audit.delivery)&&JSON.stringify(audit.evidenceIds)===JSON.stringify([audit.sampleRecord+"-A",audit.sampleRecord+"-B"])&&JSON.stringify(audit.checks)===JSON.stringify(checks),"officer audit identity and checkpoints");
     await click("remoteOfficerLoad");await wait(id("remoteOfficerLoad")+".disabled===false","queue refreshed");}
    await contains("remoteOfficerStatus","No pending sample requests");
   }
@@ -341,6 +349,7 @@ async function main(){
   for(const service of ["birth-certificate","marriage-certificate","land-deed-copy","police-clearance","vehicle-revenue-licence"]){
    await go("/pages/services/online/detail.html?id="+service);
    await contains("remoteDemoReceipt",guideData.remoteUi.en.awaiting_payment);
+   check(await evaluate("!document.getElementById('remoteDemoDownload')"),"no completion output before payment");
    await contains("demoPaymentStatus","Sample bills verified");
    const suffix=service;
    const paymentRef=db.collection("remoteDemoPayments").doc(citizen.uid).collection("bills").doc(service);
@@ -358,6 +367,8 @@ async function main(){
    check(paid?.bill===before.reference&&paid.status==="demo_paid"&&after.status==="demo_completed"&&after.revision===before.revision+1,"atomic request fee settlement");
    const expected={"birth-certificate":200,"marriage-certificate":200,"land-deed-copy":300,"police-clearance":1000,"vehicle-revenue-licence":1500}[service]*before.copies;
    check(paid.amount===expected,"server fee uses reviewed copy count");
+   await verifyDownload("remoteDemoDownload",after.reference);
+   await verifyDownload("demoPaymentDownload"+suffix,paid.receipt);
   }
   await go("/pages/services/online/detail.html?id=birth-certificate");await contains("remoteDemoReceipt","Sample processing completed");
   await click("remoteDemoRefresh");await contains("remoteDemoReceipt","Sample processing completed");
@@ -381,6 +392,7 @@ async function main(){
   await go("/pages/services/online/detail.html?id=birth-certificate");
   await contains("remoteDemoStatus","Ready to submit");
   check(await evaluate(id("remoteDemoReceipt")+".hidden"),"other citizen cannot read receipt");
+  check(await evaluate("!document.getElementById('remoteDemoDownload')"),"other citizen cannot download completion");
   await contains("demoPaymentStatus","Sample bills verified");
   check(await evaluate("!document.getElementById('demoPaymentbirth-certificate')"),"other citizen cannot read fee");
   check(await feeDenied(earlyFee),"foreign fee settlement rejected");

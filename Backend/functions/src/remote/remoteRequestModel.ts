@@ -24,6 +24,12 @@ export function demoRecordChoices(service: RemoteService): readonly string[] {
   const prefix = "SAMPLE-" + recordPrefixes[service];
   return [prefix + "-01", prefix + "-02"];
 }
+export function demoEvidenceIds(record: RemoteRecord): readonly string[] {
+  if (!demoRecordChoices(record.service).includes(record.sampleRecord)) {
+    return invalid();
+  }
+  return [record.sampleRecord + "-A", record.sampleRecord + "-B"];
+}
 export function demoDeliveryChoices(service: RemoteService):
   readonly Delivery[] {
   return ["birth-certificate", "marriage-certificate", "death-certificate",

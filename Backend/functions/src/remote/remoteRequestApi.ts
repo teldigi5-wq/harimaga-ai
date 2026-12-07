@@ -11,7 +11,7 @@ import {
   RemoteService, RemoteRecord,
   parseDemoPaymentInput, allDemoPaymentServices, demoPaymentBill,
   validateDemoPayment, settleDemoPayment, hasDemoFee, completeRemotePayment,
-  DemoPaymentService,
+  DemoPaymentService, demoEvidenceIds,
 } from "./remoteRequestModel";
 
 export const manageRemoteDemoRequest = onCall({
@@ -97,7 +97,8 @@ export const manageRemoteDemoRequest = onCall({
       transaction.create(db.collection("remoteDemoReviewAudit")
         .doc(auditId), {officerUid: identity.uid, department,
         service: record.service, prototype: true, outcome: next.status,
-        revision: next.revision,
+        revision: next.revision, sampleRecord: record.sampleRecord,
+        delivery: record.delivery, evidenceIds: demoEvidenceIds(record),
         checks: officer.action === "officer_complete" ?
           [...officer.checks] : []});
       return {prototype: true, record: next};

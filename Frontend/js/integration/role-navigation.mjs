@@ -21,6 +21,21 @@ export function validSampleRequestDetails(record){
  return sampleRecordChoices(record?.service).includes(record?.sampleRecord)&&sampleDeliveryChoices(record?.service).includes(record?.delivery);
 }
 
+const evidenceNames=Object.freeze({"birth-certificate":["Birth register entry","Applicant identification"],"marriage-certificate":["Marriage register entry","Applicant identification"],"death-certificate":["Death register entry","Applicant identification"],"land-deed-copy":["Land registry index","Deed or extract record"],"police-clearance":["Applicant identity record","Residence history record"],"tin-registration":["Taxpayer identity record","Registration category record"],"vehicle-revenue-licence":["Vehicle registration record","Insurance and eligibility record"],"income-certificate":["Sample income evidence","Sample local review record"],"trade-licence":["Business premises record","Sample inspection preparation record"]});
+export function sampleEvidenceItems(record,labels=evidenceNames){
+ if(!validSampleRequestDetails(record))return [];
+ const names=labels[record.service];
+ if(!Array.isArray(names)||names.length!==2||names.some(n=>typeof n!=="string"||!n.trim()))return [];
+ return names.map((name,i)=>({id:record.sampleRecord+(i===0?"-A":"-B"),name}));
+}
+export function downloadDemoText(filename,lines){
+ if(!/^HARIMAGA-DEMO-[a-zA-Z0-9-]+\.txt$/.test(filename)||!Array.isArray(lines)||lines.some(line=>typeof line!=="string"))throw Error("Invalid sample download");
+ const origin=globalThis.location;
+ if(origin?.protocol!=="http:"||!["127.0.0.1","localhost"].includes(origin.hostname))return;
+ const blob=new Blob(["DEMONSTRATION ONLY — NOT AN OFFICIAL GOVERNMENT DOCUMENT\n"+lines.join("\n")+"\nNO REAL GOVERNMENT RECORD, PAYMENT OR LEGAL ENTITLEMENT.\n"],{type:"text/plain;charset=utf-8"});
+ const url=URL.createObjectURL(blob),a=document.createElement("a");
+ try{a.href=url;a.download=filename;document.body.append(a);a.click();}finally{a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+}
 export function portalPathFor(session) {
     if (session?.authenticated !== true || typeof session.uid !== "string" ||
         !session.uid.trim()) return null;
@@ -197,7 +212,7 @@ function mountRemoteReview({doc,client,isActive}){
   correct.disabled=!active()||busy||!reviewing||!ack.checked;
   checklist.hidden=!reviewing;checklist.disabled=!active()||busy;
   complete.disabled=!active()||busy||!ack.checked||!reviewing||boxes.length!==3||!boxes.every(box=>box.checked);
-  detail.textContent=chosen?("Service: "+chosen.service.replaceAll("-"," ")+" · Sample type: "+chosen.kind.replaceAll("_"," ")+" · Quantity: "+chosen.copies+" · Status: "+chosen.status.replaceAll("_"," ")+" · Sample record: "+chosen.sampleRecord+" · Delivery preference: "+chosen.delivery.replaceAll("_"," ")+" · Reference: "+chosen.reference):"";
+  detail.textContent=chosen?("Service: "+chosen.service.replaceAll("-"," ")+" · Sample type: "+chosen.kind.replaceAll("_"," ")+" · Quantity: "+chosen.copies+" · Status: "+chosen.status.replaceAll("_"," ")+" · Sample record: "+chosen.sampleRecord+" · Delivery preference: "+chosen.delivery.replaceAll("_"," ")+" · Fictional evidence: "+sampleEvidenceItems(chosen).map(e=>e.name+" ("+e.id+")").join("; ")+" · Reference: "+chosen.reference):"";
  }
  function clear(){rows=[];select.replaceChildren();ack.checked=false;sync();}
  function valid(r){return r&&Object.keys(r).length===9&&validSampleRequestDetails(r)&&Number.isInteger(r.revision)&&r.revision>=0&&r.revision<=100&&r.prototype===true&&assigned.includes(r.service)&&typeof r.reference==="string"&&/^DEMO-[a-f0-9-]{36}$/.test(r.reference)&&["received","in_review"].includes(r.status)&&[1,2,3].includes(r.copies)&&(kinds[r.service]?r.kind===kinds[r.service]&&r.copies===1:r.service==="land-deed-copy"?["deed","extract"].includes(r.kind):r.kind==="certificate");}

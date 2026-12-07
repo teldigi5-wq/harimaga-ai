@@ -177,3 +177,12 @@ test("each sample record is service-bound; no arbitrary identifiers or delivery 
   const {sampleRecord,...missing}=input;assert.throws(()=>parse(missing));
  }
 });
+
+test("evidence bundle is bound to the selected synthetic record",()=>{
+ const {demoEvidenceIds}=require("../lib/remote/remoteRequestModel.js");
+ for(const service of remoteServices){
+  const sampleRecord=demoRecordChoices(service)[1];
+  assert.deepEqual(demoEvidenceIds({service,sampleRecord}),[sampleRecord+"-A",sampleRecord+"-B"]);
+  assert.throws(()=>demoEvidenceIds({service,sampleRecord:"REAL-RECORD"}));
+ }
+});

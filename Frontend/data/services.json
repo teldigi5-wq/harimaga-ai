@@ -3689,7 +3689,9 @@
       "post": "Sample postal delivery",
       "collect": "Sample office collection",
       "digital_followup": "Digital status / follow-up only",
-      "sampleEvidence": "This sample record represents a fictional supporting record bundle for officer review. No actual documents are uploaded or verified."
+      "sampleEvidence": "This sample record represents a fictional supporting record bundle for officer review. No actual documents are uploaded or verified.",
+      "completionTitle": "Sample service completion summary — not a certificate or licence",
+      "downloadCompletion": "Download demonstration summary"
     },
     "si": {
       "heading": "ආදර්ශ මාර්ගගත ඉල්ලීමක් අරඹන්න",
@@ -3749,7 +3751,9 @@
       "post": "ආදර්ශ තැපැල් බෙදාහැරීම",
       "collect": "ආදර්ශ කාර්යාලයෙන් ලබාගැනීම",
       "digital_followup": "ඩිජිටල් තත්ත්වය / පසු විපරම පමණි",
-      "sampleEvidence": "මෙම ආදර්ශ වාර්තාව නිලධාරි සමාලෝචනය සඳහා මනඃකල්පිත ආධාරක වාර්තා නියෝජනය කරයි. සැබෑ ලේඛන උඩුගත හෝ තහවුරු නොකෙරේ."
+      "sampleEvidence": "මෙම ආදර්ශ වාර්තාව නිලධාරි සමාලෝචනය සඳහා මනඃකල්පිත ආධාරක වාර්තා නියෝජනය කරයි. සැබෑ ලේඛන උඩුගත හෝ තහවුරු නොකෙරේ.",
+      "completionTitle": "ආදර්ශ සේවා සම්පූර්ණ කිරීමේ සාරාංශය — සහතිකයක් හෝ බලපත්‍රයක් නොවේ",
+      "downloadCompletion": "ආදර්ශ සාරාංශය බාගන්න"
     },
     "ta": {
       "heading": "மாதிரி இணையக் கோரிக்கையைத் தொடங்கவும்",
@@ -3809,7 +3813,9 @@
       "post": "மாதிரித் தபால் விநியோகம்",
       "collect": "மாதிரி அலுவலகப் பெறுதல்",
       "digital_followup": "டிஜிட்டல் நிலை / தொடர் நடவடிக்கை மட்டும்",
-      "sampleEvidence": "இந்த மாதிரிப் பதிவு அலுவலர் பரிசீலனைக்கான கற்பனை ஆதாரப் பதிவுகளைக் குறிக்கிறது. உண்மையான ஆவணங்கள் பதிவேற்றப்படவோ சரிபார்க்கப்படவோ மாட்டாது."
+      "sampleEvidence": "இந்த மாதிரிப் பதிவு அலுவலர் பரிசீலனைக்கான கற்பனை ஆதாரப் பதிவுகளைக் குறிக்கிறது. உண்மையான ஆவணங்கள் பதிவேற்றப்படவோ சரிபார்க்கப்படவோ மாட்டாது.",
+      "completionTitle": "மாதிரிச் சேவை நிறைவுச் சுருக்கம் — சான்றிதழ் அல்லது உரிமம் அல்ல",
+      "downloadCompletion": "மாதிரிச் சுருக்கத்தைப் பதிவிறக்கவும்"
     }
   },
   "procedureUi": {
@@ -3857,6 +3863,122 @@
       "steps": "விண்ணப்ப நடைமுறை",
       "visit": "நேரில் செல்லும் படிகள்",
       "translationNotice": "வரைவு மொழிபெயர்ப்பு; தற்போதைய தேவைகளை சம்பந்தப்பட்ட அதிகார அமைப்பிடம் உறுதிசெய்யவும்."
+    }
+  },
+  "remoteEvidence": {
+    "en": {
+      "birth-certificate": [
+        "Birth register entry",
+        "Applicant identification"
+      ],
+      "marriage-certificate": [
+        "Marriage register entry",
+        "Applicant identification"
+      ],
+      "death-certificate": [
+        "Death register entry",
+        "Applicant identification"
+      ],
+      "land-deed-copy": [
+        "Land registry index",
+        "Deed or extract record"
+      ],
+      "police-clearance": [
+        "Applicant identity record",
+        "Residence history record"
+      ],
+      "tin-registration": [
+        "Taxpayer identity record",
+        "Registration category record"
+      ],
+      "vehicle-revenue-licence": [
+        "Vehicle registration record",
+        "Insurance and eligibility record"
+      ],
+      "income-certificate": [
+        "Sample income evidence",
+        "Sample local review record"
+      ],
+      "trade-licence": [
+        "Business premises record",
+        "Sample inspection preparation record"
+      ]
+    },
+    "si": {
+      "birth-certificate": [
+        "උපත් ලියාපදිංචි වාර්තාව",
+        "අයදුම්කරුගේ අනන්‍යතාව"
+      ],
+      "marriage-certificate": [
+        "විවාහ ලියාපදිංචි වාර්තාව",
+        "අයදුම්කරුගේ අනන්‍යතාව"
+      ],
+      "death-certificate": [
+        "මරණ ලියාපදිංචි වාර්තාව",
+        "අයදුම්කරුගේ අනන්‍යතාව"
+      ],
+      "land-deed-copy": [
+        "ඉඩම් ලියාපදිංචි දර්ශකය",
+        "ඔප්පු හෝ උද්ධෘත වාර්තාව"
+      ],
+      "police-clearance": [
+        "අයදුම්කරුගේ අනන්‍යතා වාර්තාව",
+        "පදිංචි ඉතිහාස වාර්තාව"
+      ],
+      "tin-registration": [
+        "බදු ගෙවන්නාගේ අනන්‍යතා වාර්තාව",
+        "ලියාපදිංචි වර්ගයේ වාර්තාව"
+      ],
+      "vehicle-revenue-licence": [
+        "වාහන ලියාපදිංචි වාර්තාව",
+        "රක්ෂණ හා සුදුසුකම් වාර්තාව"
+      ],
+      "income-certificate": [
+        "ආදර්ශ ආදායම් සාක්ෂි",
+        "ආදර්ශ දේශීය සමාලෝචන වාර්තාව"
+      ],
+      "trade-licence": [
+        "ව්‍යාපාර පරිශ්‍ර වාර්තාව",
+        "ආදර්ශ පරීක්ෂණ සූදානම් වාර්තාව"
+      ]
+    },
+    "ta": {
+      "birth-certificate": [
+        "பிறப்புப் பதிவு",
+        "விண்ணப்பதாரர் அடையாளம்"
+      ],
+      "marriage-certificate": [
+        "திருமணப் பதிவு",
+        "விண்ணப்பதாரர் அடையாளம்"
+      ],
+      "death-certificate": [
+        "இறப்புப் பதிவு",
+        "விண்ணப்பதாரர் அடையாளம்"
+      ],
+      "land-deed-copy": [
+        "காணிப் பதிவுச் சுட்டி",
+        "உறுதி அல்லது பதிவுச் சுருக்கம்"
+      ],
+      "police-clearance": [
+        "விண்ணப்பதாரர் அடையாளப் பதிவு",
+        "வசிப்பிட வரலாற்றுப் பதிவு"
+      ],
+      "tin-registration": [
+        "வரி செலுத்துவோர் அடையாளப் பதிவு",
+        "பதிவு வகைப் பதிவு"
+      ],
+      "vehicle-revenue-licence": [
+        "வாகனப் பதிவு",
+        "காப்புறுதி மற்றும் தகுதிப் பதிவு"
+      ],
+      "income-certificate": [
+        "மாதிரி வருமான ஆதாரம்",
+        "மாதிரி உள்ளூர் பரிசீலனைப் பதிவு"
+      ],
+      "trade-licence": [
+        "வணிக வளாகப் பதிவு",
+        "மாதிரி ஆய்வுத் தயாரிப்புப் பதிவு"
+      ]
     }
   }
 }

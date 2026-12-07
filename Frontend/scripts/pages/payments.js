@@ -1,7 +1,7 @@
 import { bootPlatform } from "../core/app.js";
 import { createEl } from "../utils/dom.js";
 import { resolveRootUrl } from "../core/config.js";
-import { sameSession } from "../../js/integration/role-navigation.mjs";
+import { sameSession, downloadDemoText } from "../../js/integration/role-navigation.mjs";
 
 const localDemo=location.protocol==="http:"&&["127.0.0.1","localhost"].includes(location.hostname);
 const bills=Object.freeze({"traffic-fines":["SAMPLE-FINE-001",2500],"assessment-tax":["SAMPLE-TAX-001",1500]});
@@ -53,7 +53,7 @@ export function mountDemoPayments(host,service=null,onRows=()=>{},connect=null){
    for(const v of rows.filter(x=>!service||x.service===service)){
     const suffix=v.service==="traffic-fines"?"Fine":v.service==="assessment-tax"?"Tax":v.service,paid=v.status==="demo_paid";
     const card=node("article",{className:"surface-card mt-3",id:"demoPayment"+suffix},[node("h3",{},[v.service==="traffic-fines"?w.fine:v.service==="assessment-tax"?w.tax:(feeTitles[document.documentElement.lang]||feeTitles.en)[v.service]]),p(v.service==="traffic-fines"?w.fineDetail:v.service==="assessment-tax"?w.taxDetail:w.notice),p(w.bill+": "+v.bill),p(w.amount+": LKR "+v.amount.toLocaleString()),p(paid?w.paid:w.unpaid)]);
-    if(paid){card.append(node("h4",{},[w.receipt]),p(w.ref+": "+v.receipt),p(g.authorization+": "+v.authorization),p(w.date+": "+new Date(v.paidAtMs).toLocaleString()));}
+    if(paid){card.append(node("h4",{},[w.receipt]),p(w.ref+": "+v.receipt),p(g.authorization+": "+v.authorization),p(w.date+": "+new Date(v.paidAtMs).toLocaleString()),node("button",{id:"demoPaymentDownload"+suffix,type:"button",className:"btn btn-outline",onClick:()=>{if(!current()||!ready||busy||!rows.includes(v))return;downloadDemoText("HARIMAGA-DEMO-"+v.receipt+".txt",[w.receipt,v.service,w.bill+": "+v.bill,w.amount+": LKR "+v.amount,w.ref+": "+v.receipt,g.authorization+": "+v.authorization,w.date+": "+new Date(v.paidAtMs).toISOString(),w.notice]);}},[({en:"Download sample receipt",si:"ආදර්ශ ලදුපත බාගන්න",ta:"மாதிரி ரசீதைப் பதிவிறக்கவும்"})[document.documentElement.lang]||"Download sample receipt"]));}
     else{
      const chosen=cardChoices.get(v.service)||"";
      const picker=node("select",{id:"demoCard"+suffix,className:"form-select"},[
