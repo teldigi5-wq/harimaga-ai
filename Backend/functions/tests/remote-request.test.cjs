@@ -31,3 +31,15 @@ test("list requests cannot specify a different citizen",()=>{
  for(const v of [{action:"list",ownerUid:"another"},{action:"list",service:"birth-certificate"},null,[],{action:"status"}])assert.equal(isRemoteListRequest(v),false);
  assert.throws(()=>parse({action:"list",ownerUid:"another"}));
 });
+
+
+test("remote UI translations have identical nonempty key sets",()=>{
+ const data=require("../../../Frontend/data/services.json");
+ const keys=Object.keys(data.remoteUi.en).sort();
+ assert.ok(keys.length>=35);
+ for(const lang of ["en","si","ta"]){
+  assert.deepEqual(Object.keys(data.remoteUi[lang]).sort(),keys);
+  for(const key of keys)assert.ok(typeof data.remoteUi[lang][key]==="string"&&data.remoteUi[lang][key].trim());
+  assert.ok(data.remoteUi[lang].dashCount.includes("{n}")&&data.remoteUi[lang].dashCount.includes("{pending}"));
+ }
+});

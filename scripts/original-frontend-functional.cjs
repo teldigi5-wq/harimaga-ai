@@ -195,13 +195,29 @@ async function main(){
    if(service==="land-deed-copy")await select("remoteDemoKind","extract");
    const single=["police-clearance","tin-registration","vehicle-revenue-licence"].includes(service);
    await select("remoteDemoCopies",single?"1":"2");
-   await click("remoteDemoAck");await click("remoteDemoSubmit");
+   await click("remoteDemoAck");
+   if(service==="birth-certificate"){
+    const words=guideData.remoteUi;
+    for(const lang of ["si","ta","en"]){
+     await evaluate("(()=>{const e=document.getElementById('hmLanguageSelect');e.value="+JSON.stringify(lang)+";e.dispatchEvent(new Event('change',{bubbles:true}));return true})()");
+     await wait(id("remoteDemoSubmit")+".textContent==="+JSON.stringify(words[lang].submit),"translated remote action");
+     check(await evaluate(id("remoteDemoAck")+".checked&&"+id("remoteDemoCopies")+".value==='2'&&!"+id("remoteDemoSubmit")+".disabled"),"language preserves draft and session");
+    }
+   }
+   await click("remoteDemoSubmit");
    await contains("remoteDemoReceipt","Sample request received");
    const ref=db.collection("remoteDemoRequests").doc(citizen.uid).collection("services").doc(service);
    const record=(await ref.get()).data();
    check(record?.prototype===true&&record.copies===(single?1:2)&&record.status==="received","server persisted sample request");
    await go("/pages/services/online/detail.html?id="+service);
    await contains("remoteDemoReceipt",record.reference);
+   if(service==="birth-certificate"){
+    for(const lang of ["si","ta","en"]){
+     await evaluate("(()=>{const e=document.getElementById(\"hmLanguageSelect\");e.value="+JSON.stringify(lang)+";e.dispatchEvent(new Event(\"change\",{bubbles:true}));return true})()");
+     await contains("remoteDemoReceipt",guideData.remoteUi[lang].received);
+     check(await evaluate(id("remoteDemoReceipt")+".textContent.includes("+JSON.stringify(record.reference)+")&&!"+id("remoteDemoComplete")+".disabled"),"translation preserves receipt and action");
+    }
+   }
    if(service==="death-certificate"){await click("remoteDemoCancel");await contains("remoteDemoReceipt","Sample request cancelled");}
    else{await click("remoteDemoComplete");await contains("remoteDemoReceipt","Sample processing completed");}
    check((await ref.get()).data().status===(service==="death-certificate"?"cancelled":"demo_completed"),"server transition");
@@ -209,6 +225,11 @@ async function main(){
   await go("/pages/dashboard/index.html");
   await wait("document.querySelectorAll(\"#dashRemoteRequests [data-remote-service]\").length===7","seven remote dashboard records");
   await contains("dashRemoteStatus","7 sample requests");
+  for(const lang of ["si","ta","en"]){
+   await evaluate("(()=>{const e=document.getElementById(\"hmLanguageSelect\");e.value="+JSON.stringify(lang)+";e.dispatchEvent(new Event(\"change\",{bubbles:true}));return true})()");
+   await wait(id("dashRemoteHeadingText")+".textContent==="+JSON.stringify(guideData.remoteUi[lang].dashHeading),"localized remote dashboard");
+   check(await evaluate(id("dashRemoteRequests")+".children.length===7"),"language preserves owned records");
+  }
   await logout();await login(other,"citizen");
   await contains("dashRemoteStatus","No remote sample requests yet.");
   check(await evaluate(id("dashRemoteRequests")+".children.length===0"),"dashboard account isolation");

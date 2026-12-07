@@ -10,7 +10,7 @@ import { createEl } from "../utils/dom.js";
 
 let allServices = [];
 let allCategories = [];
-let guideUi;
+let guideUi,remoteUi;
 const language=()=>["si","ta"].includes(document.documentElement.lang)?document.documentElement.lang:"en";
 const translatedTitle=svc=>svc.translations?.[language()]?.title||svc.title;
 
@@ -93,7 +93,7 @@ function renderCatalog() {
                 createEl("div", { className: "svc-badge-row" }, [
                     createEl("span", { className: "svc-pill" }, [svc.categoryLabel]),
                     svc.popular ? createEl("span", { className: "svc-pill is-popular" }, ["Core Service"]) : null,
-                    localRequest ? createEl("span",{className:"svc-pill"},["Sample request available"]) : null
+                    localRequest ? createEl("span",{className:"svc-pill"},[remoteUi?.[language()]?.available||"Sample request available"]) : null
                 ]),
                 createEl("h3", {}, [translatedTitle(svc)]),
                 createEl("p", {}, [ui?(hybrid?ui.hybridSummary:ui.directSummary):svc.summary]),
@@ -119,7 +119,7 @@ async function initCatalogPage() {
         const data = await fetchJson("data/services.json");
         allServices = data.services || [];
         allCategories = data.categories || [];
-        guideUi = data.guideUi;
+        guideUi = data.guideUi;remoteUi=data.remoteUi;
     } catch (error) {
         console.error("Failed to load services:", error);
     }

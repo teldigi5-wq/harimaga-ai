@@ -6,13 +6,12 @@ import { validateBooking } from "../../js/integration/smart-access.mjs";
 import { sameSession } from "../../js/integration/role-navigation.mjs";
 const get=id=>document.getElementById(id);
 const set=(id,value)=>{const n=get(id);if(n)n.textContent=value;};
-let disposed=false,client,session;
+let disposed=false,client,session,remoteWords,remoteRows=null,remoteCatalog=null,remoteState="dashSignin";
 const active=()=>!disposed&&session?.role==="citizen"&&sameSession(session,client?.getSession());
 const remoteIds=["birth-certificate","marriage-certificate","death-certificate","land-deed-copy","police-clearance","tin-registration","vehicle-revenue-licence"];
 const localDemo=location.protocol==="http:"&&["127.0.0.1","localhost"].includes(location.hostname);
 function clear(){
-  get("dashRemoteRequests")?.replaceChildren();
-  set("dashRemoteStatus","Sign in to see sample requests.");
+  remoteRows=null;remoteCatalog=null;remoteState="dashSignin";renderRemote();
   if(get("dashRemotePanel"))get("dashRemotePanel").hidden=!localDemo;
   for(const id of ["dashApplicationsCount","dashWalletCount","dashAppointmentsCount","dashNotificationsCount","dashSessionCount"])set(id,"—");
   set("dashAccountState","Sign in required");set("dashProfileState","Not verified");set("dashProfileTitle","No citizen session");
@@ -20,8 +19,22 @@ function clear(){
   set("dashApplicationSummary","Sign in to load your internal applications.");set("dashAppointmentSummary","Sign in to check your demo appointment.");
   get("dashServiceShortcuts")?.replaceChildren();get("dashSignOut").disabled=true;get("dashSignOut").hidden=true;get("dashSignIn").hidden=false;
 }
+function renderRemote(){
+ const lang=document.documentElement.lang,t=remoteWords?.[lang]||remoteWords?.en;
+ if(!t){get("dashRemoteRequests")?.replaceChildren();set("dashRemoteStatus","Sign in to see sample requests.");return;}
+ set("dashRemoteHeadingText",t.dashHeading);set("dashRemoteLink",t.dashLink);set("dashRemoteDisclaimer",t.dashDisclaimer);
+ const rows=active()&&remoteRows?remoteRows:[];
+ const cards=rows.map(r=>{
+  const svc=remoteCatalog.find(s=>s.id===r.service);
+  return createEl("article",{className:"surface-card flex flex-col gap-2",dataset:{remoteService:r.service}},[createEl("strong",{},[svc.translations?.[lang]?.title||svc.title]),createEl("span",{className:"svc-pill"},[t[r.status]]),createEl("small",{className:"text-muted"},[r.reference]),createEl("a",{className:"btn btn-outline btn-sm",href:resolveRootUrl("pages/services/online/detail.html?id="+encodeURIComponent(r.service))},[t.dashView])]);
+ });
+ get("dashRemoteRequests").replaceChildren(...cards);
+ set("dashRemoteStatus",rows.length?t.dashCount.replace("{n}",String(rows.length)).replace("{pending}",String(rows.filter(r=>r.status==="received").length)):t[active()?remoteState:"dashSignin"]);
+}
 async function init(){
   clear();void bootPlatform().catch(()=>{});
+  addEventListener("hm:languagechange",renderRemote);
+  if(localDemo)void fetchJson("data/services.json").then(d=>{if(!disposed){remoteWords=d.remoteUi;renderRemote();}}).catch(()=>{});
   addEventListener("pagehide",()=>{disposed=true;session=null;clear();});
   addEventListener("pageshow",e=>{if(e.persisted)location.reload();});
   try{
@@ -59,15 +72,13 @@ async function init(){
         if(result?.prototype!==true||Object.keys(result).length!==2||!Array.isArray(rows)||rows.length>remoteIds.length||new Set(rows.map(r=>r?.service)).size!==rows.length)throw Error();
         const kinds={"police-clearance":"clearance","tin-registration":"tax_registration","vehicle-revenue-licence":"revenue_renewal"};
         const catalog=results[0].value.services;
-        const cards=rows.map(r=>{
+        for(const r of rows){
           const single=kinds[r?.service];
           if(!r||Object.keys(r).length!==6||r.prototype!==true||!remoteIds.includes(r.service)||!/^DEMO-[a-f0-9-]{36}$/.test(r.reference)||![1,2,3].includes(r.copies)||!(single?r.kind===single&&r.copies===1:r.service==="land-deed-copy"?["deed","extract"].includes(r.kind):r.kind==="certificate")||!["received","demo_completed","cancelled"].includes(r.status))throw Error();
           const svc=catalog.find(s=>s.id===r.service);if(!svc)throw Error();
-          const status={received:"Sample request received",demo_completed:"Sample processing completed",cancelled:"Sample request cancelled"}[r.status];
-          return createEl("article",{className:"surface-card flex flex-col gap-2",dataset:{remoteService:r.service}},[createEl("strong",{},[svc.title]),createEl("span",{className:"svc-pill"},[status]),createEl("small",{className:"text-muted"},[r.reference]),createEl("a",{className:"btn btn-outline btn-sm",href:resolveRootUrl("pages/services/online/detail.html?id="+encodeURIComponent(r.service))},["View sample request"])]);
-        });
-        get("dashRemoteRequests").replaceChildren(...cards);set("dashRemoteStatus",rows.length?rows.length+" sample requests — "+rows.filter(r=>r.status==="received").length+" awaiting simulated processing.":"No remote sample requests yet.");
-      }catch{get("dashRemoteRequests").replaceChildren();set("dashRemoteStatus","Remote request status unavailable.");}
+        }
+        remoteWords=results[0].value.remoteUi;remoteRows=rows;remoteCatalog=catalog;remoteState="dashEmpty";renderRemote();
+      }catch{remoteRows=null;remoteCatalog=null;remoteState="dashError";renderRemote();}
     }
     try{
       if(results[2].status!=="fulfilled")throw Error();
