@@ -26,7 +26,7 @@ function renderRemote(){
  const rows=active()&&remoteRows?remoteRows:[];
  const cards=rows.map(r=>{
   const svc=remoteCatalog.find(s=>s.id===r.service);
-  return createEl("article",{className:"surface-card flex flex-col gap-2",dataset:{remoteService:r.service}},[createEl("strong",{},[svc.translations?.[lang]?.title||svc.title]),createEl("span",{className:"svc-pill"},[t[r.status]]),createEl("small",{className:"text-muted"},[r.reference]),createEl("small",{},[r.sampleRecord+" · "+t(r.delivery)]),createEl("a",{className:"btn btn-outline btn-sm",href:resolveRootUrl("pages/services/online/detail.html?id="+encodeURIComponent(r.service))},[t.dashView])]);
+  return createEl("article",{className:"surface-card flex flex-col gap-2",dataset:{remoteService:r.service}},[createEl("strong",{},[svc.translations?.[lang]?.title||svc.title]),createEl("span",{className:"svc-pill"},[t[r.status]]),createEl("small",{className:"text-muted"},[r.reference]),createEl("small",{},[r.sampleRecord+" · "+t[r.delivery]]),createEl("a",{className:"btn btn-outline btn-sm",href:resolveRootUrl("pages/services/online/detail.html?id="+encodeURIComponent(r.service))},[t.dashView])]);
  });
  get("dashRemoteRequests").replaceChildren(...cards);
  set("dashRemoteStatus",rows.length?t.dashCount.replace("{n}",String(rows.length)).replace("{pending}",String(rows.filter(r=>["received","in_review","correction_requested","awaiting_payment"].includes(r.status)).length)):t[active()?remoteState:"dashSignin"]);

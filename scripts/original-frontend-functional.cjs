@@ -364,11 +364,16 @@ async function main(){
   await go("/pages/dashboard/index.html");
   await wait("document.querySelectorAll(\"#dashRemoteRequests [data-remote-service]\").length===9","nine remote and preparation dashboard records");
   await contains("dashRemoteStatus","9 sample requests");
+  await contains("dashRemoteRequests","SAMPLE-LAND-01");
+  await contains("dashRemoteRequests",guideData.remoteUi.en.collect);
   await contains("dashPaymentSummary","7 sample payments completed");
   for(const lang of ["si","ta","en"]){
    await evaluate("(()=>{const e=document.getElementById(\"hmLanguageSelect\");e.value="+JSON.stringify(lang)+";e.dispatchEvent(new Event(\"change\",{bubbles:true}));return true})()");
    await wait(id("dashRemoteHeadingText")+".textContent==="+JSON.stringify(guideData.remoteUi[lang].dashHeading),"localized remote dashboard");
    check(await evaluate(id("dashRemoteRequests")+".children.length===9"),"language preserves owned records");
+   await contains("dashRemoteRequests",guideData.remoteUi[lang].collect);
+   await contains("dashRemoteRequests",guideData.remoteUi[lang].digital_followup);
+   await contains("dashRemoteRequests","SAMPLE-LAND-01");
   }
   await logout();await login(other,"citizen");
   await contains("dashRemoteStatus","No remote sample requests yet.");

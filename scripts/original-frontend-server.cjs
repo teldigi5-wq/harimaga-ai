@@ -122,7 +122,7 @@ const FILES = Object.freeze({
   "scripts/modules/ai-assistance/robot-3d.js": "8453a7eaec2a79cdf8a4a24c4048d24318808f0d",
   "scripts/pages/appointments.js": "ba672206ba041ac503ddeb2aa4f3b1707341bc41",
   "scripts/pages/authentication.js": "bbd3824fcc596eda37b91c0480e135f3f76818e7",
-  "scripts/pages/dashboard.js": "db4483ab83ae0df9ce7e88e07c95e82dd737bba7",
+  "scripts/pages/dashboard.js": "1d7de99b3201bcd6b3f2f348b9845c6cfc5ad687",
   "scripts/pages/digital-profile.js": "607e3dcaf6939f7ecf0166fdd882e4125c3b2048",
   "scripts/pages/digital-wallet.js": "68a3463d3450bab8805601d34a84c808497157aa",
   "scripts/pages/emergency.js": "bda86af6d0aada0cf4c79619acd7f1ee72b31a9f",
