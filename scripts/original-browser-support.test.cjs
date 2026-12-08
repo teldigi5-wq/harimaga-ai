@@ -25,3 +25,16 @@ test("pending command prevents navigation at deadline",async()=>{
  gate.track(new Promise(()=>{}),false,"TEST");
  await assert.rejects(gate.drain(),{message:"interception drain deadline"});
 });
+
+const {createNetworkTracker}=require("./original-browser-support.cjs");
+test("network drain waits for allowed requests to finish and reach quiet state",async()=>{
+ let time=0,calls=0;
+ const network=createNetworkTracker({clock:()=>time,sleep:async ms=>{time+=ms;if(++calls===2)network.finish("one");},quietMs:10,timeoutMs:100});
+ network.start("one",true);network.start("blocked",false);
+ await network.drain();assert.ok(calls>=3);
+});
+test("network drain fails on unfinished allowed request",async()=>{
+ let time=0;
+ const network=createNetworkTracker({clock:()=>time,sleep:async ms=>{time+=ms;},quietMs:10,timeoutMs:30});
+ network.start("one",true);await assert.rejects(network.drain(),{message:"network drain deadline"});
+});

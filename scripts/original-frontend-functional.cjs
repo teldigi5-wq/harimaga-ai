@@ -4,7 +4,7 @@ const assert=require("node:assert/strict"),fs=require("node:fs"),os=require("nod
 const {spawn}=require("node:child_process"),{once}=require("node:events"),{randomUUID}=require("node:crypto"),{createRequire}=require("node:module");
 const {setTimeout:sleep}=require("node:timers/promises");
 const {createCompetitionDemoServer}=require("./original-frontend-server.cjs");
-const {allowedRequest,createPipe,createInterceptionTracker}=require("./original-browser-support.cjs");
+const {allowedRequest,createPipe,createInterceptionTracker,createNetworkTracker}=require("./original-browser-support.cjs");
 const PROJECT="demo-harimaga-ai";
 const endpoints=new Set(["getDocument","getAccessContext","listServices","getServiceCategories","getServiceRequirements","evaluateServiceRequirements","uploadDocument","verifyDocumentConsistency","assessApplicationReadiness","submitApplication","listMyApplications","getMyApplicationStatus","getMyApplicationNotifications","listDepartmentApplications","claimApplicationReview","getApplicationReviewEvidence","completeApplicationReview","listAppointmentSlots","reserveAppointment","getMyAppointment","getMyAppointmentQueue","cancelAppointment","getDepartmentAppointmentQueue","planLifePath","planNaturalLifePath","manageRemoteDemoRequest","startDemoVoice"]);
 function allowed(url,method,origin){
@@ -41,7 +41,8 @@ async function main(){
  const admin=initializeApp({projectId:PROJECT});const auth=getAuth(admin),db=getFirestore(admin);
  const profile=fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()),"harimaga-functional-"));
  let server,child,pipe,exit,stage="FIXTURES",checks=0,blocked=0;
- const interceptions=createInterceptionTracker();
+ const interceptions=createInterceptionTracker(),network=createNetworkTracker();
+ async function drainNavigation(){await network.drain();await interceptions.drain();interceptions.assertIntact();}
  const users=[];
  let naturalPosts=0,naturalRejected=0,fixturePosts=0;
  const naturalEndpoint="http://127.0.0.1:5001/"+PROJECT+"/asia-south1/planNaturalLifePath";
@@ -69,6 +70,8 @@ async function main(){
   const send=(method,params={})=>pipe.send(method,params,sessionId);
   pipe.onEvent(m=>{
    if(m.sessionId!==sessionId)return;
+   if(m.method==="Network.requestWillBeSent"){const e=m.params;network.start(e.requestId,allowed(e.request.url,e.request.method,origin));return;}
+   if(m.method==="Network.loadingFinished"||m.method==="Network.loadingFailed"){network.finish(m.params.requestId);return;}
    if(m.method==="Network.responseReceived"){
     if(m.params.response.url===naturalEndpoint&&m.params.response.status===400)naturalRejected++;
     return;
@@ -96,7 +99,7 @@ async function main(){
    throw Object.assign(Error(label),{code:"FIXED_ASSERTION"});
   }
   async function go(route){
-   await interceptions.drain();
+   await drainNavigation();
    const url=origin+route;const nav=await send("Page.navigate",{url});check(!nav.errorText,"navigation");
    await wait("location.href==="+JSON.stringify(url)+"&&document.readyState==='complete'","document ready");
   }
@@ -121,7 +124,7 @@ async function main(){
    check(await evaluate("(()=>{"+id("loginIdentity")+".value="+JSON.stringify(user.email)+";"+id("loginPassword")+".value="+JSON.stringify(user.password)+";"+id("loginForm")+".requestSubmit();return true})()"),"submit actual sign-in form");
    await contains("loginFeedback","Verified local "+role+" session.");
    await wait(id("loginContinue")+"?.hidden===false","continue link visible");
-   await interceptions.drain();
+   await drainNavigation();
    check(await evaluate("(()=>{const n="+id("loginContinue")+";if(!n||n.hidden)return false;n.click();return true})()"),"continue link clicked");
    await wait("location.pathname==="+JSON.stringify(role==="citizen"?"/pages/dashboard/index.html":"/pages/portal/"+role+".html")+"&&document.readyState==='complete'","role-specific navigation");
    if(role==="citizen")await contains("dashAccountState","Citizen account connected");else await portal(role);
@@ -256,6 +259,10 @@ async function main(){
    check(repeat?.payment?.receipt===paid.receipt&&repeat.payment.paidAtMs===paid.paidAtMs&&repeat.payment.authorization===paid.authorization&&/^DEMO-AUTH-/.test(paid.authorization),"idempotent settlement");
   }
   await go("/pages/payments/index.html");await contains("demoPaymentFine","DEMONSTRATION RECEIPT");await contains("demoPaymentTax","DEMONSTRATION RECEIPT");
+  check(await evaluate("document.querySelector('[data-pay-tab=reconciliation]').hidden&&document.getElementById('payDemoUnavailableMetrics').hidden&&document.getElementById('payDemoLegacyInfo').hidden"),"sandbox payment interface excludes unsupported live controls");
+  await send("Emulation.setDeviceMetricsOverride",{width:390,height:844,deviceScaleFactor:1,mobile:false});
+  check(await evaluate("(()=>{const e=document.getElementById('demoPaymentFine'),b=document.getElementById('demoPaymentDownloadFine'),r=b.getBoundingClientRect();return e.clientWidth>0&&r.left>=0&&r.right<=innerWidth+1&&document.documentElement.scrollWidth<=innerWidth+1})()"),"mobile receipt action fits viewport");
+  await send("Emulation.setDeviceMetricsOverride",{width:1280,height:900,deviceScaleFactor:1,mobile:false});
   await go("/pages/dashboard/index.html");await contains("dashPaymentSummary","2 sample payments completed");
   await logout();await login(other,"citizen");await go("/pages/services/online/detail.html?id=traffic-fines");await contains("demoPaymentFine","Awaiting sample payment");
   await logout();await login(citizen,"citizen");console.log("FUNCTIONAL_PASS: "+stage);

@@ -224,3 +224,26 @@
 .hm-officer-page #remoteOfficerChecks{margin-top:1rem;min-width:0;border:0;padding:0}
 .hm-officer-page #remoteOfficerChecks legend{font-weight:600}
 @media(max-width:760px){.hm-officer-page .hm-officer-columns{grid-template-columns:minmax(0,1fr)}.hm-officer-page .hm-officer-details dl{grid-template-columns:1fr}.hm-officer-page .hm-officer-inbox{max-height:18rem}}
+
+
+/* Citizen workspace: contain long IDs and make mobile actions usable. */
+.dash-panel, .dash-kpi-card, .dash-sidebar, .dash-table-wrap { min-width: 0; max-width: 100%; }
+.dash-panel, .dash-kpi-card { overflow-wrap: anywhere; }
+.dash-nav-btn { min-height: 44px; }
+.dash-table-wrap { overscroll-behavior-x: contain; }
+body[data-page="payments"] .hm-demo-payment-metrics { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.hm-demo-payment-card { display: flex; flex-direction: column; gap: 0.65rem; min-width: 0; overflow-wrap: anywhere; }
+.hm-demo-payment-card .btn { align-self: flex-start; min-height: 44px; max-width: 100%; white-space: normal; text-align: center; }
+.hm-demo-payment-card .form-select { min-width: 0; max-width: 100%; }
+.hm-demo-payment-card .svc-guide-check { min-height: 44px; cursor: pointer; }
+@media(max-width: 560px){
+ .dash-shell { gap: 0.85rem; padding-block: 0.85rem 2rem; }
+ .dash-main { gap: 0.85rem; }
+ .dash-sidebar, .dash-panel { padding: 0.9rem; }
+ .dash-hero-bar { padding: 1rem; }
+ .dash-nav { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+ .dash-nav-btn { width: 100%; min-width: 0; padding: 0.6rem; overflow-wrap: anywhere; }
+ .dash-nav-label { gap: 0.4rem; }
+ .hm-demo-payment-card .btn { width: 100%; align-self: stretch; }
+ .hm-demo-payment-metrics .dash-kpi-card { padding: 0.75rem; }
+}

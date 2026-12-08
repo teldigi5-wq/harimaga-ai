@@ -93,3 +93,14 @@
         grid-template-columns: minmax(0, 1fr);
     }
 }
+
+
+/* Application references and actions stay inside their cards. */
+.app-track-card, .doc-panel { min-width: 0; overflow-wrap: anywhere; }
+.app-track-card .btn, .doc-panel .btn { min-height: 44px; max-width: 100%; white-space: normal; text-align: center; }
+.doc-preview-frame { max-width: 100%; }
+@media(max-width:560px){
+ .app-cards-grid, .doc-centre-grid { gap: 0.8rem; }
+ .app-track-card, .doc-panel { padding: 0.9rem; }
+ .app-track-card .btn { width: 100%; }
+}

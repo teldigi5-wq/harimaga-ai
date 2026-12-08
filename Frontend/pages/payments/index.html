@@ -51,18 +51,18 @@
 
                 <div class="dash-kpi-grid">
                     <div class="dash-kpi-card">
-                        <small>Total Transactions</small>
+                        <small id="payDemoCountLabel">Total Transactions</small>
                         <strong id="payDemoCount">0</strong>
                     </div>
                     <div class="dash-kpi-card">
                         <small>Sample Receipts</small>
                         <strong id="payDemoReceipts">0</strong>
                     </div>
-                    <div class="dash-kpi-card">
+                    <div class="dash-kpi-card" id="payDemoUnavailableMetrics">
                         <small>Failed Payments</small>
                         <strong>0</strong>
                     </div>
-                    <div class="dash-kpi-card">
+                    <div class="dash-kpi-card" id="payDemoRefundMetric">
                         <small>Active Refunds</small>
                         <strong>0</strong>
                     </div>
@@ -71,7 +71,7 @@
                 <!-- OVERVIEW -->
                 <section id="payPanel-overview" class="dash-panel">
                     <div class="dash-panel-header">
-                        <h2 class="dash-panel-title"><i class="fa-solid fa-money-check-dollar" aria-hidden="true"></i> Payment Overview &amp; Reference Lookup</h2>
+                        <h2 class="dash-panel-title"><i class="fa-solid fa-money-check-dollar" aria-hidden="true"></i> <span id="payDemoOverviewTitle">Payment Overview &amp; Reference Lookup</span></h2>
                         <span id="payDemoBadge" class="unverified-pill">Gateway Disconnected</span>
                     </div>
 
@@ -79,7 +79,7 @@
                     <div id="payDemoFallback" class="surface-card mb-4"><p class="text-sm mb-3">No payment references, credentials or money are collected by this student prototype. Use an authorized payment channel.</p><a href="https://govpay.lk/en" class="btn btn-primary btn-sm" target="_blank" rel="noopener noreferrer">Open official GovPay information</a></div>
                     <div id="payLookupStatus" class="alert alert-warning text-xs mb-4" hidden role="status"></div>
 
-                    <div class="hm-grid-2">
+                    <div class="hm-grid-2" id="payDemoLegacyInfo">
                         <article class="surface-card">
                             <h3 class="mb-2">Payment Verification Status</h3>
                             <p class="text-sm text-muted">Treasury and LankaPay / GovPay verification status requires a live backend payment reconciliation service.</p>

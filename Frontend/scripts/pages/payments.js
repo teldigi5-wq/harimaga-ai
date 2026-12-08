@@ -52,7 +52,7 @@ export function mountDemoPayments(host,service=null,onRows=()=>{},connect=null){
    if(service&&Object.hasOwn(feeUnits,service)&&ready&&!rows.some(v=>v.service===service))children.push(p(feePending[document.documentElement.lang]||feePending.en));
    for(const v of rows.filter(x=>!service||x.service===service)){
     const suffix=v.service==="traffic-fines"?"Fine":v.service==="assessment-tax"?"Tax":v.service,paid=v.status==="demo_paid";
-    const card=node("article",{className:"surface-card mt-3",id:"demoPayment"+suffix},[node("h3",{},[v.service==="traffic-fines"?w.fine:v.service==="assessment-tax"?w.tax:(feeTitles[document.documentElement.lang]||feeTitles.en)[v.service]]),p(v.service==="traffic-fines"?w.fineDetail:v.service==="assessment-tax"?w.taxDetail:w.notice),p(w.bill+": "+v.bill),p(w.amount+": LKR "+v.amount.toLocaleString()),p(paid?w.paid:w.unpaid)]);
+    const card=node("article",{className:"surface-card mt-3 hm-demo-payment-card",id:"demoPayment"+suffix},[node("h3",{},[v.service==="traffic-fines"?w.fine:v.service==="assessment-tax"?w.tax:(feeTitles[document.documentElement.lang]||feeTitles.en)[v.service]]),p(v.service==="traffic-fines"?w.fineDetail:v.service==="assessment-tax"?w.taxDetail:w.notice),p(w.bill+": "+v.bill),p(w.amount+": LKR "+v.amount.toLocaleString()),p(paid?w.paid:w.unpaid)]);
     if(paid){card.append(node("h4",{},[w.receipt]),p(w.ref+": "+v.receipt),p(g.authorization+": "+v.authorization),p(w.date+": "+new Date(v.paidAtMs).toLocaleString()),node("button",{id:"demoPaymentDownload"+suffix,type:"button",className:"btn btn-outline",onClick:()=>{if(!current()||!ready||busy||!rows.includes(v))return;downloadDemoDocument("HARIMAGA-DEMO-"+v.receipt+".html",[w.receipt,v.service,w.bill+": "+v.bill,w.amount+": LKR "+v.amount,w.ref+": "+v.receipt,g.authorization+": "+v.authorization,w.date+": "+new Date(v.paidAtMs).toISOString(),w.notice]);}},[({en:"Download printable sample receipt",si:"මුද්‍රණය කළ හැකි ආදර්ශ ලදුපත බාගන්න",ta:"அச்சிடக்கூடிய மாதிரி ரசீதைப் பதிவிறக்கவும்"})[document.documentElement.lang]||"Download sample receipt"]));}
     else{
      const chosen=cardChoices.get(v.service)||"";
@@ -103,13 +103,21 @@ export function mountDemoPayments(host,service=null,onRows=()=>{},connect=null){
 async function init(){
  await bootPlatform();
  const buttons=document.querySelectorAll("[data-pay-tab]");
+ for(const b of buttons){b.setAttribute("aria-controls","payPanel-"+b.dataset.payTab);b.setAttribute("aria-pressed",String(b.classList.contains("is-active")));}
  for(const btn of buttons)btn.addEventListener("click",()=>{
-  for(const b of buttons)b.classList.toggle("is-active",b===btn);
+  for(const b of buttons){b.classList.toggle("is-active",b===btn);b.setAttribute("aria-pressed",String(b===btn));}
   for(const id of ["overview","history","failed","reconciliation"]){const panel=document.getElementById("payPanel-"+id);if(panel)panel.hidden=id!==btn.dataset.payTab;}
  });
  if(!localDemo)return;
  const host=document.getElementById("payDemoHost");if(!host)return;
  document.getElementById("payDemoFallback").hidden=true;
+ document.getElementById("payDemoUnavailableMetrics").hidden=true;
+ document.getElementById("payDemoRefundMetric").hidden=true;
+ document.getElementById("payDemoLegacyInfo").hidden=true;
+ for(const tab of ["failed","reconciliation"])document.querySelector('[data-pay-tab="'+tab+'"]').hidden=true;
+ document.querySelector(".dash-kpi-grid").classList.add("hm-demo-payment-metrics");
+ document.getElementById("payDemoCountLabel").textContent="Completed sample payments";
+ document.getElementById("payDemoOverviewTitle").textContent="Pay sample bills and download receipts";
  document.getElementById("payDemoHero").textContent="Sample payments";
  document.getElementById("payDemoIntro").textContent="Pay fictional bills and view demonstration receipts. No real money is transferred.";
  document.getElementById("payDemoAction").hidden=true;

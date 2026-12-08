@@ -66,4 +66,20 @@ function createInterceptionTracker({sleep=ms=>new Promise(resolve=>setTimeout(re
  }
  return Object.freeze({track,drain,assertIntact});
 }
-module.exports={allowedRequest,createPipe,createInterceptionTracker};
+// Wait for permitted network requests to finish, not just Fetch acknowledgements.
+// Interception command failures remain fatal.
+function createNetworkTracker({sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms)),clock=()=>performance.now(),quietMs=150,timeoutMs=10000}={}){
+ const pending=new Set();let revision=0;
+ function start(id,permitted){if(typeof id!=="string")return;if(permitted){pending.add(id);revision++;}else finish(id);}
+ function finish(id){if(pending.delete(id))revision++;}
+ async function drain(){
+  const deadline=clock()+timeoutMs;
+  for(;;){
+   if(clock()>=deadline)throw Object.assign(Error("network drain deadline"),{code:"FIXED_ASSERTION"});
+   const before=revision;await sleep(quietMs);
+   if(!pending.size&&before===revision)return;
+  }
+ }
+ return Object.freeze({start,finish,drain});
+}
+module.exports={allowedRequest,createPipe,createInterceptionTracker,createNetworkTracker};
