@@ -38,3 +38,26 @@ test("network drain fails on unfinished allowed request",async()=>{
  const network=createNetworkTracker({clock:()=>time,sleep:async ms=>{time+=ms;},quietMs:10,timeoutMs:30});
  network.start("one",true);await assert.rejects(network.drain(),{message:"network drain deadline"});
 });
+
+const {PassThrough}=require("node:stream");
+const {createPipe}=require("./original-browser-support.cjs");
+test("browser handshake has a separate startup deadline and normal commands still fail closed",async()=>{
+ const input=new PassThrough(),output=new PassThrough();
+ const pipe=createPipe(input,output,{commandTimeoutMs:20,startupTimeoutMs:1000});
+ try{
+  let message;
+  input.once("data",chunk=>{message=JSON.parse(chunk.toString().slice(0,-1));});
+  const handshake=pipe.send("Browser.getVersion");
+  await new Promise(resolve=>setTimeout(resolve,40));
+  output.write(JSON.stringify({id:message.id,result:{product:"Test Browser"}})+"\0");
+  assert.deepEqual(await handshake,{product:"Test Browser"});
+  await assert.rejects(pipe.send("Target.createTarget"),{message:"BROWSER_PIPE_TIMEOUT"});
+ }finally{pipe.stop();input.destroy();output.destroy();}
+});
+test("browser protocol failures preserve sanitized diagnostics",async()=>{
+ const input=new PassThrough(),output=new PassThrough(),pipe=createPipe(input,output);
+ try{
+  input.once("data",chunk=>{const {id}=JSON.parse(chunk.toString().slice(0,-1));output.write(JSON.stringify({id,error:{message:"private browser data"}})+"\0");});
+  await assert.rejects(pipe.send("Browser.getVersion"),{message:"BROWSER_COMMAND_FAILED"});
+ }finally{pipe.stop();input.destroy();output.destroy();}
+});

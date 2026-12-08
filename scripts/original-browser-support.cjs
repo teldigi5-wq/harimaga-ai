@@ -1,6 +1,6 @@
 "use strict";
 const {FILES,routeFile}=require("./original-frontend-server.cjs");
-function createPipe(input,output){
+function createPipe(input,output,{commandTimeoutMs=12000,startupTimeoutMs=30000}={}){
  let seq=0,buf=Buffer.alloc(0),closed=false,listener=()=>{};
  const pending=new Map();
  function stop(){if(closed)return;closed=true;for(const q of pending.values()){clearTimeout(q.timer);q.reject(Error("BROWSER_PIPE_CLOSED"));}pending.clear();}
@@ -8,7 +8,8 @@ function createPipe(input,output){
   if(closed)return Promise.reject(Error("BROWSER_PIPE_CLOSED"));
   const id=++seq;
   return new Promise((resolve,reject)=>{
-   const timer=setTimeout(()=>{pending.delete(id);reject(Error("BROWSER_PIPE_TIMEOUT"));},12000);
+   const timeout=method==="Browser.getVersion"?startupTimeoutMs:commandTimeoutMs;
+   const timer=setTimeout(()=>{pending.delete(id);reject(Error("BROWSER_PIPE_TIMEOUT"));},timeout);
    pending.set(id,{resolve,reject,timer});
    input.write(JSON.stringify({id,method,params,...(sessionId?{sessionId}:{})})+"\0",e=>{if(e)stop();});
   });

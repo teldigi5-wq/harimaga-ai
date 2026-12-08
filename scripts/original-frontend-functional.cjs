@@ -65,7 +65,12 @@ async function main(){
   const env={...process.env};for(const k of Object.keys(env))if(/^(?:HARIMAGA_|FIREBASE_|GOOGLE_|GCLOUD_|GEMINI_|VERCEL_|NODE_OPTIONS$|NODE_TLS_REJECT_UNAUTHORIZED$|SSLKEYLOGFILE$|CHROME_LOG_FILE$)/i.test(k))delete env[k];
   child=spawn(browser,["--headless=new","--remote-debugging-pipe","--user-data-dir="+profile,"--no-first-run","--no-default-browser-check","--disable-extensions","--disable-background-networking","--disable-dev-shm-usage","about:blank"],{stdio:["ignore","ignore","ignore","pipe","pipe"],env,windowsHide:true});
   exit=new Promise(resolve=>{child.once("exit",resolve);child.once("error",resolve);});pipe=createPipe(child.stdio[3],child.stdio[4]);
-  await pipe.send("Browser.getVersion");const {targetId}=await pipe.send("Target.createTarget",{url:"about:blank"});
+  stage="BROWSER_HANDSHAKE";
+  await pipe.send("Browser.getVersion");
+  console.log("BROWSER_HANDSHAKE: PASS");
+  stage="BROWSER_CREATE_TARGET";
+  const {targetId}=await pipe.send("Target.createTarget",{url:"about:blank"});
+  stage="BROWSER_ATTACH_TARGET";
   const {sessionId}=await pipe.send("Target.attachToTarget",{targetId,flatten:true});
   const send=(method,params={})=>pipe.send(method,params,sessionId);
   pipe.onEvent(m=>{
@@ -83,7 +88,9 @@ async function main(){
    if(ok&&e.request.method==="POST"&&e.request.url==="http://127.0.0.1:5001/"+PROJECT+"/asia-south1/planLifePath")fixturePosts++;
    interceptions.track(send(ok?"Fetch.continueRequest":"Fetch.failRequest",ok?{requestId:e.requestId}:{requestId:e.requestId,errorReason:"BlockedByClient"}),ok,stage);
   });
+  stage="BROWSER_ENABLE_DOMAINS";
   await send("Page.enable");await send("Runtime.enable");await send("Network.enable",{maxPostDataSize:0});
+  stage="BROWSER_ENABLE_INTERCEPTION";
   await send("Fetch.enable",{patterns:[{urlPattern:"*",requestStage:"Request"}]});
   await send("Emulation.setDeviceMetricsOverride",{width:1280,height:900,deviceScaleFactor:1,mobile:false});
   async function evaluate(expression){
@@ -569,7 +576,7 @@ async function main(){
   await click("aiPrivacySwitch");await contains("aiMessages","Consent withdrawn.");
   check(await evaluate(id("aiFixtureRun")+".disabled===true&&"+id("aiFixtureSelect")+".value===''&&!document.querySelector('#aiMessages ol')"),"withdrawal clears demonstration");
   await logout();await interceptions.drain();interceptions.assertIntact();check(true,"request interception intact");console.log("FUNCTIONAL_PASS: "+stage);
- }catch(error){console.error("FUNCTIONAL_FAIL: "+stage+" "+(["ERR_ASSERTION","FIXED_ASSERTION"].includes(error?.code)?error.message:"operation failed"));throw Error("COMPETITION_FUNCTIONAL_GATE_FAILED");}
+ }catch(error){console.error("FUNCTIONAL_FAIL: "+stage+" "+(["ERR_ASSERTION","FIXED_ASSERTION"].includes(error?.code)?error.message:["BROWSER_COMMAND_FAILED","BROWSER_PIPE_TIMEOUT","BROWSER_PIPE_CLOSED","BROWSER_EVALUATION_FAILED"].includes(error?.message)?error.message:"operation failed"));throw Error("COMPETITION_FUNCTIONAL_GATE_FAILED");}
  finally{
   if(pipe){try{await Promise.race([pipe.send("Browser.close").catch(()=>{}),sleep(2000)]);}catch{}pipe.stop();}
   if(child?.pid&&child.exitCode===null&&child.signalCode===null){await Promise.race([exit,sleep(4000)]);if(child.exitCode===null&&child.signalCode===null){child.kill();await Promise.race([exit,sleep(4000)]);}}
