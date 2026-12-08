@@ -34,7 +34,10 @@ function renderRemote(){
 async function init(){
   clear();void bootPlatform().catch(()=>{});
   addEventListener("hm:languagechange",renderRemote);
-  if(localDemo)void fetchJson("data/services.json").then(d=>{if(!disposed){remoteWords=d.remoteUi;renderRemote();}}).catch(()=>{});
+  // Public static data: share one request between localization and authenticated dashboard rendering.
+  const catalogue=fetchJson("data/services.json");
+  void catalogue.catch(()=>{});
+  if(localDemo)void catalogue.then(d=>{if(!disposed){remoteWords=d.remoteUi;renderRemote();}}).catch(()=>{});
   addEventListener("pagehide",()=>{disposed=true;session=null;clear();});
   addEventListener("pageshow",e=>{if(e.persisted)location.reload();});
   try{
@@ -49,7 +52,7 @@ async function init(){
       if(!active())return;session=null;clear();
       try{await client.signOut();if(!client.getSession())location.replace("../authentication/signin.html");else throw Error();}catch{set("dashSessionStatus","Sign-out not confirmed. Reload before continuing.");}
     });
-    const results=await Promise.allSettled([fetchJson("data/services.json"),client.call("listMyApplications",{limit:10,cursor:null}),client.call("getMyAppointment",{}),localDemo?client.call("manageRemoteDemoRequest",{action:"list"}):Promise.resolve(null),localDemo?client.call("manageRemoteDemoRequest",{action:"payment_list"}):Promise.resolve(null)]);
+    const results=await Promise.allSettled([catalogue,client.call("listMyApplications",{limit:10,cursor:null}),client.call("getMyAppointment",{}),localDemo?client.call("manageRemoteDemoRequest",{action:"list"}):Promise.resolve(null),localDemo?client.call("manageRemoteDemoRequest",{action:"payment_list"}):Promise.resolve(null)]);
     if(!active())return;
     if(localDemo){try{
       if(results[4].status!=="fulfilled")throw Error();

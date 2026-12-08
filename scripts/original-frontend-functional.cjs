@@ -224,8 +224,16 @@ async function main(){
    await go(route);
    check(await evaluate("!document.querySelector('main form, main textarea, main input[type=file], main input[type=password], main input[type=text]')"),"no sensitive transaction inputs");
   }
+  await wait("document.querySelector('[data-fb-tab=submit]')?.getAttribute('aria-pressed')==='true'","feedback guidance navigation ready");
+  check(await evaluate("(()=>{const b=document.querySelector('[data-fb-tab=track]');b.click();return b.getAttribute('aria-pressed')==='true'&&!document.getElementById('fbPanel-track').hidden&&document.getElementById('fbPanel-submit').hidden})()"),"feedback guidance tabs remain functional");
+  await go("/pages/info/index.html");
+  check(await evaluate("!document.querySelector('main form, main textarea, main input[type=email], main input[type=text], main input[type=file]')"),"information page collects no unsupported personal details");
+  await wait("document.getElementById('infoDeptGrid')?.children.length>0","department directory ready");
+  check(await evaluate("(()=>{const a=document.getElementById('infoRtiDirectoryLink');return a.hash==='#infoDeptGrid'&&Boolean(document.querySelector(a.hash))&&Boolean(document.querySelector('#infoContactGuidance a[href=\\\"../applications/index.html\\\"]'))})()"),"information guidance and application links work");
   console.log("FUNCTIONAL_PASS: "+stage);
-  stage="CITIZEN_SIGN_IN";await login(citizen,"citizen");await wait(id("dashServiceShortcuts")+".children.length>0","dashboard service data");console.log("FUNCTIONAL_PASS: "+stage);
+  stage="CITIZEN_SIGN_IN";await login(citizen,"citizen");await wait(id("dashServiceShortcuts")+".children.length>0","dashboard service data");
+  check(await evaluate("performance.getEntriesByType('resource').filter(r=>new URL(r.name).pathname==='/data/services.json').length===1"),"dashboard loads public catalogue once");
+  console.log("FUNCTIONAL_PASS: "+stage);
   stage="IN_APP_DEMO_PAYMENTS";
   for(const [service,suffix] of [["traffic-fines","Fine"],["assessment-tax","Tax"]]){
    await go("/pages/services/online/detail.html?id="+service);

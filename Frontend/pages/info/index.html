@@ -109,24 +109,15 @@
                 <article id="rti" class="surface-card mb-6">
                     <h2 class="mb-2"><i class="fa-solid fa-folder-open text-primary-brand mr-2" aria-hidden="true"></i> Public Information Access</h2>
                     <p class="text-sm text-muted mb-4">Prepare a structured public information request under Right to Information guidelines.</p>
-                    <form id="infoRtiForm" class="form" style="max-width:640px;" novalidate>
-                        <div class="form-row">
-                            <div class="form-group">
-                                <label for="rtiDept" class="form-label required">Public Authority / Department</label>
-                                <input type="text" id="rtiDept" class="form-input" placeholder="Enter ministry or department name" required />
-                            </div>
-                            <div class="form-group">
-                                <label for="rtiEmail" class="form-label required">Applicant Email</label>
-                                <input type="email" id="rtiEmail" class="form-input" placeholder="name@example.lk" required />
-                            </div>
-                        </div>
-                        <div class="form-group">
-                            <label for="rtiDetails" class="form-label required">Information Requested</label>
-                            <textarea id="rtiDetails" class="form-textarea" rows="3" placeholder="Specify records, circular reference, or timeframe..." required></textarea>
-                        </div>
-                        <div id="rtiStatus" class="alert alert-warning text-xs" hidden role="status"></div>
-                        <button type="submit" class="btn btn-primary btn-sm" style="width:fit-content;">Validate Information Request</button>
-                    </form>
+                    <div id="infoRtiGuidance" class="surface-card">
+                        <p class="mb-3">Prepare your request before contacting the responsible public authority. This prototype does not send official information requests. Do not enter personal information here.</p>
+                        <ol class="mb-4">
+                            <li>Identify the department responsible for the information.</li>
+                            <li>Note the records and relevant date range in your own private notes.</li>
+                            <li>Check the authority’s official submission requirements.</li>
+                        </ol>
+                        <a href="#infoDeptGrid" class="btn btn-outline btn-sm" id="infoRtiDirectoryLink">Browse department directory</a>
+                    </div>
                 </article>
 
                 <!-- FAQ Accordion -->
@@ -149,22 +140,13 @@
 
                     <article id="contact" class="surface-card">
                         <h2 class="mb-3"><i class="fa-solid fa-envelope text-primary-brand mr-2" aria-hidden="true"></i> Contact Support</h2>
-                        <form id="infoContactForm" class="form" style="max-width:600px;" novalidate>
-                            <div class="form-group">
-                                <label for="contactName" class="form-label required">Your Name</label>
-                                <input type="text" id="contactName" class="form-input" required />
+                        <div id="infoContactGuidance">
+                            <p class="mb-3">Support messaging is not connected. Use the service catalogue and application tracker for help with the demonstration. Do not enter names, email addresses or private messages here.</p>
+                            <div class="flex flex-wrap gap-2">
+                                <a href="../services/index.html" class="btn btn-primary btn-sm">Browse services</a>
+                                <a href="../applications/index.html" class="btn btn-outline btn-sm">Track applications</a>
                             </div>
-                            <div class="form-group">
-                                <label for="contactEmail" class="form-label required">Email Address</label>
-                                <input type="email" id="contactEmail" class="form-input" required />
-                            </div>
-                            <div class="form-group">
-                                <label for="contactMsg" class="form-label required">Message</label>
-                                <textarea id="contactMsg" class="form-textarea" rows="3" required></textarea>
-                            </div>
-                            <div id="contactStatus" class="alert alert-warning text-xs" hidden role="status"></div>
-                            <button type="submit" class="btn btn-primary" style="width:fit-content;">Validate Inquiry</button>
-                        </form>
+                        </div>
                     </article>
 
                     <article id="privacy" class="surface-card">

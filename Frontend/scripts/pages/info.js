@@ -7,7 +7,6 @@
 import { bootPlatform } from "../core/app.js";
 import { fetchJson, resolveRootUrl } from "../core/config.js";
 import { createEl } from "../utils/dom.js";
-import { isValidEmail, setFieldError } from "../utils/validation.js";
 
 const CATEGORY_META = {
     announcements: "Government Announcements",
@@ -152,43 +151,7 @@ function bindEvents() {
         renderFaqs("");
     });
 
-    document.getElementById("infoRtiForm")?.addEventListener("submit", (e) => {
-        e.preventDefault();
-        const dept = document.getElementById("rtiDept");
-        const email = document.getElementById("rtiEmail");
-        const details = document.getElementById("rtiDetails");
-        const status = document.getElementById("rtiStatus");
-        let ok = true;
 
-        if (!dept.value.trim()) { setFieldError(dept, "Department name required."); ok = false; } else setFieldError(dept);
-        if (!isValidEmail(email.value)) { setFieldError(email, "Valid email required."); ok = false; } else setFieldError(email);
-        if (!details.value.trim()) { setFieldError(details, "Please describe the requested information."); ok = false; } else setFieldError(details);
-
-        if (!ok) return;
-        if (status) {
-            status.hidden = false;
-            status.textContent = "RTI Request Validated Locally — Public Information Gateway Not Connected.";
-        }
-    });
-
-    document.getElementById("infoContactForm")?.addEventListener("submit", (e) => {
-        e.preventDefault();
-        const name = document.getElementById("contactName");
-        const email = document.getElementById("contactEmail");
-        const msg = document.getElementById("contactMsg");
-        const status = document.getElementById("contactStatus");
-        let ok = true;
-
-        if (!name.value.trim()) { setFieldError(name, "Name is required."); ok = false; } else setFieldError(name);
-        if (!isValidEmail(email.value)) { setFieldError(email, "Valid email is required."); ok = false; } else setFieldError(email);
-        if (!msg.value.trim()) { setFieldError(msg, "Message is required."); ok = false; } else setFieldError(msg);
-
-        if (!ok) return;
-        if (status) {
-            status.hidden = false;
-            status.textContent = "Inquiry Validated Locally — Support Messaging Server Not Connected.";
-        }
-    });
 }
 
 async function initInfoPage() {
