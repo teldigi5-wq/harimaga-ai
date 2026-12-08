@@ -39,6 +39,9 @@ jobs:
           cache: npm
           cache-dependency-path: Backend/functions/package-lock.json
 
+      - name: Verify tracked repository credential boundaries
+        run: node --test scripts/repository-guard.test.cjs && node scripts/repository-guard.cjs
+
       - name: Configure Java
         uses: actions/setup-java@v5
         with:

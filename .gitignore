@@ -1,0 +1,23 @@
+# Local credentials and generated runtime records (never commit)
+.env
+.env.*
+!.env.example
+.secret
+.secret.*
+!.secret.example
+*.pem
+*.key
+*.p12
+*.pfx
+*firebase-adminsdk*.json
+service-account.json
+service_account.json
+credentials.json
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite-journal
+*.db
+*.log
+node_modules/
