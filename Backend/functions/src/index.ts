@@ -80,3 +80,7 @@ export {
 } from "./appointments/appointmentApi";
 
 export {planLifePath, planNaturalLifePath} from "./lifepath/lifePathApi";
+
+export {manageRemoteDemoRequest} from "./remote/remoteRequestApi";
+
+export {startDemoVoice} from "./voice/voiceApi";

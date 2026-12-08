@@ -1,0 +1,138 @@
+/* ==========================================================
+   HARI MAGA AI
+   INTERACTIVE STEP-BY-STEP APPLICATION JOURNEY
+   ========================================================== */
+
+.journey-card {
+    background: var(--color-bg-secondary);
+    border: 1px solid var(--color-border-light);
+    border-radius: var(--radius-lg);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.journey-card__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.journey-card__title {
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-primary);
+}
+
+.journey-progress-bar {
+    width: 100%;
+    height: 6px;
+    background: var(--color-bg-tertiary);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+}
+
+.journey-progress-fill {
+    height: 100%;
+    background: var(--color-primary);
+    border-radius: var(--radius-full);
+    transition: width var(--transition-normal);
+}
+
+.journey-steps-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.journey-step {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-bg-tertiary);
+    overflow: hidden;
+    transition: border-color var(--transition-fast);
+}
+
+.journey-step.is-current {
+    border-color: rgba(16, 163, 127, 0.5);
+}
+
+.journey-step.is-completed {
+    border-color: rgba(34, 197, 94, 0.35);
+}
+
+.journey-step__trigger {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    text-align: left;
+}
+
+.journey-step__marker {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-bold);
+    background: var(--color-surface-elevated);
+    color: var(--color-text-secondary);
+    border: 1px solid var(--color-border-light);
+}
+
+.journey-step.is-current .journey-step__marker {
+    background: var(--color-primary);
+    color: #FFFFFF;
+    border-color: var(--color-primary);
+}
+
+.journey-step.is-completed .journey-step__marker {
+    background: var(--color-success);
+    color: #052e16;
+    border-color: var(--color-success);
+}
+
+.journey-step__title {
+    flex: 1;
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-primary);
+}
+
+.journey-step__chevron {
+    color: var(--color-text-muted);
+    font-size: 0.75rem;
+    transition: transform var(--transition-fast);
+}
+
+.journey-step.is-expanded .journey-step__chevron {
+    transform: rotate(180deg);
+}
+
+.journey-step__panel {
+    padding: 0 12px 12px 48px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.journey-step__desc {
+    font-size: var(--font-size-xs);
+    color: var(--color-text-secondary);
+    line-height: 1.55;
+}
+
+.journey-step__actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}

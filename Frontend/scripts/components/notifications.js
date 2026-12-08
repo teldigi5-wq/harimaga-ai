@@ -28,11 +28,17 @@ export function showToast(message, variant = "info", durationMs = 3400) {
     };
     const toast = createEl("div", { className: `hm-toast is-${variant}`, role: "status" }, [
         createEl("i", { className: `fa-solid ${iconMap[variant] || iconMap.info}`, "aria-hidden": "true" }),
-        createEl("span", {}, [message])
+        createEl("span", {}, [message]),
+        createEl("button", {
+            type: "button",
+            className: "hm-toast-close",
+            "aria-label": "Dismiss notification",
+            onClick: () => toast.remove()
+        }, [createEl("i", { className: "fa-solid fa-xmark", "aria-hidden": "true" })])
     ]);
     stack.appendChild(toast);
     window.setTimeout(() => {
-        toast.remove();
+        if (toast.isConnected) toast.remove();
     }, durationMs);
 }
 
@@ -58,7 +64,7 @@ function renderNotifications() {
                 createEl("div", { className: "empty-state-icon" }, [
                     createEl("i", { className: "fa-regular fa-bell-slash", "aria-hidden": "true" })
                 ]),
-                createEl("p", {}, [t("notifications.empty", "No live notification feed is connected. Open milestone notifications to load server-confirmed project records.")])
+                createEl("p", {}, [t("notifications.empty", "No notifications available. Connect an official citizen notification feed to receive real-time alerts.")])
             ])
         );
         updateBadge();
@@ -104,8 +110,13 @@ export function toggleNotifications(forceOpen = null) {
     }
 }
 
+let notificationsBound = false;
+
 export async function initNotifications() {
     updateBadge();
+
+    if (notificationsBound) return;
+    notificationsBound = true;
 
     document.getElementById("hmNotifBtn")?.addEventListener("click", (e) => {
         e.stopPropagation();

@@ -1,0 +1,74 @@
+/* ==========================================================
+   HARI MAGA AI
+   MAIN STYLESHEET
+
+   Main CSS Entry Point
+========================================================== */
+
+
+/* ==========================================================
+   01. BASE
+========================================================== */
+
+@import url("./base/variables.css");
+
+@import url("./base/reset.css");
+
+@import url("./base/global.css");
+
+/* ==========================================================
+   02. COMPONENTS
+========================================================== */
+
+@import url("./components/buttons.css");
+
+@import url("./components/cards.css");
+
+@import url("./components/chat-bubbles.css");
+
+@import url("./components/input-composer.css");
+
+@import url("./components/modals.css");
+
+@import url("./components/notifications.css");
+
+@import url("./components/tooltips.css");
+
+@import url("./components/response-status.css");
+
+
+/* ==========================================================
+   03. LAYOUTS
+========================================================== */
+
+@import url("./layouts/main-layout.css");
+
+@import url("./layouts/sidebar.css");
+
+
+/* ==========================================================
+   04. AI ASSISTANCE PAGE
+========================================================== */
+
+@import url("./pages/ai-assistance/ai-assistance.css");
+
+@import url("./pages/ai-assistance/welcome-screen.css");
+
+@import url("./pages/ai-assistance/chat-area.css");
+
+@import url("./pages/ai-assistance/smart-access.css");
+
+@import url("./pages/ai-assistance/service-cards.css");
+
+@import url("./pages/ai-assistance/journey-panel.css");
+
+@import url("./pages/ai-assistance/document-cards.css");
+
+@import url("./pages/ai-assistance/voice-interface.css");
+
+
+/* ==========================================================
+   05. RESPONSIVE
+========================================================== */
+
+@import url("./layouts/responsive.css");

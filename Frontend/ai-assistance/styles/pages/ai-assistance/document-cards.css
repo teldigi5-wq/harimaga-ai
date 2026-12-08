@@ -1,0 +1,109 @@
+/* ==========================================================
+   HARI MAGA AI
+   REQUIRED DOCUMENT CARDS & CHECKLIST
+   ========================================================== */
+
+.document-cards-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 10px;
+}
+
+.document-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px 13px;
+    background: var(--color-bg-secondary);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    transition: border-color var(--transition-fast), background var(--transition-fast);
+}
+
+.document-card.is-checked {
+    border-color: rgba(16, 163, 127, 0.45);
+    background: rgba(16, 163, 127, 0.06);
+}
+
+.document-card__checkbox {
+    width: 18px;
+    height: 18px;
+    margin-top: 2px;
+    accent-color: var(--color-primary);
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.document-card__body {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.document-card__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.document-card__title {
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-primary);
+}
+
+.document-card__desc {
+    font-size: var(--font-size-xs);
+    color: var(--color-text-secondary);
+    line-height: 1.45;
+}
+
+.document-card__info-btn {
+    width: 26px;
+    height: 26px;
+    border-radius: var(--radius-xs);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-text-muted);
+    flex-shrink: 0;
+}
+
+.document-card__info-btn:hover {
+    color: var(--color-primary-light);
+    background: var(--color-surface-hover);
+}
+
+/* Compact Checklist in Smart Access */
+.document-check {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    padding: 8px 10px;
+    border-radius: var(--radius-sm);
+    background: var(--color-bg-secondary);
+    border: 1px solid var(--color-border);
+    cursor: pointer;
+}
+
+.document-check input {
+    margin-top: 3px;
+    accent-color: var(--color-primary);
+}
+
+.document-check strong {
+    display: block;
+    font-size: var(--font-size-xs);
+    color: var(--color-text-primary);
+}
+
+.document-check small {
+    display: block;
+    font-size: 0.72rem;
+    color: var(--color-text-secondary);
+    line-height: 1.4;
+}

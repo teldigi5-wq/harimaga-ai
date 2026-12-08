@@ -1,1 +1,237 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>Project account profile | HARIMAGA AI</title><link rel="stylesheet" href="../styles/main.css"><link rel="stylesheet" href="../styles/layouts/dashboard.css"><style>.remaining-page{max-width:940px;margin:1.5rem auto;display:grid;gap:1rem}.remaining-page a.btn{margin:.35rem .25rem .35rem 0;white-space:normal}.remaining-page p{overflow-wrap:anywhere}[hidden]{display:none!important}</style><script type="module" src="../scripts/pages/digital-profile.js"></script></head><body data-page="profile"><main id="main-content" class="container remaining-page"><nav aria-label="Project navigation"><a class="btn btn-outline" href="../index.html">Home</a> <a class="btn btn-outline" href="../pages/dashboard/index.html">Citizen dashboard</a></nav><header class="dash-hero-bar"><div><h1>Project account profile</h1><p>Read-only account status.</p></div></header><section class="dash-panel"><h2>Independent student prototype</h2><p>Not an official government website. Use fictional records only. No official applications, identity verification, payments or approvals.</p><p lang="si">මෙය ස්වාධීන ශිෂ්‍ය ව්‍යාපෘතියකි. සැබෑ පෞද්ගලික තොරතුරු ඇතුළත් නොකරන්න.</p><p lang="ta">இது ஒரு சுயாதீன மாணவர் முன்மாதிரி. உண்மையான தனிப்பட்ட தகவல்களை உள்ளிட வேண்டாம்.</p></section><section class="dash-panel"><h2>Verified account</h2><p id="profileStatus" role="status" aria-live="polite">Checking project session. No account details displayed.</p><a id="profileLogin" class="btn btn-primary" href="authentication/signin.html">Project account sign-in</a><div id="profileContent" hidden><p>Verified project citizen account. This is not government identity verification.</p><button id="profileSignOut" type="button" class="btn btn-outline" disabled>Sign out</button></div><p>Personal identity, contact, family, employment, photos and data-sharing edits are unavailable.</p><a class="btn btn-outline" href="authentication/security.html">Account security</a><a class="btn btn-outline" href="digital-wallet.html">Synthetic document workspace</a></section></main></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#092B55" />
+    <script src="../scripts/core/prepaint.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=DM+Sans:wght@500;600;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" />
+    <meta name="description" content="Hari Maga Digital Citizen Profile — Personal information, government service records, account management, consent, privacy, and verification status." />
+    <title>Digital Citizen Profile | Hari Maga</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+    <link rel="stylesheet" href="../styles/main.css" />
+    <link rel="stylesheet" href="../styles/layouts/dashboard.css" />
+    <link rel="stylesheet" href="../styles/pages/digital-profile.css" />
+    <script type="module" src="../scripts/pages/digital-profile.js"></script>
+</head>
+<body data-page="profile">
+    <div id="site-header"></div>
+
+    <main id="main-content" class="page-main">
+        <div class="container dash-shell">
+            <aside class="dash-sidebar" aria-label="Digital Profile Navigation">
+                <div class="portal-pill is-neutral">
+                    <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+                    <span>Verification Unavailable (Frontend Only)</span>
+                </div>
+
+                <nav class="dash-nav">
+                    <a href="#sec-personal" class="dash-nav-btn is-active"><span class="dash-nav-label"><i class="fa-solid fa-user" aria-hidden="true"></i> A. Personal Information</span></a>
+                    <a href="#sec-service-info" class="dash-nav-btn"><span class="dash-nav-label"><i class="fa-solid fa-building-columns" aria-hidden="true"></i> B. Gov Service Info</span></a>
+                    <a href="#sec-account" class="dash-nav-btn"><span class="dash-nav-label"><i class="fa-solid fa-sliders" aria-hidden="true"></i> C. Account Management</span></a>
+                    <a href="#sec-verification" class="dash-nav-btn"><span class="dash-nav-label"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> D. Verification Status</span></a>
+                </nav>
+
+                <div class="more-menu-divider"></div>
+                <button type="button" id="profResetBtn" class="btn btn-outline btn-sm w-full" disabled>Clear Session Entries</button>
+                <a href="digital-wallet.html" class="btn btn-primary btn-sm w-full">Open Digital Wallet</a>
+            </aside>
+
+            <div class="dash-main">
+                <header class="dash-hero-bar">
+                    <div>
+                        <h1>Digital Citizen Profile</h1>
+                        <p>Structured citizen profile separating <strong>Authoritative Registry Records</strong> from <strong>Local Session Entries</strong>.</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="unverified-pill" style="background:rgba(255,255,255,0.18);color:#fff;border-color:rgba(255,255,255,0.35);">Not Verified</span>
+                        <span class="user-provided-pill">Session Draft Only</span>
+                    </div>
+                </header>
+
+                <!-- Profile Overview -->
+                <section class="profile-header-card" aria-labelledby="profOverviewHeading">
+                    <div class="profile-identity-wrap">
+                        <div class="profile-avatar-box">
+                            <img id="profAvatarImg" src="../assets/images/logo/header.jpeg" alt="Citizen profile emblem" />
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-2 flex-wrap mb-1">
+                                <h2 id="profOverviewHeading">Unauthenticated Citizen Session</h2>
+                                <span class="unverified-pill">Verification Unavailable</span>
+                            </div>
+                            <p class="text-sm text-muted">Citizen ID: <span class="font-mono">Not connected</span> • Registry Sync: <strong>Offline</strong></p>
+                            <div class="mt-2 flex items-center gap-2 flex-wrap">
+                                <span class="unverified-pill">Photo upload unavailable</span>
+                                <a href="authentication/signin.html" class="btn btn-primary btn-sm">Sign In Screen</a>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION A: PERSONAL INFORMATION -->
+                <section id="sec-personal" class="dash-panel">
+                    <div class="dash-panel-header">
+                        <h2 class="dash-panel-title"><i class="fa-solid fa-address-card" aria-hidden="true"></i> A. Personal Information</h2>
+                        <span class="unverified-pill">No Registry Data Loaded</span>
+                    </div>
+
+                    <h3 class="text-sm mb-2">Personal &amp; Identity Details</h3>
+                    <div id="profPersonalGrid" class="profile-field-grid mb-5"></div>
+
+                    <div class="flex justify-between items-center mb-2 flex-wrap gap-2">
+                        <h3 class="text-sm">Address &amp; Contact Information</h3>
+                        <button type="button" id="profEditContactBtn" class="btn btn-outline btn-sm" disabled>Edit Local Contact Draft</button>
+                    </div>
+                    <div id="profContactGrid" class="profile-field-grid mb-5"></div>
+
+                    <div class="flex justify-between items-center mb-2 flex-wrap gap-2">
+                        <h3 class="text-sm">Family Information</h3>
+                        <button type="button" id="profAddFamilyBtn" class="btn btn-outline btn-sm" disabled>+ Add Family Entry (Session)</button>
+                    </div>
+                    <div id="profFamilyList" class="flex flex-col gap-3 mb-5"></div>
+
+                    <div class="flex justify-between items-center mb-2 flex-wrap gap-2">
+                        <h3 class="text-sm">Employment &amp; Education Information</h3>
+                        <button type="button" id="profEditCareerBtn" class="btn btn-outline btn-sm" disabled>Edit Employment &amp; Education</button>
+                    </div>
+                    <div id="profCareerGrid" class="profile-field-grid"></div>
+                </section>
+
+                <!-- SECTION B: GOVERNMENT SERVICE INFORMATION -->
+                <section id="sec-service-info" class="dash-panel">
+                    <div class="dash-panel-header">
+                        <h2 class="dash-panel-title"><i class="fa-solid fa-landmark" aria-hidden="true"></i> B. Government Service Information</h2>
+                        <span class="unverified-pill">Requires Backend Connection</span>
+                    </div>
+
+                    <div class="hm-grid-2">
+                        <article class="surface-card">
+                            <div class="flex justify-between items-center mb-2">
+                                <strong>Government Benefits</strong>
+                                <span class="unverified-pill">Not Loaded</span>
+                            </div>
+                            <p class="text-xs text-muted">No welfare, pension, or subsidy benefit records are loaded. Connect to an authorized government benefits registry to view entitlements.</p>
+                        </article>
+
+                        <article class="surface-card">
+                            <div class="flex justify-between items-center mb-2">
+                                <strong>Application History</strong>
+                                <a href="applications/index.html" class="text-xs text-primary-brand">Open Applications</a>
+                            </div>
+                            <p class="text-xs text-muted">0 submitted applications recorded in this frontend-only view.</p>
+                        </article>
+
+                        <article class="surface-card">
+                            <div class="flex justify-between items-center mb-2">
+                                <strong>Payment History</strong>
+                                <a href="payments/index.html" class="text-xs text-primary-brand">Open Payments</a>
+                            </div>
+                            <p class="text-xs text-muted">0 payment transactions recorded. Gateway history requires backend integration.</p>
+                        </article>
+
+                        <article class="surface-card">
+                            <div class="flex justify-between items-center mb-2">
+                                <strong>Appointment History</strong>
+                                <a href="appointments/index.html" class="text-xs text-primary-brand">Open Appointments</a>
+                            </div>
+                            <p class="text-xs text-muted">0 office appointments recorded. Connect an appointment service to view past and upcoming visits.</p>
+                        </article>
+                    </div>
+                </section>
+
+                <!-- SECTION C: ACCOUNT MANAGEMENT -->
+                <section id="sec-account" class="dash-panel">
+                    <div class="dash-panel-header">
+                        <h2 class="dash-panel-title"><i class="fa-solid fa-sliders" aria-hidden="true"></i> C. Account Management, Consent &amp; Privacy</h2>
+                        <a href="authentication/security.html" class="btn btn-outline btn-sm">Open Security Center</a>
+                    </div>
+
+                    <div class="flex flex-col gap-3">
+                        <div class="a11y-row">
+                            <div class="a11y-row-info">
+                                <strong>Security Settings &amp; Multi-Factor Authentication</strong>
+                                <small>Manage MFA, active sessions, trusted devices, and login history in the Security Center.</small>
+                            </div>
+                            <a href="authentication/security.html" class="btn btn-outline btn-sm">Manage Security</a>
+                        </div>
+
+                        <div class="a11y-row">
+                            <div class="a11y-row-info">
+                                <strong>Government data sharing — unavailable</strong>
+                                <small>No government records are connected. HARIMAGA cannot grant departmental access or create official sharing permissions.</small>
+                            </div>
+                            <span class="unverified-pill">Not connected</span>
+                        </div>
+
+                        <div class="a11y-row">
+                            <div class="a11y-row-info">
+                                <strong>Citizen record privacy</strong>
+                                <small>No public-counter directory is connected. Do not provide real identity, contact or family records here.</small>
+                            </div>
+                            <span class="unverified-pill">No directory access</span>
+                        </div>
+
+                        <div class="a11y-row">
+                            <div class="a11y-row-info">
+                                <strong>AI processing consent</strong>
+                                <small>Consent applies only to the current fictional AI session. You may withdraw it or clear the conversation on the AI page.</small>
+                            </div>
+                            <a href="ai-assistance/index.html" class="btn btn-outline btn-sm">Manage AI consent</a>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION D: VERIFICATION STATUS -->
+                <section id="sec-verification" class="dash-panel">
+                    <div class="dash-panel-header">
+                        <h2 class="dash-panel-title"><i class="fa-solid fa-user-check" aria-hidden="true"></i> D. Verification Status</h2>
+                        <span class="unverified-pill">Verification Unavailable</span>
+                    </div>
+
+                    <div class="status-matrix-grid">
+                        <div class="status-matrix-card">
+                            <small class="text-muted">National Identity (DRP)</small>
+                            <strong>Not Verified</strong>
+                            <span class="unverified-pill">Registry Disconnected</span>
+                        </div>
+                        <div class="status-matrix-card">
+                            <small class="text-muted">Civil Registration (RGD)</small>
+                            <strong>Not Verified</strong>
+                            <span class="unverified-pill">Registry Disconnected</span>
+                        </div>
+                        <div class="status-matrix-card">
+                            <small class="text-muted">Residential Address</small>
+                            <strong>Verification Unavailable</strong>
+                            <span class="unverified-pill">GN Verification Needed</span>
+                        </div>
+                        <div class="status-matrix-card">
+                            <small class="text-muted">Email &amp; Mobile Contact</small>
+                            <strong>Not Verified</strong>
+                            <span class="unverified-pill">OTP Service Offline</span>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- Reusable Profile Draft Modal -->
+    <div id="profModalBackdrop" class="a11y-modal-backdrop" hidden>
+        <section class="a11y-modal" role="dialog" aria-modal="true" aria-labelledby="profModalTitle">
+            <div class="a11y-modal-header">
+                <h2 id="profModalTitle" class="a11y-modal-title">Edit Local Draft</h2>
+                <button type="button" id="profModalClose" class="icon-btn" aria-label="Close modal">
+                    <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                </button>
+            </div>
+            <form id="profModalForm" class="form"></form>
+        </section>
+    </div>
+
+    <div id="site-footer"></div>
+</body>
+</html>

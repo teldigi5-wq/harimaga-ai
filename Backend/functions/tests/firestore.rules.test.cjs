@@ -265,6 +265,11 @@ test("RBAC Rules: future protected collections remain denied", async () => {
     "auditLogs/example",
     "departments/department_immigration_emigration/queues/example",
     "assessmentRateLimits/alice",
+    "remoteDemoQueues/department_registrar_general/pending/example",
+    "remoteDemoReviewAudit/example",
+    "remoteDemoPayments/alice/bills/traffic-fines",
+    "remoteDemoVisits/alice/services/national-id",
+    "voiceDemoBudget/demo",
   ];
 
   await testEnv.withSecurityRulesDisabled(async (context) => {
@@ -286,4 +291,19 @@ test("RBAC Rules: future protected collections remain denied", async () => {
       await assertFails(deleteDoc(ref));
     }
   }
+});
+
+
+test("remote request records are denied to every client role", async () => {
+ const recordPath="remoteDemoRequests/alice/services/birth-certificate";
+ await testEnv.withSecurityRulesDisabled(async context=>{
+  await setDoc(doc(context.firestore(),recordPath),{prototype:true,status:"received"});
+ });
+ for(const client of [testEnv.unauthenticatedContext(),testEnv.authenticatedContext("alice"),testEnv.authenticatedContext("bob"),testEnv.authenticatedContext("officer",{role:"officer",authorizationVersion:1}),testEnv.authenticatedContext("admin",{role:"admin",authorizationVersion:1})]){
+  const target=doc(client.firestore(),recordPath);
+  await assertFails(getDoc(target));
+  await assertFails(setDoc(target,{prototype:true,status:"received"}));
+  await assertFails(updateDoc(target,{status:"demo_completed"}));
+  await assertFails(deleteDoc(target));
+ }
 });

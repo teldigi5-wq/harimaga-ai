@@ -29,8 +29,8 @@
        03. TEXT COLORS
     ===================================================== */
     --hm-text-primary: #172B4D;
-    --hm-text-secondary: #667085;
-    --hm-text-muted: #7C8B9E;
+    --hm-text-secondary: #516075;
+    --hm-text-muted: #5C6B7F;
     --hm-text-inverse: #FFFFFF;
 
     /* =====================================================
@@ -43,16 +43,38 @@
     /* =====================================================
        05. SEMANTIC STATUS COLORS
     ===================================================== */
-    --hm-success: #087F5B;
+    --hm-success: #066E4E;
     --hm-success-light: #E6F6F0;
-    --hm-warning: #B7791F;
+    --hm-warning: #92580A;
     --hm-warning-light: #FEF6E6;
-    --hm-danger: #D92D20;
+    --hm-danger: #C6281D;
     --hm-danger-light: #FEECEB;
-    --hm-info: #2563EB;
+    --hm-info: #1D4ED8;
     --hm-info-light: #EAF2FF;
     --hm-gold: #D9A434;
     --hm-gold-light: #FFF7E2;
+    --hm-gold-text: #8A5A00;
+
+    /* Toast & Floating Notification Tokens */
+    --hm-toast-bg: #092B55;
+    --hm-toast-text: #FFFFFF;
+    --hm-toast-border: rgba(255, 255, 255, 0.14);
+    --hm-toast-success-accent: #10B981;
+    --hm-toast-warning-accent: #F59E0B;
+    --hm-toast-error-accent: #EF4444;
+    --hm-toast-info-accent: #60A5FA;
+
+    /* Button semantic tokens */
+    --hm-btn-primary-bg: #092B55;
+    --hm-btn-primary-hover: #061D3B;
+    --hm-btn-primary-text: #FFFFFF;
+    --hm-btn-secondary-bg: #3157D5;
+    --hm-btn-secondary-hover: #2546B5;
+    --hm-btn-secondary-text: #FFFFFF;
+    --hm-btn-success-bg: #066E4E;
+    --hm-btn-success-hover: #055A40;
+    --hm-btn-danger-bg: #C6281D;
+    --hm-btn-danger-hover: #9F1F16;
 
     /* =====================================================
        06. LEGACY & COMPONENT TOKEN ALIASES

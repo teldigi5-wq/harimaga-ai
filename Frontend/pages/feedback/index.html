@@ -1,1 +1,110 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>Project feedback | HARIMAGA AI</title><link rel="stylesheet" href="../../styles/main.css"><link rel="stylesheet" href="../../styles/layouts/dashboard.css"><style>.remaining-page{max-width:940px;margin:1.5rem auto;display:grid;gap:1rem}.remaining-page a.btn{margin:.35rem .25rem .35rem 0;white-space:normal}.remaining-page p{overflow-wrap:anywhere}[hidden]{display:none!important}</style><script type="module" src="../../scripts/pages/feedback.js"></script></head><body data-page="feedback"><main id="main-content" class="container remaining-page"><nav aria-label="Project navigation"><a class="btn btn-outline" href="../../index.html">Home</a> <a class="btn btn-outline" href="../../pages/dashboard/index.html">Citizen dashboard</a></nav><header class="dash-hero-bar"><div><h1>Project feedback</h1><p>No online feedback submission is available.</p></div></header><section class="dash-panel"><h2>Independent student prototype</h2><p>Not an official government website. Use fictional records only. No official applications, identity verification, payments or approvals.</p><p lang="si">මෙය ස්වාධීන ශිෂ්‍ය ව්‍යාපෘතියකි. සැබෑ පෞද්ගලික තොරතුරු ඇතුළත් නොකරන්න.</p><p lang="ta">இது ஒரு சுயாதீன மாணவர் முன்மாதிரி. உண்மையான தனிப்பட்ட தகவல்களை உள்ளிட வேண்டாம்.</p></section><section class="dash-panel"><h2>Unavailable</h2><p>This prototype does not submit complaints or feedback to departments. No contact details, attachments or complaint text are collected here.</p></section></main></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#092B55" />
+    <script src="../../scripts/core/prepaint.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=DM+Sans:wght@500;600;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" />
+    <meta name="description" content="Hari Maga Citizen Feedback & Complaint Management — Submit complaints, suggestions, service issue reports, track references, escalate cases, and rate satisfaction." />
+    <title>Feedback &amp; Complaint Management | Hari Maga</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+    <link rel="stylesheet" href="../../styles/main.css" />
+    <link rel="stylesheet" href="../../styles/layouts/dashboard.css" />
+    <script type="module" src="../../scripts/pages/feedback.js"></script>
+</head>
+<body data-page="feedback">
+    <div id="site-header"></div>
+
+    <main id="main-content" class="page-main">
+        <div class="container dash-shell">
+            <aside class="dash-sidebar" aria-label="Feedback & Complaint Navigation">
+                <div class="portal-pill is-warning">
+                    <i class="fa-solid fa-plug-circle-xmark" aria-hidden="true"></i>
+                    <span>Grievance Desk Offline</span>
+                </div>
+                <nav class="dash-nav">
+                    <button type="button" class="dash-nav-btn is-active" data-fb-tab="submit"><span class="dash-nav-label"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i> Submit Case</span></button>
+                    <button type="button" class="dash-nav-btn" data-fb-tab="track"><span class="dash-nav-label"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> Track &amp; Escalate</span></button>
+                    <button type="button" class="dash-nav-btn" data-fb-tab="satisfaction"><span class="dash-nav-label"><i class="fa-solid fa-star" aria-hidden="true"></i> Satisfaction Rating</span></button>
+                    <button type="button" class="dash-nav-btn" data-fb-tab="analytics"><span class="dash-nav-label"><i class="fa-solid fa-chart-column" aria-hidden="true"></i> Satisfaction Analytics</span></button>
+                </nav>
+            </aside>
+
+            <div class="dash-main">
+                <header class="dash-hero-bar">
+                    <div>
+                        <h1>Citizen Feedback &amp; Complaint Guidance</h1>
+                        <p>Find the relevant authority for complaints, responses and service feedback. This student prototype does not collect or submit cases.</p>
+                    </div>
+                    <span class="unverified-pill" style="background:rgba(255,255,255,0.18);color:#fff;border-color:rgba(255,255,255,0.35);">Backend Required</span>
+                </header>
+
+                <!-- TAB 1: SUBMIT COMPLAINT / SUGGESTION / ISSUE -->
+                <section id="fbPanel-submit" class="dash-panel">
+                    <div class="dash-panel-header">
+                        <h2 class="dash-panel-title"><i class="fa-solid fa-comment-dots" aria-hidden="true"></i> Submit Complaint, Suggestion, or Service Issue</h2>
+                    </div>
+
+                    <div class="surface-card"><p class="mb-3">Complaint submission is not connected. Do not enter names, allegations, personal details or attachments here. Contact the responsible authority through its official channels.</p><a href="https://www.gov.lk/government/eservices" class="btn btn-outline btn-sm" target="_blank" rel="noopener noreferrer">Find the responsible authority</a></div>
+                </section>
+
+                <!-- TAB 2: TRACKING, DEPARTMENT RESPONSES & ESCALATION -->
+                <section id="fbPanel-track" class="dash-panel" hidden>
+                    <div class="dash-panel-header">
+                        <h2 class="dash-panel-title"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> Complaint Tracking, Responses &amp; Escalation</h2>
+                    </div>
+
+                    <div class="surface-card mb-4"><p class="mb-3">Track existing complaints using the reference and instructions provided by the official authority. Do not enter a reference here.</p><a href="https://www.gov.lk/government/eservices" class="btn btn-outline btn-sm" target="_blank" rel="noopener noreferrer">Find the responsible authority</a></div>
+                    <div id="fbTrackStatus" class="alert alert-warning text-xs mb-4" hidden role="status"></div>
+
+                    <div class="hm-grid-2">
+                        <article class="surface-card">
+                            <h3 class="mb-2">Department Responses</h3>
+                            <div class="empty-state">
+                                <p>No complaint records loaded. Official officer responses and resolution notes appear once connected to the citizen grievance system.</p>
+                            </div>
+                        </article>
+                        <div class="surface-card"><p class="mb-3">Use the authority’s official escalation process. This project does not receive or forward complaints.</p><a href="https://www.gov.lk/government/eservices" class="btn btn-outline btn-sm" target="_blank" rel="noopener noreferrer">Find the responsible authority</a></div>
+                    </div>
+                </section>
+
+                <!-- TAB 3: SATISFACTION RATING & DETAILED FEEDBACK -->
+                <section id="fbPanel-satisfaction" class="dash-panel" hidden>
+                    <div class="dash-panel-header">
+                        <h2 class="dash-panel-title"><i class="fa-solid fa-star" aria-hidden="true"></i> Citizen Satisfaction &amp; Service Quality Feedback</h2>
+                    </div>
+
+                    <div class="surface-card"><p>Official satisfaction feedback is not connected. No feedback or personal information is collected here.</p></div>
+                </section>
+
+                <!-- TAB 4: SATISFACTION ANALYTICS -->
+                <section id="fbPanel-analytics" class="dash-panel" hidden>
+                    <div class="dash-panel-header">
+                        <h2 class="dash-panel-title"><i class="fa-solid fa-chart-column" aria-hidden="true"></i> Satisfaction Analytics</h2>
+                        <span class="unverified-pill">Telemetry Offline</span>
+                    </div>
+
+                    <div class="dash-kpi-grid mb-4">
+                        <div class="dash-kpi-card"><small>Average Satisfaction Score</small><strong>—</strong></div>
+                        <div class="dash-kpi-card"><small>Service Quality Index</small><strong>—</strong></div>
+                        <div class="dash-kpi-card"><small>Avg Processing Rating</small><strong>—</strong></div>
+                        <div class="dash-kpi-card"><small>Staff Assistance Rating</small><strong>—</strong></div>
+                    </div>
+
+                    <div class="empty-state">
+                        <div class="empty-state-icon"><i class="fa-solid fa-chart-simple" aria-hidden="true"></i></div>
+                        <h3>No Live Analytics Data Loaded</h3>
+                        <p>Aggregated citizen satisfaction benchmarks by department will populate once connected to the official feedback analytics service.</p>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <div id="site-footer"></div>
+</body>
+</html>

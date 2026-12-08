@@ -1,1 +1,770 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>LifePath AI | HARIMAGA AI</title><link rel="stylesheet" href="../styles/main.css"><link rel="stylesheet" href="../styles/layouts/dashboard.css"><style>.remaining-page{max-width:940px;margin:1.5rem auto;display:grid;gap:1rem}.remaining-page a.btn{margin:.35rem .25rem .35rem 0;white-space:normal}.remaining-page p{overflow-wrap:anywhere}[hidden]{display:none!important}</style></head><body data-page="info"><main id="main-content" class="container remaining-page"><nav aria-label="Project navigation"><a class="btn btn-outline" href="../index.html">Home</a> <a class="btn btn-outline" href="../pages/dashboard/index.html">Citizen dashboard</a></nav><header class="dash-hero-bar"><div><h1>LifePath AI</h1><p>The old AI interface has been retired.</p></div></header><section class="dash-panel"><h2>Independent student prototype</h2><p>Not an official government website. Use fictional records only. No official applications, identity verification, payments or approvals.</p><p lang="si">මෙය ස්වාධීන ශිෂ්‍ය ව්‍යාපෘතියකි. සැබෑ පෞද්ගලික තොරතුරු ඇතුළත් නොකරන්න.</p><p lang="ta">இது ஒரு சுயாதீன மாணவர் முன்மாதிரி. உண்மையான தனிப்பட்ட தகவல்களை உள்ளிட வேண்டாம்.</p></section><section class="dash-panel"><h2>Open the guarded planner</h2><p>The previous chat, media and mock service interface is disabled. Use the authenticated fictional LifePath workflow instead.</p><a class="btn btn-outline" href="../pages/ai-assistance/index.html">Open LifePath AI</a></section></main></body></html>
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0B0B0C">
+    <meta name="color-scheme" content="dark">
+    <meta name="description" content="Hari Maga AI - Independent Sri Lankan public-service information and guidance assistant.">
+
+    <title>හරි Maga AI | Sri Lankan Public Service Guide</title>
+
+    <link rel="icon" type="image/svg+xml" href="assets/images/logo.jpeg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Sinhala:wght@400;500;600;700&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+
+<body data-lang="en">
+    <a class="skip-link" href="#messageInput" data-i18n="skipToInput">Skip to message input</a>
+
+    <div id="app" class="app-container">
+
+        <!-- ======================================
+             01. LEFT SIDEBAR
+        ======================================= -->
+        <aside class="sidebar" id="sidebar" aria-label="Conversation navigation">
+            <div class="sidebar-header">
+                <a href="ai-assistance.html" class="brand-logo" aria-label="Hari Maga AI Home">
+                    <span class="brand-icon">
+                        <img src="assets/images/logo.jpeg">
+                    </span>
+                    <span class="brand-text">
+                        <strong data-i18n="appName">හරි Maga AI</strong>
+                        <small data-i18n="appSubtitle">PUBLIC SERVICE GUIDE</small>
+                    </span>
+                </a>
+
+                <div class="sidebar-header-actions">
+                    <button
+                        type="button"
+                        class="icon-button sidebar-collapse-desktop"
+                        id="sidebarCollapseBtn"
+                        data-tooltip="Collapse sidebar"
+                        data-i18n-aria="sidebar.collapse"
+                        aria-label="Collapse sidebar">
+                        <i class="fa-solid fa-angles-left" aria-hidden="true"></i>
+                    </button>
+
+                    <button
+                        type="button"
+                        class="icon-button sidebar-close"
+                        id="sidebarClose"
+                        data-i18n-aria="sidebar.close"
+                        aria-label="Close sidebar">
+                        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="sidebar-actions">
+                <button type="button" class="new-chat-button" id="newChatButton">
+                    <i class="fa-solid fa-plus" aria-hidden="true"></i>
+                    <span data-i18n="sidebar.newChat">New chat</span>
+                </button>
+
+                <div class="sidebar-search-box">
+                    <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                    <input
+                        type="search"
+                        id="historySearchInput"
+                        class="sidebar-search-input"
+                        data-i18n-placeholder="sidebar.searchPlaceholder"
+                        data-i18n-aria="sidebar.searchChats"
+                        placeholder="Search conversations..."
+                        aria-label="Search conversations"
+                        autocomplete="off">
+                    <kbd class="sidebar-search-kbd">Ctrl K</kbd>
+                </div>
+            </div>
+
+            <div class="chat-history-container" id="chatHistoryContainer">
+                <section class="history-section" id="pinnedSection" hidden>
+                    <h3>
+                        <i class="fa-solid fa-thumbtack" aria-hidden="true"></i>
+                        <span data-i18n="sidebar.pinned">Pinned</span>
+                    </h3>
+                    <div class="conversation-list" id="pinnedConversations"></div>
+                </section>
+
+                <section class="history-section" id="recentSection" hidden>
+                    <h3 data-i18n="sidebar.recent">Recent</h3>
+                    <div class="conversation-list" id="recentConversations"></div>
+                </section>
+
+                <div class="history-empty-state" id="historyEmptyState">
+                    <i class="fa-regular fa-comments" aria-hidden="true"></i>
+                    <p data-i18n="sidebar.emptyTitle">No conversations yet</p>
+                    <span data-i18n="sidebar.emptyDesc">Your demo conversations are saved locally in this browser.</span>
+                </div>
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="sidebar-lang-row" role="group" aria-label="Language selection">
+                    <button type="button" class="sidebar-lang-btn is-active" data-lang-option="en" aria-pressed="true">English</button>
+                    <button type="button" class="sidebar-lang-btn" data-lang-option="si" aria-pressed="false">සිංහල</button>
+                    <button type="button" class="sidebar-lang-btn" data-lang-option="ta" aria-pressed="false">தமிழ்</button>
+                </div>
+
+                <button type="button" class="sidebar-footer-button" id="aboutButton">
+                    <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+                    <span data-i18n="sidebar.helpAbout">About &amp; Privacy</span>
+                </button>
+
+                <button type="button" class="sidebar-footer-button" id="settingsButton">
+                    <i class="fa-solid fa-gear" aria-hidden="true"></i>
+                    <span data-i18n="sidebar.settings">Settings</span>
+                </button>
+
+                <div class="user-profile">
+                    <div class="user-avatar" aria-hidden="true">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                    <div class="user-details">
+                        <strong data-i18n="sidebar.guestUser">Citizen Guest</strong>
+                        <small data-i18n="sidebar.demoAccount">Local Demo Mode</small>
+                    </div>
+                    <button
+                        type="button"
+                        class="icon-button"
+                        id="userSettingsShortcut"
+                        aria-label="Open settings">
+                        <i class="fa-solid fa-ellipsis" aria-hidden="true"></i>
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <div class="sidebar-overlay" id="sidebarOverlay" aria-hidden="true"></div>
+
+        <!-- ======================================
+             02. MAIN APPLICATION WORKSPACE
+        ======================================= -->
+        <main class="main-layout">
+
+            <header class="main-header">
+                <div class="header-left">
+                    <button
+                        type="button"
+                        class="icon-button menu-toggle"
+                        id="sidebarToggle"
+                        aria-label="Open navigation"
+                        aria-controls="sidebar"
+                        aria-expanded="false">
+                        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+                    </button>
+
+                    <button
+                        type="button"
+                        class="icon-button sidebar-desktop-expand"
+                        id="sidebarExpandBtn"
+                        data-tooltip="Expand sidebar"
+                        aria-label="Expand sidebar">
+                        <i class="fa-solid fa-angles-right" aria-hidden="true"></i>
+                    </button>
+
+                    <div class="page-title">
+                        <strong data-i18n="appName">Hari Maga AI</strong>
+                        <span class="page-title__badge" data-i18n="independentBadge">
+                            Independent Information Guide • Not an official government portal
+                        </span>
+                    </div>
+                </div>
+
+                <div class="header-right">
+                    <div class="connection-status" id="connectionStatus" role="status" aria-live="polite">
+                        <span class="status-dot" aria-hidden="true"></span>
+                        <span id="connectionStatusText" data-i18n="statusReady">Frontend Demo Ready</span>
+                    </div>
+
+                    <div class="dropdown-anchor">
+                        <button
+                            type="button"
+                            class="language-pill-btn"
+                            id="languageDropdownBtn"
+                            aria-haspopup="menu"
+                            aria-expanded="false"
+                            aria-label="Language">
+                            <i class="fa-solid fa-language" aria-hidden="true"></i>
+                            <span id="activeLangCode">EN</span>
+                        </button>
+                        <div class="dropdown-menu" id="languageMenu" role="menu" hidden>
+                            <button type="button" class="dropdown-item" role="menuitem" data-lang-option="en">English (EN)</button>
+                            <button type="button" class="dropdown-item" role="menuitem" data-lang-option="si">සිංහල (SI)</button>
+                            <button type="button" class="dropdown-item" role="menuitem" data-lang-option="ta">தமிழ் (TA)</button>
+                        </div>
+                    </div>
+
+                    <button
+                        type="button"
+                        class="icon-button context-toggle"
+                        id="contextToggle"
+                        data-tooltip="Smart Access"
+                        aria-label="Toggle Smart Access"
+                        aria-controls="contextPanel"
+                        aria-expanded="true">
+                        <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+                    </button>
+
+                    <div class="dropdown-anchor">
+                        <button
+                            type="button"
+                            class="icon-button"
+                            id="headerMoreButton"
+                            aria-haspopup="menu"
+                            aria-expanded="false"
+                            aria-label="More options">
+                            <i class="fa-solid fa-ellipsis" aria-hidden="true"></i>
+                        </button>
+                        <div class="dropdown-menu" id="headerMoreMenu" role="menu" hidden>
+                            <button type="button" class="dropdown-item" role="menuitem" id="menuSearchBtn">
+                                <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                                <span data-i18n="sidebar.searchChats">Search chats</span>
+                            </button>
+                            <button type="button" class="dropdown-item" role="menuitem" id="menuExportBtn">
+                                <i class="fa-solid fa-download" aria-hidden="true"></i>
+                                <span data-i18n="header.exportChat">Export conversation</span>
+                            </button>
+                            <button type="button" class="dropdown-item" role="menuitem" id="menuAboutBtn">
+                                <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+                                <span data-i18n="header.aboutPlatform">About Hari Maga AI</span>
+                            </button>
+                            <div class="dropdown-divider"></div>
+                            <button type="button" class="dropdown-item dropdown-item--danger" role="menuitem" id="menuClearChatsBtn">
+                                <i class="fa-solid fa-trash-can" aria-hidden="true"></i>
+                                <span data-i18n="header.clearChat">Clear all local chats</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="main-content-grid">
+
+                <!-- ==================================
+                     03. CHAT PANEL
+                =================================== -->
+                <section class="chat-panel" id="chatPanel" aria-label="AI conversation">
+
+                    <div class="chat-panel-content" id="chatScroll">
+
+                        <!-- WELCOME SCREEN -->
+                        <section class="welcome-screen" id="welcomeScreen" aria-labelledby="welcomeTitle">
+                            <div class="welcome-heading">
+                                <div class="welcome-brand-mark" aria-hidden="true">
+                                    <img src="assets/images/hari-maga-mark.svg" alt="" width="44" height="44">
+                                </div>
+
+                                <span class="welcome-label">
+                                    <span class="welcome-label-dot" aria-hidden="true"></span>
+                                    <span data-i18n="welcome.eyebrow">INDEPENDENT SRI LANKAN PUBLIC SERVICE GUIDE</span>
+                                </span>
+
+                                <h1 id="welcomeTitle">
+                                    <span data-i18n="welcome.headlineTop">How can I help you</span>
+                                    <span class="welcome-headline-accent" data-i18n="welcome.headlineAccent">today?</span>
+                                </h1>
+
+                                <p class="welcome-description" data-i18n="welcome.description">
+                                    Your intelligent guide to Sri Lankan public services. Explore document requirements, step-by-step journeys, and service locations.
+                                </p>
+                            </div>
+
+                            <div class="suggestion-section">
+                                <div class="suggestion-heading">
+                                    <span class="suggestion-heading__title" data-i18n="welcome.categoriesTitle">POPULAR SERVICE GUIDES</span>
+                                    <span class="suggestion-subtitle" data-i18n="welcome.categoriesSubtitle">Select a topic to start an interactive demonstration</span>
+                                </div>
+                                <div class="suggestion-grid" id="suggestionGrid"></div>
+                            </div>
+
+                            <div class="welcome-trust">
+                                <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+                                <span data-i18n="welcome.trustNote">
+                                    Demonstration mode: Verify official fees, deadlines, and procedures with relevant Sri Lankan authorities.
+                                </span>
+                            </div>
+                        </section>
+
+                        <!-- MESSAGES CONTAINER -->
+                        <div
+                            class="message-list"
+                            id="messageList"
+                            role="log"
+                            aria-live="polite"
+                            aria-relevant="additions"
+                            hidden>
+                        </div>
+
+                        <!-- RESPONSE STATUS / TYPING INDICATOR -->
+                        <div id="responseStatusMount" aria-live="polite"></div>
+
+                    </div>
+
+                    <button
+                        type="button"
+                        class="scroll-to-bottom-btn"
+                        id="scrollToBottomBtn"
+                        hidden
+                        aria-label="Scroll to latest messages">
+                        <i class="fa-solid fa-arrow-down" aria-hidden="true"></i>
+                        <span data-i18n="messages.scrollToBottom">Latest</span>
+                    </button>
+
+                    <!-- MESSAGE COMPOSER -->
+                    <form class="message-composer" id="messageComposer" novalidate>
+                        <div class="composer-shell" id="composerShell">
+                            <div class="composer-drop-banner" id="composerDropBanner" hidden>
+                                <i class="fa-solid fa-cloud-arrow-up" aria-hidden="true"></i>
+                                <span data-i18n="composer.dropHint">Drop PDF, DOCX, TXT, or image files here (max 5 MB)</span>
+                            </div>
+
+                            <div class="attachment-preview-list" id="attachmentPreviewList" hidden></div>
+                            <p class="attachment-demo-note" id="attachmentDemoNote" data-i18n="composer.demoNotice" hidden>
+                                Frontend Demo: Files are previewed locally only — no server upload or OCR verification is performed.
+                            </p>
+
+                            <div class="composer-inner">
+                                <div class="composer-tools">
+                                    <button
+                                        type="button"
+                                        class="icon-button"
+                                        id="attachmentButton"
+                                        data-tooltip="Attach document or image"
+                                        data-i18n-aria="composer.attachFile"
+                                        aria-label="Attach document or image">
+                                        <i class="fa-solid fa-paperclip" aria-hidden="true"></i>
+                                    </button>
+
+                                    <input
+                                        type="file"
+                                        id="attachmentInput"
+                                        hidden
+                                        multiple
+                                        accept=".pdf,.doc,.docx,.txt,.jpg,.jpeg,.png,.webp">
+
+                                    <button
+                                        type="button"
+                                        class="icon-button"
+                                        id="cameraButton"
+                                        data-tooltip="Capture photo"
+                                        data-i18n-aria="composer.openCamera"
+                                        aria-label="Capture document with camera">
+                                        <i class="fa-solid fa-camera" aria-hidden="true"></i>
+                                    </button>
+                                </div>
+
+                                <textarea
+                                    id="messageInput"
+                                    name="message"
+                                    rows="1"
+                                    maxlength="5000"
+                                    data-i18n-placeholder="composer.placeholder"
+                                    placeholder="Ask about a Sri Lankan public service..."
+                                    aria-label="Ask about a Sri Lankan public service"
+                                    autocomplete="off"
+                                    spellcheck="true"></textarea>
+
+                                <div class="composer-actions-right">
+                                    <button
+                                        type="button"
+                                        class="icon-button"
+                                        id="voiceInputButton"
+                                        data-tooltip="Voice dictation"
+                                        data-i18n-aria="composer.voiceInput"
+                                        aria-label="Voice dictation"
+                                        aria-pressed="false">
+                                        <i class="fa-solid fa-microphone" aria-hidden="true"></i>
+                                    </button>
+
+                                    <button
+                                        type="button"
+                                        class="voice-mode-trigger"
+                                        id="voiceModeButton"
+                                        data-tooltip="Voice mode"
+                                        data-i18n-aria="composer.voiceMode"
+                                        aria-label="Open full-screen voice mode">
+                                        <i class="fa-solid fa-wave-square" aria-hidden="true"></i>
+                                        <span class="sr-only">Voice mode</span>
+                                    </button>
+
+                                    <button
+                                        type="submit"
+                                        class="send-button"
+                                        id="sendMessageButton"
+                                        data-i18n-aria="composer.send"
+                                        aria-label="Send message"
+                                        disabled>
+                                        <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+                                    </button>
+
+                                    <button
+                                        type="button"
+                                        class="send-button send-button--stop"
+                                        id="stopGenerationButton"
+                                        data-i18n-aria="composer.stop"
+                                        aria-label="Stop generating"
+                                        hidden>
+                                        <i class="fa-solid fa-square" aria-hidden="true"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="composer-status-bar">
+                            <p class="composer-disclaimer" data-i18n="composer.disclaimer">
+                                Hari Maga AI (Demo) provides sample guidance stored locally. Uploaded files are not sent to any server or verified.
+                            </p>
+                            <span class="composer-char-count" id="composerCharCount">0 / 5000</span>
+                        </div>
+                    </form>
+                </section>
+
+                <!-- ==================================
+                     04. SMART ACCESS PANEL
+                =================================== -->
+                <aside class="context-panel" id="contextPanel" aria-label="Smart Access hub">
+                    <div class="context-header">
+                        <div>
+                            <span class="context-eyebrow" data-i18n="smartAccess.eyebrow">CONTEXTUAL ASSISTANT</span>
+                            <h2 data-i18n="smartAccess.title">Smart Access</h2>
+                        </div>
+                        <button
+                            type="button"
+                            class="icon-button context-close"
+                            id="contextClose"
+                            data-i18n-aria="smartAccess.close"
+                            aria-label="Close Smart Access">
+                            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                        </button>
+                    </div>
+
+                    <div class="context-empty-state" id="contextEmptyState">
+                        <div class="context-empty-icon" aria-hidden="true">
+                            <i class="fa-solid fa-layer-group"></i>
+                        </div>
+                        <h3 data-i18n="smartAccess.emptyTitle">Your service hub</h3>
+                        <p data-i18n="smartAccess.emptyDesc">
+                            Start a conversation or select a guide to see interactive journeys, document checklists, and saved services here.
+                        </p>
+                    </div>
+
+                    <div class="context-sections" id="contextSections">
+                        <section class="context-section" id="journeySection" hidden>
+                            <h3>
+                                <i class="fa-solid fa-route" aria-hidden="true"></i>
+                                <span data-i18n="smartAccess.journeyTitle">Active Application Journey</span>
+                            </h3>
+                            <div id="journeyContent"></div>
+                        </section>
+
+                        <section class="context-section" id="documentsSection" hidden>
+                            <h3>
+                                <i class="fa-solid fa-file-lines" aria-hidden="true"></i>
+                                <span data-i18n="smartAccess.documentsTitle">Required Documents</span>
+                            </h3>
+                            <div id="documentsContent" class="smart-saved-list"></div>
+                        </section>
+
+                        <section class="context-section" id="savedServicesSection">
+                            <h3>
+                                <i class="fa-solid fa-bookmark" aria-hidden="true"></i>
+                                <span data-i18n="smartAccess.savedTitle">Saved Services</span>
+                            </h3>
+                            <div id="savedServicesContent" class="smart-saved-list"></div>
+                        </section>
+
+                        <section class="context-section" id="quickShortcutsSection">
+                            <h3>
+                                <i class="fa-solid fa-bolt" aria-hidden="true"></i>
+                                <span data-i18n="smartAccess.quickServicesTitle">Quick Service Shortcuts</span>
+                            </h3>
+                            <div id="quickShortcutsContent" class="smart-shortcuts-list"></div>
+                        </section>
+                    </div>
+                </aside>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- ======================================
+         05. MODALS & OVERLAYS
+    ======================================= -->
+
+    <!-- Search Modal (Ctrl + K) -->
+    <div class="modal-backdrop" id="searchModal" role="dialog" aria-modal="true" aria-labelledby="searchModalTitle" hidden>
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h2 id="searchModalTitle" data-i18n="sidebar.searchChats">Search chats</h2>
+                <button type="button" class="icon-button" data-modal-close aria-label="Close">
+                    <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <input
+                    type="search"
+                    id="commandSearchInput"
+                    class="form-input"
+                    data-autofocus
+                    data-i18n-placeholder="sidebar.searchPlaceholder"
+                    placeholder="Search conversations...">
+                <div class="search-results-list" id="commandSearchResults"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings & Accessibility Modal -->
+    <div class="modal-backdrop" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle" hidden>
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h2 id="settingsModalTitle" data-i18n="modals.settingsTitle">Settings &amp; Accessibility</h2>
+                <button type="button" class="icon-button" data-modal-close aria-label="Close">
+                    <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="form-field">
+                    <label class="form-label" for="settingsLangSelect" data-i18n="modals.languageLabel">Interface &amp; Assistant Language</label>
+                    <select id="settingsLangSelect" class="form-select">
+                        <option value="en">English</option>
+                        <option value="si">සිංහල (Sinhala)</option>
+                        <option value="ta">தமிழ் (Tamil)</option>
+                    </select>
+                </div>
+
+                <label class="toggle-row">
+                    <span class="toggle-row__label" data-i18n="modals.highContrastLabel">High contrast borders &amp; text</span>
+                    <input type="checkbox" class="toggle-switch" id="toggleHighContrast">
+                </label>
+
+                <label class="toggle-row">
+                    <span class="toggle-row__label" data-i18n="modals.fontScaleLabel">Larger readable text</span>
+                    <input type="checkbox" class="toggle-switch" id="toggleFontScale">
+                </label>
+
+                <label class="toggle-row">
+                    <span class="toggle-row__label" data-i18n="modals.reducedMotionLabel">Reduce interface animations</span>
+                    <input type="checkbox" class="toggle-switch" id="toggleReducedMotion">
+                </label>
+
+                <div class="form-field">
+                    <label class="form-label" for="customInstructionsInput" data-i18n="modals.customInstructionsLabel">Custom guidance focus (local only)</label>
+                    <textarea
+                        id="customInstructionsInput"
+                        class="form-textarea"
+                        rows="2"
+                        maxlength="300"
+                        data-i18n-placeholder="modals.customInstructionsPlaceholder"
+                        placeholder="e.g., Prefer brief bullet points..."></textarea>
+                </div>
+
+                <div class="toggle-row">
+                    <span class="toggle-row__label" data-i18n="modals.clearDataLabel">Clear all local demo data</span>
+                    <button type="button" class="btn btn--danger btn--sm" id="clearAllDataBtn" data-i18n="modals.clearDataButton">Clear local data</button>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn--primary" data-modal-close data-i18n="modals.close">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- About & Privacy Modal -->
+    <div class="modal-backdrop" id="aboutModal" role="dialog" aria-modal="true" aria-labelledby="aboutModalTitle" hidden>
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h2 id="aboutModalTitle" data-i18n="modals.aboutTitle">About Hari Maga AI &amp; Privacy</h2>
+                <button type="button" class="icon-button" data-modal-close aria-label="Close">
+                    <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p class="notice-card__text" style="font-size: 0.9rem; color: var(--color-text-primary);" data-i18n="modals.aboutBody">
+                    Hari Maga AI is an independent Sri Lankan public-service guidance frontend demonstration.
+                </p>
+                <div class="notice-card notice-card--info">
+                    <i class="fa-solid fa-circle-info notice-card__icon" aria-hidden="true"></i>
+                    <div class="notice-card__content">
+                        <strong class="notice-card__title">Local Demonstration Storage</strong>
+                        <p class="notice-card__text">
+                            Do not enter sensitive passwords, bank PINs, or confidential identity numbers. Uploaded files stay only in memory during your current browser session and are never uploaded.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn--primary" data-modal-close data-i18n="modals.close">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Service Details Modal -->
+    <div class="modal-backdrop" id="serviceDetailsModal" role="dialog" aria-modal="true" aria-labelledby="serviceDetailsTitle" hidden>
+        <div class="modal-dialog modal-dialog--lg">
+            <div class="modal-header">
+                <div>
+                    <h2 id="serviceDetailsTitle">Service Details</h2>
+                    <p class="modal-subtitle" id="serviceDetailsSubtitle"></p>
+                </div>
+                <button type="button" class="icon-button" data-modal-close aria-label="Close">
+                    <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="serviceDetailsBody"></div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn--secondary" data-modal-close data-i18n="modals.close">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Camera Modal -->
+    <div class="modal-backdrop" id="cameraModal" role="dialog" aria-modal="true" aria-labelledby="cameraModalTitle" hidden>
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <div>
+                    <h2 id="cameraModalTitle" data-i18n="camera.title">Capture Document Photo</h2>
+                    <p class="modal-subtitle" data-i18n="camera.subtitle">Captured images stay in your browser session only.</p>
+                </div>
+                <button type="button" class="icon-button" data-modal-close aria-label="Close">
+                    <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="camera-stage" id="cameraStage">
+                    <video id="cameraVideo" autoplay playsinline muted></video>
+                    <img id="cameraPreviewImg" alt="Captured document preview" hidden>
+                    <canvas id="cameraCanvas" hidden></canvas>
+                    <div class="camera-fallback" id="cameraFallback" hidden>
+                        <i class="fa-solid fa-video-slash" aria-hidden="true"></i>
+                        <p id="cameraFallbackText"></p>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn--ghost" data-modal-close data-i18n="camera.cancel">Cancel</button>
+                <button type="button" class="btn btn--secondary" id="cameraRetakeBtn" hidden data-i18n="camera.retake">Retake</button>
+                <button type="button" class="btn btn--primary" id="cameraCaptureBtn" data-i18n="camera.capture">Capture photo</button>
+                <button type="button" class="btn btn--primary" id="cameraUseBtn" hidden data-i18n="camera.usePhoto">Attach photo</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Rename Conversation Modal -->
+    <div class="modal-backdrop" id="renameModal" role="dialog" aria-modal="true" aria-labelledby="renameModalTitle" hidden>
+        <div class="modal-dialog modal-dialog--sm">
+            <form id="renameForm">
+                <div class="modal-header">
+                    <h2 id="renameModalTitle" data-i18n="modals.renameTitle">Rename conversation</h2>
+                    <button type="button" class="icon-button" data-modal-close aria-label="Close">
+                        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="form-field">
+                        <label class="form-label" for="renameInput" data-i18n="modals.renameLabel">Conversation title</label>
+                        <input type="text" id="renameInput" class="form-input" maxlength="80" required data-autofocus>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn--ghost" data-modal-close data-i18n="modals.cancel">Cancel</button>
+                    <button type="submit" class="btn btn--primary" data-i18n="modals.confirm">Confirm</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Confirm Dialog Modal -->
+    <div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle" hidden>
+        <div class="modal-dialog modal-dialog--sm">
+            <div class="modal-header">
+                <h2 id="confirmModalTitle">Confirm</h2>
+                <button type="button" class="icon-button" data-modal-close aria-label="Close">
+                    <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p id="confirmModalMessage" class="notice-card__text" style="font-size: 0.9rem;"></p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn--ghost" data-modal-close data-i18n="modals.cancel">Cancel</button>
+                <button type="button" class="btn btn--danger" id="confirmModalAcceptBtn" data-i18n="modals.confirm">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Full-Screen Voice Mode Overlay -->
+    <div class="voice-overlay" id="voiceOverlay" role="dialog" aria-modal="true" aria-labelledby="voiceOverlayTitle" hidden>
+        <div class="voice-overlay__header">
+            <div class="voice-overlay__brand">
+                <strong id="voiceOverlayTitle" data-i18n="voice.title">Hari Maga Voice Mode</strong>
+                <small data-i18n="voice.subtitle">Frontend Speech Demonstration</small>
+            </div>
+
+            <div class="voice-overlay__header-actions">
+                <div class="voice-lang-select" role="group" aria-label="Voice language">
+                    <button type="button" class="voice-lang-btn is-active" data-voice-lang="en">EN</button>
+                    <button type="button" class="voice-lang-btn" data-voice-lang="si">සිං</button>
+                    <button type="button" class="voice-lang-btn" data-voice-lang="ta">தமி</button>
+                </div>
+                <button
+                    type="button"
+                    class="icon-button"
+                    id="voiceCloseBtn"
+                    data-i18n-aria="voice.close"
+                    aria-label="Exit voice mode">
+                    <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                </button>
+            </div>
+        </div>
+
+        <div class="voice-stage">
+            <div class="voice-visualizer" aria-hidden="true">
+                <div class="voice-ripple voice-ripple--one"></div>
+                <div class="voice-ripple voice-ripple--two"></div>
+                <div class="voice-core">
+                    <i class="fa-solid fa-microphone-lines"></i>
+                </div>
+            </div>
+
+            <div class="voice-waveform" aria-hidden="true">
+                <span class="voice-bar"></span>
+                <span class="voice-bar"></span>
+                <span class="voice-bar"></span>
+                <span class="voice-bar"></span>
+                <span class="voice-bar"></span>
+                <span class="voice-bar"></span>
+                <span class="voice-bar"></span>
+            </div>
+
+            <p class="voice-status-text" id="voiceStatusText" data-i18n="voice.idle">Tap the microphone to speak</p>
+
+            <div class="voice-transcript-box" id="voiceTranscriptBox" aria-live="polite">
+                <span data-i18n="voice.transcriptPlaceholder">Your live speech transcript will appear here...</span>
+            </div>
+        </div>
+
+        <div class="voice-controls">
+            <button type="button" class="voice-ctrl-btn" id="voiceMuteBtn" aria-label="Mute">
+                <i class="fa-solid fa-microphone-slash" aria-hidden="true"></i>
+            </button>
+            <button type="button" class="voice-ctrl-btn voice-ctrl-btn--primary" id="voiceMicActionBtn" aria-label="Start listening">
+                <i class="fa-solid fa-microphone" aria-hidden="true"></i>
+            </button>
+            <button type="button" class="voice-ctrl-btn voice-ctrl-btn--danger" id="voiceStopBtn" aria-label="Stop">
+                <i class="fa-solid fa-stop" aria-hidden="true"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Notifications & Screen Reader Announcer -->
+    <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="false"></div>
+    <div class="sr-only" id="srAnnouncer" role="status" aria-live="polite" aria-atomic="true"></div>
+
+    <script type="module" src="scripts/core/app.js"></script>
+</body>
+
+</html>

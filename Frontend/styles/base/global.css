@@ -4,6 +4,36 @@
    File: styles/base/global.css
    ========================================================= */
 
+/* Progressive View Transition & Anti-Flash Shell Reservation */
+@view-transition {
+    navigation: auto;
+}
+
+#site-header,
+#header-container {
+    position: sticky;
+    top: 0;
+    z-index: var(--z-header);
+    display: block;
+    min-height: var(--header-height);
+    background-color: var(--hm-surface);
+    border-bottom: 1px solid var(--hm-border);
+}
+
+#site-footer,
+#footer-container {
+    display: block;
+    min-height: 280px;
+}
+
+html.hm-i18n-pending [data-i18n] {
+    opacity: 0;
+}
+
+[data-i18n] {
+    transition: opacity 120ms ease;
+}
+
 .container {
     width: min(var(--container-width), calc(100% - 2rem));
     margin-inline: auto;
@@ -17,6 +47,12 @@
 
 .page-main {
     flex: 1 0 auto;
+    animation: hmPageEnter 180ms ease;
+}
+
+@keyframes hmPageEnter {
+    from { opacity: 0.94; }
+    to { opacity: 1; }
 }
 
 .section {
@@ -211,5 +247,12 @@ textarea:focus-visible,
 
     .container {
         width: min(var(--container-width), calc(100% - 1.5rem));
+    }
+}
+
+@media (max-width: 640px) {
+    #site-header,
+    #header-container {
+        min-height: var(--header-height-mobile);
     }
 }

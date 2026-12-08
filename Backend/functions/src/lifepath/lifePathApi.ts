@@ -14,6 +14,7 @@ import {
   createLiveSyntheticLifePathClassifier,
   createSyntheticNaturalLanguageLifePathClassifier,
   parseLifePathFixtureRequest,
+  requireApprovedLiveFixture,
 } from "./lifePathClassifier";
 import {
   reserveLifePathLiveAttempt,
@@ -32,6 +33,9 @@ const LIMIT = 12;
 
 // Default simulation; live mode requires a separate server-only opt-in.
 const simulatedIntents = Object.freeze({
+  en_both_records_missing: "passport_after_both_records_missing",
+  en_small_business: "small_business_preparation",
+  en_education_assistance: "education_assistance_preparation",
   en_nic_loss: "passport_after_nic_loss",
   en_birth_missing: "passport_after_birth_record_missing",
   en_ambiguous: "unknown",
@@ -104,6 +108,7 @@ export const planLifePath = onCall({
   const {fixtureId} = parseLifePathFixtureRequest(request.data);
   const classificationMode = resolveLifePathApiMode(uid, process.env);
   if (classificationMode === "live") {
+    requireApprovedLiveFixture({fixtureId});
     await db.runTransaction(async (transaction) => {
       if (await authorize(request, transaction) !== uid ||
         resolveLifePathApiMode(uid, process.env) !== "live") {

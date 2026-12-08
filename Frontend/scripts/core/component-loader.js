@@ -1,53 +1,131 @@
+/**
+ * HARI MAGA | RIGHT PATH
+ * Shared HTML Component Loader, Session Cache & Relative Link Rewriter
+ * File: scripts/core/component-loader.js
+ */
+
 import { resolveRootUrl } from "./config.js";
 
-const TAGS = new Set("span a header aside li h3 section img label nav i button ul div h2 small option select p footer strong".split(" "));
-const ATTRS = new Set("src type value href data-hm-href class alt role height hidden aria-checked aria-labelledby width data-theme-choice aria-modal data-nav-id aria-hidden aria-haspopup aria-label aria-expanded for title data-hm-action data-textsize-choice data-hm-src data-i18n id aria-controls".split(" "));
-const COMPONENTS = new Set(["components/header.html", "components/footer.html", "components/notification-panel.html", "components/accessibility-panel.html"]);
+const COMP_CACHE_PREFIX = "hm_comp_v3_";
+const memoryCache = new Map();
 
-// Copy only the known static component vocabulary; never inject fetched HTML directly.
-export function parseComponent(html) {
-    const template = document.createElement("template");
-    template.innerHTML = html;
-    function copy(node) {
-        if (node.nodeType === 3) return document.createTextNode(node.textContent);
-        if (node.nodeType === 8) return null;
-        if (node.nodeType !== 1 || node.namespaceURI !== "http://www.w3.org/1999/xhtml" || !TAGS.has(node.localName)) throw new Error("Unexpected component element");
-        const el = document.createElement(node.localName);
-        for (const attr of node.attributes) {
-            if (!ATTRS.has(attr.name)) throw new Error("Unexpected component attribute");
-            if (["href", "src", "data-hm-href", "data-hm-src"].includes(attr.name)) continue;
-            el.setAttribute(attr.name, attr.value);
+/**
+ * Rewrites [data-hm-href] and [data-hm-src] attributes inside injected fragments
+ * so links and assets work reliably from any nested page path.
+ */
+function rewriteFragmentUrls(container) {
+    container.querySelectorAll("[data-hm-href]").forEach((el) => {
+        const target = el.getAttribute("data-hm-href");
+        if (target) {
+            el.setAttribute("href", resolveRootUrl(target));
         }
-        for (const attr of ["href", "src"]) {
-            const raw = node.getAttribute("data-hm-" + attr) ?? node.getAttribute(attr);
-            if (raw === null) continue;
-            if (attr === "href" && /^#[A-Za-z0-9_-]+$/.test(raw)) el.setAttribute(attr, raw);
-            else el.setAttribute(attr, resolveRootUrl(raw));
+    });
+
+    container.querySelectorAll("[data-hm-src]").forEach((el) => {
+        const target = el.getAttribute("data-hm-src");
+        if (target) {
+            el.setAttribute("src", resolveRootUrl(target));
         }
-        for (const child of node.childNodes) { const next = copy(child); if (next) el.append(next); }
-        return el;
+    });
+
+    const signInLink = container.querySelector("#hmSignInLink");
+    if (signInLink) {
+        signInLink.dataset.profileHref = resolveRootUrl("pages/digital-profile.html");
     }
-    const fragment = document.createDocumentFragment();
-    for (const node of template.content.childNodes) { const next = copy(node); if (next) fragment.append(next); }
-    const signIn = fragment.querySelector("#hmSignInLink");
-    if (signIn) signIn.dataset.profileHref = resolveRootUrl("pages/digital-profile.html");
-    return fragment;
 }
-async function fetchComponent(componentPath) {
-    if (!COMPONENTS.has(componentPath)) throw new Error("Unknown component");
-    const res = await fetch(resolveRootUrl(componentPath), { credentials: "omit", redirect: "error" });
-    if (!res.ok) throw new Error("Component unavailable: " + componentPath);
+
+function readCachedFragment(cacheKey) {
+    if (memoryCache.has(cacheKey)) return memoryCache.get(cacheKey);
+    try {
+        const stored = window.sessionStorage.getItem(COMP_CACHE_PREFIX + cacheKey);
+        if (stored) {
+            memoryCache.set(cacheKey, stored);
+            return stored;
+        }
+    } catch {
+        // Ignore sessionStorage restrictions
+    }
+    return null;
+}
+
+function writeCachedFragment(cacheKey, html) {
+    memoryCache.set(cacheKey, html);
+    try {
+        window.sessionStorage.setItem(COMP_CACHE_PREFIX + cacheKey, html);
+    } catch {
+        // Ignore storage quota restrictions
+    }
+}
+
+async function fetchComponentHtml(componentPath, cacheKey) {
+    const cached = readCachedFragment(cacheKey);
+    if (cached) return cached;
+
+    const url = resolveRootUrl(componentPath);
+    const res = await fetch(url);
+    if (!res.ok) {
+        throw new Error(`Unable to load component: ${componentPath}`);
+    }
     const html = await res.text();
-    if (html.length > 65536) throw new Error("Component too large");
-    return parseComponent(html);
+    writeCachedFragment(cacheKey, html);
+    return html;
 }
+
 export async function mountSharedComponents() {
-    const header = document.getElementById("site-header") || document.getElementById("header-container");
-    const footer = document.getElementById("site-footer") || document.getElementById("footer-container");
+    window.__HM_PREPAINT__?.disconnectObserver?.();
+
+    const headerMount = document.getElementById("site-header") || document.getElementById("header-container");
+    const footerMount = document.getElementById("site-footer") || document.getElementById("footer-container");
+
     const tasks = [];
-    if (header) tasks.push(fetchComponent("components/header.html").then(f => header.replaceChildren(f)));
-    if (footer) tasks.push(fetchComponent("components/footer.html").then(f => footer.replaceChildren(f)));
-    if (!document.getElementById("hmNotifDrawer")) tasks.push(fetchComponent("components/notification-panel.html").then(f => document.body.append(f)));
-    if (!document.getElementById("hmA11yBackdrop")) tasks.push(fetchComponent("components/accessibility-panel.html").then(f => document.body.append(f)));
+
+    if (headerMount) {
+        if (headerMount.dataset.hmPreMounted === "true" && headerMount.children.length > 0) {
+            rewriteFragmentUrls(headerMount);
+        } else {
+            tasks.push(
+                fetchComponentHtml("components/header.html", "header").then((html) => {
+                    headerMount.innerHTML = html;
+                    rewriteFragmentUrls(headerMount);
+                })
+            );
+        }
+    }
+
+    if (footerMount) {
+        if (footerMount.dataset.hmPreMounted === "true" && footerMount.children.length > 0) {
+            rewriteFragmentUrls(footerMount);
+        } else {
+            tasks.push(
+                fetchComponentHtml("components/footer.html", "footer").then((html) => {
+                    footerMount.innerHTML = html;
+                    rewriteFragmentUrls(footerMount);
+                })
+            );
+        }
+    }
+
+    if (!document.getElementById("hmNotifDrawer")) {
+        tasks.push(
+            fetchComponentHtml("components/notification-panel.html", "notif").then((html) => {
+                if (!document.getElementById("hmNotifDrawer")) {
+                    document.body.insertAdjacentHTML("beforeend", html);
+                    const drawer = document.getElementById("hmNotifDrawer");
+                    if (drawer) rewriteFragmentUrls(drawer);
+                }
+            })
+        );
+    }
+
+    if (!document.getElementById("hmA11yBackdrop")) {
+        tasks.push(
+            fetchComponentHtml("components/accessibility-panel.html", "a11y").then((html) => {
+                if (!document.getElementById("hmA11yBackdrop")) {
+                    document.body.insertAdjacentHTML("beforeend", html);
+                }
+            })
+        );
+    }
+
     await Promise.all(tasks);
 }

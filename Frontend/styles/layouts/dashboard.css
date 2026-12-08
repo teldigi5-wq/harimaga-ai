@@ -199,3 +199,51 @@
         grid-template-columns: minmax(0, 1fr);
     }
 }
+
+/* Department review desk: scoped to the existing officer portal. */
+.hm-officer-page .hm-officer-heading,.hm-officer-page .hm-officer-metrics{display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+.hm-officer-page .hm-officer-heading{justify-content:space-between}
+.hm-officer-page .hm-officer-pill{border:1px solid var(--hm-border);border-radius:2rem;padding:.4rem .8rem;font-size:.85rem}
+.hm-officer-page .hm-officer-metrics>*{flex:1;min-width:8rem}
+.hm-officer-page .hm-officer-columns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);gap:1.25rem;margin-top:1rem}
+.hm-officer-page .hm-officer-columns>section{min-width:0}
+.hm-officer-page .hm-officer-columns h4{margin-bottom:.75rem}
+.hm-officer-page .hm-officer-columns select{width:100%;margin-bottom:.75rem}
+.hm-officer-page .hm-officer-inbox{display:grid;gap:.5rem;max-height:28rem;overflow:auto}
+.hm-officer-page .hm-officer-inbox-item{display:grid;gap:.3rem;text-align:left;padding:.85rem;border:1px solid var(--hm-border);border-radius:.65rem;background:var(--hm-surface);color:inherit;overflow-wrap:anywhere}
+.hm-officer-page .hm-officer-inbox-item[aria-pressed=true]{border:2px solid #3157D5}
+.hm-officer-page .hm-officer-inbox-item strong{text-transform:capitalize}
+.hm-officer-page .hm-officer-inbox-item span,.hm-officer-page .hm-officer-inbox-item small{font-size:.8rem}
+.hm-officer-page .hm-officer-details{padding:1rem;border:1px solid var(--hm-border);border-radius:.75rem;overflow-wrap:anywhere}
+.hm-officer-page .hm-officer-details dl{display:grid;grid-template-columns:minmax(6rem,1fr) minmax(0,2fr);gap:.5rem;margin-bottom:1rem}
+.hm-officer-page .hm-officer-details dt{font-weight:600}
+.hm-officer-page .hm-officer-details dd{margin:0}
+.hm-officer-page .hm-officer-details ul{padding-left:1.2rem}
+.hm-officer-page .hm-officer-confirm,.hm-officer-page #remoteOfficerChecks label{display:block;padding:.75rem;margin:.5rem 0;border:1px solid var(--hm-border);border-radius:.5rem}
+.hm-officer-page #remoteOfficerStart,.hm-officer-page #remoteOfficerCorrect,.hm-officer-page #remoteOfficerComplete{margin-top:.65rem;white-space:normal;width:100%}
+.hm-officer-page #remoteOfficerChecks{margin-top:1rem;min-width:0;border:0;padding:0}
+.hm-officer-page #remoteOfficerChecks legend{font-weight:600}
+@media(max-width:760px){.hm-officer-page .hm-officer-columns{grid-template-columns:minmax(0,1fr)}.hm-officer-page .hm-officer-details dl{grid-template-columns:1fr}.hm-officer-page .hm-officer-inbox{max-height:18rem}}
+
+
+/* Citizen workspace: contain long IDs and make mobile actions usable. */
+.dash-panel, .dash-kpi-card, .dash-sidebar, .dash-table-wrap { min-width: 0; max-width: 100%; }
+.dash-panel, .dash-kpi-card { overflow-wrap: anywhere; }
+.dash-nav-btn { min-height: 44px; }
+.dash-table-wrap { overscroll-behavior-x: contain; }
+body[data-page="payments"] .hm-demo-payment-metrics { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.hm-demo-payment-card { display: flex; flex-direction: column; gap: 0.65rem; min-width: 0; overflow-wrap: anywhere; }
+.hm-demo-payment-card .btn { align-self: flex-start; min-height: 44px; max-width: 100%; white-space: normal; text-align: center; }
+.hm-demo-payment-card .form-select { min-width: 0; max-width: 100%; }
+.hm-demo-payment-card .svc-guide-check { min-height: 44px; cursor: pointer; }
+@media(max-width: 560px){
+ .dash-shell { gap: 0.85rem; padding-block: 0.85rem 2rem; }
+ .dash-main { gap: 0.85rem; }
+ .dash-sidebar, .dash-panel { padding: 0.9rem; }
+ .dash-hero-bar { padding: 1rem; }
+ .dash-nav { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+ .dash-nav-btn { width: 100%; min-width: 0; padding: 0.6rem; overflow-wrap: anywhere; }
+ .dash-nav-label { gap: 0.4rem; }
+ .hm-demo-payment-card .btn { width: 100%; align-self: stretch; }
+ .hm-demo-payment-metrics .dash-kpi-card { padding: 0.75rem; }
+}

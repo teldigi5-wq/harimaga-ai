@@ -1,3 +1,224 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Independent student prototype; no official government transactions."><title>Citizen dashboard | HARIMAGA AI</title><link rel="stylesheet" href="../../styles/main.css"><link rel="stylesheet" href="../../styles/layouts/dashboard.css"><script type="module" src="../../scripts/pages/dashboard.js"></script></head>
-<body data-page="dashboard"><main id="main-content" class="container dash-shell"><aside class="dash-sidebar"><a href="../../index.html">HARIMAGA AI — Home</a><nav class="dash-nav" aria-label="Citizen navigation"><a class="dash-nav-btn is-active" aria-current="page" href="../dashboard/index.html">Citizen dashboard</a><a class="dash-nav-btn" href="../services/index.html">Service discovery</a><a class="dash-nav-btn" href="../applications/index.html">Applications</a><a class="dash-nav-btn" href="../appointments/index.html">Appointments</a><a class="dash-nav-btn" href="../portal/citizen.html">Citizen workspace</a><a class="dash-nav-btn" href="../ai-assistance/index.html">LifePath AI</a><a class="dash-nav-btn" href="../digital-wallet.html">Digital wallet</a><a class="dash-nav-btn" href="../digital-profile.html">Account profile</a><a class="dash-nav-btn" href="../notifications/index.html">Milestone notifications</a></nav><button class="btn btn-outline" id="portalSignOut" type="button" disabled>Sign out</button></aside><div class="dash-main"><header class="dash-hero-bar"><div><h1>Citizen dashboard</h1><p>Access supported project workflows after session verification.</p></div></header><section class="dash-panel"><h2>Independent student prototype</h2><p>Not an official government website or transaction service. Fictional records only. Do not enter real personal information.</p><p lang="si">මෙය ස්වාධීන ශිෂ්‍ය ව්‍යාපෘතියකි. සැබෑ පෞද්ගලික තොරතුරු ඇතුළත් නොකරන්න.</p><p lang="ta">இது ஒரு சுயாதீன மாணவர் முன்மாதிரி. உண்மையான தனிப்பட்ட தகவல்களை உள்ளிட வேண்டாம்.</p><p id="portalStatus" role="status" aria-live="polite">Checking your project session. Controls remain locked until verified.</p><a id="portalLogin" class="btn btn-primary" href="../authentication/signin.html">Return to project account sign-in</a></section><section id="portalContent" data-role="citizen" hidden><section class="dash-panel"><h2>Available prototype workflows</h2><p>Use the connected workspace to load your server-confirmed data. No account totals, profile data or notifications are shown until requested through supported operations.</p><nav class="dash-nav" aria-label="Prototype workflows"><a class="dash-nav-btn" href="../services/index.html">Browse service registry</a><a class="dash-nav-btn" href="../portal/citizen.html">Document readiness and internal submission</a><a class="dash-nav-btn" href="../applications/index.html">Application status and milestone notifications</a><a class="dash-nav-btn" href="../appointments/index.html">Demo appointments and queue</a></nav></section></section></div></main></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#092B55" />
+    <script src="../../scripts/core/prepaint.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=DM+Sans:wght@500;600;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" />
+    <meta name="description" content="Hari Maga Citizen Dashboard — Unified overview of profile, security, applications, digital wallet, payments, appointments, and notifications." />
+    <title>Citizen Dashboard | Hari Maga</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+    <link rel="stylesheet" href="../../styles/main.css" />
+    <link rel="stylesheet" href="../../styles/layouts/dashboard.css" />
+    <script type="module" src="../../scripts/pages/dashboard.js"></script>
+</head>
+<body data-page="dashboard">
+    <div id="site-header"></div>
+
+    <main id="main-content" class="page-main">
+        <div class="container dash-shell">
+            <aside class="dash-sidebar" aria-label="Citizen Dashboard Navigation">
+                <div class="portal-pill">
+                    <i class="fa-solid fa-link-slash" aria-hidden="true"></i>
+                    <span id="dashAccountState">Checking account…</span>
+                </div>
+
+                <nav class="dash-nav">
+                    <a href="index.html" class="dash-nav-btn is-active"><span class="dash-nav-label"><i class="fa-solid fa-gauge-high" aria-hidden="true"></i> Dashboard Overview</span></a>
+                    <a href="../digital-profile.html" class="dash-nav-btn"><span class="dash-nav-label"><i class="fa-solid fa-id-card" aria-hidden="true"></i> Digital Profile</span></a>
+                    <a href="../digital-wallet.html" class="dash-nav-btn"><span class="dash-nav-label"><i class="fa-solid fa-wallet" aria-hidden="true"></i> Digital Wallet</span></a>
+                    <a href="../applications/index.html" class="dash-nav-btn"><span class="dash-nav-label"><i class="fa-solid fa-file-signature" aria-hidden="true"></i> Applications</span></a>
+                    <a href="../appointments/index.html" class="dash-nav-btn"><span class="dash-nav-label"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i> Appointments</span></a>
+                    <a href="../payments/index.html" class="dash-nav-btn"><span class="dash-nav-label"><i class="fa-solid fa-credit-card" aria-hidden="true"></i> Payments</span></a>
+                    <a href="../notifications/index.html" class="dash-nav-btn"><span class="dash-nav-label"><i class="fa-regular fa-bell" aria-hidden="true"></i> Notifications</span></a>
+                    <a href="../authentication/security.html" class="dash-nav-btn"><span class="dash-nav-label"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Account Security</span></a>
+                </nav>
+
+                <div class="more-menu-divider"></div>
+                <a href="../authentication/signin.html" id="dashSignIn" class="btn btn-primary btn-sm w-full">Sign In</a>
+                <button type="button" id="dashSignOut" class="btn btn-primary btn-sm w-full" disabled hidden>Sign Out</button>
+                <a href="../services/index.html" class="btn btn-outline btn-sm w-full">Browse Services</a>
+            </aside>
+
+            <div class="dash-main">
+                <header class="dash-hero-bar">
+                    <div>
+                        <h1>Citizen Portal Dashboard</h1>
+                        <p>Central overview of your citizen profile, security posture, applications, wallet documents, payments, and appointments.</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <a href="../services/index.html" class="btn btn-sm hm-hero-btn-light">Find a Service</a>
+                        <a href="../emergency/index.html" class="btn btn-danger btn-sm">Emergency Services</a>
+                    </div>
+                </header>
+
+                <!-- Important Alerts -->
+                <div class="alert alert-info" role="status">
+                    <div class="alert-icon"><i class="fa-solid fa-circle-info" aria-hidden="true"></i></div>
+                    <div class="alert-content">
+                        <strong class="alert-title">Independent student prototype</strong>
+                        <p class="alert-message" id="dashSessionStatus">Checking your project account. No official transactions or real personal data.</p>
+                    </div>
+                </div>
+
+                <!-- KPIs -->
+                <div class="dash-kpi-grid">
+                    <div class="dash-kpi-card">
+                        <small>Active Applications</small>
+                        <strong id="dashApplicationsCount">—</strong>
+                    </div>
+                    <div class="dash-kpi-card">
+                        <small>Wallet Documents</small>
+                        <strong id="dashWalletCount">—</strong>
+                    </div>
+                    <div class="dash-kpi-card">
+                        <small>Upcoming Appointments</small>
+                        <strong id="dashAppointmentsCount">—</strong>
+                    </div>
+                    <div class="dash-kpi-card">
+                        <small>Unread Notifications</small>
+                        <strong id="dashNotificationsCount">—</strong>
+                    </div>
+                </div>
+
+                <!-- Profile Overview & Account Security Overview -->
+                <div class="hm-grid-2">
+                    <section class="dash-panel" aria-labelledby="dashProfileHeading">
+                        <div class="dash-panel-header">
+                            <h2 id="dashProfileHeading" class="dash-panel-title"><i class="fa-solid fa-user-shield" aria-hidden="true"></i> Profile Overview</h2>
+                            <span class="unverified-pill" id="dashProfileState">Not verified</span>
+                        </div>
+                        <div class="empty-state">
+                            <div class="empty-state-icon"><i class="fa-solid fa-id-card" aria-hidden="true"></i></div>
+                            <h3 id="dashProfileTitle">Checking account…</h3>
+                            <p id="dashProfileMessage">Your project account is separate from any government identity record.</p>
+                            <div class="flex flex-wrap gap-2">
+                                <a href="../digital-profile.html" class="btn btn-primary btn-sm">Open Profile Screen</a>
+                                <a href="../authentication/signin.html" class="btn btn-outline btn-sm">Sign In Screen</a>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="dash-panel" aria-labelledby="dashSecurityHeading">
+                        <div class="dash-panel-header">
+                            <h2 id="dashSecurityHeading" class="dash-panel-title"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Account Security Overview</h2>
+                            <span class="unverified-pill">MFA Unavailable</span>
+                        </div>
+                        <div class="flex flex-col gap-3 text-sm mb-4">
+                            <div class="flex justify-between items-center">
+                                <span class="text-muted">Multi-Factor Authentication</span>
+                                <span class="unverified-pill">Not Configured</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-muted">Active Sessions &amp; Devices</span>
+                                <strong id="dashSessionCount">—</strong>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-muted">Suspicious Login Alerts</span>
+                                <strong>Unavailable</strong>
+                            </div>
+                        </div>
+                        <a href="../authentication/security.html" class="btn btn-outline btn-sm">Manage Account Security</a>
+                    </section>
+                </div>
+
+                <!-- Government Service Shortcuts -->
+                <section class="dash-panel" aria-labelledby="dashShortcutsHeading">
+                    <div class="dash-panel-header">
+                        <h2 id="dashShortcutsHeading" class="dash-panel-title"><i class="fa-solid fa-compass" aria-hidden="true"></i> Government Service Shortcuts</h2>
+                        <a href="../services/index.html" class="btn btn-outline btn-sm">All Services</a>
+                    </div>
+                    <div id="dashServiceShortcuts" class="hm-grid-4"></div>
+                </section>
+
+                <section class="dash-panel" id="dashRemotePanel" aria-labelledby="dashRemoteHeading" hidden>
+                    <div class="dash-panel-header">
+                        <h2 class="dash-panel-title" id="dashRemoteHeading"><i class="fa-solid fa-file-signature" aria-hidden="true"></i> <span id="dashRemoteHeadingText">My Remote Requests</span></h2>
+                        <a id="dashRemoteLink" href="../services/index.html?mode=remote" class="btn btn-outline btn-sm">Services from Home</a>
+                    </div>
+                    <p id="dashRemoteStatus" role="status">Sign in to see sample requests.</p>
+                    <div id="dashRemoteRequests" class="hm-grid-2 mt-3"></div>
+                    <p id="dashRemoteDisclaimer" class="text-sm text-muted mt-3">Local demonstration only. No official requests or documents are issued.</p>
+                </section>
+
+                <!-- Applications, Wallet, Payments, Appointments -->
+                <div class="hm-grid-2">
+                    <section class="dash-panel">
+                        <div class="dash-panel-header">
+                            <h2 class="dash-panel-title"><i class="fa-solid fa-file-signature" aria-hidden="true"></i> Application Overview</h2>
+                            <a href="../applications/index.html" class="btn btn-outline btn-sm">Open Tracker</a>
+                        </div>
+                        <div class="empty-state">
+                            <p id="dashApplicationSummary">Sign in to load your internal applications.</p>
+                            <a href="../applications/index.html" class="btn btn-primary btn-sm">Go to Applications</a>
+                        </div>
+                    </section>
+
+                    <section class="dash-panel">
+                        <div class="dash-panel-header">
+                            <h2 class="dash-panel-title"><i class="fa-solid fa-wallet" aria-hidden="true"></i> Document Wallet Access</h2>
+                            <a href="../digital-wallet.html" class="btn btn-outline btn-sm">Open Wallet</a>
+                        </div>
+                        <div class="empty-state">
+                            <p>Officially issued documents are not connected. Use the document workspace for supported project documents.</p>
+                            <a href="../digital-wallet.html" class="btn btn-primary btn-sm">Open Digital Wallet</a>
+                        </div>
+                    </section>
+
+                    <section class="dash-panel">
+                        <div class="dash-panel-header">
+                            <h2 class="dash-panel-title"><i class="fa-solid fa-credit-card" aria-hidden="true"></i> Payment History Access</h2>
+                            <a href="../payments/index.html" class="btn btn-outline btn-sm">Open Payments</a>
+                        </div>
+                        <div class="empty-state">
+                            <p id="dashPaymentSummary">No government payment transactions recorded. Official payment gateway connection is required for real receipts and refunds.</p>
+                            <a href="../payments/index.html" class="btn btn-outline btn-sm">Payment Management</a>
+                        </div>
+                    </section>
+
+                    <section class="dash-panel">
+                        <div class="dash-panel-header">
+                            <h2 class="dash-panel-title"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i> Appointment Overview</h2>
+                            <a href="../appointments/index.html" class="btn btn-outline btn-sm">Manage Queue</a>
+                        </div>
+                        <div class="empty-state">
+                            <p id="dashAppointmentSummary">Sign in to check your demo appointment.</p>
+                            <a href="../appointments/index.html" class="btn btn-outline btn-sm">Open Appointments</a>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- Notifications & Recent Activities -->
+                <div class="hm-grid-2">
+                    <section class="dash-panel">
+                        <div class="dash-panel-header">
+                            <h2 class="dash-panel-title"><i class="fa-regular fa-bell" aria-hidden="true"></i> Notification Center</h2>
+                            <a href="../notifications/index.html" class="btn btn-outline btn-sm">All Notifications</a>
+                        </div>
+                        <div class="empty-state">
+                            <p>Open the Notification Center. External delivery and unread totals are not available.</p>
+                        </div>
+                    </section>
+
+                    <section class="dash-panel">
+                        <div class="dash-panel-header">
+                            <h2 class="dash-panel-title"><i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i> Recent Activities</h2>
+                            <a href="../feedback/index.html" class="btn btn-outline btn-sm">Feedback &amp; Complaints</a>
+                        </div>
+                        <div class="empty-state">
+                            <p>No citizen portal activity events recorded in this session.</p>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="site-footer"></div>
+</body>
+</html>

@@ -1,21 +1,162 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Independent student prototype; no official government transactions."><title>Demo appointments and queue | HARIMAGA AI</title><link rel="stylesheet" href="../../styles/main.css"><link rel="stylesheet" href="../../styles/layouts/dashboard.css"><script type="module" src="../../scripts/pages/appointments.js"></script></head>
-<body data-page="appointments"><main id="main-content" class="container dash-shell"><aside class="dash-sidebar"><a href="../../index.html">HARIMAGA AI — Home</a><nav class="dash-nav" aria-label="Citizen navigation"><a class="dash-nav-btn" href="../dashboard/index.html">Citizen dashboard</a><a class="dash-nav-btn" href="../services/index.html">Service discovery</a><a class="dash-nav-btn" href="../applications/index.html">Applications</a><a class="dash-nav-btn is-active" aria-current="page" href="../appointments/index.html">Appointments</a><a class="dash-nav-btn" href="../portal/citizen.html">Citizen workspace</a></nav><button class="btn btn-outline" id="portalSignOut" type="button" disabled>Sign out</button></aside><div class="dash-main"><header class="dash-hero-bar"><div><h1>Demo appointments and queue</h1><p>Reserve and manage synthetic appointments through the existing backend.</p></div></header><section class="dash-panel"><h2>Independent student prototype</h2><p>Not an official government website or transaction service. Fictional records only. Do not enter real personal information.</p><p lang="si">මෙය ස්වාධීන ශිෂ්‍ය ව්‍යාපෘතියකි. සැබෑ පෞද්ගලික තොරතුරු ඇතුළත් නොකරන්න.</p><p lang="ta">இது ஒரு சுயாதீன மாணவர் முன்மாதிரி. உண்மையான தனிப்பட்ட தகவல்களை உள்ளிட வேண்டாம்.</p><p id="portalStatus" role="status" aria-live="polite">Checking your project session. Controls remain locked until verified.</p><a id="portalLogin" class="btn btn-primary" href="../authentication/signin.html">Return to project account sign-in</a></section><section id="portalContent" data-role="citizen" hidden><article class="dash-panel">
-<h2 class="dash-panel-title">Smart Access — Demo appointments</h2>
-<p>New ordinary passport prototype only. Select an owned submitted application. These are synthetic appointment slots, not government office hours or official bookings.</p>
-<button class="btn btn-primary btn-sm" disabled="" id="smartLoad" style="margin-block:0.35rem;white-space:normal;" type="button">Load my applications and demo slots</button>
-<button class="btn btn-primary btn-sm" disabled="" id="smartRead" style="margin-block:0.35rem;white-space:normal;" type="button">Read my appointment</button>
-<label for="smartApplications" style="display:block;margin-top:0.75rem;overflow-wrap:anywhere;">Submitted application</label>
-<select class="form-input" disabled="" id="smartApplications"></select>
-<button class="btn btn-primary btn-sm" disabled="" id="smartNext" style="margin-block:0.35rem;white-space:normal;" type="button">Next application page</button>
-<label for="smartSlots" style="display:block;margin-top:0.75rem;overflow-wrap:anywhere;">Available demo slot (Sri Lanka time)</label>
-<select class="form-input" disabled="" id="smartSlots"></select>
-<label style="display:block;margin-top:0.75rem;overflow-wrap:anywhere;"><input disabled="" id="smartAck" type="checkbox"/> I understand this is a synthetic reservation, not an official appointment or approval.</label>
-<button class="btn btn-primary btn-sm" disabled="" id="smartReserve" style="margin-block:0.35rem;white-space:normal;" type="button">Reserve demo appointment</button>
-<p aria-live="polite" id="smartBooking" role="status" style="white-space:pre-wrap;overflow-wrap:anywhere;margin-block:0.75rem;"></p>
-<label style="display:block;margin-top:0.75rem;overflow-wrap:anywhere;"><input disabled="" id="smartCancelAck" type="checkbox"/> Confirm cancellation of this demo appointment.</label>
-<button class="btn btn-primary btn-sm" disabled="" id="smartCancel" style="margin-block:0.35rem;white-space:normal;" type="button">Cancel demo appointment</button>
-<button class="btn btn-primary btn-sm" disabled="" id="smartQueue" style="margin-block:0.35rem;white-space:normal;" type="button">Read my demo queue</button>
-<p aria-live="polite" id="smartQueueResult" role="status" style="white-space:pre-wrap;overflow-wrap:anywhere;margin-block:0.75rem;"></p>
-<p aria-live="polite" id="smartStatus" role="status" style="white-space:pre-wrap;overflow-wrap:anywhere;margin-block:0.75rem;">Load your appointment and available slots first.</p>
-</article><section class="dash-panel"><h2>Appointment scope</h2><p>Only internal synthetic appointment slots and queue estimates are supported. Rescheduling, QR verification and official bookings are not implemented.</p></section></section></div></main></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#092B55" />
+    <script src="../../scripts/core/prepaint.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=DM+Sans:wght@500;600;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" />
+    <meta name="description" content="Hari Maga Appointment & Queue Management — Appointment booking, rescheduling, cancellation, digital ticket, QR verification, live queue status, and reminders." />
+    <title>Appointments &amp; Queue Management | Hari Maga</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+    <link rel="stylesheet" href="../../styles/main.css" />
+    <link rel="stylesheet" href="../../styles/layouts/dashboard.css" />
+    <script type="module" src="../../scripts/pages/appointments.js"></script>
+</head>
+<body data-page="appointments">
+    <div id="site-header"></div>
+
+    <main id="main-content" class="page-main">
+        <div class="container dash-shell">
+            <aside class="dash-sidebar" aria-label="Appointment Navigation">
+                <div class="portal-pill is-warning">
+                    <i class="fa-solid fa-plug-circle-xmark" aria-hidden="true"></i>
+                    <span>Booking Server Not Connected</span>
+                </div>
+                <nav class="dash-nav">
+                    <button type="button" class="dash-nav-btn is-active" data-appt-tab="book"><span class="dash-nav-label"><i class="fa-solid fa-calendar-plus" aria-hidden="true"></i> Book Appointment</span></button>
+                    <button type="button" class="dash-nav-btn" data-appt-tab="manage"><span class="dash-nav-label"><i class="fa-solid fa-calendar-days" aria-hidden="true"></i> Reschedule &amp; Cancel</span></button>
+                    <button type="button" class="dash-nav-btn" data-appt-tab="ticket"><span class="dash-nav-label"><i class="fa-solid fa-ticket" aria-hidden="true"></i> Digital Ticket &amp; QR</span></button>
+                    <button type="button" class="dash-nav-btn" data-appt-tab="queue"><span class="dash-nav-label"><i class="fa-solid fa-people-line" aria-hidden="true"></i> Live Queue Status</span></button>
+                </nav>
+                <div class="more-menu-divider"></div>
+                <a href="../services/physical/index.html" class="btn btn-outline btn-sm w-full">Office Locator</a>
+                <a href="../notifications/index.html" class="btn btn-outline btn-sm w-full">Reminder Preferences</a>
+            </aside>
+
+            <div class="dash-main">
+                <header class="dash-hero-bar">
+                    <div>
+                        <h1>Appointment &amp; Queue Management</h1>
+                        <p>Schedule government office visits, manage existing bookings, inspect digital tickets, and view live counter queue status.</p>
+                    </div>
+                    <span class="unverified-pill" style="background:rgba(255,255,255,0.18);color:#fff;border-color:rgba(255,255,255,0.35);">Queue Telemetry Offline</span>
+                </header>
+
+                <!-- TAB 1: BOOK APPOINTMENT -->
+                <section id="apptPanel-book" class="dash-panel">
+                    <div class="dash-panel-header">
+                        <h2 class="dash-panel-title"><i class="fa-solid fa-calendar-plus" aria-hidden="true"></i> Appointment Booking Form</h2>
+                        <span class="unverified-pill">Demo appointments</span>
+                    </div>
+
+                    <form id="apptBookForm" class="form" method="post">
+                        <p class="text-sm" role="note">Independent student prototype. Only internal demo appointments are available. Do not enter real personal data.</p>
+                        <button type="button" id="smartLoad" class="btn btn-outline" disabled>Load available appointments</button>
+                        <div class="form-row">
+                            <div class="form-group"><label for="smartApplications" class="form-label">Your application</label><select id="smartApplications" class="form-select" disabled><option value="">Select application</option></select><button type="button" id="smartNext" class="btn btn-outline btn-sm" disabled>More applications</button></div>
+                            <div class="form-group"><label class="form-label">Office</label><p>Demo immigration office</p></div>
+                        </div>
+                        <div class="form-group"><label for="smartSlots" class="form-label">Date and time</label><select id="smartSlots" class="form-select" disabled><option value="">Select available slot</option></select></div>
+                        <label class="form-label"><input type="checkbox" id="smartAck" disabled /> I confirm this is a demo appointment.</label>
+                        <button type="button" id="smartReserve" class="btn btn-primary" disabled>Reserve demo appointment</button>
+                    </form>
+                    <div id="smartStatus" class="alert alert-info text-xs mt-4" role="status">Sign in to load appointments.</div>
+                    <p id="smartBooking" class="surface-card text-sm mt-3" role="status"></p>
+                </section>
+
+                <!-- TAB 2: RESCHEDULE, CANCELLATION & REMINDERS -->
+                <section id="apptPanel-manage" class="dash-panel" hidden>
+                    <div class="dash-panel-header">
+                        <h2 class="dash-panel-title"><i class="fa-solid fa-calendar-days" aria-hidden="true"></i> Rescheduling, Cancellation &amp; Reminders</h2>
+                    </div>
+
+                    <div class="empty-state mb-5">
+                        <div class="empty-state-icon"><i class="fa-regular fa-calendar-xmark" aria-hidden="true"></i></div>
+                        <h3>My appointment</h3>
+                        <p id="apptManageSummary">Load your project appointment to view its status.</p>
+                        <button type="button" id="smartRead" class="btn btn-outline btn-sm" disabled>Refresh appointment</button>
+                    </div>
+
+                    <div class="hm-grid-2">
+                        <div class="surface-card form"><h3>Reschedule Appointment</h3><p>Rescheduling is not available. Cancel an eligible reservation and book another available slot.</p></div>
+
+                        <form id="apptCancelForm" class="surface-card form" method="post">
+                            <h3>Cancel Appointment</h3>
+                            <label class="form-label"><input id="smartCancelAck" type="checkbox" disabled /> I confirm cancellation of my current demo appointment.</label>
+                            <button type="button" id="smartCancel" class="btn btn-outline btn-sm" disabled>Cancel demo appointment</button>
+                        </form>
+                    </div>
+                </section>
+
+                <!-- TAB 3: APPOINTMENT CONFIRMATION, DIGITAL TICKET & QR VERIFICATION -->
+                <section id="apptPanel-ticket" class="dash-panel" hidden>
+                    <div class="dash-panel-header">
+                        <h2 class="dash-panel-title"><i class="fa-solid fa-ticket" aria-hidden="true"></i> Digital Appointment Ticket &amp; QR Verification</h2>
+                        <span class="unverified-pill">Project ticket only</span>
+                    </div>
+
+                    <div class="hm-grid-2">
+                        <div class="surface-card flex flex-col gap-3">
+                            <h3>Digital Appointment Confirmation Ticket</h3>
+                            <div class="receipt-row"><span class="text-muted">Appointment Reference</span><strong id="apptTicketRef">Not issued</strong></div>
+                            <div class="receipt-row"><span class="text-muted">Service &amp; Office</span><strong>Demo immigration office</strong></div>
+                            <div class="receipt-row"><span class="text-muted">Scheduled Date &amp; Slot</span><strong id="apptTicketDate">—</strong></div>
+                            <div class="receipt-row"><span class="text-muted">Queue / Token Number</span><strong id="apptTicketNumber">—</strong></div>
+                            <div class="receipt-row"><span class="text-muted">Confirmation Status</span><span id="apptTicketState" class="unverified-pill">Not loaded</span></div>
+                        </div>
+
+                        <div class="qr-verification-box">
+                            <div class="qr-frame-icon"><i class="fa-solid fa-qrcode" aria-hidden="true"></i></div>
+                            <strong>Counter QR Verification Interface</strong>
+                            <p class="text-xs text-muted">Digital appointment QR tokens are generated only after an official booking confirmation is returned by the office server.</p>
+                            <button type="button" class="btn btn-outline btn-sm" disabled>Verify Ticket QR (Requires Backend)</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TAB 4: QUEUE NUMBER, LIVE QUEUE STATUS & ESTIMATED WAITING TIME -->
+                <section id="apptPanel-queue" class="dash-panel" hidden>
+                    <div class="dash-panel-header">
+                        <h2 class="dash-panel-title"><i class="fa-solid fa-people-line" aria-hidden="true"></i> Live Queue Status &amp; Estimated Waiting Time</h2>
+                        <span class="unverified-pill">Demo queue</span>
+                    </div>
+
+                    <div class="dash-kpi-grid mb-5">
+                        <div class="dash-kpi-card">
+                            <small>Your Queue Number</small>
+                            <strong>—</strong>
+                        </div>
+                        <div class="dash-kpi-card">
+                            <small>Now Serving Counter</small>
+                            <strong>—</strong>
+                        </div>
+                        <div class="dash-kpi-card">
+                            <small>Tokens Ahead</small>
+                            <strong>—</strong>
+                        </div>
+                        <div class="dash-kpi-card">
+                            <small>Estimated Waiting Time</small>
+                            <strong>Unavailable</strong>
+                        </div>
+                    </div>
+
+                    <div class="empty-state">
+                        <div class="empty-state-icon"><i class="fa-solid fa-tower-broadcast" aria-hidden="true"></i></div>
+                        <h3>My demo queue</h3>
+                        <p>Queue estimates are illustrative, not live government office telemetry.</p>
+                        <button id="smartQueue" type="button" class="btn btn-primary btn-sm" disabled>Check my queue</button>
+                        <p id="smartQueueResult" class="text-sm mt-3" role="status"></p>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <div id="site-footer"></div>
+</body>
+</html>

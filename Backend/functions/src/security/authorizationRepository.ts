@@ -42,7 +42,8 @@ export function resolveStoredAuthorizationGrant(
   claimedRole: unknown,
   claimedVersion: unknown,
   officerRecord: unknown,
-  adminRecord: unknown
+  adminRecord: unknown,
+  localRemoteDepartments = false
 ): AuthorizationGrant {
   const role = parseClaimedRole(claimedRole);
 
@@ -68,7 +69,13 @@ export function resolveStoredAuthorizationGrant(
 
   if (
     grant.role === "officer" &&
-    !supportedDepartments.has(grant.departmentId)
+    !supportedDepartments.has(grant.departmentId) &&
+    !(localRemoteDepartments && [
+      "department_police", "department_inland_revenue",
+      "department_provincial_revenue", "department_divisional_secretariat",
+      "department_local_government", "department_registration_persons",
+      "department_justice", "department_health",
+    ].includes(grant.departmentId))
   ) {
     throw new HttpsError(
       "permission-denied",
@@ -163,7 +170,9 @@ export async function readAuthorizationGrant(
     claimedRole,
     claimedVersion,
     officerRecord,
-    adminRecord
+    adminRecord,
+    !hosted && process.env.FUNCTIONS_EMULATOR === "true" &&
+      process.env.GCLOUD_PROJECT === "demo-harimaga-ai"
   );
   if (hosted) {
     assertCompetitionAccount(

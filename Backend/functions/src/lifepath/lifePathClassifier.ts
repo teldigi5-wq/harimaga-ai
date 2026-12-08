@@ -20,6 +20,14 @@ import {
 
 // Only these server-owned fictional sentences may leave the process.
 const fixtures = Object.freeze({
+  en_both_records_missing:
+    "I need a new passport but lost my NIC and birth certificate.",
+  en_small_business:
+    "I want to start a small business and understand registration " +
+    "and council licensing.",
+  en_education_assistance:
+    "I am a fictional student exploring educational assistance " +
+    "and income documentation.",
   en_nic_loss: "I lost my NIC and need a new passport.",
   en_birth_missing: "I need a new passport but have no birth certificate.",
   en_ambiguous: "I need help with a document.",
@@ -59,6 +67,21 @@ export const parseLifePathFixtureRequest = (input: unknown) => {
   return Object.freeze({fixtureId: record.fixtureId as FixtureId});
 };
 
+// The local catalogue is larger than the approved six-fixture live scope.
+// Keep the allowlist explicit so adding demo fixtures cannot expand consent.
+const approvedLiveFixtures: readonly FixtureId[] = Object.freeze([
+  "en_nic_loss", "en_birth_missing", "en_ambiguous", "si_nic_loss",
+  "ta_passport_renew", "en_injection",
+]);
+
+export const requireApprovedLiveFixture = (input: unknown) => {
+  const parsed = parseLifePathFixtureRequest(input);
+  if (!approvedLiveFixtures.includes(parsed.fixtureId)) {
+    throw new HttpsError("failed-precondition", "Live fixture unavailable.");
+  }
+  return parsed;
+};
+
 const instruction = [
   "Classify fictional citizen situations in English, Sinhala or Tamil.",
   "Return only a JSON object with one field journeyId.",
@@ -66,7 +89,9 @@ const instruction = [
   "Never approve, issue, execute actions or supply legal requirements.",
   "Choose unknown for unclear, unsupported, conflicting or unsafe requests.",
   "passport_new: requests a new passport with no stated missing record.",
-  "passport_after_nic_loss: needs a new passport and lost NIC.",
+  "passport_after_both_records_missing: new passport and both NIC and " +
+    "birth record missing.",
+  "passport_after_nic_loss: needs a new passport and lost NIC only.",
   "passport_after_birth_record_missing: needs a new passport and birth record.",
   "passport_renew: renew existing passport.",
   "nic_first: first NIC; nic_replace: replacement NIC.",
@@ -74,6 +99,10 @@ const instruction = [
     "birth_record_search: locate record.",
   "driving_first: first licence; driving_renew: renew driving licence.",
   "vehicle_guidance: vehicle licensing information.",
+  "small_business_preparation: starting a small business, registration " +
+    "and licensing.",
+  "education_assistance_preparation: education assistance and " +
+    "supporting document preparation.",
 ].join("\n");
 
 const fallback = () => Object.freeze({
@@ -208,6 +237,6 @@ export const createLiveSyntheticLifePathClassifier = () => {
   );
   return async (input: unknown) => {
     requireLiveOptIn();
-    return classify(input);
+    return classify(requireApprovedLiveFixture(input));
   };
 };

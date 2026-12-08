@@ -103,3 +103,24 @@ test("fixture and natural live modes cannot both be enabled", () => {
   }
   assert.equal(mode(uid, naturalLocal), "simulated");
 });
+
+test("combined rehearsal admits exactly one explicitly selected citizen", () => {
+  const citizen = "competition-rehearsal-12345678-1234-1234-1234-123456789abc";
+  const env = {...naturalLocal, HARIMAGA_NATURAL_REHEARSAL: "true",
+    HARIMAGA_LIFEPATH_API_UID: citizen};
+  assert.doesNotThrow(() => naturalMode(citizen, env));
+  assert.equal(mode(citizen, env), "simulated");
+  assert.throws(() => naturalMode("competition-rehearsal-aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa", env),
+    {code: "permission-denied"});
+  for (const extra of [
+    {HARIMAGA_NATURAL_REHEARSAL: undefined},
+    {HARIMAGA_NATURAL_REHEARSAL: "false"},
+    {HARIMAGA_LIFEPATH_API_UID: "competition-rehearsal-abc"},
+    {GITHUB_ACTIONS: "true"},
+    {HARIMAGA_RUNTIME_MODE: "hosted-competition"},
+    {HARIMAGA_LIFEPATH_API_LIVE: "true"},
+    {GEMINI_API_KEY: ""},
+    {FIREBASE_AUTH_EMULATOR_HOST: "remote:9099"}
+  ]) assert.throws(() => naturalMode(citizen, {...env, ...extra}),
+    {code: "failed-precondition"});
+});

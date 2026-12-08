@@ -3,10 +3,10 @@
 <header class="site-header" id="siteHeader">
     <div class="container header-inner">
         <a href="index.html" data-hm-href="index.html" class="site-brand" aria-label="Hari Maga Right Path Home">
-            <img src="assets/images/logo/header.png" data-hm-src="assets/images/logo/header.png" alt="Hari Maga Emblem" class="site-brand-logo" width="44" height="44" />
+            <img src="assets/images/logo/header.jpeg" data-hm-src="assets/images/logo/header.jpeg" alt="Hari Maga Emblem" class="site-brand-logo" width="44" height="44" />
             <span class="site-brand-text">
                 <span class="site-brand-name">හරි Maga AI</span>
-                <span class="site-brand-sub" data-i18n="brand.tagline">Independent public-service guidance</span>
+                <span class="site-brand-sub">Student project · Not official</span>
             </span>
         </a>
 
@@ -25,7 +25,7 @@
             </a>
             <a href="pages/ai-assistance/index.html" data-hm-href="pages/ai-assistance/index.html" data-nav-id="ai" class="site-nav-link">
                 <i class="fa-solid fa-robot" aria-hidden="true"></i>
-                <span data-i18n="nav.aiAssistance">හරි AI</span>
+                <span data-i18n="nav.aiAssistance">Hari AI</span>
             </a>
             <a href="pages/dashboard/index.html" data-hm-href="pages/dashboard/index.html" data-nav-id="dashboard" class="site-nav-link">
                 <i class="fa-solid fa-gauge-high" aria-hidden="true"></i>
@@ -53,6 +53,8 @@
             <div class="header-auth-group" id="hmAuthGroup">
                 <a href="pages/authentication/signin.html" data-hm-href="pages/authentication/signin.html" class="btn btn-outline header-btn-sm" id="hmSignInLink" data-i18n="nav.signIn">Sign In</a>
                 <a href="pages/authentication/register.html" data-hm-href="pages/authentication/register.html" class="btn btn-primary header-btn-sm" id="hmRegisterLink" data-i18n="nav.register">Register</a>
+                <a id="hmAccountLink" class="btn btn-primary header-btn-sm" hidden>My workspace</a>
+                <button id="hmHeaderSignOut" type="button" class="btn btn-outline header-btn-sm" hidden>Sign Out</button>
             </div>
 
             <div class="more-menu-wrap">
@@ -129,7 +131,6 @@
         </div>
     </div>
 </header>
-<p class="hm-prototype-notice" role="note"><strong>Independent student prototype — not an official government website.</strong> Use fictional information only. No official applications, payments, approvals or transactions.</p>
 
 <div id="hmMobileDrawerBackdrop" class="mobile-drawer-backdrop" hidden></div>
 <aside id="hmMobileDrawer" class="mobile-drawer" aria-label="Mobile Navigation" hidden>
@@ -203,8 +204,10 @@
         </a>
     </nav>
 
-    <div class="mobile-drawer-actions">
-        <a href="pages/authentication/signin.html" data-hm-href="pages/authentication/signin.html" class="btn btn-outline" data-i18n="nav.signIn">Sign In</a>
-        <a href="pages/authentication/register.html" data-hm-href="pages/authentication/register.html" class="btn btn-primary" data-i18n="nav.register">Register</a>
+    <div class="mobile-drawer-actions" id="hmMobileAuthGroup">
+        <a href="pages/authentication/signin.html" data-hm-href="pages/authentication/signin.html" class="btn btn-outline" id="hmMobileSignIn" data-i18n="nav.signIn">Sign In</a>
+        <a href="pages/authentication/register.html" data-hm-href="pages/authentication/register.html" class="btn btn-primary" id="hmMobileRegister" data-i18n="nav.register">Register</a>
+        <a id="hmMobileAccountLink" class="btn btn-primary" hidden>My workspace</a>
+        <button id="hmMobileSignOut" type="button" class="btn btn-outline" hidden>Sign Out</button>
     </div>
 </aside>

@@ -46,14 +46,14 @@
    --------------------------------------------------------- */
 
 .btn-primary {
-    background-color: var(--primary);
-    color: var(--white);
-    border-color: var(--primary);
+    background-color: var(--hm-btn-primary-bg);
+    color: var(--hm-btn-primary-text);
+    border-color: var(--hm-btn-primary-bg);
 }
 
 .btn-primary:hover {
-    background-color: var(--primary-dark);
-    border-color: var(--primary-dark);
+    background-color: var(--hm-btn-primary-hover);
+    border-color: var(--hm-btn-primary-hover);
     box-shadow: var(--shadow-md);
     transform: translateY(-2px);
 }
@@ -64,14 +64,14 @@
    --------------------------------------------------------- */
 
 .btn-secondary {
-    background-color: var(--secondary);
-    color: var(--white);
-    border-color: var(--secondary);
+    background-color: var(--hm-btn-secondary-bg);
+    color: var(--hm-btn-secondary-text);
+    border-color: var(--hm-btn-secondary-bg);
 }
 
 .btn-secondary:hover {
-    background-color: var(--primary);
-    border-color: var(--primary);
+    background-color: var(--hm-btn-secondary-hover);
+    border-color: var(--hm-btn-secondary-hover);
     box-shadow: var(--shadow-md);
 }
 
@@ -88,7 +88,7 @@
 
 .btn-outline:hover {
     background-color: var(--primary);
-    color: var(--white);
+    color: #FFFFFF;
 }
 
 
@@ -98,13 +98,13 @@
 
 .btn-gold {
     background-color: var(--gold);
-    color: var(--primary-dark);
+    color: #061D3B;
     border-color: var(--gold);
 }
 
 .btn-gold:hover {
-    background-color: #D9A936;
-    border-color: #D9A936;
+    background-color: #C99524;
+    border-color: #C99524;
     box-shadow: var(--shadow-md);
 }
 
@@ -114,14 +114,14 @@
    --------------------------------------------------------- */
 
 .btn-success {
-    background-color: var(--success);
-    color: var(--white);
-    border-color: var(--success);
+    background-color: var(--hm-btn-success-bg);
+    color: #FFFFFF;
+    border-color: var(--hm-btn-success-bg);
 }
 
 .btn-success:hover {
-    background-color: #15803D;
-    border-color: #15803D;
+    background-color: var(--hm-btn-success-hover);
+    border-color: var(--hm-btn-success-hover);
 }
 
 
@@ -130,14 +130,50 @@
    --------------------------------------------------------- */
 
 .btn-danger {
-    background-color: var(--danger);
-    color: var(--white);
-    border-color: var(--danger);
+    background-color: var(--hm-btn-danger-bg);
+    color: #FFFFFF;
+    border-color: var(--hm-btn-danger-bg);
 }
 
 .btn-danger:hover {
-    background-color: #B91C1C;
-    border-color: #B91C1C;
+    background-color: var(--hm-btn-danger-hover);
+    border-color: var(--hm-btn-danger-hover);
+}
+
+/* Hero / Dark-Banner Action Buttons */
+.hm-hero-btn-light {
+    background-color: #FFFFFF;
+    color: #092B55;
+    border-color: #FFFFFF;
+}
+
+.hm-hero-btn-light:hover {
+    background-color: #EAF2FF;
+    color: #092B55;
+    border-color: #EAF2FF;
+}
+
+.hm-hero-btn-ghost {
+    background-color: rgba(255, 255, 255, 0.14);
+    color: #FFFFFF;
+    border-color: rgba(255, 255, 255, 0.38);
+}
+
+.hm-hero-btn-ghost:hover {
+    background-color: rgba(255, 255, 255, 0.24);
+    color: #FFFFFF;
+    border-color: rgba(255, 255, 255, 0.55);
+}
+
+.hm-hero-btn-danger-light {
+    background-color: #FFFFFF;
+    color: #7A1212;
+    border-color: #FFFFFF;
+}
+
+.hm-hero-btn-danger-light:hover {
+    background-color: #FEECEB;
+    color: #7A1212;
 }
 
 

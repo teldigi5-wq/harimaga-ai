@@ -4,8 +4,6 @@
    File: styles/main.css
    ========================================================= */
 
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=DM+Sans:wght@500;600;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap");
-
 /* 01. Base Layer */
 @import url("./base/variables.css");
 @import url("./base/reset.css");
@@ -40,38 +38,3 @@
 
 /* 04. Shared Layouts */
 @import url("./layouts/service-detail.css");
-
-.hm-prototype-notice { padding: .65rem 1rem; background: #eef5fc; color: #102b48; text-align: center; font-size: .875rem; margin: 0; }
-
-/* 33.17C-11B: isolated presentation fixes; no authorization changes. */
-#siteHeader .icon-btn i::before, #hmBackToTop i::before { display: inline-block; font-family: system-ui, sans-serif; font-style: normal; font-size: 1.15rem; line-height: 1; }
-#hmThemeQuickBtn i::before { content: "\263E"; }
-#hmThemeQuickBtn i.fa-sun::before { content: "\2600"; }
-#hmNotifBtn i::before { content: "\1F514"; }
-#hmMoreMenuBtn i::before { content: "\22EE"; }
-#hmMobileDrawerBtn i::before { content: "\2630"; }
-#hmMobileDrawerClose i::before { content: "\00D7"; font-family: system-ui, sans-serif; font-style: normal; font-size: 1.35rem; }
-#hmBackToTop i::before { content: "\2191"; }
-body[data-page="home"]:has(#site-header .hm-prototype-notice) .hm-home-fallback-notice { display: none; }
-body[data-page="home"] .page-main > .hm-prototype-notice { padding-block: .28rem; overflow-wrap: anywhere; }
-body[data-page="auth"] .auth-card .alert[role="note"] { display: block; overflow-wrap: anywhere; line-height: 1.55; }
-body[data-page="auth"] .auth-card .alert[role="note"] p + p { margin-top: .5rem; }
-/* Keep the live region in the DOM even when it is visually empty. */
-.dash-panel:has(> #staffResult:empty) { padding: 0; border: 0; box-shadow: none; background: transparent; min-height: 0; }
-#staffResult:empty { margin: 0 !important; }
-@media (max-width: 1100px) {
-  #siteHeader .header-inner { display: flex; flex-wrap: wrap; gap: .5rem; height: auto; min-height: 0; padding-block: .6rem; }
-  #siteHeader .site-brand { flex: 1 0 100%; min-width: 0; }
-  #siteHeader .site-nav { display: none; }
-  #siteHeader .header-controls { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: .35rem; width: 100%; min-width: 0; }
-  #siteHeader .header-auth-group { display: flex; flex-wrap: wrap; gap: .35rem; }
-  #siteHeader .mobile-nav-toggle { display: inline-flex; }
-  #siteHeader .icon-btn { flex: 0 0 auto; }
-  #siteHeader .lang-select { max-width: 100%; }
-  #siteHeader .more-menu-dropdown { max-width: min(19rem, calc(100vw - 2rem)); }
-}
-@media (max-width: 560px) {
-  #siteHeader .header-controls { gap: .3rem; }
-  #siteHeader .header-auth-group { flex-basis: auto; }
-  body[data-page="home"] .hm-prototype-notice { font-size: .78rem; line-height: 1.45; padding-inline: .65rem; }
-}

@@ -1,17 +1,220 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Independent student prototype; no official government transactions."><title>Application tracking | HARIMAGA AI</title><link rel="stylesheet" href="../../styles/main.css"><link rel="stylesheet" href="../../styles/layouts/dashboard.css"><script type="module" src="../../scripts/applications/applications.js"></script></head>
-<body data-page="applications"><main id="main-content" class="container dash-shell"><aside class="dash-sidebar"><a href="../../index.html">HARIMAGA AI — Home</a><nav class="dash-nav" aria-label="Citizen navigation"><a class="dash-nav-btn" href="../dashboard/index.html">Citizen dashboard</a><a class="dash-nav-btn" href="../services/index.html">Service discovery</a><a class="dash-nav-btn is-active" aria-current="page" href="../applications/index.html">Applications</a><a class="dash-nav-btn" href="../appointments/index.html">Appointments</a><a class="dash-nav-btn" href="../portal/citizen.html">Citizen workspace</a></nav><button class="btn btn-outline" id="portalSignOut" type="button" disabled>Sign out</button></aside><div class="dash-main"><header class="dash-hero-bar"><div><h1>Application tracking</h1><p>Read server-confirmed internal application milestones.</p></div></header><section class="dash-panel"><h2>Independent student prototype</h2><p>Not an official government website or transaction service. Fictional records only. Do not enter real personal information.</p><p lang="si">මෙය ස්වාධීන ශිෂ්‍ය ව්‍යාපෘතියකි. සැබෑ පෞද්ගලික තොරතුරු ඇතුළත් නොකරන්න.</p><p lang="ta">இது ஒரு சுயாதீன மாணவர் முன்மாதிரி. உண்மையான தனிப்பட்ட தகவல்களை உள்ளிட வேண்டாம்.</p><p id="portalStatus" role="status" aria-live="polite">Checking your project session. Controls remain locked until verified.</p><a id="portalLogin" class="btn btn-primary" href="../authentication/signin.html">Return to project account sign-in</a></section><section id="portalContent" data-role="citizen" hidden><article class="dash-panel">
-<h2 class="dash-panel-title">Application tracking and notifications</h2>
-<p>Read-only internal prototype history. No official approval or push notifications.</p>
-<button class="btn btn-primary btn-sm" disabled="" id="trackingLoad" style="margin-block:0.35rem;white-space:normal;" type="button">Load my applications</button>
-<button class="btn btn-primary btn-sm" disabled="" id="trackingNext" style="margin-block:0.35rem;white-space:normal;" type="button">Next page</button>
-<label for="trackingSelect" style="display:block;margin-top:0.75rem;overflow-wrap:anywhere;">Application</label>
-<select class="form-input" disabled="" id="trackingSelect"></select>
-<button class="btn btn-primary btn-sm" disabled="" id="trackingDetail" style="margin-block:0.35rem;white-space:normal;" type="button">View application status</button>
-<p aria-live="polite" id="trackingStatus" role="status" style="white-space:pre-wrap;overflow-wrap:anywhere;margin-block:0.75rem;">Load applications after signing in.</p>
-<p aria-live="polite" id="trackingResult" role="status" style="white-space:pre-wrap;overflow-wrap:anywhere;margin-block:0.75rem;"></p>
-<label for="trackingLanguage" style="display:block;margin-top:0.75rem;overflow-wrap:anywhere;">Notification language</label>
-<select class="form-input" disabled="" id="trackingLanguage"><option value="en">English</option><option value="si">සිංහල</option><option value="ta">தமிழ்</option></select>
-<button class="btn btn-primary btn-sm" disabled="" id="trackingNotify" style="margin-block:0.35rem;white-space:normal;" type="button">Load milestone notifications</button>
-<p aria-live="polite" id="trackingNotices" role="status" style="white-space:pre-wrap;overflow-wrap:anywhere;margin-block:0.75rem;"></p>
-</article><section class="dash-panel"><h2>Prepare a new application</h2><p>Use the citizen workspace for synthetic passport document readiness and internal submission. Resubmission, withdrawal, appeals, official letters and receipts are not connected.</p><a class="btn btn-outline" href="../portal/citizen.html">Open citizen workspace</a></section></section></div></main></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#092B55" />
+    <script src="../../scripts/core/prepaint.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=DM+Sans:wght@500;600;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" />
+    <meta name="description" content="Digital Government Applications — Application search, 11-status tracking timeline, document resubmission, appeals, receipts, approval letters, and official PDF forms." />
+    <title>Applications &amp; Document Centre | Hari Maga</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+    <link rel="stylesheet" href="../../styles/main.css" />
+    <link rel="stylesheet" href="../../styles/pages/applications.css" />
+    <script type="module" src="../../scripts/applications/applications.js"></script>
+</head>
+<body data-page="applications">
+    <div id="site-header"></div>
+
+    <main id="main-content" class="page-main">
+        <section class="service-hero" style="padding-block:2.5rem;">
+            <div class="container flex justify-between items-center flex-wrap gap-4">
+                <div>
+                    <nav class="mb-2 text-xs" aria-label="Breadcrumb">
+                        <a href="../../index.html">Home</a> /
+                        <span aria-current="page">Applications</span>
+                    </nav>
+                    <h1 data-i18n="applications.pageTitle">Digital Government Applications</h1>
+                    <p data-i18n="applications.pageSubtitle">Track applications, manage document resubmissions and appeals, and view official application forms.</p>
+                </div>
+                <a href="../services/online/index.html" class="btn hm-hero-btn-light">
+                    <i class="fa-solid fa-plus" aria-hidden="true"></i>
+                    <span>Prepare New Application</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- APPLICATION SEARCH, HISTORY & ACTIONS -->
+        <section class="section section-surface">
+            <div class="container">
+                <div class="hm-tab-bar" role="tablist" aria-label="Application Management Tabs">
+                    <button type="button" class="hm-tab-btn is-active" data-app-tab="tracker" role="tab" aria-selected="true">Search &amp; History</button>
+                    <button type="button" class="hm-tab-btn" data-app-tab="timeline" role="tab" aria-selected="false">Tracking Timeline</button>
+                    <button type="button" class="hm-tab-btn" data-app-tab="actions" role="tab" aria-selected="false">Resubmit, Cancel &amp; Appeal</button>
+                    <button type="button" class="hm-tab-btn" data-app-tab="outputs" role="tab" aria-selected="false">Receipts &amp; Approval Letters</button>
+                </div>
+
+                <!-- TAB 1: SEARCH & HISTORY -->
+                <div id="appTab-tracker">
+                    <form id="appSearchForm" class="flex flex-wrap gap-3 mb-4" method="post">
+                        <div class="form-group" style="flex:1 1 260px;">
+                            <label for="appRefSearch" class="sr-only">Application Reference Number</label>
+                            <input type="text" id="appRefSearch" class="form-input" disabled maxlength="36" autocomplete="off" placeholder="Application reference (optional)" />
+                        </div>
+                        <div class="form-group" style="min-width:240px;">
+                            <label for="appStatusFilter" class="sr-only">Filter by status</label>
+                            <select id="appStatusFilter" class="form-select" disabled>
+                                <option value="all">All project statuses</option>
+                                <option value="submitted_for_review">Submitted for review</option>
+                                <option value="under_review">Under review</option>
+                                <option value="review_completed">Review completed</option>
+                                <option value="correction_requested">Correction requested</option>
+                            </select>
+                        </div>
+                        <button type="submit" id="appSearchSubmit" class="btn btn-primary btn-sm" disabled>Search Applications</button>
+                    </form>
+                    <div id="appSearchStatus" class="alert alert-warning text-xs mb-4" role="status" aria-live="polite"></div>
+
+                    <div class="empty-state">
+                        <div class="empty-state-icon"><i class="fa-solid fa-folder-open" aria-hidden="true"></i></div>
+                        <h3 id="appHistoryTitle">My applications</h3>
+                        <p id="appHistoryMessage">Sign in to view your project applications. Independent student prototype; no official transactions.</p>
+                        <div id="appHistoryRows" class="flex flex-col gap-2"></div>
+                        <button type="button" id="appNextPage" class="btn btn-outline btn-sm" disabled hidden>Next page</button>
+                        <a href="../services/online/index.html" class="btn btn-outline btn-sm">Browse Online Application Forms</a>
+                    </div>
+                </div>
+
+                <!-- TAB 2: 11-STATUS TRACKING TIMELINE + REJECTION INTERFACE -->
+                <div id="appTab-timeline" hidden>
+                    <div class="alert alert-info mb-4 text-xs" role="note">
+                        <strong>Application progress:</strong> Choose an application to see its recorded internal milestones. This is not an official decision.
+                    </div>
+
+                    <div id="appTimelineMatrix" class="hm-timeline mb-6"></div>
+
+                    <article class="surface-card">
+                        <h3 class="mb-2"><i class="fa-solid fa-circle-xmark text-danger mr-2" aria-hidden="true"></i> Rejection &amp; Appeal Information Interface</h3>
+                        <p class="text-sm text-muted mb-3">If an official application is rejected, authoritative rejection reasons, statutory grounds, and department appeal deadlines are displayed below.</p>
+                        <div class="hm-grid-2 text-sm">
+                            <div class="status-matrix-card">
+                                <small class="text-muted">Official Rejection Reason</small>
+                                <strong>No active rejection notice</strong>
+                            </div>
+                            <div class="status-matrix-card">
+                                <small class="text-muted">Appeal Instructions</small>
+                                <strong>Available when official decision data is supplied</strong>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- TAB 3: ADDITIONAL DOCS, RESUBMISSION, CANCELLATION & APPEAL -->
+                <div id="appTab-actions" hidden>
+                    <div class="hm-grid-3">
+                        <form id="appResubmitForm" class="surface-card form" novalidate>
+                            <h3><i class="fa-solid fa-file-arrow-up text-primary-brand mr-1" aria-hidden="true"></i> Document Resubmission</h3>
+                            <p class="text-xs text-muted">Respond to Additional Document Requests with updated supporting files.</p>
+                            <div class="form-group">
+                                <label for="resubmitRef" class="form-label required">Application Reference</label>
+                                <input disabled type="text" id="resubmitRef" class="form-input" placeholder="Enter reference number" required />
+                            </div>
+                            <div class="form-group">
+                                <label for="resubmitFile" class="form-label required">Attach Document</label>
+                                <input disabled type="file" id="resubmitFile" class="form-input" accept=".pdf,.jpg,.jpeg,.png" required />
+                            </div>
+                            <div id="resubmitStatus" class="alert alert-warning text-xs" hidden role="status"></div>
+                            <button disabled type="submit" class="btn btn-primary btn-sm">Validate Resubmission</button>
+                        </form>
+
+                        <form id="appCancelForm" class="surface-card form" novalidate>
+                            <h3><i class="fa-solid fa-ban text-danger mr-1" aria-hidden="true"></i> Cancellation Request</h3>
+                            <p class="text-xs text-muted">Request withdrawal of an eligible pending application.</p>
+                            <div class="form-group">
+                                <label for="cancelRef" class="form-label required">Application Reference</label>
+                                <input disabled type="text" id="cancelRef" class="form-input" placeholder="Enter reference number" required />
+                            </div>
+                            <div class="form-group">
+                                <label for="cancelReason" class="form-label required">Reason for Cancellation</label>
+                                <textarea disabled id="cancelReason" class="form-textarea" rows="3" placeholder="Explain cancellation reason..." required></textarea>
+                            </div>
+                            <div id="cancelStatus" class="alert alert-warning text-xs" hidden role="status"></div>
+                            <button disabled type="submit" class="btn btn-outline btn-sm">Validate Cancellation</button>
+                        </form>
+
+                        <form id="appAppealForm" class="surface-card form" novalidate>
+                            <h3><i class="fa-solid fa-gavel text-primary-brand mr-1" aria-hidden="true"></i> Appeal / Review Request</h3>
+                            <p class="text-xs text-muted">Request formal review of a rejected or delayed decision.</p>
+                            <div class="form-group">
+                                <label for="appealRef" class="form-label required">Application Reference</label>
+                                <input disabled type="text" id="appealRef" class="form-input" placeholder="Enter reference number" required />
+                            </div>
+                            <div class="form-group">
+                                <label for="appealBasis" class="form-label required">Grounds for Review</label>
+                                <textarea disabled id="appealBasis" class="form-textarea" rows="3" placeholder="Provide supporting justification..." required></textarea>
+                            </div>
+                            <div id="appealStatus" class="alert alert-warning text-xs" hidden role="status"></div>
+                            <button disabled type="submit" class="btn btn-outline btn-sm">Validate Appeal Request</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- TAB 4: RECEIPTS & APPROVAL LETTERS -->
+                <div id="appTab-outputs" hidden>
+                    <div class="hm-grid-2">
+                        <article class="surface-card">
+                            <h3 class="mb-2"><i class="fa-solid fa-receipt text-primary-brand mr-2" aria-hidden="true"></i> Receipt Download Interface</h3>
+                            <p class="text-sm text-muted mb-3">Download official acknowledgement and fee settlement receipts once an application is processed.</p>
+                            <button type="button" class="btn btn-outline btn-sm" disabled>No Receipt Issued (Requires Backend)</button>
+                        </article>
+                        <article class="surface-card">
+                            <h3 class="mb-2"><i class="fa-solid fa-file-certificate text-primary-brand mr-2" aria-hidden="true"></i> Approval Letter Interface</h3>
+                            <p class="text-sm text-muted mb-3">Access digitally signed departmental approval or collection letters upon official approval.</p>
+                            <button type="button" class="btn btn-outline btn-sm" disabled>No Approval Letter Issued (Requires Backend)</button>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- DOCUMENT CENTRE (LOCAL PDF FORMS) -->
+        <section class="section section-subtle" id="document-centre">
+            <div class="container">
+                <div class="section-heading">
+                    <span class="section-eyebrow">Official Application Forms (PDF)</span>
+                    <h2>Preview &amp; Download Application Forms</h2>
+                </div>
+
+                <div class="doc-centre-grid">
+                    <div class="doc-panel">
+                        <h3 class="mb-3">Categories</h3>
+                        <div id="docCategoryList"></div>
+                    </div>
+
+                    <div class="doc-panel">
+                        <div class="form-group mb-3">
+                            <label for="docSearchInput" class="sr-only">Search forms</label>
+                            <input type="search" id="docSearchInput" class="form-input" placeholder="Search forms..." />
+                        </div>
+                        <div id="docList"></div>
+                    </div>
+
+                    <div class="doc-panel">
+                        <div class="flex justify-between items-center flex-wrap gap-2 mb-3">
+                            <div>
+                                <h3 id="docPreviewTitle">Select a form</h3>
+                                <small id="docPreviewMeta" class="text-xs text-muted"></small>
+                            </div>
+                            <div class="flex gap-2">
+                                <a id="docDownloadLink" href="#" download class="btn btn-primary btn-sm" hidden>
+                                    <i class="fa-solid fa-download" aria-hidden="true"></i> Download PDF
+                                </a>
+                                <a id="docOpenTabLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" hidden>
+                                    <i class="fa-solid fa-up-right-from-square" aria-hidden="true"></i> Open
+                                </a>
+                            </div>
+                        </div>
+                        <iframe id="docPreviewFrame" class="doc-preview-frame" title="PDF Document Preview"></iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="site-footer"></div>
+</body>
+</html>

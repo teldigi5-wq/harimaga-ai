@@ -766,3 +766,31 @@
     }
 
 }
+/* Fictional payment card. Never a real credential entry surface. */
+.hm-sandbox-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    max-width: 22rem;
+    min-height: 10rem;
+    padding: 1.1rem;
+    margin: 0.75rem 0 1rem;
+    border-radius: var(--radius-lg);
+    color: #fff;
+    background: linear-gradient(135deg, #092b55, #3157d5);
+    overflow-wrap: anywhere;
+}
+.hm-sandbox-card span, .hm-sandbox-card strong { color: #fff; }
+.hm-sandbox-card-chip {
+    display: block;
+    width: 2.25rem;
+    height: 1.6rem;
+    background: #d5c597;
+    border: 1px solid #f0e2c3;
+    border-radius: 0.3rem;
+}
+.hm-sandbox-card-number {
+    font-size: 1.25rem;
+    letter-spacing: 0.08em;
+    font-variant-numeric: tabular-nums;
+}

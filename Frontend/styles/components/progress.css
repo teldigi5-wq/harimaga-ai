@@ -229,7 +229,7 @@
 /* Completed Step */
 
 .step-progress-item.completed .step-progress-number {
-    color: var(--color-white);
+    color: #FFFFFF;
     background-color: var(--color-success);
     border-color: var(--color-success);
 }
@@ -242,7 +242,7 @@
 /* Active Step */
 
 .step-progress-item.active .step-progress-number {
-    color: var(--color-white);
+    color: #FFFFFF;
     background-color: var(--color-primary);
     border-color: var(--color-primary);
 }

@@ -12,8 +12,8 @@ const languages = value => {
   assert.match(value.ta, /[\u0B80-\u0BFF]/u);
   assert.ok(Object.isFrozen(value));
 };
-test("all eleven journeys have localized server-owned steps", () => {
-  assert.equal(plans().filter(p => p.status === "proposed").length, 11);
+test("all fourteen journeys have localized server-owned steps", () => {
+  assert.equal(plans().filter(p => p.status === "proposed").length, 14);
   for (const s of steps()) {
     languages(s.localizedTitle);
     assert.equal(s.localizedTitle.en, s.title);
@@ -22,18 +22,19 @@ test("all eleven journeys have localized server-owned steps", () => {
 });
 test("all guidance steps link to a specific official source", () => {
   const allowed = new Set(["www.immigration.gov.lk", "drp.gov.lk", "rgd.gov.lk",
-    "www.rgd.gov.lk", "dmt.gov.lk", "erl1.gov.lk"]);
+    "www.rgd.gov.lk", "dmt.gov.lk", "erl1.gov.lk", "www.colombo.mc.gov.lk",
+    "tourism.cp.gov.lk", "www.ird.gov.lk", "www.haputale.ds.gov.lk", "www.presidentsfund.gov.lk"]);
   const refs = new Set();
   for (const s of steps().filter(s => s.operation === "guidance")) {
     const u = new URL(s.officialSource.url);
     assert.equal(u.protocol, "https:");
     assert.ok(allowed.has(u.hostname));
     assert.equal(u.username + u.password, "");
-    assert.equal(s.officialSource.checkedOn, "2026-11-28");
+    assert.ok(["2026-11-28","2026-12-07"].includes(s.officialSource.checkedOn));
     assert.equal(s.officialSource.statutoryRequirementsVerified, false);
     refs.add(u.href);
   }
-  assert.equal(refs.size, 7);
+  assert.equal(refs.size, 12);
 });
 test("prototype operations are not represented as official services", () => {
   for (const s of steps().filter(s => s.operation !== "guidance")) {

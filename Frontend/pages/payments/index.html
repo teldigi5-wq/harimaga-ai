@@ -1,1 +1,172 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>Payments and refunds | HARIMAGA AI</title><link rel="stylesheet" href="../../styles/main.css"><link rel="stylesheet" href="../../styles/layouts/dashboard.css"><style>.remaining-page{max-width:940px;margin:1.5rem auto;display:grid;gap:1rem}.remaining-page a.btn{margin:.35rem .25rem .35rem 0;white-space:normal}.remaining-page p{overflow-wrap:anywhere}[hidden]{display:none!important}</style><script type="module" src="../../scripts/pages/payments.js"></script></head><body data-page="payments"><main id="main-content" class="container remaining-page"><nav aria-label="Project navigation"><a class="btn btn-outline" href="../../index.html">Home</a> <a class="btn btn-outline" href="../../pages/dashboard/index.html">Citizen dashboard</a></nav><header class="dash-hero-bar"><div><h1>Payments and refunds</h1><p>Not connected to a payment provider.</p></div></header><section class="dash-panel"><h2>Independent student prototype</h2><p>Not an official government website. Use fictional records only. No official applications, identity verification, payments or approvals.</p><p lang="si">මෙය ස්වාධීන ශිෂ්‍ය ව්‍යාපෘතියකි. සැබෑ පෞද්ගලික තොරතුරු ඇතුළත් නොකරන්න.</p><p lang="ta">இது ஒரு சுயாதீன மாணவர் முன்மாதிரி. உண்மையான தனிப்பட்ட தகவல்களை உள்ளிட வேண்டாம்.</p></section><section class="dash-panel"><h2>Unavailable</h2><p>No payment or refund operation is implemented in this frontend. Do not enter card numbers, bank details, payment references or credentials. No money is collected and no receipts are issued.</p></section></main></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#092B55" />
+    <script src="../../scripts/core/prepaint.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=DM+Sans:wght@500;600;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" />
+    <meta name="description" content="Hari Maga Government Payment Management — Payment overview, history, reference lookup, digital receipts, failed payments, refund tracking, and reconciliation." />
+    <title>Payment Management | Hari Maga</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+    <link rel="stylesheet" href="../../styles/main.css" />
+    <link rel="stylesheet" href="../../styles/layouts/dashboard.css" />
+    <script type="module" src="../../scripts/pages/payments.js"></script>
+</head>
+<body data-page="payments">
+    <div id="site-header"></div>
+
+    <main id="main-content" class="page-main">
+        <div class="container dash-shell">
+            <aside class="dash-sidebar" aria-label="Payment Management Navigation">
+                <div class="portal-pill is-warning">
+                    <i class="fa-solid fa-plug-circle-xmark" aria-hidden="true"></i>
+                    <span id="payDemoSidebar">Payment Gateway Not Connected</span>
+                </div>
+                <nav class="dash-nav">
+                    <button type="button" class="dash-nav-btn is-active" data-pay-tab="overview"><span class="dash-nav-label"><i class="fa-solid fa-chart-pie" aria-hidden="true"></i> Payment Overview</span></button>
+                    <button type="button" class="dash-nav-btn" data-pay-tab="history"><span class="dash-nav-label"><i class="fa-solid fa-receipt" aria-hidden="true"></i> History &amp; Receipts</span></button>
+                    <button type="button" class="dash-nav-btn" data-pay-tab="failed"><span class="dash-nav-label"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> Failed &amp; Refunds</span></button>
+                    <button type="button" class="dash-nav-btn" data-pay-tab="reconciliation"><span class="dash-nav-label"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i> Verification &amp; Recon</span></button>
+                </nav>
+                <div class="more-menu-divider"></div>
+                <a href="../applications/index.html" class="btn btn-outline btn-sm w-full">View Applications</a>
+                <a href="../digital-wallet.html" class="btn btn-outline btn-sm w-full">Digital Wallet</a>
+            </aside>
+
+            <div class="dash-main">
+                <header class="dash-hero-bar">
+                    <div>
+                        <h1 id="payDemoHero">Payment Guidance</h1>
+                        <p id="payDemoIntro">Find official payment information. This independent student project does not process payments or verify receipts.</p>
+                    </div>
+                    <button id="payDemoAction" type="button" class="btn btn-sm hm-hero-btn-light" disabled title="Payment gateway integration required">
+                        <i class="fa-solid fa-lock" aria-hidden="true"></i>
+                        <span>Pay Online (Gateway Offline)</span>
+                    </button>
+                </header>
+
+                <div class="dash-kpi-grid">
+                    <div class="dash-kpi-card">
+                        <small id="payDemoCountLabel">Total Transactions</small>
+                        <strong id="payDemoCount">0</strong>
+                    </div>
+                    <div class="dash-kpi-card">
+                        <small>Sample Receipts</small>
+                        <strong id="payDemoReceipts">0</strong>
+                    </div>
+                    <div class="dash-kpi-card" id="payDemoUnavailableMetrics">
+                        <small>Failed Payments</small>
+                        <strong>0</strong>
+                    </div>
+                    <div class="dash-kpi-card" id="payDemoRefundMetric">
+                        <small>Active Refunds</small>
+                        <strong>0</strong>
+                    </div>
+                </div>
+
+                <!-- OVERVIEW -->
+                <section id="payPanel-overview" class="dash-panel">
+                    <div class="dash-panel-header">
+                        <h2 class="dash-panel-title"><i class="fa-solid fa-money-check-dollar" aria-hidden="true"></i> <span id="payDemoOverviewTitle">Payment Overview &amp; Reference Lookup</span></h2>
+                        <span id="payDemoBadge" class="unverified-pill">Gateway Disconnected</span>
+                    </div>
+
+                    <div id="payDemoHost"></div>
+                    <div id="payDemoFallback" class="surface-card mb-4"><p class="text-sm mb-3">No payment references, credentials or money are collected by this student prototype. Use an authorized payment channel.</p><a href="https://govpay.lk/en" class="btn btn-primary btn-sm" target="_blank" rel="noopener noreferrer">Open official GovPay information</a></div>
+                    <div id="payLookupStatus" class="alert alert-warning text-xs mb-4" hidden role="status"></div>
+
+                    <div class="hm-grid-2" id="payDemoLegacyInfo">
+                        <article class="surface-card">
+                            <h3 class="mb-2">Payment Verification Status</h3>
+                            <p class="text-sm text-muted">Treasury and LankaPay / GovPay verification status requires a live backend payment reconciliation service.</p>
+                        </article>
+                        <article class="surface-card">
+                            <h3 class="mb-2">Payment Notifications</h3>
+                            <p class="text-sm text-muted">0 payment alerts received. Configure SMS and email receipt alerts in the <a href="../notifications/index.html" class="text-primary-brand">Notification Center</a>.</p>
+                        </article>
+                    </div>
+                </section>
+
+                <!-- HISTORY & DIGITAL RECEIPT -->
+                <section id="payPanel-history" class="dash-panel" hidden>
+                    <div class="dash-panel-header">
+                        <h2 class="dash-panel-title"><i class="fa-solid fa-receipt" aria-hidden="true"></i> Payment History &amp; Digital Receipt Interface</h2>
+                    </div>
+
+                    <div class="dash-table-wrap mb-5">
+                        <table class="dash-table">
+                            <thead>
+                                <tr>
+                                    <th>Payment Reference</th>
+                                    <th>Service &amp; Department</th>
+                                    <th>Date &amp; Time</th>
+                                    <th>Amount (LKR)</th>
+                                    <th>Verification Status</th>
+                                    <th>Receipt</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td colspan="6" class="text-center text-muted">No government payment records loaded. Live transactions appear only when connected to an official payment gateway.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="surface-card">
+                        <h3 class="mb-2">Digital Receipt Preview Template</h3>
+                        <p id="payDemoHistoryNote" class="text-xs text-muted mb-3">Official digital receipts display Treasury reference numbers, department codes, and verification timestamps once settled.</p>
+                        <div id="payDemoReceiptTemplate" class="empty-state">
+                            <p>Select a verified payment record to inspect or print an official digital receipt.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- FAILED PAYMENTS & REFUND TRACKING -->
+                <section id="payPanel-failed" class="dash-panel" hidden>
+                    <div class="dash-panel-header">
+                        <h2 class="dash-panel-title"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Failed Payments &amp; Refund Tracking</h2>
+                    </div>
+
+                    <div class="hm-grid-2">
+                        <article class="surface-card">
+                            <h3 class="mb-2">Failed Payment Information</h3>
+                            <div class="empty-state">
+                                <p id="payDemoFailureNote">No failed payment attempts recorded. Gateway error codes, bank settlement holds, and retry instructions appear here when a connected transaction fails.</p>
+                            </div>
+                        </article>
+                        <article class="surface-card">
+                            <h3 class="mb-2">Refund Tracking</h3>
+                            <div class="surface-card mb-3"><p class="text-sm mb-3">For a refund or payment dispute, contact your payment provider or the responsible department. Do not enter transaction references here.</p><a href="https://govpay.lk/en" class="btn btn-primary btn-sm" target="_blank" rel="noopener noreferrer">Open official GovPay information</a></div>
+                        </article>
+                    </div>
+                </section>
+
+                <!-- RECONCILIATION -->
+                <section id="payPanel-reconciliation" class="dash-panel" hidden>
+                    <div class="dash-panel-header">
+                        <h2 class="dash-panel-title"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i> Payment Verification &amp; Reconciliation Information</h2>
+                    </div>
+                    <div class="flex flex-col gap-3 text-sm">
+                        <div class="flex justify-between">
+                            <span class="text-muted">Payment Gateway Connection</span>
+                            <span class="unverified-pill">Not Connected</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-muted">Bank / Treasury Settlement Sync</span>
+                            <span class="unverified-pill">Unavailable</span>
+                        </div>
+                        <p class="text-xs text-muted">If a bank debit occurs without immediate application confirmation, official reconciliation matches bank reference numbers against departmental settlement batches once connected.</p>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <div id="site-footer"></div>
+</body>
+</html>

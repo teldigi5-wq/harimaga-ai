@@ -425,35 +425,17 @@ html[data-theme="dark"] .hm-hero-card {
     background-color: rgba(255, 255, 255, 0.25);
 }
 
-.hm-robot-stage {
-    min-height: 290px;
+.hm-remote-panel {
+    border: 1px solid rgba(255,255,255,.20);
     border-radius: var(--radius-lg);
-    background: radial-gradient(circle at center, rgba(71, 120, 232, 0.35), rgba(6, 29, 59, 0.65));
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
+    padding: clamp(1rem, 3vw, 2rem);
+    background: rgba(6,29,59,.35);
+    min-width: 0;
 }
-
-#aiRobot {
-    width: 100%;
-    height: 290px;
-}
-
-.hm-robot-fallback {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 0.75rem;
-    padding: 1.5rem;
-    text-align: center;
-    color: #DCE8FF;
-}
+.hm-remote-panel h3 { color: #fff; margin-bottom: .75rem; }
+.hm-remote-links { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .5rem; margin-bottom: 1rem; }
+.hm-remote-links a { overflow-wrap: anywhere; display:flex; align-items:center; min-height:44px; }
+@media(max-width:560px) { .hm-remote-links { grid-template-columns: minmax(0,1fr); } }
 
 /* Trust & Security */
 .hm-trust-grid {
