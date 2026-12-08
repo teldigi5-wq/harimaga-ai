@@ -15,7 +15,9 @@ test("restricted local credentials and databases are rejected", () => {
 });
 test("recognizes credential signatures without flagging ordinary placeholders", () => {
   const examples = [
-    ["private-key", ["-----BEGIN RSA ", "PRIVATE KEY-----"].join("")],
+    ["private-key", ["-----BEGIN RSA ", "PRIVATE KEY-----", "\n", "A".repeat(64)].join("")],
+    ["private-key", ["-----BEGIN ", "PRIVATE KEY-----", "\\n", "B".repeat(64)].join("")],
+    ["private-key", ["-----BEGIN OPENSSH ", "PRIVATE KEY-----", "\r\n", "C".repeat(64)].join("")],
     ["google-api-key", "AI" + "za" + "A".repeat(35)],
     ["github-token", "gh" + "p_" + "x".repeat(36)],
     ["github-token", "github" + "_pat_" + "A".repeat(60)],
@@ -23,6 +25,17 @@ test("recognizes credential signatures without flagging ordinary placeholders", 
   ];
   for (const [kind, value] of examples) assert.ok(contentFindings(Buffer.from(value)).includes(kind));
   assert.deepEqual(contentFindings(Buffer.from("GEMINI_API_KEY=demo-key; token=fake")), []);
+});
+test("PEM validation literals are not private-key material", () => {
+  const begin = "-----BEGIN " + "PRIVATE KEY-----";
+  const end = "-----END " + "PRIVATE KEY-----";
+  const validation = 'v.private_key.startsWith("' + begin + '\\n") || !v.private_key.trimEnd().endsWith("' + end + '")';
+  assert.deepEqual(contentFindings(Buffer.from(begin)), []);
+  assert.deepEqual(contentFindings(Buffer.from(validation)), []);
+  const productionSource = fs.readFileSync(path.join(__dirname,
+    "../Backend/functions/hosted/hostedHttpEntry.cjs"));
+  assert.deepEqual(contentFindings(productionSource), []);
+  assert.ok(contentFindings(Buffer.from(begin + "\n" + "A".repeat(64) + "\n" + end)).includes("private-key"));
 });
 test("scan detects tracked credentials, not untracked rehearsal secrets", () => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "harimaga-guard-"));

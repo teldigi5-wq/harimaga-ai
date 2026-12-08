@@ -3,8 +3,10 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const {execFileSync} = require("node:child_process");
+// PEM delimiters alone may occur in credential validation source.
+// Detect a payload after actual or escaped line breaks, even without an end delimiter.
 const patterns = [
-  ["private-key", /-----BEGIN (?:RSA |EC |DSA |OPENSSH |ENCRYPTED )?PRIVATE KEY-----/],
+  ["private-key", /-----BEGIN (?:RSA |EC |DSA |OPENSSH |ENCRYPTED )?PRIVATE KEY-----(?:[\t \r\n]|\\[rn])+[A-Za-z0-9+/=]{16,}/],
   ["google-api-key", /\bAIza[0-9A-Za-z_-]{35}\b/],
   ["github-token", /\b(?:gh[pousr]_[A-Za-z0-9]{36,}|github_pat_[A-Za-z0-9_]{60,})\b/],
   ["service-account-key", /"private_key"\s*:\s*"[^"]{30,}"/],
