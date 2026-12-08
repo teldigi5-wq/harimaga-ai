@@ -110,7 +110,7 @@ async function main(){
   async function verifyDownload(button,reference){
    await wait(enabled(button),"download available: "+button);
    const result=await evaluate("(async()=>{const create=URL.createObjectURL,click=HTMLAnchorElement.prototype.click;let blob,name;try{URL.createObjectURL=b=>{blob=b;return 'blob:test';};HTMLAnchorElement.prototype.click=function(){name=this.download;};document.getElementById("+JSON.stringify(button)+").click();return {name,text:blob?await blob.text():null};}finally{URL.createObjectURL=create;HTMLAnchorElement.prototype.click=click;}})()");
-   check(result?.name==="HARIMAGA-DEMO-"+reference+".txt"&&result.text?.startsWith("DEMONSTRATION ONLY")&&result.text.includes(reference)&&result.text.includes("NOT AN OFFICIAL GOVERNMENT DOCUMENT"),"download content and watermark");
+   check(result?.name==="HARIMAGA-DEMO-"+reference+".html"&&result.text?.startsWith("<!doctype html>")&&result.text.includes("@page{size:A4")&&result.text.includes("DEMONSTRATION ONLY")&&result.text.includes("NO REAL GOVERNMENT RECORD, PAYMENT OR LEGAL ENTITLEMENT")&&!result.text.includes("<script")&&result.text.includes(reference)&&result.text.includes("NOT AN OFFICIAL GOVERNMENT DOCUMENT"),"download content and watermark");
   }
   async function portal(role){
    await contains("portalStatus","Verified local "+role+" session.");

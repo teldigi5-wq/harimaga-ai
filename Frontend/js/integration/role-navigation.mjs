@@ -30,11 +30,15 @@ export function sampleEvidenceItems(record,labels=evidenceNames){
  if(!Array.isArray(names)||names.length!==2||names.some(n=>typeof n!=="string"||!n.trim()))return [];
  return names.map((name,i)=>({id:record.sampleRecord+(i===0?"-A":"-B"),name}));
 }
-export function downloadDemoText(filename,lines){
- if(!/^HARIMAGA-DEMO-[a-zA-Z0-9-]+\.txt$/.test(filename)||!Array.isArray(lines)||lines.some(line=>typeof line!=="string"))throw Error("Invalid sample download");
+export function downloadDemoDocument(filename,lines){
+ if(!/^HARIMAGA-DEMO-[a-zA-Z0-9-]+\.html$/.test(filename)||!Array.isArray(lines)||!lines.length||lines.length>32||lines.some(line=>typeof line!=="string"||line.length>4000))throw Error("Invalid sample download");
  const origin=globalThis.location;
  if(origin?.protocol!=="http:"||!["127.0.0.1","localhost"].includes(origin.hostname))return;
- const blob=new Blob(["DEMONSTRATION ONLY — NOT AN OFFICIAL GOVERNMENT DOCUMENT\n"+lines.join("\n")+"\nNO REAL GOVERNMENT RECORD, PAYMENT OR LEGAL ENTITLEMENT.\n"],{type:"text/plain;charset=utf-8"});
+ const escape=value=>value.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+ const lang=["en","si","ta"].includes(document.documentElement.lang)?document.documentElement.lang:"en";
+ const hints={en:"Open in your browser and choose Print / Save as PDF.",si:"බ්‍රවුසරයෙන් විවෘත කර මුද්‍රණය හෝ PDF ලෙස සුරකින්න.",ta:"உலாவியில் திறந்து அச்சிடவும் அல்லது PDF ஆகச் சேமிக்கவும்."};
+ const content='<!doctype html><html lang="'+lang+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src &apos;none&apos;; style-src &apos;unsafe-inline&apos;; base-uri &apos;none&apos;; form-action &apos;none&apos;"><title>HARIMAGA AI | Demonstration record</title><style>@page{size:A4;margin:17mm}*{box-sizing:border-box}body{margin:0;background:#edf1f7;color:#172b45;font:15px/1.65 system-ui,sans-serif}main{max-width:190mm;margin:24px auto;background:white;padding:22px 30px;border-top:6px solid #173c75}header{border-bottom:1px solid #b8c6d7;padding-bottom:16px}h1{font-size:25px;margin:0}h2{font-size:19px;overflow-wrap:anywhere}.notice{border:2px solid #98561b;padding:12px;color:#783b0c;font-weight:bold;margin:18px 0}.entry{border-bottom:1px solid #dbe3ed;padding:10px 0;overflow-wrap:anywhere;break-inside:avoid}footer{margin-top:24px;border-top:2px solid #173c75;padding-top:12px;font-size:12px;font-weight:bold}.hint{font-size:13px;color:#475569}@media print{body{background:white}main{padding:0;margin:0;max-width:none}.hint{display:none}}</style></head><body><main><header><h1>HARIMAGA AI</h1><p>Independent student prototype</p></header><p class="notice">DEMONSTRATION ONLY — NOT AN OFFICIAL GOVERNMENT DOCUMENT</p><h2>'+escape(lines[0])+'</h2>'+lines.slice(1).map(line=>'<div class="entry">'+escape(line)+'</div>').join("")+'<footer>NO REAL GOVERNMENT RECORD, PAYMENT OR LEGAL ENTITLEMENT.</footer><p class="hint">'+escape(hints[lang])+'</p></main></body></html>';
+ const blob=new Blob([content],{type:"text/html;charset=utf-8"});
  const url=URL.createObjectURL(blob),a=document.createElement("a");
  try{a.href=url;a.download=filename;document.body.append(a);a.click();}finally{a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 }

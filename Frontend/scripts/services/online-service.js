@@ -2,7 +2,7 @@ import { bootPlatform } from "../core/app.js";
 import { fetchJson } from "../core/config.js";
 import { createEl } from "../utils/dom.js";
 import { mountCatalog } from "../../js/integration/service-catalog.mjs";
-import { sameSession, sampleRecordChoices, sampleDeliveryChoices, validSampleRequestDetails, sampleEvidenceItems, downloadDemoText, hybridPreparationIds } from "../../js/integration/role-navigation.mjs";
+import { sameSession, sampleRecordChoices, sampleDeliveryChoices, validSampleRequestDetails, sampleEvidenceItems, downloadDemoDocument, hybridPreparationIds } from "../../js/integration/role-navigation.mjs";
 const get=id=>document.getElementById(id);
 let client,session,disposed=false,stop=()=>{},step=1;
 const active=()=>!disposed&&session?.role==="citizen"&&sameSession(session,client?.getSession());
@@ -83,7 +83,7 @@ function mountRemoteDemo(panel,svc,remoteUi,connect,evidenceLabels){
     if(!current()||!ready||busy||record!==snapshot||snapshot.status!=="demo_completed")return;
     const locale=document.documentElement.lang;
     const title=svc.translations?.[locale]?.title||svc.title;
-    downloadDemoText("HARIMAGA-DEMO-"+snapshot.reference+".txt",[t("completionTitle"),title,t("reference")+snapshot.reference,t(recordLabel)+": "+recordName(snapshot.sampleRecord),t("kind")+": "+t(snapshot.kind),t(single?"requests":"copies")+": "+snapshot.copies,t("delivery")+": "+t(snapshot.delivery),t("status")+t(snapshot.status),...((hybrid||special)?[t(completionNote)]:[]),...sampleEvidenceItems(snapshot,evidenceLabels[locale]||evidenceLabels.en).map(e=>e.name+" · "+e.id),t("noOfficial")]);
+    downloadDemoDocument("HARIMAGA-DEMO-"+snapshot.reference+".html",[t("completionTitle"),title,t("reference")+snapshot.reference,t(recordLabel)+": "+recordName(snapshot.sampleRecord),t("kind")+": "+t(snapshot.kind),t(single?"requests":"copies")+": "+snapshot.copies,t("delivery")+": "+t(snapshot.delivery),t("status")+t(snapshot.status),...((hybrid||special)?[t(completionNote)]:[]),...sampleEvidenceItems(snapshot,evidenceLabels[locale]||evidenceLabels.en).map(e=>e.name+" · "+e.id),t("noOfficial")]);
    }},[t("downloadCompletion")]));
   }
  };
