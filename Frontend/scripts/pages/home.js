@@ -20,7 +20,7 @@ function initHeroSlideshow() {
         const reducedMotion =
             document.documentElement.getAttribute("data-motion") === "reduced" ||
             window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
-        if (reducedMotion) return;
+        if (reducedMotion || document.hidden) return;
         slides[current].classList.remove("active");
         current = (current + 1) % slides.length;
         slides[current].classList.add("active");
@@ -70,7 +70,8 @@ function renderPopularServices() {
                 createEl("img", {
                     src: resolveRootUrl(svc.image),
                     alt: svc.title,
-                    loading: "lazy"
+                    loading: "lazy",
+                    decoding: "async"
                 })
             ]),
             createEl("div", { className: "hm-service-body" }, [
@@ -183,16 +184,18 @@ function initNaturalLanguageSearch() {
 }
 
 async function initHomePage() {
+    // Start the public catalogue request alongside shared shell initialization.
+    // Handle rejection immediately, even if the shell takes longer to initialize.
+    const catalogue = fetchJson("data/services.json").catch((err) => {
+        console.error("Failed to load services catalog:", err);
+        return null;
+    });
     await bootPlatform();
     initHeroSlideshow();
 
-    try {
-        const data = await fetchJson("data/services.json");
-        servicesCatalog = data.services || [];
-        categoryCatalog = data.categories || [];
-    } catch (err) {
-        console.error("Failed to load services catalog:", err);
-    }
+    const data = await catalogue;
+    servicesCatalog = data?.services || [];
+    categoryCatalog = data?.categories || [];
 
     renderCategories();
     renderPopularServices();

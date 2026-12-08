@@ -133,6 +133,9 @@ async function main(){
   await go("/");
   await wait("Boolean(document.getElementById('hmRemoteServicesLink'))&&Boolean(document.getElementById('siteHeader'))","homepage ready");
   check(await evaluate("!document.querySelector('#aiRobot,#hmLoad3dRobotBtn,script[type=importmap]')"),"3D companion removed");
+  check(await evaluate("(()=>{const images=[...document.querySelectorAll('.hero-slide img')];return images.length===4&&images[0].getAttribute('fetchpriority')==='high'&&images.slice(1).every(i=>i.loading==='lazy'&&i.decoding==='async'&&i.getAttribute('fetchpriority')==='low')})()"),"hero image priority policy");
+  await wait("document.querySelectorAll('#hmPopularServices .hm-service-card').length===4","homepage popular services ready");
+  check(await evaluate("(()=>{const button=document.querySelector('[data-popular-query=Passport]');button.click();return Array.from(document.querySelectorAll('#hmHeroSearchSuggestions a')).some(a=>a.href.includes('detail.html?id=')&&a.textContent.includes('Passport'))})()"),"homepage catalogue search still works");
   for(const width of [1704,1280,390]){
     await send("Emulation.setDeviceMetricsOverride",{width,height:900,deviceScaleFactor:1,mobile:false});
     check(await evaluate("(()=>{const h=document.querySelector('.header-inner');return h.scrollWidth<=h.clientWidth+2&&Array.from(h.querySelectorAll('.header-controls a,.header-controls button,.header-controls select')).filter(e=>e.getClientRects().length&& !e.closest('[hidden]')).every(e=>e.getBoundingClientRect().right<=innerWidth+1)})()"),"header controls fit viewport");
