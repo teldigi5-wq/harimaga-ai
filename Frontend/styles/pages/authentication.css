@@ -332,3 +332,17 @@
     .hm-password-rules { grid-template-columns: 1fr; }
     .hm-step-actions { flex-direction: column; }
 }
+
+
+/* One shared role-aware sign-in form; no redundant credential fields after login. */
+.auth-signin-stage { align-items: flex-start; padding-block: clamp(1rem, 3vw, 2rem); }
+.auth-signin-stage .auth-card { width: min(540px, 100%); padding: clamp(1rem, 3vw, 1.75rem); }
+.auth-signin-stage .auth-card-header { margin-bottom: 0.9rem; }
+.auth-signin-stage .form { gap: 1rem; }
+.auth-role-guide { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0.6rem; margin-block: 1rem; }
+.auth-role-guide > div { display: grid; gap: 0.35rem; padding: 0.8rem; border: 1px solid var(--hm-border); background: var(--hm-bg-subtle); border-radius: var(--radius-md); overflow-wrap: anywhere; }
+.auth-role-guide i { color: var(--hm-blue); }
+.auth-role-guide strong { font-size: 0.95rem; }
+.auth-role-guide small { font-size: 0.8rem; line-height: 1.4; color: var(--hm-text-muted); }
+.auth-signin-stage .btn { min-height: 44px; white-space: normal; }
+@media(max-width: 380px){.auth-role-guide {grid-template-columns: minmax(0,1fr);}}

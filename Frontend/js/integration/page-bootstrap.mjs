@@ -22,4 +22,33 @@ async function initialize(){
     ]);
     return createHarimagaClient({appSdk,authSdk,functionsSdk,origin,sessionPersistence:'tab'});
 }
-export const client=await initialize();
+// One restoration operation per document, shared by the page and navigation.
+const transport=await initialize();
+let restoration=null, restored=false;
+function publish(){window.dispatchEvent(new Event("hm:sessionchange"));}
+function restoreSession(){
+    if(restored)return Promise.resolve(transport.getSession());
+    if(!restoration)restoration=transport.restoreSession().then(()=>{
+        restored=true;
+        return transport.getSession();
+    }).finally(publish);
+    return restoration;
+}
+const authAction=method=>async(...args)=>{
+    try{return await transport[method](...args);}
+    finally{publish();}
+};
+export const client=Object.freeze({
+    ...transport,restoreSession,
+    signIn:authAction("signIn"),signOut:authAction("signOut"),
+    async call(...args){
+        const before=transport.getSession();
+        try{return await transport.call(...args);}
+        finally{if(before!==transport.getSession())publish();}
+    },
+    ...(typeof transport.register==="function"?{
+        register:authAction("register"),
+        resendVerification:authAction("resendVerification"),
+        sendPasswordReset:authAction("sendPasswordReset")
+    }:{})
+});

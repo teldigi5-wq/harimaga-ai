@@ -147,8 +147,8 @@
         }
     }
 
-    var cachedHeader = readSession("hm_comp_v2_header");
-    var cachedFooter = readSession("hm_comp_v2_footer");
+    var cachedHeader = readSession("hm_comp_v3_header");
+    var cachedFooter = readSession("hm_comp_v3_footer");
     var headerMountedSync = false;
     var footerMountedSync = false;
 

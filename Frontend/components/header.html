@@ -53,6 +53,8 @@
             <div class="header-auth-group" id="hmAuthGroup">
                 <a href="pages/authentication/signin.html" data-hm-href="pages/authentication/signin.html" class="btn btn-outline header-btn-sm" id="hmSignInLink" data-i18n="nav.signIn">Sign In</a>
                 <a href="pages/authentication/register.html" data-hm-href="pages/authentication/register.html" class="btn btn-primary header-btn-sm" id="hmRegisterLink" data-i18n="nav.register">Register</a>
+                <a id="hmAccountLink" class="btn btn-primary header-btn-sm" hidden>My workspace</a>
+                <button id="hmHeaderSignOut" type="button" class="btn btn-outline header-btn-sm" hidden>Sign Out</button>
             </div>
 
             <div class="more-menu-wrap">
@@ -202,8 +204,10 @@
         </a>
     </nav>
 
-    <div class="mobile-drawer-actions">
-        <a href="pages/authentication/signin.html" data-hm-href="pages/authentication/signin.html" class="btn btn-outline" data-i18n="nav.signIn">Sign In</a>
-        <a href="pages/authentication/register.html" data-hm-href="pages/authentication/register.html" class="btn btn-primary" data-i18n="nav.register">Register</a>
+    <div class="mobile-drawer-actions" id="hmMobileAuthGroup">
+        <a href="pages/authentication/signin.html" data-hm-href="pages/authentication/signin.html" class="btn btn-outline" id="hmMobileSignIn" data-i18n="nav.signIn">Sign In</a>
+        <a href="pages/authentication/register.html" data-hm-href="pages/authentication/register.html" class="btn btn-primary" id="hmMobileRegister" data-i18n="nav.register">Register</a>
+        <a id="hmMobileAccountLink" class="btn btn-primary" hidden>My workspace</a>
+        <button id="hmMobileSignOut" type="button" class="btn btn-outline" hidden>Sign Out</button>
     </div>
 </aside>

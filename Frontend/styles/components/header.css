@@ -359,3 +359,8 @@
   .header-controls .lang-select { max-width: 86px; padding-inline: .25rem; }
   .header-controls #hmThemeQuickBtn, .header-controls #hmNotifBtn { display: none; }
 }
+
+/* Role-specific header controls must remain compact and fit touch navigation. */
+#hmAccountLink, #hmHeaderSignOut { white-space: nowrap; }
+#hmMobileAccountLink, #hmMobileSignOut { min-height:44px; white-space:normal; text-align:center; }
+@media(max-width: 1120px){ #hmAccountLink { max-width: 150px; white-space: normal; } }

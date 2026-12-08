@@ -128,16 +128,23 @@ async function main(){
   }
   async function login(user,role){
    await go("/pages/authentication/signin.html");await wait(enabled("loginSubmit"),"sign-in ready");
+   await wait("document.getElementById('loginRoleGuide')?.textContent.includes('Government officer')&&!document.getElementById('loginRoleGuide').hidden","both account roles explained");
    check(await evaluate("(()=>{"+id("loginIdentity")+".value="+JSON.stringify(user.email)+";"+id("loginPassword")+".value="+JSON.stringify(user.password)+";"+id("loginForm")+".requestSubmit();return true})()"),"submit actual sign-in form");
    await contains("loginFeedback","Verified local "+role+" session.");
    await wait(id("loginContinue")+"?.hidden===false","continue link visible");
+   const target=role==="citizen"?"/pages/dashboard/index.html":"/pages/portal/"+role+".html";
+   const headerReady="(()=>{const a=document.getElementById('hmAccountLink'),m=document.getElementById('hmMobileAccountLink');return a&&!a.hidden&&new URL(a.href).pathname==="+JSON.stringify(target)+"&&m&&!m.hidden&&m.href===a.href&&['hmSignInLink','hmRegisterLink','hmMobileSignIn','hmMobileRegister'].every(id=>document.getElementById(id).hidden)&&!document.getElementById('hmHeaderSignOut').hidden&&!document.getElementById('hmMobileSignOut').hidden})()";
+   await wait(headerReady,"verified role-aware header after sign in");
+   check(await evaluate("document.getElementById('loginIdentityGroup').hidden&&document.getElementById('loginPasswordGroup').hidden&&document.getElementById('loginSubmit').hidden"),"signed in page hides credential form");
    await drainNavigation();
    check(await evaluate("(()=>{const n="+id("loginContinue")+";if(!n||n.hidden)return false;n.click();return true})()"),"continue link clicked");
    await wait("location.pathname==="+JSON.stringify(role==="citizen"?"/pages/dashboard/index.html":"/pages/portal/"+role+".html")+"&&document.readyState==='complete'","role-specific navigation");
    if(role==="citizen")await contains("dashAccountState","Citizen account connected");else await portal(role);
+   await wait(headerReady,"verified role-aware header after navigation");
   }
   async function logout(){
    await go("/pages/authentication/signin.html");await wait(enabled("loginSignOut"),"verified sign-out available");await click("loginSignOut");await wait(enabled("loginSubmit"),"logout confirmed");
+   await wait("(()=>{const a=document.getElementById('hmAccountLink');return a&&a.hidden&&document.getElementById('hmMobileAccountLink').hidden&&!document.getElementById('hmSignInLink').hidden&&!document.getElementById('hmRegisterLink').hidden&&document.getElementById('hmHeaderSignOut').hidden})()","guest header restored after logout");
   }
   stage="HOME_REMOTE_SERVICES";
   await go("/");

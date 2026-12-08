@@ -57,6 +57,14 @@ export async function mountSignIn({
     function render() {
         const locked = disposed || !ready || busy || Boolean(session);
         email.disabled = password.disabled = submit.disabled = locked;
+        const signedIn=Boolean(session);
+        for(const id of ["loginRoleGuide","loginIdentityGroup","loginPasswordGroup","loginGuestLinks","loginSecurityNote"]){
+            const element=doc.getElementById(id);if(element)element.hidden=signedIn;
+        }
+        submit.hidden=signedIn;
+        const heading=doc.getElementById("signInHeading"),intro=doc.getElementById("signInIntro");
+        if(heading)heading.textContent=signedIn?"You are signed in":"Sign in to HARIMAGA";
+        if(intro)intro.textContent=signedIn?"Your account is verified. Continue to your workspace.":"Use your project account. We will open the correct workspace for your verified role.";
         logout.hidden = !session;
         logout.style.display = session ? "" : "none";
         logout.disabled = disposed || !ready || busy || !session;
@@ -66,7 +74,10 @@ export async function mountSignIn({
                 ? pathFor(current) : null;
             continuation.hidden = !path;
             continuation.style.display = path ? "" : "none";
-            if (path) continuation.setAttribute("href", path);
+            if (path) {
+                continuation.setAttribute("href", path);
+                continuation.textContent=session.role==="citizen"?"Open citizen dashboard":session.role==="officer"?"Open officer workspace":"Open staff workspace";
+            }
             else continuation.removeAttribute("href");
         }
         if (invitation) {

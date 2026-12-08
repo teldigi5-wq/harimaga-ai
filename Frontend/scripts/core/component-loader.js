@@ -6,7 +6,7 @@
 
 import { resolveRootUrl } from "./config.js";
 
-const COMP_CACHE_PREFIX = "hm_comp_v2_";
+const COMP_CACHE_PREFIX = "hm_comp_v3_";
 const memoryCache = new Map();
 
 /**
