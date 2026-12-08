@@ -139,8 +139,14 @@ async function main(){
    await drainNavigation();
    check(await evaluate("(()=>{const n="+id("loginContinue")+";if(!n||n.hidden)return false;n.click();return true})()"),"continue link clicked");
    await wait("location.pathname==="+JSON.stringify(role==="citizen"?"/pages/dashboard/index.html":"/pages/portal/"+role+".html")+"&&document.readyState==='complete'","role-specific navigation");
-   if(role==="citizen")await contains("dashAccountState","Citizen account connected");else await portal(role);
-   await wait(headerReady,"verified role-aware header after navigation");
+   if(role==="citizen"){
+    await contains("dashAccountState","Citizen account connected");
+    await wait(headerReady,"verified role-aware header after navigation");
+   }else{
+    await portal(role);
+    await wait("(()=>{const a=document.getElementById('portalVerifiedAccount'),d=document.getElementById('portalVerifiedDepartment'),g=document.getElementById('portalGuestLink'),b=document.getElementById('portalSignOut');return a&&!a.hidden&&d?.textContent.trim().length>0&&g?.hidden&&document.getElementById('portalLogin').hidden&&b&&!b.hidden&&!b.disabled&&!document.getElementById('hmRegisterLink')})()","verified officer account navigation");
+    check(await evaluate("(()=>{const d=document.getElementById('portalVerifiedDepartment');return document.getElementById('officerDepartmentHeading').textContent===d.textContent+' review desk'})()"),"officer navigation matches verified department");
+   }
   }
   async function logout(){
    await go("/pages/authentication/signin.html");await wait(enabled("loginSignOut"),"verified sign-out available");await click("loginSignOut");await wait(enabled("loginSubmit"),"logout confirmed");

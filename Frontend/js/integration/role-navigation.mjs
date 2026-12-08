@@ -73,6 +73,15 @@ export async function mountPortal({
     const back = doc.getElementById("portalLogin");
     if (!content || !status || !logout || !back) return;
     const role = content.dataset.role;
+    const guestLink=doc.getElementById("portalGuestLink");
+    const accountLabel=doc.getElementById("portalVerifiedAccount");
+    const accountDepartment=doc.getElementById("portalVerifiedDepartment");
+    function renderAccount(verified){
+        if(guestLink)guestLink.hidden=Boolean(verified);
+        if(accountLabel)accountLabel.hidden=!verified;
+        if(accountDepartment)accountDepartment.textContent=verified?verified.departmentId.replace(/^department_/,"").replaceAll("_"," ").replace(/\b\w/g,c=>c.toUpperCase()):"";
+        if(accountLabel)logout.hidden=!verified;
+    }
     const mode = pageMode(origin);
     const hosted = mode === "hosted";
     let client;
@@ -97,6 +106,7 @@ export async function mountPortal({
         stopRemoteReview();
         content.hidden = true;
         logout.disabled = true;
+        renderAccount(null);
         back.hidden = false;
         status.textContent = message;
     }
@@ -153,6 +163,7 @@ export async function mountPortal({
         back.hidden = true;
         content.hidden = false;
         logout.disabled = false;
+        renderAccount(role==="officer"?current:null);
         if (role === "citizen") {
             stopCatalog = mountCatalog({doc, client, isActive: () =>
                 !disposed && !busy && sameSession(session, client.getSession())});
