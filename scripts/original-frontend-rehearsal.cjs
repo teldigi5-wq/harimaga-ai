@@ -10,9 +10,22 @@ function preflight(mode){
  assert.equal(process.env.HARIMAGA_TEST_PROJECT,PROJECT);
  for(const [key,port] of [["FIREBASE_AUTH_EMULATOR_HOST",9099],["FIRESTORE_EMULATOR_HOST",8080],["FIREBASE_STORAGE_EMULATOR_HOST",9199]])assert.ok(["127.0.0.1:"+port,"localhost:"+port].includes(process.env[key]),key);
  for(const key of ["GCLOUD_PROJECT","GOOGLE_CLOUD_PROJECT","GCP_PROJECT"])if(process.env[key]!==undefined)assert.equal(process.env[key],PROJECT);
- for(const key of ["GOOGLE_APPLICATION_CREDENTIALS","GEMINI_API_KEY","GOOGLE_API_KEY"])assert.ok(!process.env[key],"cloud credentials not permitted");
+ for(const key of ["GOOGLE_APPLICATION_CREDENTIALS","GOOGLE_API_KEY"])assert.ok(!process.env[key],"cloud credentials not permitted");
+ const textEnabled=process.env.HARIMAGA_NATURAL_REHEARSAL==="true";
+ if(textEnabled){
+  assert.equal(mode,"--manual");
+  assert.ok(!process.env.HARIMAGA_RUNTIME_MODE);
+  assert.equal(process.env.HARIMAGA_NATURAL_LIFEPATH_LIVE,"true");
+  assert.equal(process.env.HARIMAGA_LIVE_LIFEPATH,"true");
+  assert.equal(process.env.HARIMAGA_NATURAL_LIFEPATH_CONSENT,"fictional-text-only");
+  assert.ok(/^competition-rehearsal-[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/.test(process.env.HARIMAGA_LIFEPATH_API_UID||""));
+  assert.ok(process.env.GEMINI_API_KEY?.trim());
+ }else{
+  for(const key of ["HARIMAGA_NATURAL_REHEARSAL","HARIMAGA_NATURAL_LIFEPATH_CONSENT","HARIMAGA_LIFEPATH_API_UID","GEMINI_API_KEY"])assert.ok(!process.env[key],"unexpected live text configuration");
+  for(const key of ["HARIMAGA_LIVE_LIFEPATH","HARIMAGA_NATURAL_LIFEPATH_LIVE"])assert.ok(!process.env[key]||process.env[key]==="false","live classifier disabled");
+ }
  if(process.env.HARIMAGA_VOICE_LIVE==="true"){assert.equal(mode,"--manual");assert.equal(process.env.HARIMAGA_VOICE_CONSENT,"fictional-audio-only");assert.ok(process.env.HARIMAGA_VOICE_API_KEY?.trim());}else assert.ok(!process.env.HARIMAGA_VOICE_API_KEY&&!process.env.HARIMAGA_VOICE_CONSENT,"unexpected voice credentials");
- for(const key of ["HARIMAGA_LIVE_LIFEPATH","HARIMAGA_LIFEPATH_API_LIVE","HARIMAGA_NATURAL_LIFEPATH_LIVE"])assert.ok(!process.env[key]||process.env[key]==="false","live classifier disabled");
+ assert.ok(!process.env.HARIMAGA_LIFEPATH_API_LIVE||process.env.HARIMAGA_LIFEPATH_API_LIVE==="false","live fixture classifier disabled");
  const configured=process.env.HARIMAGA_PRIVATE_STORAGE_DIR;
  assert.ok(configured&&path.isAbsolute(configured),"private storage path");
  const info=fs.lstatSync(configured),canonical=fs.realpathSync.native(configured);
@@ -43,7 +56,8 @@ async function main(){
   assert.ok((await page.text()).includes("scripts/pages/home.js"));
   phase="ACCOUNTS";
   async function create(role,departmentId="department_immigration_emigration"){
-   const uid="competition-rehearsal-"+randomUUID(),email=uid+"@example.com",password=randomUUID();
+   const uid=role==="citizen"&&process.env.HARIMAGA_NATURAL_REHEARSAL==="true"?process.env.HARIMAGA_LIFEPATH_API_UID:"competition-rehearsal-"+randomUUID();
+   const email=uid+"@example.com",password=randomUUID();
    await auth.createUser({uid,email,password,emailVerified:true});users.push(uid);
    if(role==="officer"){
     await auth.setCustomUserClaims(uid,{role:"officer",authorizationVersion:1});
@@ -62,7 +76,8 @@ async function main(){
   }else{
    phase="MANUAL_REHEARSAL";
    console.log("\nHARIMAGA AI — LOCAL REHEARSAL ONLY\nOpen "+origin+"/ in a fresh private browser window.");
-   console.log("Do not share or paste these disposable local credentials. No real data, live AI or official transactions.");
+   console.log("Do not share or paste these disposable local credentials. No real data or official transactions.");
+   console.log("Gemini text: "+(process.env.HARIMAGA_NATURAL_REHEARSAL==="true"?"enabled for designated synthetic citizen":"disabled")+"; Gemini voice: "+(process.env.HARIMAGA_VOICE_LIVE==="true"?"enabled with consent":"disabled"));
    console.log("\nCitizen email: "+citizen.email+"\nCitizen password: "+citizen.password);
    console.log("\nOfficer email: "+officer.email+"\nOfficer password: "+officer.password);
    for(const account of remoteOfficers)console.log("\n"+account.department+" officer email: "+account.email+"\nOfficer password: "+account.password);
@@ -83,6 +98,7 @@ async function main(){
    for(const department of ["department_immigration_emigration","department_police","department_inland_revenue","department_provincial_revenue","department_divisional_secretariat","department_local_government","department_motor_traffic","department_registration_persons","department_justice","department_health","department_registrar_general"])for(const snapshot of (await db.collection("remoteDemoQueues").doc(department).collection("pending").get()).docs)await snapshot.ref.delete();
    for(const snapshot of (await db.collection("remoteDemoReviewAudit").get()).docs)await snapshot.ref.delete();
    await db.collection("voiceDemoBudget").doc("demo").delete();
+   // The live text budget remains in this disposable emulator until shutdown.
    assert.equal((await auth.listUsers(1)).users.length,0,"synthetic accounts cleaned");
    cleanupOK=true;
   }finally{await deleteApp(app);}

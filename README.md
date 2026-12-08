@@ -8,7 +8,7 @@ Independent student project. Synthetic data only. No official government applica
 
 Active development branch: `feature/safe-service-expansion`.
 
-Accepted baseline: [28367f8](https://github.com/teldigi5-wq/harimaga-ai/commit/28367f8a8b0d57dcf84ef2efba15f5951bc43d93) · [CI #229](https://github.com/teldigi5-wq/harimaga-ai/actions/runs/48014891000), all 26 reported steps successful. This is automated emulator/browser acceptance, not public deployment or production certification.
+Accepted baseline: [46f8342](https://github.com/teldigi5-wq/harimaga-ai/commit/46f8342ceac6d9175ff9c230dadbf633163f2b55) · [CI #232](https://github.com/teldigi5-wq/harimaga-ai/actions/runs/48022802721), all 27 reported steps successful. This is automated emulator/browser acceptance, not public deployment or production certification.
 
 | Capability | Demonstration scope |
 | --- | --- |
@@ -28,7 +28,7 @@ Accepted baseline: [28367f8](https://github.com/teldigi5-wq/harimaga-ai/commit/2
 - Local demonstration uses `demo-harimaga-ai` and loopback-only emulators; private temporary document storage.
 - Direct Firestore and Storage client access is denied; server-side identity, grants, role and resource authorization remain mandatory.
 - Expanded requests, sandbox payments and sample visits are local-only; hosted review infrastructure is distinct and does not establish hosted acceptance of these features.
-- Live voice requires explicit fictional-audio consent, manual local rehearsal, one-use ephemeral token and a maximum of six attempts of up to four minutes each. CI uses no live provider requests.
+- Live voice requires explicit fictional-audio consent, manual local rehearsal, one-use ephemeral token and a maximum of six attempts of up to four minutes each. Live text requires separate consent and the exact designated synthetic citizen; its six-attempt budget is shared with the legacy live fixture path, which remains disabled in combined rehearsal. Catalogue guidance uses no provider calls and is explicitly labelled. CI uses no live provider requests. Combined live acceptance is pending.
 - The new tracked-file credential guard checks common credential signatures and restricted filenames without printing matched values. It is not a complete secret scanner or historical Git audit.
 
 ## Running and validating
@@ -39,7 +39,7 @@ For manual competition rehearsal use the verified checkpoint-specific local laun
 
 ## Remaining release gates
 
-1. Repository credential guard CI acceptance and remaining security review (including historical secret exposure and repository access).
+1. Current-tree credential guard accepted in CI #231 and #232; historical secret exposure and repository access remain separate checks.
 2. Final local browser/manual rehearsal, visual print checks and enhanced voice retest if provider quota allows.
 3. Record and review demonstration video; assemble submission package and verify judge access.
 4. Reconcile release branch with existing PR history before any merge. Do not merge older PRs indiscriminately or restore public hosting without explicit acceptance.
