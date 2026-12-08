@@ -43,9 +43,9 @@
                 </div>
 
                 <div class="surface-card p-3 text-xs flex flex-col gap-2">
-                    <strong><i class="fa-solid fa-book-open text-primary-brand mr-1" aria-hidden="true"></i> Official Knowledge Base &amp; Citations</strong>
-                    <p class="text-muted">Source Citations: <strong>Unavailable</strong></p>
-                    <p class="text-muted">Last Updated: <strong>Requires live knowledge sync</strong></p>
+                    <strong><i class="fa-solid fa-book-open text-primary-brand mr-1" aria-hidden="true"></i> Service Catalogue &amp; References</strong>
+                    <p class="text-muted">Catalogue: <strong id="aiCatalogueStatus">Loading local catalogue</strong></p>
+                    <p class="text-muted">References: <strong>Reviewed catalogue snapshot, not live government data</strong></p>
                 </div>
 
                 <div class="surface-card p-3 text-xs flex flex-col gap-2">
@@ -80,9 +80,9 @@
                             <option value="si-LK">සිංහල</option>
                             <option value="ta-IN">தமிழ்</option>
                         </select>
-                        <button type="button" id="aiTtsToggleBtn" class="btn btn-outline btn-sm" disabled aria-pressed="false" title="Text-to-Speech UI preference">
+                        <button type="button" id="aiTtsToggleBtn" class="btn btn-outline btn-sm" disabled aria-pressed="false" title="Start or stop Gemini Live voice">
                             <i class="fa-solid fa-volume-high" aria-hidden="true"></i>
-                            <span>TTS: Off</span>
+                            <span id="aiVoiceToggleLabel">Start voice</span>
                         </button>
                         <button type="button" id="aiClearChatBtn" class="btn btn-outline btn-sm" data-i18n="ai.clearChat">Clear Thread</button>
                     </div>
@@ -97,6 +97,9 @@
                         <a href="../services/index.html" class="text-xs text-primary-brand">Browse All Services</a>
                     </div>
                     <div id="aiRecommendedServices" class="flex flex-wrap gap-2"></div>
+                    <label for="aiServicePicker" class="sr-only">Browse an internal service</label>
+                    <select id="aiServicePicker" class="form-select mt-2" disabled><option value="">Choose a service in HARIMAGA</option></select>
+                    <a id="aiServiceOpen" class="btn btn-outline btn-sm mt-2" href="../services/index.html">Browse services</a>
                 </div>
 
                 <!-- Voice Input Status & Permission/Error Feedback -->
@@ -107,6 +110,7 @@
                         </span>
                         <div class="ai-voice-status-copy">
                             <strong id="aiVoiceStatusText">Listening...</strong>
+                            <small id="aiVoiceQuota" class="text-muted"></small>
                             <small id="aiVoiceInterimText" class="text-muted">Speak clearly into your microphone.</small>
                         </div>
                     </div>

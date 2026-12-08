@@ -7,7 +7,7 @@ import {assertLocalDocumentStorageEnvironment} from
   "../storage/storageEnvironment";
 import {
   parseVoiceConsent, requireVoiceMode, nextVoiceBudget,
-  voiceTokenRequest, VOICE_DURATION_MS, VOICE_MODEL,
+  voiceTokenRequest, VOICE_DURATION_MS, VOICE_MODEL, VOICE_LIMIT,
 } from "./voiceModel";
 
 export const startDemoVoice = onCall({
@@ -22,15 +22,17 @@ export const startDemoVoice = onCall({
   const identity = await verifyDemoCallableIdentity(request);
   requireVoiceMode(identity.uid, process.env);
   const language = parseVoiceConsent(request.data);
-  await db.runTransaction(async (tx) => {
+  const remaining = await db.runTransaction(async (tx) => {
     const grant = await readAuthorizationGrant(identity.uid,
       identity.claimedRole, identity.claimedVersion, tx);
     requireCitizenOwnership(grant, identity.uid, identity.uid);
     const ref = db.collection("voiceDemoBudget").doc("demo");
     const snapshot = await tx.get(ref);
-    tx.set(ref, nextVoiceBudget(
+    const next = nextVoiceBudget(
       snapshot.exists ? snapshot.data() : null, identity.uid
-    ));
+    );
+    tx.set(ref, next);
+    return VOICE_LIMIT - next.count;
   });
   const apiKey = process.env.HARIMAGA_VOICE_API_KEY?.trim();
   if (!apiKey) throw new HttpsError("unavailable", "Voice unavailable.");
@@ -58,7 +60,7 @@ export const startDemoVoice = onCall({
     requireCitizenOwnership(grant, identity.uid, identity.uid);
     requireVoiceMode(identity.uid, process.env);
     return {prototype: true, token: token.name, model: VOICE_MODEL,
-      expiresAtMs: now + VOICE_DURATION_MS,
+      remaining, expiresAtMs: now + VOICE_DURATION_MS,
       setup: body.bidiGenerateContentSetup};
   } catch {
     throw new HttpsError("unavailable", "Voice session unavailable.");

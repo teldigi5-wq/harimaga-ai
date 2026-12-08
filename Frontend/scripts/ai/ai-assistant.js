@@ -12,17 +12,63 @@ let client,session,disposed=false,busy=false,epoch=0;
 const mic=get("aiComposerMicBtn"),voiceBar=get("aiVoiceStatusBar"),voiceStatus=get("aiVoiceStatusText"),voiceInterim=get("aiVoiceInterimText");
 const voiceStop=get("aiVoiceStopBtn"),voiceNotice=get("aiVoiceNotice"),voiceNoticeText=get("aiVoiceNoticeText");
 const voiceAllowed=()=>pageMode(location.origin)==="local"&&!!navigator.mediaDevices?.getUserMedia&&!!(document.permissionsPolicy||document.featurePolicy)?.allowsFeature?.("microphone");
-let voice=null;
+let voice=null,remaining=null,catalogue=[];
+const voiceToggle=get("aiTtsToggleBtn"),voiceToggleLabel=get("aiVoiceToggleLabel"),voiceQuota=get("aiVoiceQuota");
+const picker=get("aiServicePicker"),serviceOpen=get("aiServiceOpen");
 const voiceWords={
  en:{notice:"Live Gemini voice demo: fictional situations only. Audio is sent to Google and may be used to improve its products. Do not speak personal or medical information.",connecting:"Connecting to Gemini Live…",listening:"Listening · speak a fictional question",speaking:"Hari AI is speaking",ended:"Voice ended. Text chat remains available.",failed:"Voice unavailable or quota reached. Use text or the fixed demonstration. No automatic retry.",mute:"Mute microphone",unmute:"Unmute microphone"},
  si:{notice:"Gemini සජීවී හඬ ආදර්ශය: මනඃකල්පිත තොරතුරු පමණි. හඬ Google වෙත යවයි; එහි නිෂ්පාදන වැඩිදියුණු කිරීමට භාවිත කළ හැක. පුද්ගලික හෝ වෛද්‍ය තොරතුරු නොකියන්න.",connecting:"Gemini වෙත සම්බන්ධ වෙමින්…",listening:"මනඃකල්පිත ප්‍රශ්නයක් අසන්න",speaking:"Hari AI කතා කරයි",ended:"හඬ අවසන්. පෙළ සංවාදය භාවිත කරන්න.",failed:"හඬ ලබාගත නොහැක. පෙළ භාවිත කරන්න.",mute:"මයික්‍රෆෝනය නිහඬ කරන්න",unmute:"මයික්‍රෆෝනය සක්‍රීය කරන්න"},
  ta:{notice:"Gemini நேரடி குரல் மாதிரி: கற்பனைத் தகவல்கள் மட்டும். ஒலி Google-க்கு அனுப்பப்படும்; அதன் தயாரிப்புகளை மேம்படுத்த பயன்படுத்தப்படலாம். தனிப்பட்ட அல்லது மருத்துவத் தகவல்களைப் பேச வேண்டாம்.",connecting:"Gemini உடன் இணைக்கிறது…",listening:"கற்பனைக் கேள்வியைப் பேசுங்கள்",speaking:"Hari AI பேசுகிறது",ended:"குரல் முடிந்தது. உரை அரட்டையைப் பயன்படுத்தலாம்.",failed:"குரல் கிடைக்கவில்லை. உரையைப் பயன்படுத்தவும்.",mute:"ஒலிவாங்கியை முடக்கு",unmute:"ஒலிவாங்கியை இயக்கு"}
 };
 const voiceText=()=>voiceWords[language.value.slice(0,2)]||voiceWords.en;
+const lang=()=>language.value.slice(0,2);
+const label={
+ en:{choose:"Choose a service in HARIMAGA",open:"Open service inside HARIMAGA",browse:"Browse services",start:"Start voice",stop:"End voice",quota:"Rehearsal sessions left",limit:"Rehearsal voice limit reached. Browse services or use text.",provider:"Gemini voice unavailable or provider quota reached. Check free-tier limits. No automatic retry.",expired:"Four-minute session ended.",mic:"Microphone permission or device unavailable."},
+ si:{choose:"HARIMAGA සේවාවක් තෝරන්න",open:"HARIMAGA තුළ සේවාව විවෘත කරන්න",browse:"සේවා බලන්න",start:"හඬ ආරම්භ කරන්න",stop:"හඬ අවසන් කරන්න",quota:"ඉතිරි ආදර්ශ සැසි",limit:"ආදර්ශ හඬ සැසි සීමාව අවසන්. සේවා හෝ පෙළ භාවිත කරන්න.",provider:"Gemini හඬ ලබාගත නොහැක හෝ සැපයුම්කරුගේ සීමාව අවසන්.",expired:"මිනිත්තු හතරක සැසිය අවසන්.",mic:"මයික්‍රෆෝනය ලබාගත නොහැක."},
+ ta:{choose:"HARIMAGA சேவையைத் தேர்ந்தெடுக்கவும்",open:"HARIMAGA இல் சேவையைத் திறக்கவும்",browse:"சேவைகளைப் பார்க்கவும்",start:"குரலைத் தொடங்கு",stop:"குரலை நிறுத்து",quota:"மீதமுள்ள மாதிரி அமர்வுகள்",limit:"மாதிரி குரல் அமர்வு வரம்பு முடிந்தது. சேவைகளையும் உரையையும் பயன்படுத்தலாம்.",provider:"Gemini குரல் கிடைக்கவில்லை அல்லது வழங்குநர் வரம்பு முடிந்தது.",expired:"நான்கு நிமிட அமர்வு முடிந்தது.",mic:"ஒலிவாங்கி கிடைக்கவில்லை."}
+};
+const ui=()=>label[lang()]||label.en;
+const titleOf=s=>s.translations?.[lang()]?.title||s.title;
+const serviceLink=id=>"../services/online/detail.html?id="+encodeURIComponent(id);
+function updateServiceOpen(){
+ const s=catalogue.find(s=>s.id===picker.value);
+ serviceOpen.href=s?serviceLink(s.id):"../services/index.html";serviceOpen.textContent=s?ui().open:ui().browse;
+}
+function renderPicker(){
+ const previous=picker.value;
+ picker.replaceChildren(createEl("option",{value:""},[ui().choose]),...catalogue.map(s=>createEl("option",{value:s.id},[titleOf(s)])));
+ if(catalogue.some(s=>s.id===previous))picker.value=previous;
+ picker.disabled=!catalogue.length;updateServiceOpen();
+}
+picker.addEventListener("change",updateServiceOpen);
+language.addEventListener("change",()=>{renderPicker();sync();});
+function recommend(text){
+ if(!catalogue.length||typeof text!=="string")return;
+ const query=text.normalize("NFKC").toLocaleLowerCase();
+ const exact=word=>word.length>=3&&(/^[a-z0-9 ]+$/i.test(word)?(" "+query.replace(/[^a-z0-9 ]/g," ")+" ").includes(" "+word+" "):query.includes(word));
+ const ranked=catalogue.map(s=>({s,score:Math.max(0,...[s.title,s.translations?.si?.title,s.translations?.ta?.title,...(s.keywords||[])].filter(v=>typeof v==="string").map(v=>{const w=v.normalize("NFKC").toLocaleLowerCase().trim();return exact(w)?w.length:0;}))})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score).slice(0,4);
+ get("aiRecommendedServices").replaceChildren(...ranked.map(({s})=>createEl("a",{className:"btn btn-outline btn-sm",href:serviceLink(s.id)},[titleOf(s)])));
+ if(ranked.length)picker.value=ranked[0].s.id;
+ updateServiceOpen();
+}
+async function loadCatalogue(){
+ try{
+  const res=await fetch("../../data/services.json",{cache:"no-store"});if(!res.ok)throw Error();
+  const d=await res.json();
+  if(!Array.isArray(d.services)||d.services.length!==35||new Set(d.services.map(s=>s.id)).size!==35||d.services.some(s=>typeof s.id!=="string"||!/^[a-z0-9-]+$/.test(s.id)||typeof s.title!=="string"))throw Error();
+  if(disposed)return;catalogue=d.services;get("aiCatalogueStatus").textContent="35 local service guides";renderPicker();
+  const id=new URLSearchParams(location.search).get("service");if(catalogue.some(s=>s.id===id)){picker.value=id;updateServiceOpen();}
+ }catch{get("aiCatalogueStatus").textContent="Local catalogue unavailable";}
+}
+function updateQuota(v){
+ if(!v?.expiresAtMs){voiceQuota.textContent=remaining===null?"":ui().quota+": "+remaining;return;}
+ const seconds=Math.max(0,Math.ceil((v.expiresAtMs-Date.now())/1000));
+ voiceQuota.textContent=ui().quota+": "+remaining+" · "+Math.floor(seconds/60)+":"+String(seconds%60).padStart(2,"0");
+}
 function stopVoice(message=null){
  const v=voice;voice=null;
- if(v){clearTimeout(v.timer);for(const t of v.stream?.getTracks()||[])t.stop();if(v.processor){v.processor.onaudioprocess=null;try{v.processor.disconnect();}catch{}}try{v.source?.disconnect();}catch{}for(const s of v.playing)try{s.stop();}catch{}try{v.ws?.close();}catch{}void v.context?.close().catch(()=>{});}
- voiceBar.hidden=true;voiceInterim.textContent="";mic.setAttribute("aria-pressed","false");mic.title="Gemini Live voice";
+ if(v){clearTimeout(v.timer);clearInterval(v.clock);for(const t of v.stream?.getTracks()||[])t.stop();if(v.processor){v.processor.onaudioprocess=null;try{v.processor.disconnect();}catch{}}try{v.source?.disconnect();}catch{}for(const s of v.playing)try{s.stop();}catch{}try{v.ws?.close();}catch{}void v.context?.close().catch(()=>{});}
+ voiceBar.hidden=true;voiceInterim.textContent="";updateQuota(null);mic.setAttribute("aria-pressed","false");mic.title="Gemini Live voice";
  if(message){voiceNotice.hidden=false;voiceNoticeText.textContent=message;}
  sync();
 }
@@ -42,13 +88,13 @@ function playAudio(v,data,mime){
  const start=Math.max(v.context.currentTime+0.03,v.nextAudio);source.start(start);v.nextAudio=start+audio.duration;
 }
 async function startVoice(){
- if(voice||!active()||busy||!agreed()||!voiceAllowed())return;
+ if(voice||!active()||busy||!agreed()||!voiceAllowed()||remaining===0)return;
  const lang=language.value.slice(0,2),w=voiceText();
  if(!window.confirm(w.notice))return;
- const v={stream:null,context:null,processor:null,source:null,ws:null,playing:new Set(),nextAudio:0,muted:false,ready:false,timer:null,transcript:"",output:""};voice=v;
+ const v={stream:null,context:null,processor:null,source:null,ws:null,playing:new Set(),nextAudio:0,muted:false,ready:false,timer:null,clock:null,expiresAtMs:null,transcript:"",output:""};voice=v;
  voiceNotice.hidden=true;voiceBar.hidden=false;voiceStatus.textContent=w.connecting;voiceInterim.textContent="";sync();
  const current=()=>voice===v&&active()&&agreed()&&!disposed;
- const fail=()=>{if(voice===v)stopVoice(w.failed);};
+ const fail=(message=ui().provider)=>{if(voice===v)stopVoice(typeof message==="string"?message:ui().provider);};
  v.timer=setTimeout(fail,25000);
  try{
   v.context=new AudioContext();await v.context.resume();
@@ -58,17 +104,18 @@ async function startVoice(){
   v.stream=stream;stream.getTracks().forEach(t=>t.enabled=false);
   const grant=await client.call("startDemoVoice",{language:lang,consent:"fictional-audio-only"});
   if(!current())return;
-  if(grant?.prototype!==true||grant.model!=="gemini-3.8-live"||typeof grant.token!=="string"||!/^auth_tokens\/[A-Za-z0-9_./=+-]+$/.test(grant.token)||!Number.isSafeInteger(grant.expiresAtMs)||grant.expiresAtMs<=Date.now()||grant.expiresAtMs>Date.now()+120000||grant.setup?.model!=="models/"+grant.model)throw Error();
+  if(grant?.prototype!==true||grant.model!=="gemini-3.8-live"||typeof grant.token!=="string"||!/^auth_tokens\/[A-Za-z0-9_./=+-]+$/.test(grant.token)||!Number.isSafeInteger(grant.expiresAtMs)||grant.expiresAtMs<=Date.now()||grant.expiresAtMs>Date.now()+240000||!Number.isInteger(grant.remaining)||grant.remaining<0||grant.remaining>5||grant.setup?.model!=="models/"+grant.model)throw Error();
+  remaining=grant.remaining;v.expiresAtMs=grant.expiresAtMs;updateQuota(v);v.clock=setInterval(()=>{if(voice===v)updateQuota(v);},1000);
   const ws=new WebSocket("wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContentConstrained?access_token="+encodeURIComponent(grant.token));v.ws=ws;
   ws.onopen=()=>{if(!current()){ws.close();return;}ws.send(JSON.stringify({setup:grant.setup}));};
-  ws.onerror=fail;ws.onclose=()=>{if(voice===v)stopVoice(v.ready?w.ended:w.failed);};
+  ws.onerror=fail;ws.onclose=e=>{if(voice===v)stopVoice(e.code===1000&&v.ready?w.ended:ui().provider);};
   ws.onmessage=async e=>{
    try{
     const text=typeof e.data==="string"?e.data:await e.data.text();if(!current())return;
     if(text.length>2000000)throw Error();
     const msg=JSON.parse(text);
     if(Object.hasOwn(msg,"setupComplete")){
-     if(v.ready)throw Error();v.ready=true;clearTimeout(v.timer);v.timer=setTimeout(()=>{if(voice===v)stopVoice(w.ended);},Math.max(0,grant.expiresAtMs-Date.now()));
+     if(v.ready)throw Error();v.ready=true;clearTimeout(v.timer);v.timer=setTimeout(()=>{if(voice===v)stopVoice(ui().expired);},Math.max(0,grant.expiresAtMs-Date.now()));
      v.source=v.context.createMediaStreamSource(stream);v.processor=v.context.createScriptProcessor(4096,1,1);
      v.processor.onaudioprocess=event=>{if(!current()||!v.ready||v.muted||ws.readyState!==WebSocket.OPEN)return;if(ws.bufferedAmount>262144){fail();return;}try{const audio=pcmChunk(event.inputBuffer.getChannelData(0),event.inputBuffer.sampleRate);if(audio)ws.send(JSON.stringify({realtimeInput:{audio:{data:audio,mimeType:"audio/pcm;rate=16000"}}}));}catch{fail();}};
      const silent=v.context.createGain();silent.gain.value=0;v.source.connect(v.processor);v.processor.connect(silent);silent.connect(v.context.destination);
@@ -79,18 +126,19 @@ async function startVoice(){
     if(typeof c.inputTranscription?.text==="string"){v.transcript=(v.transcript+c.inputTranscription.text).slice(-1000);voiceInterim.textContent=v.transcript;}
     if(typeof c.outputTranscription?.text==="string"){v.output=(v.output+c.outputTranscription.text).slice(-2000);}
     for(const p of c.modelTurn?.parts||[]){if(p.inlineData){voiceStatus.textContent=w.speaking;playAudio(v,p.inlineData.data,p.inlineData.mimeType);}}
-    if(c.turnComplete){if(v.transcript)bubble(v.transcript,"user");if(v.output)bubble("Gemini Live · "+v.output);v.transcript="";v.output="";voiceInterim.textContent="";voiceStatus.textContent=w.listening;}
+    if(c.turnComplete){if(v.transcript)bubble(v.transcript,"user");if(v.output)bubble("Gemini Live · "+v.output);recommend(v.transcript);v.transcript="";v.output="";voiceInterim.textContent="";voiceStatus.textContent=w.listening;}
    }catch{fail();}
   };
- }catch{fail();}
+ }catch(e){if(e?.code==="functions/resource-exhausted"){remaining=0;fail(ui().limit);}else if(e?.name==="NotAllowedError"||e?.name==="NotFoundError")fail(ui().mic);else fail();}
 }
+voiceToggle.addEventListener("click",()=>{if(voice)stopVoice(voiceText().ended);else void startVoice();});
 mic.addEventListener("click",()=>{if(!voice){void startVoice();return;}if(!voice.ready)return;voice.muted=!voice.muted;voice.stream?.getTracks().forEach(t=>t.enabled=!voice.muted);if(voice.muted&&voice.ws?.readyState===WebSocket.OPEN)try{voice.ws.send(JSON.stringify({realtimeInput:{audioStreamEnd:true}}));}catch{stopVoice(voiceText().failed);}sync();});
 voiceStop.addEventListener("click",()=>stopVoice(voiceText().ended));
 get("aiVoiceNoticeClose").addEventListener("click",()=>{voiceNotice.hidden=true;});
 
 const active=()=>!disposed&&session?.role==="citizen"&&sameSession(session,client?.getSession());
 const agreed=()=>consent.getAttribute("aria-checked")==="true";
-function sync(){const locked=!active()||busy||!!voice;input.disabled=language.disabled=locked;consent.disabled=!active()||(busy&&!agreed());send.disabled=locked||!agreed()||!input.value.trim();fixture.disabled=locked;fixtureRun.disabled=locked||!agreed()||!Object.hasOwn(fixtures,fixture.value);mic.disabled=!active()||busy||!agreed()||!voiceAllowed()||(!!voice&&!voice.ready);mic.setAttribute("aria-pressed",String(!!voice&&!voice.muted));mic.title=voice?(voice.muted?voiceText().unmute:voiceText().mute):"Start Gemini Live voice";mic.setAttribute("aria-label",mic.title);}
+function sync(){const locked=!active()||busy||!!voice;input.disabled=language.disabled=locked;consent.disabled=!active()||(busy&&!agreed());send.disabled=locked||!agreed()||!input.value.trim();fixture.disabled=locked;fixtureRun.disabled=locked||!agreed()||!Object.hasOwn(fixtures,fixture.value);mic.disabled=!active()||busy||!agreed()||!voiceAllowed()||(!voice&&remaining===0)||(!!voice&&!voice.ready);voiceToggle.disabled=!active()||busy||!agreed()||!voiceAllowed()||(!voice&&remaining===0);voiceToggleLabel.textContent=voice?ui().stop:ui().start;voiceToggle.setAttribute("aria-pressed",String(!!voice));mic.setAttribute("aria-pressed",String(!!voice&&!voice.muted));mic.title=voice?(voice.muted?voiceText().unmute:voiceText().mute):"Start Gemini Live voice";mic.setAttribute("aria-label",mic.title);}
 function bubble(text,role="assistant"){const b=createEl("div",{className:"ai-bubble"},[text]);messages.append(createEl("div",{className:"ai-msg-row is-"+role},[b]));messages.scrollTop=messages.scrollHeight;return b;}
 function reset(text="Use a fictional situation only. Turn on AI processing consent to continue."){
  if(voice)stopVoice();
@@ -99,6 +147,7 @@ function reset(text="Use a fictional situation only. Turn on AI processing conse
 async function init(){
  reset("Sign in to use Hari AI.");
  void bootPlatform().catch(()=>{});
+ void loadCatalogue();
  consent.addEventListener("click",()=>{if(!active())return;if(agreed()){reset("Consent withdrawn. Local conversation cleared. A previously sent request cannot be recalled.");return;}if(busy)return;consent.setAttribute("aria-checked","true");sync();});
  input.addEventListener("input",sync);
  fixture.addEventListener("change",sync);
@@ -106,7 +155,7 @@ async function init(){
   if(!active()||busy||voice||!agreed()||!Object.hasOwn(fixtures,fixture.value))return;
   const fixtureId=fixture.value,lang=language.value.slice(0,2),requestEpoch=epoch;
   if(!["en","si","ta"].includes(lang))return;
-  busy=true;sync();bubble(fixtures[fixtureId],"user");const answer=bubble("Preparing the fictional demonstration…");
+  busy=true;sync();bubble(fixtures[fixtureId],"user");recommend(fixtures[fixtureId]);const answer=bubble("Preparing the fictional demonstration…");
   try{
    const raw=await client.call("planLifePath",{fixtureId});
    if(!active()||!agreed()||epoch!==requestEpoch)return;
@@ -121,7 +170,7 @@ async function init(){
  get("aiChatForm").addEventListener("submit",async e=>{
   e.preventDefault();if(!active()||busy||voice||!agreed())return;
   let payload;try{payload=naturalPayload(input.value,language.value.slice(0,2),true);}catch{bubble("Use fictional text only, without numbers, links or personal details.");return;}
-  const requestEpoch=epoch;busy=true;sync();input.value="";bubble(payload.text,"user");const answer=bubble("Preparing your suggested pathway…");
+  const requestEpoch=epoch;busy=true;sync();input.value="";bubble(payload.text,"user");recommend(payload.text);const answer=bubble("Preparing your suggested pathway…");
   try{
    const response=await client.call("planNaturalLifePath",payload);
    if(!active()||!agreed()||requestEpoch!==epoch)return;

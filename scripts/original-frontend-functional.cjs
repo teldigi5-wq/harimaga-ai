@@ -478,6 +478,9 @@ async function main(){
   console.log("FUNCTIONAL_PASS: "+stage);
   stage="LIFEPATH_DISABLED";await go("/pages/ai-assistance/index.html");await wait(enabled("aiChatInput"),"AI input enabled");
   check(await evaluate(id("aiComposerMicBtn")+".disabled===true"),"voice disabled without explicit local opt-in");
+  await contains("aiCatalogueStatus","35 local service guides");
+  check(await evaluate(id("aiServicePicker")+".options.length===36"),"35 internal service options");
+  await select("aiServicePicker","national-id");check(await evaluate(id("aiServiceOpen")+".href.endsWith('/pages/services/online/detail.html?id=national-id')"),"internal service navigation");
   const input=value=>evaluate("(()=>{const n="+id("aiChatInput")+";n.value="+JSON.stringify(value)+";n.dispatchEvent(new Event('input',{bubbles:true}));return true})()");
   check(await input("A fictional student needs a passport."),"sample scenario");check(await evaluate(id("aiSendBtn")+".disabled===true"),"consent required");await click("aiPrivacySwitch");
   await click("aiPrivacySwitch");
