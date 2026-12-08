@@ -312,7 +312,11 @@ async function main(){
   const original=(await correctionRef.get()).data();
   await logout();await login(remoteOfficers.department_registrar_general,"officer");
   await click("remoteOfficerLoad");await wait(id("remoteOfficerSelect")+".options.length===7","correction desk ready");
+  await contains("remoteOfficerTotal","7");await contains("remoteOfficerNew","7");
+  await select("remoteOfficerFilter","in_review");await wait(id("remoteOfficerSelect")+".options.length===0","empty filtered queue");
+  await select("remoteOfficerFilter","all");await wait(id("remoteOfficerSelect")+".options.length===7","restored queue");
   await select("remoteOfficerSelect",original.reference);await click("remoteOfficerAck");await click("remoteOfficerStart");await contains("remoteOfficerStatus","Sample review started");
+  await contains("remoteOfficerReviewing","1");await select("remoteOfficerFilter","in_review");await wait(id("remoteOfficerSelect")+".options.length===1","reviewing filter");
   await click("remoteOfficerAck");await click("remoteOfficerCorrect");await contains("remoteOfficerStatus","Sample corrections requested");
   const corrected=(await correctionRef.get()).data();check(corrected.status==="correction_requested"&&corrected.revision===2,"persistent correction state");
   const correctionQueue=db.collection("remoteDemoQueues").doc("department_registrar_general").collection("pending").doc(original.reference);
