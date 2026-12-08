@@ -11,6 +11,7 @@ function preflight(mode){
  for(const [key,port] of [["FIREBASE_AUTH_EMULATOR_HOST",9099],["FIRESTORE_EMULATOR_HOST",8080],["FIREBASE_STORAGE_EMULATOR_HOST",9199]])assert.ok(["127.0.0.1:"+port,"localhost:"+port].includes(process.env[key]),key);
  for(const key of ["GCLOUD_PROJECT","GOOGLE_CLOUD_PROJECT","GCP_PROJECT"])if(process.env[key]!==undefined)assert.equal(process.env[key],PROJECT);
  for(const key of ["GOOGLE_APPLICATION_CREDENTIALS","GEMINI_API_KEY","GOOGLE_API_KEY"])assert.ok(!process.env[key],"cloud credentials not permitted");
+ if(process.env.HARIMAGA_VOICE_LIVE==="true"){assert.equal(mode,"--manual");assert.equal(process.env.HARIMAGA_VOICE_CONSENT,"fictional-audio-only");assert.ok(process.env.HARIMAGA_VOICE_API_KEY?.trim());}else assert.ok(!process.env.HARIMAGA_VOICE_API_KEY&&!process.env.HARIMAGA_VOICE_CONSENT,"unexpected voice credentials");
  for(const key of ["HARIMAGA_LIVE_LIFEPATH","HARIMAGA_LIFEPATH_API_LIVE","HARIMAGA_NATURAL_LIFEPATH_LIVE"])assert.ok(!process.env[key]||process.env[key]==="false","live classifier disabled");
  const configured=process.env.HARIMAGA_PRIVATE_STORAGE_DIR;
  assert.ok(configured&&path.isAbsolute(configured),"private storage path");
@@ -32,6 +33,7 @@ async function main(){
   for(const name of ["applications","officers","administrators","appointmentBookings","appointmentSlots","lifePathLiveBudget","remoteDemoReviewAudit"]){
    assert.equal((await db.collection(name).limit(1).get()).size,0,"fresh Firestore emulator required");
   }
+  assert.equal((await db.collection("voiceDemoBudget").limit(1).get()).size,0,"fresh voice quota required");
   phase="SOURCE_INTEGRITY";
   server=createCompetitionDemoServer();
   server.listen(mode==="--smoke"?0:8768,"127.0.0.1");await once(server,"listening");
@@ -80,6 +82,7 @@ async function main(){
    for(const uid of users){assert.ok(uid.startsWith("competition-rehearsal-"));for(const snapshot of (await db.collection("remoteDemoRequests").doc(uid).collection("services").get()).docs)await snapshot.ref.delete();for(const service of ["traffic-fines","assessment-tax","birth-certificate","marriage-certificate","death-certificate","land-deed-copy","police-clearance","vehicle-revenue-licence"])await db.collection("remoteDemoPayments").doc(uid).collection("bills").doc(service).delete();await db.collection("officers").doc(uid).delete();await auth.deleteUser(uid);}
    for(const department of ["department_immigration_emigration","department_police","department_inland_revenue","department_provincial_revenue","department_divisional_secretariat","department_local_government","department_motor_traffic","department_registration_persons","department_justice","department_health","department_registrar_general"])for(const snapshot of (await db.collection("remoteDemoQueues").doc(department).collection("pending").get()).docs)await snapshot.ref.delete();
    for(const snapshot of (await db.collection("remoteDemoReviewAudit").get()).docs)await snapshot.ref.delete();
+   await db.collection("voiceDemoBudget").doc("demo").delete();
    assert.equal((await auth.listUsers(1)).users.length,0,"synthetic accounts cleaned");
    cleanupOK=true;
   }finally{await deleteApp(app);}

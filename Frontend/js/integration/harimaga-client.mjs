@@ -33,7 +33,8 @@ const ENDPOINTS = new Set([
     "advanceAppointmentQueue",
     "planLifePath",
     "planNaturalLifePath",
-    "manageRemoteDemoRequest"
+    "manageRemoteDemoRequest",
+    "startDemoVoice"
 ]);
 
 const SAFE_CODES = new Set([

@@ -6,7 +6,7 @@ const {setTimeout:sleep}=require("node:timers/promises");
 const {createCompetitionDemoServer}=require("./original-frontend-server.cjs");
 const {allowedRequest,createPipe,createInterceptionTracker}=require("./original-browser-support.cjs");
 const PROJECT="demo-harimaga-ai";
-const endpoints=new Set(["getDocument","getAccessContext","listServices","getServiceCategories","getServiceRequirements","evaluateServiceRequirements","uploadDocument","verifyDocumentConsistency","assessApplicationReadiness","submitApplication","listMyApplications","getMyApplicationStatus","getMyApplicationNotifications","listDepartmentApplications","claimApplicationReview","getApplicationReviewEvidence","completeApplicationReview","listAppointmentSlots","reserveAppointment","getMyAppointment","getMyAppointmentQueue","cancelAppointment","getDepartmentAppointmentQueue","planLifePath","planNaturalLifePath","manageRemoteDemoRequest"]);
+const endpoints=new Set(["getDocument","getAccessContext","listServices","getServiceCategories","getServiceRequirements","evaluateServiceRequirements","uploadDocument","verifyDocumentConsistency","assessApplicationReadiness","submitApplication","listMyApplications","getMyApplicationStatus","getMyApplicationNotifications","listDepartmentApplications","claimApplicationReview","getApplicationReviewEvidence","completeApplicationReview","listAppointmentSlots","reserveAppointment","getMyAppointment","getMyAppointmentQueue","cancelAppointment","getDepartmentAppointmentQueue","planLifePath","planNaturalLifePath","manageRemoteDemoRequest","startDemoVoice"]);
 function allowed(url,method,origin){
  if(allowedRequest(url,method,origin))return true;
  try{
@@ -477,12 +477,16 @@ async function main(){
   check(await evaluate("!document.querySelector('#walletVerifyRefForm,#walletUploadForm,input[type=file]')"),"real document input absent");
   console.log("FUNCTIONAL_PASS: "+stage);
   stage="LIFEPATH_DISABLED";await go("/pages/ai-assistance/index.html");await wait(enabled("aiChatInput"),"AI input enabled");
+  check(await evaluate(id("aiComposerMicBtn")+".disabled===true"),"voice disabled without explicit local opt-in");
   const input=value=>evaluate("(()=>{const n="+id("aiChatInput")+";n.value="+JSON.stringify(value)+";n.dispatchEvent(new Event('input',{bubbles:true}));return true})()");
   check(await input("A fictional student needs a passport."),"sample scenario");check(await evaluate(id("aiSendBtn")+".disabled===true"),"consent required");await click("aiPrivacySwitch");
   await click("aiPrivacySwitch");
   check(await evaluate(id("aiSendBtn")+".disabled===true&&"+id("aiChatInput")+".value===''&&"+id("aiPrivacySwitch")+".getAttribute('aria-checked')==='false'"),"consent withdrawal clears draft");
   check(naturalPosts===0,"withdrawal does not send data");
   await click("aiPrivacySwitch");
+  check(await evaluate(id("aiComposerMicBtn")+".disabled===true"),"AI consent alone cannot enable live microphone");
+  const voiceDenied=await evaluate("(async()=>{try{const m=await import("+JSON.stringify(origin+"/js/integration/page-bootstrap.mjs")+");await m.client.call('startDemoVoice',{language:'en',consent:'fictional-audio-only'});return false}catch(e){return e.code==='functions/failed-precondition'}})()");check(voiceDenied,"live voice callable fails closed by default");
+  check(!(await db.collection("voiceDemoBudget").doc("demo").get()).exists,"disabled voice reserves no budget");
   check(await input("Invalid example 123"),"invalid scenario");await click("aiSendBtn");await contains("aiMessages","Use fictional text only, without numbers");check(naturalPosts===0,"invalid input not sent");
   check(await input("A fictional student needs a passport."),"valid scenario");await click("aiSendBtn");await contains("aiMessages","AI guidance unavailable or could not be verified.");check(naturalPosts===1&&naturalRejected===1,"one disabled classifier request");
   await click("aiPrivacySwitch");await contains("aiMessages","Consent withdrawn.");

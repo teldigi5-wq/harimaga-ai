@@ -63,7 +63,7 @@ const FILES = Object.freeze({
   "js/integration/account-actions.mjs": "6fe481c9a9ab2ea5b4ae00e07ae124b6c3bab1df",
   "js/integration/application-tracking.mjs": "37be226c844110307f2a8c542a184f5588446460",
   "js/integration/browser-bootstrap.mjs": "64dbbcdd48b288febb48330c29b12fe77f59322c",
-  "js/integration/harimaga-client.mjs": "2ef08ad6a4d5f21ac519bdec48e7f05123db7c7b",
+  "js/integration/harimaga-client.mjs": "f00e49443601714e6a381c6598d3acff76a2f5f4",
   "js/integration/harimaga-hosted-client.mjs": "51ccd546f6d7c4e8e5df2188535a6dd4c6337130",
   "js/integration/hosted-lifepath-ui.mjs": "a21cc27250b9275448060f348ba6b39bd0ba24fa",
   "js/integration/lifepath-ui.mjs": "216bcccc3ee8fec7cc91748382cab8b10abaf8f2",
@@ -107,7 +107,7 @@ const FILES = Object.freeze({
   "pages/services/physical/index.html": "4a7ae34dc14a3be152e86cbbc1728824d61065e9",
   "pages/services/physical/office-profile.html": "a588529e533020b402870fa409bec310bf71b9f1",
   "pages/services/physical/passport.html": "590d7c8c815470ec639d5af85d5938979d5a28e9",
-  "scripts/ai/ai-assistant.js": "4ec7449ef6043bd2bcc3c0b3f55060529626ac44",
+  "scripts/ai/ai-assistant.js": "8a7233a295a74859287b03e925176e986dbf7448",
   "scripts/applications/applications.js": "4b2867dd644b98fd2d557c78b8f8fb513654d93a",
   "scripts/components/footer.js": "0581f1244c9e11de0c2ff87d342cc193e53940c4",
   "scripts/components/header.js": "3368054870dd7f366ecb14e125712fca808f1412",
@@ -229,8 +229,10 @@ function createCompetitionDemoServer(root=ROOT) {
     if(!['GET','HEAD'].includes(req.method)) return fail(405,'Method not allowed',{Allow:'GET, HEAD'});
     if(req.headers['transfer-encoding']!==undefined||(req.headers['content-length']!==undefined&&req.headers['content-length']!=='0')) return fail(400,'Request body not allowed');
     // Exact raw URL match: no decoding, path normalization, query or wildcard routing.
-    const file=files.get(routeFile(req.url)); if(!file) return fail(404,'Not found');
-    return send(200,file.data,file.type);
+    const route=routeFile(req.url),file=files.get(route); if(!file) return fail(404,'Not found');
+    const voice=route==="/pages/ai-assistance/index.html"&&process.env.HARIMAGA_VOICE_LIVE==="true"&&process.env.HARIMAGA_VOICE_CONSENT==="fictional-audio-only"&&!process.env.CI&&!process.env.GITHUB_ACTIONS;
+    const extra=voice?{"Permissions-Policy":"camera=(), microphone=(self), geolocation=(), payment=()","Content-Security-Policy":headers["Content-Security-Policy"].replace("http://127.0.0.1:5001;","http://127.0.0.1:5001 wss://generativelanguage.googleapis.com;")}:{};
+    return send(200,file.data,file.type,extra);
   });
   server.on('connect',(_,socket)=>socket.destroy()); server.on('upgrade',(_,socket)=>socket.destroy());
   return server;
