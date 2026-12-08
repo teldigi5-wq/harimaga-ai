@@ -520,7 +520,11 @@ async function main(){
   const voiceDenied=await evaluate("(async()=>{try{const m=await import("+JSON.stringify(origin+"/js/integration/page-bootstrap.mjs")+");await m.client.call('startDemoVoice',{language:'en',consent:'fictional-audio-only'});return false}catch(e){return e.code==='functions/failed-precondition'}})()");check(voiceDenied,"live voice callable fails closed by default");
   check(!(await db.collection("voiceDemoBudget").doc("demo").get()).exists,"disabled voice reserves no budget");
   check(await input("Invalid example 123"),"invalid scenario");await click("aiSendBtn");await contains("aiMessages","Use fictional text only, without numbers");check(naturalPosts===0,"invalid input not sent");
-  check(await input("A fictional student needs a passport."),"valid scenario");await click("aiSendBtn");await contains("aiMessages","AI guidance unavailable or could not be verified.");check(naturalPosts===1&&naturalRejected===1,"one disabled classifier request");
+  check(await input("A fictional student needs a passport."),"local catalogue scenario");await click("aiSendBtn");await contains("aiMessages","Local catalogue guidance");await contains("aiMessages","Sri Lankan Passport");
+  check(await evaluate("Array.from(document.querySelectorAll('#aiMessages a')).some(a=>a.href.endsWith('/pages/services/online/detail.html?id=passport'))"),"catalogue response has internal passport link");
+  check(naturalPosts===0,"local guidance sends no live classifier request");
+  await select("aiTextMode","gemini");
+  check(await input("A fictional student needs a passport."),"valid live scenario");await click("aiSendBtn");await contains("aiMessages","AI guidance unavailable or could not be verified.");check(naturalPosts===1&&naturalRejected===1,"one explicitly selected disabled classifier request");
   await click("aiPrivacySwitch");await contains("aiMessages","Consent withdrawn.");
   check(await evaluate("!"+id("aiMessages")+".textContent.includes('A fictional student needs a passport.')&&"+id("aiSendBtn")+".disabled===true"),"withdrawal clears local conversation");
   check(naturalPosts===1,"withdrawal does not make a new request");

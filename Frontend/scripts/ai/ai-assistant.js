@@ -14,7 +14,7 @@ const voiceStop=get("aiVoiceStopBtn"),voiceNotice=get("aiVoiceNotice"),voiceNoti
 const voiceAllowed=()=>pageMode(location.origin)==="local"&&!!navigator.mediaDevices?.getUserMedia&&!!(document.permissionsPolicy||document.featurePolicy)?.allowsFeature?.("microphone");
 let voice=null,remaining=null,catalogue=[];
 const voiceToggle=get("aiTtsToggleBtn"),voiceToggleLabel=get("aiVoiceToggleLabel"),voiceQuota=get("aiVoiceQuota");
-const picker=get("aiServicePicker"),serviceOpen=get("aiServiceOpen");
+const picker=get("aiServicePicker"),serviceOpen=get("aiServiceOpen"),textMode=get("aiTextMode");
 const voiceWords={
  en:{notice:"Live Gemini voice demo: fictional situations only. Audio is sent to Google and may be used to improve its products. Do not speak personal or medical information.",connecting:"Connecting to Gemini Live…",listening:"Listening · speak a fictional question",speaking:"Hari AI is speaking",ended:"Voice ended. Text chat remains available.",failed:"Voice unavailable or quota reached. Use text or the fixed demonstration. No automatic retry.",mute:"Mute microphone",unmute:"Unmute microphone"},
  si:{notice:"Gemini සජීවී හඬ ආදර්ශය: මනඃකල්පිත තොරතුරු පමණි. හඬ Google වෙත යවයි; එහි නිෂ්පාදන වැඩිදියුණු කිරීමට භාවිත කළ හැක. පුද්ගලික හෝ වෛද්‍ය තොරතුරු නොකියන්න.",connecting:"Gemini වෙත සම්බන්ධ වෙමින්…",listening:"මනඃකල්පිත ප්‍රශ්නයක් අසන්න",speaking:"Hari AI කතා කරයි",ended:"හඬ අවසන්. පෙළ සංවාදය භාවිත කරන්න.",failed:"හඬ ලබාගත නොහැක. පෙළ භාවිත කරන්න.",mute:"මයික්‍රෆෝනය නිහඬ කරන්න",unmute:"මයික්‍රෆෝනය සක්‍රීය කරන්න"},
@@ -43,13 +43,36 @@ function renderPicker(){
 picker.addEventListener("change",updateServiceOpen);
 language.addEventListener("change",()=>{renderPicker();sync();});
 function recommend(text){
- if(!catalogue.length||typeof text!=="string")return;
+ if(!catalogue.length||typeof text!=="string")return [];
  const query=text.normalize("NFKC").toLocaleLowerCase();
  const exact=word=>word.length>=3&&(/^[a-z0-9 ]+$/i.test(word)?(" "+query.replace(/[^a-z0-9 ]/g," ")+" ").includes(" "+word+" "):query.includes(word));
  const ranked=catalogue.map(s=>({s,score:Math.max(0,...[s.title,s.translations?.si?.title,s.translations?.ta?.title,...(s.keywords||[])].filter(v=>typeof v==="string").map(v=>{const w=v.normalize("NFKC").toLocaleLowerCase().trim();return exact(w)?w.length:0;}))})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score).slice(0,4);
  get("aiRecommendedServices").replaceChildren(...ranked.map(({s})=>createEl("a",{className:"btn btn-outline btn-sm",href:serviceLink(s.id)},[titleOf(s)])));
  if(ranked.length)picker.value=ranked[0].s.id;
  updateServiceOpen();
+ return ranked.map(x=>x.s);
+}
+const localWords={
+ en:{label:"Local catalogue guidance — no Gemini request",unknown:"No clear service match. Try a service name, such as passport, birth certificate or driving licence, or browse the catalogue.",choose:"Choose the appropriate service:",check:"Preparation checklist",hybrid:"Official attendance or verification may be required.",online:"Check the service guide for remote options and official requirements.",open:"Open service inside HARIMAGA"},
+ si:{label:"දේශීය සේවා මාර්ගෝපදේශය — Gemini ඉල්ලීමක් නැත",unknown:"ගැළපෙන සේවාවක් හමු නොවීය. ගමන් බලපත්‍රය වැනි සේවා නාමයක් යොදන්න.",choose:"අදාළ සේවාව තෝරන්න:",check:"සූදානම් වීමේ ලැයිස්තුව",hybrid:"නිල කාර්යාලයට පැමිණීම හෝ තහවුරු කිරීම අවශ්‍ය විය හැක.",online:"මාර්ගගත විකල්ප සහ නිල අවශ්‍යතා සඳහා සේවා මාර්ගෝපදේශය බලන්න.",open:"HARIMAGA තුළ සේවාව විවෘත කරන්න"},
+ ta:{label:"உள்ளூர் சேவை வழிகாட்டி — Gemini கோரிக்கை இல்லை",unknown:"பொருத்தமான சேவை கிடைக்கவில்லை. கடவுச்சீட்டு போன்ற சேவையின் பெயரை முயற்சிக்கவும்.",choose:"பொருத்தமான சேவையைத் தேர்ந்தெடுக்கவும்:",check:"தயாரிப்பு பட்டியல்",hybrid:"அதிகாரப்பூர்வ நேரடி வருகை அல்லது சரிபார்ப்பு தேவைப்படலாம்.",online:"இணைய வழி மற்றும் அதிகாரப்பூர்வ தேவைகளுக்கு சேவை வழிகாட்டியைப் பார்க்கவும்.",open:"HARIMAGA இல் சேவையைத் திறக்கவும்"}
+};
+function renderLocalGuidance(answer,matches,language){
+ const w=localWords[language]||localWords.en;
+ answer.replaceChildren(createEl("strong",{},[w.label]));
+ if(!matches.length){answer.append(createEl("p",{},[w.unknown]),createEl("a",{href:"../services/index.html"},[ui().browse]));return;}
+ if(matches.length>1)answer.append(createEl("p",{},[w.choose]));
+ for(const s of matches){
+  const localized=s.translations?.[language];
+  const items=language==="en"?s.guidance?.checklist:localized?.checklist;
+  const section=createEl("section",{className:"mt-3"},[
+   createEl("strong",{},[localized?.title||s.title]),
+   createEl("p",{},[s.guidance?.mode==="hybrid"?w.hybrid:w.online])
+  ]);
+  if(Array.isArray(items)&&items.every(x=>typeof x==="string"))section.append(createEl("p",{},[w.check]),createEl("ol",{},items.map(item=>createEl("li",{},[item]))));
+  section.append(createEl("a",{className:"btn btn-outline btn-sm",href:serviceLink(s.id)},[w.open]));
+  answer.append(section);
+ }
 }
 async function loadCatalogue(){
  try{
@@ -138,11 +161,11 @@ get("aiVoiceNoticeClose").addEventListener("click",()=>{voiceNotice.hidden=true;
 
 const active=()=>!disposed&&session?.role==="citizen"&&sameSession(session,client?.getSession());
 const agreed=()=>consent.getAttribute("aria-checked")==="true";
-function sync(){const locked=!active()||busy||!!voice;input.disabled=language.disabled=locked;consent.disabled=!active()||(busy&&!agreed());send.disabled=locked||!agreed()||!input.value.trim();fixture.disabled=locked;fixtureRun.disabled=locked||!agreed()||!Object.hasOwn(fixtures,fixture.value);mic.disabled=!active()||busy||!agreed()||!voiceAllowed()||(!voice&&remaining===0)||(!!voice&&!voice.ready);voiceToggle.disabled=!active()||busy||!agreed()||!voiceAllowed()||(!voice&&remaining===0);voiceToggleLabel.textContent=voice?ui().stop:ui().start;voiceToggle.setAttribute("aria-pressed",String(!!voice));mic.setAttribute("aria-pressed",String(!!voice&&!voice.muted));mic.title=voice?(voice.muted?voiceText().unmute:voiceText().mute):"Start Gemini Live voice";mic.setAttribute("aria-label",mic.title);}
+function sync(){const locked=!active()||busy||!!voice;input.disabled=language.disabled=textMode.disabled=locked;consent.disabled=!active()||(busy&&!agreed());send.disabled=locked||!agreed()||!input.value.trim();fixture.disabled=locked;fixtureRun.disabled=locked||!agreed()||!Object.hasOwn(fixtures,fixture.value);mic.disabled=!active()||busy||!agreed()||!voiceAllowed()||(!voice&&remaining===0)||(!!voice&&!voice.ready);voiceToggle.disabled=!active()||busy||!agreed()||!voiceAllowed()||(!voice&&remaining===0);voiceToggleLabel.textContent=voice?ui().stop:ui().start;voiceToggle.setAttribute("aria-pressed",String(!!voice));mic.setAttribute("aria-pressed",String(!!voice&&!voice.muted));mic.title=voice?(voice.muted?voiceText().unmute:voiceText().mute):"Start Gemini Live voice";mic.setAttribute("aria-label",mic.title);}
 function bubble(text,role="assistant"){const b=createEl("div",{className:"ai-bubble"},[text]);messages.append(createEl("div",{className:"ai-msg-row is-"+role},[b]));messages.scrollTop=messages.scrollHeight;return b;}
 function reset(text="Use a fictional situation only. Turn on AI processing consent to continue."){
  if(voice)stopVoice();
- epoch++;messages.replaceChildren();get("aiHistoryList").replaceChildren();get("aiRecommendedServices").replaceChildren();input.value="";fixture.value="";consent.setAttribute("aria-checked","false");bubble(text);sync();
+ epoch++;messages.replaceChildren();get("aiHistoryList").replaceChildren();get("aiRecommendedServices").replaceChildren();input.value="";fixture.value="";textMode.value="catalogue";consent.setAttribute("aria-checked","false");bubble(text);sync();
 }
 async function init(){
  reset("Sign in to use Hari AI.");
@@ -170,7 +193,10 @@ async function init(){
  get("aiChatForm").addEventListener("submit",async e=>{
   e.preventDefault();if(!active()||busy||voice||!agreed())return;
   let payload;try{payload=naturalPayload(input.value,language.value.slice(0,2),true);}catch{bubble("Use fictional text only, without numbers, links or personal details.");return;}
-  const requestEpoch=epoch;busy=true;sync();input.value="";bubble(payload.text,"user");recommend(payload.text);const answer=bubble("Preparing your suggested pathway…");
+  const requestEpoch=epoch;input.value="";bubble(payload.text,"user");const matches=recommend(payload.text);
+  if(textMode.value==="catalogue"){renderLocalGuidance(bubble(""),matches,payload.language);messages.scrollTop=messages.scrollHeight;sync();return;}
+  if(textMode.value!=="gemini"){sync();return;}
+  busy=true;sync();const answer=bubble("Preparing your suggested pathway…");
   try{
    const response=await client.call("planNaturalLifePath",payload);
    if(!active()||!agreed()||requestEpoch!==epoch)return;

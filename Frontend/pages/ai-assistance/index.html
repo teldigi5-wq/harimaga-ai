@@ -88,6 +88,14 @@
                     </div>
                 </div>
 
+                <div class="surface-card p-3 flex flex-col gap-2">
+                    <label for="aiTextMode" class="text-xs">Text assistance mode</label>
+                    <select id="aiTextMode" class="form-select" disabled>
+                        <option value="catalogue">Local catalogue guidance (no quota)</option>
+                        <option value="gemini">Live Gemini classification (authorized rehearsal only)</option>
+                    </select>
+                    <p class="text-xs text-muted">Local guidance uses the reviewed service catalogue, not generated AI. Live Gemini text requires a separately authorized server session. Voice requires the voice-enabled launcher.</p>
+                </div>
                 <div id="aiMessages" class="ai-messages" aria-live="polite"></div>
 
                 <!-- Service Recommendations & AI Guided Applications Strip -->
