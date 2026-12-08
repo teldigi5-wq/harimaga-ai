@@ -509,6 +509,18 @@ async function main(){
   check(await evaluate(id("aiComposerMicBtn")+".disabled===true"),"voice disabled without explicit local opt-in");
   await contains("aiCatalogueStatus","35 local service guides");
   check(await evaluate(id("aiServicePicker")+".options.length===36"),"35 internal service options");
+  for(const [width,height] of [[1704,900],[1280,800],[390,844]]){
+   await send("Emulation.setDeviceMetricsOverride",{width,height,deviceScaleFactor:1,mobile:false});
+   check(await evaluate("(()=>{const chat=document.querySelector('.ai-chat-card'),m=document.getElementById('aiMessages'),f=document.getElementById('aiChatForm'),r=f.getBoundingClientRect(),c=chat.getBoundingClientRect();return m.clientHeight>=180&&r.bottom<=c.bottom+1&&r.bottom<=innerHeight-12&&r.left>=0&&r.right<=innerWidth+1&&document.documentElement.scrollWidth<=innerWidth+1})()"),"chat and composer visible without overflow");
+   if(width===390){
+    await click("aiSidebarToggle");
+    check(await evaluate("document.getElementById('aiSidebar').classList.contains('is-open')&&document.getElementById('aiSidebarToggle').getAttribute('aria-expanded')==='true'"),"mobile service tools open");
+    await click("aiCloseTools");
+    check(await evaluate("!document.getElementById('aiSidebar').classList.contains('is-open')&&document.getElementById('aiSidebarToggle').getAttribute('aria-expanded')==='false'"),"mobile service tools close");
+   }
+  }
+  await send("Emulation.setDeviceMetricsOverride",{width:1280,height:900,deviceScaleFactor:1,mobile:false});
+  await evaluate("window.scrollTo(0,0)");
   await select("aiServicePicker","national-id");check(await evaluate(id("aiServiceOpen")+".href.endsWith('/pages/services/online/detail.html?id=national-id')"),"internal service navigation");
   const input=value=>evaluate("(()=>{const n="+id("aiChatInput")+";n.value="+JSON.stringify(value)+";n.dispatchEvent(new Event('input',{bubbles:true}));return true})()");
   check(await input("A fictional student needs a passport."),"sample scenario");check(await evaluate(id("aiSendBtn")+".disabled===true"),"consent required");await click("aiPrivacySwitch");
@@ -523,6 +535,8 @@ async function main(){
   check(await input("A fictional student needs a passport."),"local catalogue scenario");await click("aiSendBtn");await contains("aiMessages","Local catalogue guidance");await contains("aiMessages","Sri Lankan Passport");
   check(await evaluate("Array.from(document.querySelectorAll('#aiMessages a')).some(a=>a.href.endsWith('/pages/services/online/detail.html?id=passport'))"),"catalogue response has internal passport link");
   check(naturalPosts===0,"local guidance sends no live classifier request");
+  check(await evaluate("(()=>{const m=document.getElementById('aiMessages'),r=document.getElementById('aiChatForm').getBoundingClientRect();return m.clientHeight>=180&&r.bottom<=innerHeight-12&&m.scrollHeight>=m.clientHeight})()"),"response leaves composer visible");
+  check(await evaluate("getComputedStyle(document.querySelector('#aiMessages ol')).listStyleType==='decimal'"),"chat checklist has visible numbering");
   await select("aiTextMode","gemini");
   check(await input("A fictional student needs a passport."),"valid live scenario");await click("aiSendBtn");await contains("aiMessages","AI guidance unavailable or could not be verified.");check(naturalPosts===1&&naturalRejected===1,"one explicitly selected disabled classifier request");
   await click("aiPrivacySwitch");await contains("aiMessages","Consent withdrawn.");

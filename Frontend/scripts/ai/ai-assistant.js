@@ -161,7 +161,16 @@ get("aiVoiceNoticeClose").addEventListener("click",()=>{voiceNotice.hidden=true;
 
 const active=()=>!disposed&&session?.role==="citizen"&&sameSession(session,client?.getSession());
 const agreed=()=>consent.getAttribute("aria-checked")==="true";
-function sync(){const locked=!active()||busy||!!voice;input.disabled=language.disabled=textMode.disabled=locked;consent.disabled=!active()||(busy&&!agreed());send.disabled=locked||!agreed()||!input.value.trim();fixture.disabled=locked;fixtureRun.disabled=locked||!agreed()||!Object.hasOwn(fixtures,fixture.value);mic.disabled=!active()||busy||!agreed()||!voiceAllowed()||(!voice&&remaining===0)||(!!voice&&!voice.ready);voiceToggle.disabled=!active()||busy||!agreed()||!voiceAllowed()||(!voice&&remaining===0);voiceToggleLabel.textContent=voice?ui().stop:ui().start;voiceToggle.setAttribute("aria-pressed",String(!!voice));mic.setAttribute("aria-pressed",String(!!voice&&!voice.muted));mic.title=voice?(voice.muted?voiceText().unmute:voiceText().mute):"Start Gemini Live voice";mic.setAttribute("aria-label",mic.title);}
+function updateModeHelp(){
+ const help=get("aiModeHelp");
+ const words={
+  en:["Local service catalogue · no Gemini quota used.","Live Gemini · authorized rehearsal and provider quota required."],
+  si:["දේශීය සේවා ලැයිස්තුව · Gemini සීමාව භාවිත නොවේ.","සජීවී Gemini · අවසර ලත් ආදර්ශ සැසියක් අවශ්‍යයි."],
+  ta:["உள்ளூர் சேவைப் பட்டியல் · Gemini வரம்பு பயன்படுத்தப்படாது.","நேரடி Gemini · அங்கீகரிக்கப்பட்ட மாதிரி அமர்வு தேவை."]
+ };
+ help.textContent=(words[lang()]||words.en)[textMode.value==="gemini"?1:0];
+}
+function sync(){updateModeHelp();const locked=!active()||busy||!!voice;input.disabled=language.disabled=textMode.disabled=locked;consent.disabled=!active()||(busy&&!agreed());send.disabled=locked||!agreed()||!input.value.trim();fixture.disabled=locked;fixtureRun.disabled=locked||!agreed()||!Object.hasOwn(fixtures,fixture.value);mic.disabled=!active()||busy||!agreed()||!voiceAllowed()||(!voice&&remaining===0)||(!!voice&&!voice.ready);voiceToggle.disabled=!active()||busy||!agreed()||!voiceAllowed()||(!voice&&remaining===0);voiceToggleLabel.textContent=voice?ui().stop:ui().start;voiceToggle.setAttribute("aria-pressed",String(!!voice));mic.setAttribute("aria-pressed",String(!!voice&&!voice.muted));mic.title=voice?(voice.muted?voiceText().unmute:voiceText().mute):"Start Gemini Live voice";mic.setAttribute("aria-label",mic.title);}
 function bubble(text,role="assistant"){const b=createEl("div",{className:"ai-bubble"},[text]);messages.append(createEl("div",{className:"ai-msg-row is-"+role},[b]));messages.scrollTop=messages.scrollHeight;return b;}
 function reset(text="Use a fictional situation only. Turn on AI processing consent to continue."){
  if(voice)stopVoice();
@@ -184,12 +193,20 @@ async function init(){
    if(!active()||!agreed()||epoch!==requestEpoch)return;
    const result=validateLocalFixturePlan(raw,fixtureId,lang);
    if(result.classificationStatus==="unavailable"){answer.textContent="Live classification unavailable. No simulated result was substituted.";return;}
-   renderLifePath(answer,result,lang);
+   renderLifePath(answer,result,lang);messages.scrollTop=messages.scrollHeight;
   }catch{if(active()&&agreed()&&epoch===requestEpoch)answer.textContent="Demonstration unavailable or response not verified. No automatic retry.";}
   finally{busy=false;sync();}
  });
  for(const id of ["aiNewChatBtn","aiClearChatBtn"])get(id).addEventListener("click",()=>reset());
- get("aiSidebarToggle").addEventListener("click",()=>get("aiSidebar").classList.toggle("is-open"));
+ const tools=get("aiSidebar"),toggle=get("aiSidebarToggle");
+ const setTools=open=>{
+  tools.classList.toggle("is-open",open);toggle.setAttribute("aria-expanded",String(open));
+  if(open){tools.scrollIntoView({block:"start",behavior:"instant"});get("aiCloseTools").focus({preventScroll:true});}
+  else{toggle.scrollIntoView({block:"nearest",behavior:"instant"});toggle.focus({preventScroll:true});}
+ };
+ toggle.addEventListener("click",()=>setTools(!tools.classList.contains("is-open")));
+ get("aiCloseTools").addEventListener("click",()=>setTools(false));
+ textMode.addEventListener("change",updateModeHelp);
  get("aiChatForm").addEventListener("submit",async e=>{
   e.preventDefault();if(!active()||busy||voice||!agreed())return;
   let payload;try{payload=naturalPayload(input.value,language.value.slice(0,2),true);}catch{bubble("Use fictional text only, without numbers, links or personal details.");return;}
@@ -202,7 +219,7 @@ async function init(){
    if(!active()||!agreed()||requestEpoch!==epoch)return;
    const validated=validateNaturalPlan(response,payload.language);
    if(validated.classificationStatus==="unavailable"){answer.textContent="AI guidance unavailable. No answer has been generated.";return;}
-   renderLifePath(answer,validated,payload.language);
+   renderLifePath(answer,validated,payload.language);messages.scrollTop=messages.scrollHeight;
   }catch{if(active()&&requestEpoch===epoch)answer.textContent="AI guidance unavailable or could not be verified. Use the clearly labelled fictional demonstration or browse the public service guides.";}
   finally{busy=false;sync();}
  });

@@ -22,94 +22,45 @@
 
     <main id="main-content" class="page-main">
         <div class="container ai-workspace">
-            <!-- Left Sidebar: Session Threads, Context, Knowledge Base & Privacy -->
-            <aside id="aiSidebar" class="ai-sidebar" aria-label="Assistant Context and Knowledge Panel">
-                <button type="button" id="aiNewChatBtn" class="btn btn-primary w-full">
-                    <i class="fa-solid fa-plus" aria-hidden="true"></i>
-                    <span data-i18n="ai.newChat">New Conversation</span>
-                </button>
-
-                <div>
-                    <p class="text-xs text-muted mb-2"><strong>Session Threads</strong></p>
-                    <div id="aiHistoryList" class="ai-history-list"></div>
-                </div>
-
-                <div class="surface-card p-3 text-xs flex flex-col gap-2">
-                    <div class="flex items-center justify-between">
-                        <strong><i class="fa-solid fa-compass text-primary-brand mr-1" aria-hidden="true"></i> Context Awareness</strong>
-                        <span id="aiContextBadge" class="unverified-pill">General Portal</span>
-                    </div>
-                    <p class="text-muted">Context-based assistance adapts when launched from a service page.</p>
-                </div>
-
-                <div class="surface-card p-3 text-xs flex flex-col gap-2">
-                    <strong><i class="fa-solid fa-book-open text-primary-brand mr-1" aria-hidden="true"></i> Service Catalogue &amp; References</strong>
-                    <p class="text-muted">Catalogue: <strong id="aiCatalogueStatus">Loading local catalogue</strong></p>
-                    <p class="text-muted">References: <strong>Reviewed catalogue snapshot, not live government data</strong></p>
-                </div>
-
-                <div class="surface-card p-3 text-xs flex flex-col gap-2">
-                    <div class="flex items-center justify-between">
-                        <strong><i class="fa-solid fa-user-shield text-primary-brand mr-1" aria-hidden="true"></i> Consent to AI processing</strong>
-                        <button type="button" id="aiPrivacySwitch" class="a11y-switch" role="switch" aria-checked="false" aria-label="Confirm fictional scenario and consent to AI processing" disabled></button>
-                    </div>
-                    <p class="text-muted">Use fictional situations only. No personal data. If live AI is enabled, your fictional scenario is sent to Gemini. Consent is required before sending. Turn consent off to clear the local conversation and prevent further requests; a request already sent cannot be recalled.</p>
-                </div>
-            </aside>
-
-            <!-- Main Chat Workspace -->
-            <section class="ai-chat-card" aria-label="Hari AI Assistant Workspace">
-                <div class="ai-chat-header">
+            <section class="ai-chat-card" aria-label="Hari AI conversation">
+                <header class="ai-chat-header">
                     <div class="ai-chat-title-wrap">
-                        <button type="button" id="aiSidebarToggle" class="icon-btn ai-sidebar-toggle" aria-label="Toggle assistant sidebar">
-                            <i class="fa-solid fa-bars" aria-hidden="true"></i>
-                        </button>
-                        <div class="ai-avatar-badge" aria-hidden="true">
-                            <i class="fa-solid fa-robot"></i>
-                        </div>
-                        <div>
-                            <h1 style="font-size:1.1rem;" >Hari AI</h1>
-                            <p class="text-xs" >Independent student prototype. Guided service assistance.</p>
-                        </div>
+                        <div class="ai-avatar-badge" aria-hidden="true"><i class="fa-solid fa-robot"></i></div>
+                        <div><h1>Hari AI</h1><p>Find your next step in a government service.</p></div>
                     </div>
+                    <div class="ai-header-actions">
+                        <button type="button" id="aiTtsToggleBtn" class="btn btn-outline btn-sm" disabled aria-pressed="false" title="Start or stop Gemini Live voice">
+                            <i class="fa-solid fa-volume-high" aria-hidden="true"></i><span id="aiVoiceToggleLabel">Start voice</span>
+                        </button>
+                        <button type="button" id="aiClearChatBtn" class="btn btn-outline btn-sm" data-i18n="ai.clearChat">Clear Thread</button>
+                        <button type="button" id="aiSidebarToggle" class="btn btn-outline btn-sm ai-sidebar-toggle" aria-controls="aiSidebar" aria-expanded="false">
+                            <i class="fa-solid fa-sliders" aria-hidden="true"></i><span>Service tools</span>
+                        </button>
+                    </div>
+                </header>
 
-                    <div class="flex items-center gap-2 flex-wrap">
-                        <label for="aiVoiceLangSelect" class="sr-only">Voice Language</label>
-                        <select id="aiVoiceLangSelect" class="lang-select" aria-label="Response language" disabled>
+                <div class="ai-mode-bar">
+                    <div class="ai-mode-field">
+                        <label for="aiTextMode">Text mode</label>
+                        <select id="aiTextMode" class="form-select" disabled aria-describedby="aiModeHelp">
+                            <option value="catalogue">Local guidance</option>
+                            <option value="gemini">Live Gemini</option>
+                        </select>
+                    </div>
+                    <div class="ai-mode-field ai-language-field">
+                        <label for="aiVoiceLangSelect">Language</label>
+                        <select id="aiVoiceLangSelect" class="form-select" aria-label="Response language" disabled>
                             <option value="en-US">English</option>
                             <option value="si-LK">සිංහල</option>
                             <option value="ta-IN">தமிழ்</option>
                         </select>
-                        <button type="button" id="aiTtsToggleBtn" class="btn btn-outline btn-sm" disabled aria-pressed="false" title="Start or stop Gemini Live voice">
-                            <i class="fa-solid fa-volume-high" aria-hidden="true"></i>
-                            <span id="aiVoiceToggleLabel">Start voice</span>
-                        </button>
-                        <button type="button" id="aiClearChatBtn" class="btn btn-outline btn-sm" data-i18n="ai.clearChat">Clear Thread</button>
                     </div>
+                    <p id="aiModeHelp" class="ai-mode-help" role="status">Local service catalogue · no Gemini quota used.</p>
                 </div>
 
-                <div class="surface-card p-3 flex flex-col gap-2">
-                    <label for="aiTextMode" class="text-xs">Text assistance mode</label>
-                    <select id="aiTextMode" class="form-select" disabled>
-                        <option value="catalogue">Local catalogue guidance (no quota)</option>
-                        <option value="gemini">Live Gemini classification (authorized rehearsal only)</option>
-                    </select>
-                    <p class="text-xs text-muted">Local guidance uses the reviewed service catalogue, not generated AI. Live Gemini text requires a separately authorized server session. Voice requires the voice-enabled launcher.</p>
-                </div>
-                <div id="aiMessages" class="ai-messages" aria-live="polite"></div>
+                <div id="aiMessages" class="ai-messages" role="log" aria-label="Conversation messages" aria-live="polite" tabindex="0"></div>
 
-                <!-- Service Recommendations & AI Guided Applications Strip -->
-                <div class="ai-recommendations-strip">
-                    <div class="flex justify-between items-center flex-wrap gap-2 mb-2">
-                        <strong class="text-xs">AI Guided Applications &amp; Service Recommendations</strong>
-                        <a href="../services/index.html" class="text-xs text-primary-brand">Browse All Services</a>
-                    </div>
-                    <div id="aiRecommendedServices" class="flex flex-wrap gap-2"></div>
-                    <label for="aiServicePicker" class="sr-only">Browse an internal service</label>
-                    <select id="aiServicePicker" class="form-select mt-2" disabled><option value="">Choose a service in HARIMAGA</option></select>
-                    <a id="aiServiceOpen" class="btn btn-outline btn-sm mt-2" href="../services/index.html">Browse services</a>
-                </div>
-
+                <div class="ai-composer">
                 <!-- Voice Input Status & Permission/Error Feedback -->
                 <div id="aiVoiceStatusBar" class="ai-voice-status-bar" role="status" aria-live="polite" hidden>
                     <div class="ai-voice-status-left">
@@ -136,10 +87,41 @@
                     </button>
                 </div>
 
-                <div id="aiFixturePanel" class="surface-card mb-3">
-                    <h2 class="text-sm mb-2">Fictional AI demonstration</h2>
-                    <p class="text-xs text-muted mb-3">Choose a fixed sample situation. The local backend normally returns an explicitly labelled simulation. Live classification requires separate server authorization; an unavailable live result is never replaced by a simulation. No personal information is required.</p>
-                    <div class="flex flex-wrap gap-2 items-center">
+
+                    <div class="ai-consent-row">
+                        <button type="button" id="aiPrivacySwitch" class="a11y-switch" role="switch" aria-checked="false" aria-label="Confirm fictional scenario and consent to AI processing" aria-describedby="aiConsentHelp" disabled></button>
+                        <div class="ai-consent-copy">
+                            <strong id="aiConsentLabel">Enable assistance</strong>
+                            <p id="aiConsentHelp">Fictional information only. Live text or voice is sent to Gemini. Turn off to clear the conversation.</p>
+                        </div>
+                    </div>
+                    <form id="aiChatForm" class="ai-input-form" method="post">
+                        <label for="aiChatInput" class="sr-only">Ask about a government service</label>
+                        <input type="text" id="aiChatInput" class="form-input" maxlength="240" disabled autocomplete="off" placeholder="Ask about a service, e.g. passport…" />
+                        <button type="button" id="aiComposerMicBtn" class="ai-mic-btn" disabled aria-label="Start voice input" data-i18n-aria="ai.voiceStart" aria-pressed="false" title="Start Gemini Live voice"><i class="fa-solid fa-microphone" aria-hidden="true"></i></button>
+                        <button type="submit" id="aiSendBtn" class="btn btn-primary" disabled data-i18n="ai.send">Send</button>
+                    </form>
+                    <p class="ai-composer-note">Student prototype · Do not enter personal details. No official transactions.</p>
+                </div>
+            </section>
+
+            <aside id="aiSidebar" class="ai-sidebar" aria-label="Service tools">
+                <div class="ai-tools-heading"><h2>Service tools</h2><button type="button" id="aiCloseTools" class="btn btn-outline btn-sm ai-sidebar-toggle">Close</button></div>
+                <button type="button" id="aiNewChatBtn" class="btn btn-primary w-full"><i class="fa-solid fa-plus" aria-hidden="true"></i><span data-i18n="ai.newChat">New Conversation</span></button>
+                <div id="aiHistoryList" hidden></div>
+                <section class="ai-tool-section">
+                    <h2>Recommended services</h2>
+                    <p class="ai-catalogue-note" id="aiCatalogueStatus">Loading local catalogue</p>
+                    <div id="aiRecommendedServices" class="ai-recommended-list"></div>
+                    <label for="aiServicePicker" class="text-xs">Find a service</label>
+                    <select id="aiServicePicker" class="form-select" disabled><option value="">Choose a service in HARIMAGA</option></select>
+                    <a id="aiServiceOpen" class="btn btn-outline btn-sm w-full" href="../services/index.html">Browse services</a>
+                    <a href="../services/index.html" class="ai-tool-link">Browse all services <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                </section>
+                <div id="aiFixturePanel" class="ai-tool-section">
+                    <h2>Try an example</h2>
+                    <p class="text-xs text-muted mb-3">Choose a fictional situation to explore a guided journey. Results are labelled as simulated or live; failed live results are not replaced.</p>
+                    <div class="ai-tool-stack">
                         <label for="aiFixtureSelect" class="sr-only">Select a fictional situation</label>
                         <select id="aiFixtureSelect" class="form-select" disabled>
                             <option value="">Choose a fictional situation</option>
@@ -156,29 +138,14 @@
                         <button id="aiFixtureRun" class="btn btn-outline" type="button" disabled>Run fictional example</button>
                     </div>
                 </div>
-                <form id="aiChatForm" class="ai-input-form" method="post">
-                    <label for="aiChatInput" class="sr-only">Natural language government search</label>
-                    <input
-                        type="text"
-                        id="aiChatInput"
-                        class="form-input" maxlength="240" disabled
-                        autocomplete="off"
-                        placeholder="Describe a fictional service situation…"
-                    />
-                    <button
-                        type="button"
-                        id="aiComposerMicBtn"
-                        class="ai-mic-btn" disabled
-                        aria-label="Start voice input"
-                        data-i18n-aria="ai.voiceStart"
-                        aria-pressed="false"
-                        title="Voice input (Speech-to-Text)"
-                    >
-                        <i class="fa-solid fa-microphone" aria-hidden="true"></i>
-                    </button>
-                    <button type="submit" id="aiSendBtn" class="btn btn-primary" disabled data-i18n="ai.send">Send</button>
-                </form>
-            </section>
+
+                <details class="ai-tool-section ai-about-tools">
+                    <summary>About this assistant</summary>
+                    <p>Reviewed catalogue snapshot, not live government records.</p>
+                    <p>Live Gemini requires an authorized rehearsal. Voice requires the voice-enabled launcher and microphone consent.</p>
+                    <p>Turning consent off clears this conversation and prevents further requests. A request already sent cannot be recalled.</p>
+                </details>
+            </aside>
         </div>
     </main>
 
