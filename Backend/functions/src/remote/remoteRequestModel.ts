@@ -680,3 +680,114 @@ export function settleDemoPayment(
   return {...bill, status: "demo_paid", authorization,
     receipt: "DEMO-PAY-" + randomUUID(), paidAtMs: Date.now()};
 }
+
+export interface DemoVisit {
+  reference: string;
+  service: RemoteService;
+  requestReference: string;
+  startsAtMs: number;
+  bookedAtMs: number;
+  status: "scheduled" | "cancelled";
+  prototype: true;
+}
+type VisitInput = {action: "visit_status"; service: RemoteService} |
+  {action: "visit_schedule"; service: RemoteService; startsAtMs: number;
+    requestReference: string} |
+  {action: "visit_cancel"; service: RemoteService; reference: string};
+const validVisitReference = (v: unknown): v is string =>
+  typeof v === "string" && /^DEMO-VISIT-[a-f0-9-]{36}$/.test(v);
+
+export function parseDemoVisitInput(raw: unknown): VisitInput | null {
+  if (!raw || typeof raw !== "object" ||
+      Object.getPrototypeOf(raw) !== Object.prototype) return null;
+  const v = raw as Record<string, unknown>;
+  if (!["visit_status", "visit_schedule", "visit_cancel"].includes(
+    v.action as string
+  )) return null;
+  const service = v.service as RemoteService;
+  if (!isHybridPreparation(service)) return invalid();
+  const n = Reflect.ownKeys(v).length;
+  if (v.action === "visit_status" && n === 2) {
+    return {action: "visit_status", service};
+  }
+  if (v.action === "visit_schedule" && n === 5 && v.ack === true &&
+      typeof v.startsAtMs === "number" &&
+      Number.isSafeInteger(v.startsAtMs) &&
+      typeof v.requestReference === "string" &&
+      /^DEMO-[a-f0-9-]{36}$/.test(v.requestReference)) {
+    return {action: "visit_schedule", service, startsAtMs: v.startsAtMs,
+      requestReference: v.requestReference};
+  }
+  if (v.action === "visit_cancel" && n === 4 && v.ack === true &&
+      validVisitReference(v.reference)) {
+    return {action: "visit_cancel", service, reference: v.reference};
+  }
+  return invalid();
+}
+
+// Illustrative local visit times; no official office availability is queried.
+export function demoVisitSlots(now: number): number[] {
+  const offset = 19800000;
+  const dayMs = 86400000;
+  const localDay = Math.floor((now + offset) / dayMs) * dayMs;
+  const slots: number[] = [];
+  for (let day = 1; day <= 7 && slots.length < 6; day++) {
+    const midnight = localDay + day * dayMs;
+    const weekday = new Date(midnight).getUTCDay();
+    if (weekday === 0 || weekday === 6) continue;
+    for (const hour of [9, 14]) {
+      slots.push(midnight - offset + hour * 3600000);
+    }
+  }
+  return slots;
+}
+
+export function validateDemoVisit(raw: unknown, record: RemoteRecord):
+  DemoVisit {
+  const v = raw as DemoVisit;
+  if (!v || typeof v !== "object" ||
+      Object.getPrototypeOf(v) !== Object.prototype ||
+      Object.keys(v).length !== 7 || v.prototype !== true ||
+      !isHybridPreparation(record.service) ||
+      record.status !== "demo_completed" || v.service !== record.service ||
+      v.requestReference !== record.reference ||
+      !validVisitReference(v.reference) ||
+      !Number.isSafeInteger(v.bookedAtMs) || v.bookedAtMs <= 0 ||
+      !demoVisitSlots(v.bookedAtMs).includes(v.startsAtMs) ||
+      !["scheduled", "cancelled"].includes(v.status)) {
+    throw new HttpsError("data-loss", "Invalid sample visit.");
+  }
+  return v;
+}
+
+export function advanceDemoVisit(input: VisitInput, record: RemoteRecord,
+  previous: DemoVisit | null, now: number): DemoVisit | null {
+  if (record.status !== "demo_completed" ||
+      !isHybridPreparation(record.service) ||
+      record.service !== input.service) {
+    throw new HttpsError("failed-precondition", "Complete preparation first.");
+  }
+  if (previous) validateDemoVisit(previous, record);
+  if (input.action === "visit_status") return previous;
+  if (input.action === "visit_cancel") {
+    if (!previous || previous.reference !== input.reference) {
+      throw new HttpsError("failed-precondition", "Refresh sample visit.");
+    }
+    if (previous.status === "cancelled") return previous;
+    if (previous.startsAtMs <= now) {
+      throw new HttpsError("failed-precondition", "Sample visit has passed.");
+    }
+    return {...previous, status: "cancelled"};
+  }
+  if (input.requestReference !== record.reference) {
+    throw new HttpsError("failed-precondition", "Refresh sample request.");
+  }
+  if (previous?.status === "scheduled" && previous.startsAtMs > now) {
+    if (previous.startsAtMs === input.startsAtMs) return previous;
+    throw new HttpsError("failed-precondition", "Cancel existing visit first.");
+  }
+  if (!demoVisitSlots(now).includes(input.startsAtMs)) return invalid();
+  return {reference: "DEMO-VISIT-" + randomUUID(), service: record.service,
+    requestReference: record.reference, startsAtMs: input.startsAtMs,
+    bookedAtMs: now, status: "scheduled", prototype: true};
+}

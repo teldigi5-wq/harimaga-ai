@@ -63,6 +63,50 @@ function mountRemoteDemo(panel,svc,remoteUi,connect,evidenceLabels){
  section.append(heading,info,preliminaryInfo,signIn,form,status);document.getElementById('remoteDemoPanel')?.remove();panel.before(section);
  let api,account,busy=false,record=null,ready=false,disposed=false;
  const current=()=>!disposed&&section.isConnected&&account?.role==="citizen"&&sameSession(account,api?.getSession());
+ const visitPanel=createEl("section",{id:"demoVisitPanel",className:"surface-card mt-3",hidden:""});
+ if(hybrid)section.append(visitPanel);
+ let visit=null,visitSlots=[],visitReady=false,visitBusy=false,visitEligible=false,visitError=false,visitChoice="",visitAck=false;
+ const dateLabel=ms=>new Intl.DateTimeFormat(({en:"en-LK",si:"si-LK",ta:"ta-LK"})[document.documentElement.lang]||"en-LK",{dateStyle:"medium",timeStyle:"short",timeZone:"Asia/Colombo"}).format(ms)+" (LK)";
+ function renderVisit(){
+  if(!hybrid)return;
+  visitPanel.hidden=!current()||record?.status!=="demo_completed";
+  visitPanel.replaceChildren();
+  if(visitPanel.hidden)return;
+  const scheduled=visit?.status==="scheduled"&&visit.startsAtMs>Date.now();
+  const locked=!ready||busy||visitBusy||!visitReady||!visitEligible;
+  const label=createEl("p",{id:"demoVisitStatus",role:"status"},[t(visitError?"visitError":!visitEligible?"visitUnavailable":visit?.status==="cancelled"?"visitCancelled":scheduled?"visitScheduled":visit?"visitExpired":"visitReady")]);
+  const reload=createEl("button",{id:"demoVisitRefresh",type:"button",className:"btn btn-outline",onClick:()=>void runVisit("visit_status")},[t("visitRefresh")]);reload.disabled=busy||visitBusy;
+  visitPanel.append(createEl("h4",{},[t("visitHeading")]),createEl("p",{className:"text-sm"},[t("visitNotice")]),label,reload);
+  if(visit&&visitReady&&visitEligible){
+   visitPanel.append(createEl("p",{},[visit.reference+" · "+dateLabel(visit.startsAtMs)]));
+   if(scheduled){const snapshot=visit;const ticket=createEl("button",{id:"demoVisitTicket",type:"button",className:"btn btn-outline",onClick:()=>{if(!current()||!visitReady||visitBusy||visit!==snapshot||snapshot.status!=="scheduled"||snapshot.startsAtMs<=Date.now())return;downloadDemoDocument("HARIMAGA-DEMO-"+snapshot.reference+".html",[t("visitHeading"),svc.title,snapshot.reference,snapshot.requestReference,dateLabel(snapshot.startsAtMs),t("visitNotice")]);}},[t("visitTicket")]);ticket.disabled=locked;visitPanel.append(ticket);}
+  }
+  const picker=createEl("select",{id:"demoVisitSlots",className:"form-select"},[createEl("option",{value:""},[t("visitChoose")]),...visitSlots.map(ms=>createEl("option",{value:String(ms)},[dateLabel(ms)]))]);
+  picker.value=visitChoice;picker.disabled=locked||scheduled;
+  const consent=createEl("input",{id:"demoVisitAck",type:"checkbox"});consent.checked=visitAck;consent.disabled=locked;
+  const button=createEl("button",{id:scheduled?"demoVisitCancel":"demoVisitSchedule",type:"button",className:"btn btn-primary",onClick:()=>void runVisit(scheduled?"visit_cancel":"visit_schedule")},[t(scheduled?"visitCancel":"visitSchedule")]);
+  const update=()=>{button.disabled=locked||!visitAck||(!scheduled&&!visitSlots.includes(Number(visitChoice)));};update();
+  picker.addEventListener("change",()=>{visitChoice=picker.value;visitAck=false;consent.checked=false;update();});
+  consent.addEventListener("change",()=>{visitAck=consent.checked;update();});
+  if(!scheduled)visitPanel.append(createEl("label",{for:"demoVisitSlots",className:"form-label"},[t("visitChoose")]),picker);
+  visitPanel.append(createEl("label",{className:"form-label svc-guide-check"},[consent,createEl("span",{},[t("visitAck")])]),button);
+ }
+ async function runVisit(action){
+  if(!hybrid||!current()||busy||visitBusy||record?.status!=="demo_completed"||(!visitReady&&action!=="visit_status"))return;
+  if(action!=="visit_status"&&!visitAck)return;
+  visitBusy=true;visitError=false;renderVisit();
+  try{
+   const payload={action,service:svc.id};
+   if(action==="visit_schedule")Object.assign(payload,{startsAtMs:Number(visitChoice),requestReference:record.reference,ack:true});
+   if(action==="visit_cancel")Object.assign(payload,{reference:visit.reference,ack:true});
+   const result=await api.call("manageRemoteDemoRequest",payload);
+   if(!current())return;
+   const v=result?.visit,slots=result?.slots;
+   if(result?.prototype!==true||Object.keys(result).length!==4||typeof result.eligible!=="boolean"||!Array.isArray(slots)||slots.length>6||new Set(slots).size!==slots.length||slots.some(ms=>!Number.isSafeInteger(ms)||ms<=0||ms>8640000000000000)||(!result.eligible&&(v!==null||slots.length))||!(v===null||(v?.prototype===true&&Object.keys(v).length===7&&v.service===svc.id&&v.requestReference===record.reference&&typeof v.reference==="string"&&/^DEMO-VISIT-[a-f0-9-]{36}$/.test(v.reference)&&Number.isSafeInteger(v.startsAtMs)&&v.startsAtMs>v.bookedAtMs&&v.startsAtMs<=8640000000000000&&Number.isSafeInteger(v.bookedAtMs)&&["scheduled","cancelled"].includes(v.status))))throw Error();
+   visit=v;visitSlots=slots;visitEligible=result.eligible;visitReady=true;visitChoice="";visitAck=false;
+  }catch{if(current()){visitReady=false;visitError=true;visitAck=false;visit=null;visitSlots=[];}}
+  finally{visitBusy=false;renderVisit();}
+ }
  const sync=()=>{
   const active=ready&&current()&&!busy;
   form.hidden=!current();signIn.hidden=!!current();
@@ -86,6 +130,7 @@ function mountRemoteDemo(panel,svc,remoteUi,connect,evidenceLabels){
     downloadDemoDocument("HARIMAGA-DEMO-"+snapshot.reference+".html",[t("completionTitle"),title,t("reference")+snapshot.reference,t(recordLabel)+": "+recordName(snapshot.sampleRecord),t("kind")+": "+t(snapshot.kind),t(single?"requests":"copies")+": "+snapshot.copies,t("delivery")+": "+t(snapshot.delivery),t("status")+t(snapshot.status),...((hybrid||special)?[t(completionNote)]:[]),...sampleEvidenceItems(snapshot,evidenceLabels[locale]||evidenceLabels.en).map(e=>e.name+" · "+e.id),t("noOfficial")]);
    }},[t("downloadCompletion")]));
   }
+  renderVisit();
  };
  async function run(action){
   if(!current()||busy||(!ready&&action!=="status"))return;
@@ -103,7 +148,7 @@ function mountRemoteDemo(panel,svc,remoteUi,connect,evidenceLabels){
    statusKey=v?"loaded":"ready";status.textContent=t(statusKey);
    if(changed&&feeServices.has(svc.id))dispatchEvent(new Event("hm:sample-request"));
   }catch{if(current()){ready=false;statusKey="error";status.textContent=t(statusKey);}}
-  finally{busy=false;sync();}
+  finally{busy=false;sync();if(hybrid&&ready&&current()&&record?.status==="demo_completed")void runVisit("visit_status");}
  }
  const localize=()=>{
   heading.textContent=t(headingKey);info.textContent=t("privacy");preliminaryInfo.textContent=t(noticeKey);
@@ -120,7 +165,7 @@ function mountRemoteDemo(panel,svc,remoteUi,connect,evidenceLabels){
   sync();
  };
  addEventListener("hm:languagechange",localize);
- addEventListener("pagehide",()=>{removeEventListener("hm:languagechange",localize);disposed=true;account=null;record=null;ready=false;receipt.replaceChildren();ack.checked=false;sync();},{once:true});
+ addEventListener("pagehide",()=>{removeEventListener("hm:languagechange",localize);disposed=true;account=null;record=null;ready=false;visit=null;visitReady=false;visitSlots=[];visitAck=false;receipt.replaceChildren();ack.checked=false;sync();},{once:true});
  addEventListener("pageshow",e=>{if(e.persisted)location.reload();});
  for(const field of [kind,copies,recordSelect,delivery])field.addEventListener("change",()=>{ack.checked=false;sync();});
  ack.addEventListener("change",sync);

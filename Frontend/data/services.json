@@ -3715,7 +3715,21 @@
       "wasteB": "Sample Zone B",
       "wasteAResult": "Monday and Thursday · 08:00–10:00",
       "wasteBResult": "Tuesday and Friday · 14:00–16:00",
-      "wasteLookup": "View sample timetable"
+      "wasteLookup": "View sample timetable",
+      "visitHeading": "Plan a sample office visit",
+      "visitNotice": "Internal demonstration schedule only. These times are fictional; no office capacity, official booking or queue number is confirmed.",
+      "visitUnavailable": "Complete the preparation review before planning a sample visit.",
+      "visitChoose": "Choose a sample date and time",
+      "visitAck": "I understand this is not an official appointment.",
+      "visitSchedule": "Schedule sample visit",
+      "visitCancel": "Cancel sample visit",
+      "visitRefresh": "Refresh visit",
+      "visitScheduled": "Sample visit scheduled",
+      "visitCancelled": "Sample visit cancelled",
+      "visitExpired": "Sample visit time passed",
+      "visitError": "Visit status unavailable. Refresh before continuing.",
+      "visitReady": "Choose a sample visit time.",
+      "visitTicket": "Download sample visit ticket"
     },
     "si": {
       "heading": "ආදර්ශ මාර්ගගත ඉල්ලීමක් අරඹන්න",
@@ -3801,7 +3815,21 @@
       "wasteB": "ආදර්ශ B කලාපය",
       "wasteAResult": "සඳුදා සහ බ්‍රහස්පතින්දා · 08:00–10:00",
       "wasteBResult": "අඟහරුවාදා සහ සිකුරාදා · 14:00–16:00",
-      "wasteLookup": "ආදර්ශ කාලසටහන බලන්න"
+      "wasteLookup": "ආදර්ශ කාලසටහන බලන්න",
+      "visitHeading": "ආදර්ශ කාර්යාල පැමිණීම සැලසුම් කරන්න",
+      "visitNotice": "අභ්‍යන්තර ආදර්ශ කාලසටහනක් පමණි. සැබෑ කාර්යාල වෙන් කිරීමක් හෝ පෝලිම් අංකයක් තහවුරු නොවේ.",
+      "visitUnavailable": "ආදර්ශ පැමිණීම සැලසුම් කිරීමට පෙර සූදානම් කිරීමේ සමාලෝචනය සම්පූර්ණ කරන්න.",
+      "visitChoose": "ආදර්ශ දිනය සහ වේලාව තෝරන්න",
+      "visitAck": "මෙය නිල හමුවීමක් නොවන බව තේරුම් ගනිමි.",
+      "visitSchedule": "ආදර්ශ පැමිණීම සැලසුම් කරන්න",
+      "visitCancel": "ආදර්ශ පැමිණීම අවලංගු කරන්න",
+      "visitRefresh": "පැමිණීම යාවත්කාලීන කරන්න",
+      "visitScheduled": "ආදර්ශ පැමිණීම සැලසුම් කර ඇත",
+      "visitCancelled": "ආදර්ශ පැමිණීම අවලංගු කර ඇත",
+      "visitExpired": "ආදර්ශ පැමිණීමේ වේලාව අවසන්",
+      "visitError": "පැමිණීමේ තත්ත්වය ලබාගත නොහැක. නැවත පරීක්ෂා කරන්න.",
+      "visitReady": "ආදර්ශ පැමිණීමේ වේලාවක් තෝරන්න.",
+      "visitTicket": "ආදර්ශ පැමිණීමේ පත්‍රය බාගන්න"
     },
     "ta": {
       "heading": "மாதிரி இணையக் கோரிக்கையைத் தொடங்கவும்",
@@ -3887,7 +3915,21 @@
       "wasteB": "மாதிரி மண்டலம் B",
       "wasteAResult": "திங்கள் மற்றும் வியாழன் · 08:00–10:00",
       "wasteBResult": "செவ்வாய் மற்றும் வெள்ளி · 14:00–16:00",
-      "wasteLookup": "மாதிரி அட்டவணையைப் பார்க்கவும்"
+      "wasteLookup": "மாதிரி அட்டவணையைப் பார்க்கவும்",
+      "visitHeading": "மாதிரி அலுவலக வருகையைத் திட்டமிடவும்",
+      "visitNotice": "உள்ளக மாதிரி அட்டவணை மட்டுமே. அதிகாரப்பூர்வ முன்பதிவோ வரிசை எண்ணோ உறுதிசெய்யப்படவில்லை.",
+      "visitUnavailable": "மாதிரி வருகையைத் திட்டமிடும் முன் தயாரிப்புப் பரிசீலனையை நிறைவு செய்யவும்.",
+      "visitChoose": "மாதிரி தேதி மற்றும் நேரத்தைத் தேர்ந்தெடுக்கவும்",
+      "visitAck": "இது அதிகாரப்பூர்வ சந்திப்பு அல்ல என்பதைப் புரிந்துகொள்கிறேன்.",
+      "visitSchedule": "மாதிரி வருகையைத் திட்டமிடவும்",
+      "visitCancel": "மாதிரி வருகையை ரத்து செய்யவும்",
+      "visitRefresh": "வருகை நிலையைப் புதுப்பிக்கவும்",
+      "visitScheduled": "மாதிரி வருகை திட்டமிடப்பட்டது",
+      "visitCancelled": "மாதிரி வருகை ரத்து செய்யப்பட்டது",
+      "visitExpired": "மாதிரி வருகை நேரம் கடந்துவிட்டது",
+      "visitError": "வருகை நிலை கிடைக்கவில்லை. மீண்டும் புதுப்பிக்கவும்.",
+      "visitReady": "மாதிரி வருகை நேரத்தைத் தேர்ந்தெடுக்கவும்.",
+      "visitTicket": "மாதிரி வருகைச் சீட்டைப் பதிவிறக்கவும்"
     }
   },
   "procedureUi": {

@@ -268,6 +268,7 @@ test("RBAC Rules: future protected collections remain denied", async () => {
     "remoteDemoQueues/department_registrar_general/pending/example",
     "remoteDemoReviewAudit/example",
     "remoteDemoPayments/alice/bills/traffic-fines",
+    "remoteDemoVisits/alice/services/national-id",
     "voiceDemoBudget/demo",
   ];
 

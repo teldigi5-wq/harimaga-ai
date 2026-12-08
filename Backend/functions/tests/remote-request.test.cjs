@@ -215,3 +215,32 @@ test("health and civic requests have no real booking, dispatch or fee",()=>{
  }
  assert.throws(()=>parse({service:"waste-collection",action:"submit"}));
 });
+
+test("hybrid sample visit is linked to completed preparation and supports cancel",()=>{
+ const {parseDemoVisitInput:parseVisit,demoVisitSlots,advanceDemoVisit,validateDemoVisit,hybridPreparationServices}=require("../lib/remote/remoteRequestModel.js");
+ const now=Date.UTC(2026,11,8,4),slots=demoVisitSlots(now);
+ assert.equal(slots.length,6);
+ for(const ms of slots){const local=new Date(ms+19800000);assert.ok(ms>now);assert.ok([1,2,3,4,5].includes(local.getUTCDay()));assert.ok([9,14].includes(local.getUTCHours()));}
+ for(const service of hybridPreparationServices){
+  const first=advance(parse({service,action:"submit",kind:"attendance_precheck",copies:1,ack:true,...details(service)}),null);
+  const record=completeRemoteReview(transitionRemoteReview(first,remoteDepartments[service],0,"officer_start"),remoteDepartments[service],remoteReviewChecks[service],1);
+  const raw={action:"visit_schedule",service,startsAtMs:slots[0],requestReference:record.reference,ack:true};
+  const input=parseVisit(raw);
+  assert.throws(()=>advanceDemoVisit(input,first,null,now));
+  assert.throws(()=>parseVisit({...raw,ownerUid:"other"}));
+  assert.throws(()=>advanceDemoVisit(parseVisit({...raw,startsAtMs:now}),record,null,now));
+  const visit=advanceDemoVisit(input,record,null,now);
+  assert.equal(validateDemoVisit(visit,record),visit);
+  assert.equal(advanceDemoVisit(input,record,visit,now),visit);
+  assert.throws(()=>advanceDemoVisit(parseVisit({...raw,startsAtMs:slots[1]}),record,visit,now));
+  assert.throws(()=>validateDemoVisit({...visit,requestReference:"foreign"},record));
+  const cancel=parseVisit({action:"visit_cancel",service,reference:visit.reference,ack:true});
+  const cancelled=advanceDemoVisit(cancel,record,visit,now);
+  assert.equal(cancelled.status,"cancelled");
+  assert.equal(advanceDemoVisit(cancel,record,cancelled,now),cancelled);
+  const again=advanceDemoVisit(parseVisit({...raw,startsAtMs:slots[1]}),record,cancelled,now);
+  assert.notEqual(again.reference,visit.reference);
+  assert.throws(()=>advanceDemoVisit(cancel,record,again,now));
+ }
+ assert.throws(()=>parseVisit({action:"visit_status",service:"passport"}));
+});

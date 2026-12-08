@@ -11,7 +11,8 @@ import {
   RemoteService, RemoteRecord,
   parseDemoPaymentInput, allDemoPaymentServices, demoPaymentBill,
   validateDemoPayment, settleDemoPayment, hasDemoFee, completeRemotePayment,
-  DemoPaymentService, demoEvidenceIds,
+  DemoPaymentService, demoEvidenceIds, parseDemoVisitInput,
+  validateDemoVisit, advanceDemoVisit, demoVisitSlots,
 } from "./remoteRequestModel";
 
 export const manageRemoteDemoRequest = onCall({
@@ -32,7 +33,8 @@ export const manageRemoteDemoRequest = onCall({
   const officer = parseOfficerRemoteInput(request.data);
   const list = isRemoteListRequest(request.data);
   const payment = parseDemoPaymentInput(request.data);
-  const input = list || officer || payment ? null :
+  const visit = parseDemoVisitInput(request.data);
+  const input = list || officer || payment || visit ? null :
     parseRemoteInput(request.data);
   const result = await db.runTransaction(async (transaction) => {
     const grant = await readAuthorizationGrant(
@@ -106,6 +108,29 @@ export const manageRemoteDemoRequest = onCall({
     requireAuthorizedRole(grant, "citizen");
     const services = db.collection("remoteDemoRequests").doc(identity.uid)
       .collection("services");
+    if (visit) {
+      const requestSnapshot = await transaction.get(
+        services.doc(visit.service)
+      );
+      const record = requestSnapshot.exists ?
+        validateRemoteRecord(requestSnapshot.data(), visit.service) : null;
+      if (!record || record.status !== "demo_completed") {
+        if (visit.action === "visit_status") {
+          return {prototype: true, eligible: false, slots: [], visit: null};
+        }
+        throw new HttpsError("failed-precondition", "Complete review first.");
+      }
+      const ref = db.collection("remoteDemoVisits").doc(identity.uid)
+        .collection("services").doc(visit.service);
+      const snapshot = await transaction.get(ref);
+      const previous = snapshot.exists ?
+        validateDemoVisit(snapshot.data(), record) : null;
+      const now = Date.now();
+      const next = advanceDemoVisit(visit, record, previous, now);
+      if (next && next !== previous) transaction.set(ref, next);
+      return {prototype: true, eligible: true, slots: demoVisitSlots(now),
+        visit: next};
+    }
     if (payment) {
       const bills = db.collection("remoteDemoPayments").doc(identity.uid)
         .collection("bills");
