@@ -26,6 +26,7 @@ export const remoteServices = Object.freeze([
   "driving-licence-duplicate",
   "marriage-registration",
   "marriage-certificate-correction",
+  "medical-appointments", "civic-maintenance-report",
 ] as const);
 export type RemoteService = typeof remoteServices[number];
 export const hybridPreparationServices = Object.freeze([
@@ -83,6 +84,8 @@ const recordPrefixes: Readonly<Record<RemoteService, string>> = Object.freeze({
   "driving-licence-duplicate": "DRIVINGDUP",
   "marriage-registration": "MARRIAGEREG",
   "marriage-certificate-correction": "MARRIAGEFIX",
+  "medical-appointments": "MEDICAL",
+  "civic-maintenance-report": "CIVIC",
 });
 type Delivery = "post" | "collect" | "digital_followup" |
   "authority_followup";
@@ -106,7 +109,8 @@ export function demoDeliveryChoices(service: RemoteService):
 type Action = "status" | "submit" | "cancel" | "resubmit";
 type CopyKind = "certificate" | "deed" | "extract" |
   "clearance" | "tax_registration" | "revenue_renewal" |
-  "income_precheck" | "trade_precheck" | "attendance_precheck";
+  "income_precheck" | "trade_precheck" | "attendance_precheck" |
+  "appointment_request" | "maintenance_report";
 const singleRequestKinds: Partial<Record<RemoteService, CopyKind>> = {
   "police-clearance": "clearance",
   "tin-registration": "tax_registration",
@@ -133,6 +137,8 @@ const singleRequestKinds: Partial<Record<RemoteService, CopyKind>> = {
   "driving-licence-duplicate": "attendance_precheck",
   "marriage-registration": "attendance_precheck",
   "marriage-certificate-correction": "attendance_precheck",
+  "medical-appointments": "appointment_request",
+  "civic-maintenance-report": "maintenance_report",
 };
 export interface RemoteInput {
   service: RemoteService;
@@ -299,6 +305,8 @@ export const remoteDepartments: Readonly<Record<RemoteService, string>> =
     "driving-licence-duplicate": "department_motor_traffic",
     "marriage-registration": "department_registrar_general",
     "marriage-certificate-correction": "department_registrar_general",
+    "medical-appointments": "department_health",
+    "civic-maintenance-report": "department_local_government",
   });
 
 // These are fictional review acknowledgements, not verified official evidence.
@@ -448,6 +456,16 @@ export const remoteReviewChecks:
       "Check fictional marriage correction category",
       "Review sample certificate, correction evidence and court requirements",
       "Explain applicable court or registrar procedure",
+    ]),
+    "medical-appointments": Object.freeze([
+      "Check fictional preferred clinic session",
+      "Review sample appointment availability and attendance requirements",
+      "Acknowledge request only; no hospital booking or medical assessment",
+    ]),
+    "civic-maintenance-report": Object.freeze([
+      "Check fictional council area and issue category",
+      "Review sample maintenance incident reference",
+      "Acknowledge report review; no real dispatch or repair confirmed",
     ]),
   });
 

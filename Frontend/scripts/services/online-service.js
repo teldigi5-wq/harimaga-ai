@@ -27,26 +27,31 @@ function officialLink(value){
 }
 function list(id,items){get(id).replaceChildren(...items.map(text=>createEl("li",{},[text])));}
 const feeServices=new Set(["birth-certificate","marriage-certificate","death-certificate","land-deed-copy","police-clearance","vehicle-revenue-licence"]);
-const remoteDemoIds=new Set(["birth-certificate","marriage-certificate","death-certificate","land-deed-copy","police-clearance","tin-registration","vehicle-revenue-licence","income-certificate","trade-licence","national-id","driving-licence","birth-registration","vehicle-transfer","land-transfer","statutory-declarations","residence-certificate","business-name-registration","nic-endorsement","street-building-line","building-plan-approval","certificate-of-conformity","disability-assistance","educational-assistance","cemetery-permission","lost-passport","passport-amendment","driving-licence-duplicate","marriage-registration","marriage-certificate-correction"]);
-const remoteSingleKinds=Object.freeze({"police-clearance":["clearance","Sample clearance request"],"tin-registration":["tax_registration","Sample taxpayer registration"],"vehicle-revenue-licence":["revenue_renewal","Sample revenue licence renewal"],"income-certificate":["income_precheck","Income preparation review"],"trade-licence":["trade_precheck","Trade preparation review"],"national-id":["attendance_precheck","Preparation and authority follow-up"],"driving-licence":["attendance_precheck","Preparation and authority follow-up"],"birth-registration":["attendance_precheck","Preparation and authority follow-up"],"vehicle-transfer":["attendance_precheck","Preparation and authority follow-up"],"land-transfer":["attendance_precheck","Preparation and authority follow-up"],"statutory-declarations":["attendance_precheck","Preparation and authority follow-up"],"residence-certificate":["attendance_precheck","Preparation and authority follow-up"],"business-name-registration":["attendance_precheck","Preparation and authority follow-up"],"nic-endorsement":["attendance_precheck","Preparation and authority follow-up"],"street-building-line":["attendance_precheck","Preparation and authority follow-up"],"building-plan-approval":["attendance_precheck","Preparation and authority follow-up"],"certificate-of-conformity":["attendance_precheck","Preparation and authority follow-up"],"disability-assistance":["attendance_precheck","Preparation and authority follow-up"],"educational-assistance":["attendance_precheck","Preparation and authority follow-up"],"cemetery-permission":["attendance_precheck","Preparation and authority follow-up"],"lost-passport":["attendance_precheck","Preparation and authority follow-up"],"passport-amendment":["attendance_precheck","Preparation and authority follow-up"],"driving-licence-duplicate":["attendance_precheck","Preparation and authority follow-up"],"marriage-registration":["attendance_precheck","Preparation and authority follow-up"],"marriage-certificate-correction":["attendance_precheck","Preparation and authority follow-up"]});
+const remoteDemoIds=new Set(["birth-certificate","marriage-certificate","death-certificate","land-deed-copy","police-clearance","tin-registration","vehicle-revenue-licence","income-certificate","trade-licence","national-id","driving-licence","birth-registration","vehicle-transfer","land-transfer","statutory-declarations","residence-certificate","business-name-registration","nic-endorsement","street-building-line","building-plan-approval","certificate-of-conformity","disability-assistance","educational-assistance","cemetery-permission","lost-passport","passport-amendment","driving-licence-duplicate","marriage-registration","marriage-certificate-correction","medical-appointments","civic-maintenance-report"]);
+const remoteSingleKinds=Object.freeze({"police-clearance":["clearance","Sample clearance request"],"tin-registration":["tax_registration","Sample taxpayer registration"],"vehicle-revenue-licence":["revenue_renewal","Sample revenue licence renewal"],"income-certificate":["income_precheck","Income preparation review"],"trade-licence":["trade_precheck","Trade preparation review"],"national-id":["attendance_precheck","Preparation and authority follow-up"],"driving-licence":["attendance_precheck","Preparation and authority follow-up"],"birth-registration":["attendance_precheck","Preparation and authority follow-up"],"vehicle-transfer":["attendance_precheck","Preparation and authority follow-up"],"land-transfer":["attendance_precheck","Preparation and authority follow-up"],"statutory-declarations":["attendance_precheck","Preparation and authority follow-up"],"residence-certificate":["attendance_precheck","Preparation and authority follow-up"],"business-name-registration":["attendance_precheck","Preparation and authority follow-up"],"nic-endorsement":["attendance_precheck","Preparation and authority follow-up"],"street-building-line":["attendance_precheck","Preparation and authority follow-up"],"building-plan-approval":["attendance_precheck","Preparation and authority follow-up"],"certificate-of-conformity":["attendance_precheck","Preparation and authority follow-up"],"disability-assistance":["attendance_precheck","Preparation and authority follow-up"],"educational-assistance":["attendance_precheck","Preparation and authority follow-up"],"cemetery-permission":["attendance_precheck","Preparation and authority follow-up"],"lost-passport":["attendance_precheck","Preparation and authority follow-up"],"passport-amendment":["attendance_precheck","Preparation and authority follow-up"],"driving-licence-duplicate":["attendance_precheck","Preparation and authority follow-up"],"marriage-registration":["attendance_precheck","Preparation and authority follow-up"],"marriage-certificate-correction":["attendance_precheck","Preparation and authority follow-up"],"medical-appointments":["appointment_request","Sample appointment request"],"civic-maintenance-report":["maintenance_report","Sample maintenance report"]});
 function mountRemoteDemo(panel,svc,remoteUi,connect,evidenceLabels){
  const words=()=>remoteUi[document.documentElement.lang]||remoteUi.en;
  const t=key=>words()[key];
  let statusKey="checking";
  const single=remoteSingleKinds[svc.id];
  const hybrid=hybridPreparationIds.includes(svc.id);
- const preliminary=hybrid||["income-certificate","trade-licence"].includes(svc.id);
- const headingKey=preliminary?"precheckHeading":single?"heading":"copyHeading";
+ const special=svc.id==="medical-appointments"?"medical":svc.id==="civic-maintenance-report"?"civic":null;
+ const recordLabel=special==="medical"?"appointmentChoice":special==="civic"?"maintenanceChoice":"sampleRecord";
+ const recordName=v=>special?t(special+(v.endsWith("-01")?"01":"02"))+" · "+v:v;
+ const completionNote=hybrid?"hybridDone":special?special+"Done":"noOfficial";
+ const preliminary=hybrid||!!special||["income-certificate","trade-licence"].includes(svc.id);
+ const headingKey=special?single[0]:preliminary?"precheckHeading":single?"heading":"copyHeading";
  const section=createEl("section",{id:"remoteDemoPanel",className:"surface-card mt-4"});
  const heading=createEl("h3",{},[t(headingKey)]);
  const info=createEl("p",{className:"text-sm mb-3"},[t("privacy")]);
- const preliminaryInfo=createEl("p",{className:"text-sm mb-3",hidden:preliminary?null:""},[t(hybrid?"hybridPrecheckInfo":"precheckInfo")]);
+ const noticeKey=special?special+"Notice":hybrid?"hybridPrecheckInfo":"precheckInfo";
+ const preliminaryInfo=createEl("p",{className:"text-sm mb-3",hidden:preliminary?null:""},[t(noticeKey)]);
  preliminaryInfo.hidden=!preliminary;
  const status=createEl("p",{id:"remoteDemoStatus",role:"status","aria-live":"polite",className:"text-sm mt-3"},[t("checking")]);
  const signIn=createEl("a",{href:"../../authentication/signin.html",className:"btn btn-outline"},[t("signin")]);
  const kind=createEl("select",{id:"remoteDemoKind",className:"form-select"},(svc.id==="land-deed-copy"?[["deed","Sample deed"],["extract","Sample extract"]]:single?[single]:[["certificate","Sample certificate"]]).map(([v])=>createEl("option",{value:v},[t(v)])));
  const copies=createEl("select",{id:"remoteDemoCopies",className:"form-select"},(single?[1]:[1,2,3]).map(n=>createEl("option",{value:String(n)},[String(n)])));
- const recordSelect=createEl("select",{id:"remoteDemoRecord",className:"form-select"},sampleRecordChoices(svc.id).map(v=>createEl("option",{value:v},[v])));
+ const recordSelect=createEl("select",{id:"remoteDemoRecord",className:"form-select"},sampleRecordChoices(svc.id).map(v=>createEl("option",{value:v},[recordName(v)])));
  const delivery=createEl("select",{id:"remoteDemoDelivery",className:"form-select"},sampleDeliveryChoices(svc.id).map(v=>createEl("option",{value:v},[t(v)])));
  const evidence=createEl("div",{id:"remoteDemoEvidence",className:"text-sm mt-2"});
  const ack=createEl("input",{id:"remoteDemoAck",type:"checkbox"});
@@ -54,7 +59,7 @@ function mountRemoteDemo(panel,svc,remoteUi,connect,evidenceLabels){
  const cancel=createEl("button",{id:"remoteDemoCancel",type:"button",className:"btn btn-outline"},[t("cancel")]);
  const refresh=createEl("button",{id:"remoteDemoRefresh",type:"button",className:"btn btn-outline"},[t("refresh")]);
  const receipt=createEl("div",{id:"remoteDemoReceipt",className:"surface-card mt-3",hidden:""});
- const form=createEl("div",{hidden:""},[createEl("label",{className:"form-label",for:"remoteDemoKind"},[t("kind")]),kind,createEl("label",{className:"form-label mt-3",for:"remoteDemoCopies"},[t(single?"requests":"copies")]),copies,createEl("label",{className:"form-label mt-3",for:"remoteDemoRecord"},[t("sampleRecord")]),recordSelect,evidence,createEl("label",{className:"form-label mt-3",for:"remoteDemoDelivery"},[t("delivery")]),delivery,createEl("label",{className:"form-label svc-guide-check"},[ack,createEl("span",{},[t("ack")])]),createEl("div",{className:"svc-guide-actions"},[submit,cancel,refresh]),receipt]);
+ const form=createEl("div",{hidden:""},[createEl("label",{className:"form-label",for:"remoteDemoKind"},[t("kind")]),kind,createEl("label",{className:"form-label mt-3",for:"remoteDemoCopies"},[t(single?"requests":"copies")]),copies,createEl("label",{className:"form-label mt-3",for:"remoteDemoRecord"},[t(recordLabel)]),recordSelect,evidence,createEl("label",{className:"form-label mt-3",for:"remoteDemoDelivery"},[t("delivery")]),delivery,createEl("label",{className:"form-label svc-guide-check"},[ack,createEl("span",{},[t("ack")])]),createEl("div",{className:"svc-guide-actions"},[submit,cancel,refresh]),receipt]);
  section.append(heading,info,preliminaryInfo,signIn,form,status);document.getElementById('remoteDemoPanel')?.remove();panel.before(section);
  let api,account,busy=false,record=null,ready=false,disposed=false;
  const current=()=>!disposed&&section.isConnected&&account?.role==="citizen"&&sameSession(account,api?.getSession());
@@ -71,14 +76,14 @@ function mountRemoteDemo(panel,svc,remoteUi,connect,evidenceLabels){
   refresh.disabled=!current()||busy;
   receipt.hidden=!current()||!record;
   if(!current()){receipt.replaceChildren();} 
-  if(current()&&record)receipt.replaceChildren(createEl("h4",{},[t("receipt")]),createEl("p",{},[t("reference")+record.reference]),createEl("p",{},[t("sampleRecord")+": "+record.sampleRecord]),createEl("p",{},[t("delivery")+": "+t(record.delivery)]),createEl("p",{},[t(single?"requests":"copies")+": "+record.copies]),createEl("p",{},[t("status")+t(record.status)]),createEl("p",{className:"text-sm"},[record.status==="awaiting_payment"?t("paymentHelp"):record.status==="correction_requested"?t("correctionHelp"):["received","in_review"].includes(record.status)?t("officerWaiting"):hybrid&&record.status==="demo_completed"?t("hybridDone"):t("noOfficial")]));
+  if(current()&&record)receipt.replaceChildren(createEl("h4",{},[t("receipt")]),createEl("p",{},[t("reference")+record.reference]),createEl("p",{},[t(recordLabel)+": "+recordName(record.sampleRecord)]),createEl("p",{},[t("delivery")+": "+t(record.delivery)]),createEl("p",{},[t(single?"requests":"copies")+": "+record.copies]),createEl("p",{},[t("status")+t(record.status)]),createEl("p",{className:"text-sm"},[record.status==="awaiting_payment"?t("paymentHelp"):record.status==="correction_requested"?t("correctionHelp"):["received","in_review"].includes(record.status)?t("officerWaiting"):record.status==="demo_completed"?t(completionNote):t("noOfficial")]));
   if(active&&record?.status==="demo_completed"){
    const snapshot=record;
    receipt.append(createEl("button",{id:"remoteDemoDownload",type:"button",className:"btn btn-outline",onClick:()=>{
     if(!current()||!ready||busy||record!==snapshot||snapshot.status!=="demo_completed")return;
     const locale=document.documentElement.lang;
     const title=svc.translations?.[locale]?.title||svc.title;
-    downloadDemoText("HARIMAGA-DEMO-"+snapshot.reference+".txt",[t("completionTitle"),title,t("reference")+snapshot.reference,t("sampleRecord")+": "+snapshot.sampleRecord,t("kind")+": "+t(snapshot.kind),t(single?"requests":"copies")+": "+snapshot.copies,t("delivery")+": "+t(snapshot.delivery),t("status")+t(snapshot.status),...(hybrid?[t("hybridDone")]:[]),...sampleEvidenceItems(snapshot,evidenceLabels[locale]||evidenceLabels.en).map(e=>e.name+" · "+e.id),t("noOfficial")]);
+    downloadDemoText("HARIMAGA-DEMO-"+snapshot.reference+".txt",[t("completionTitle"),title,t("reference")+snapshot.reference,t(recordLabel)+": "+recordName(snapshot.sampleRecord),t("kind")+": "+t(snapshot.kind),t(single?"requests":"copies")+": "+snapshot.copies,t("delivery")+": "+t(snapshot.delivery),t("status")+t(snapshot.status),...((hybrid||special)?[t(completionNote)]:[]),...sampleEvidenceItems(snapshot,evidenceLabels[locale]||evidenceLabels.en).map(e=>e.name+" · "+e.id),t("noOfficial")]);
    }},[t("downloadCompletion")]));
   }
  };
@@ -101,12 +106,13 @@ function mountRemoteDemo(panel,svc,remoteUi,connect,evidenceLabels){
   finally{busy=false;sync();}
  }
  const localize=()=>{
-  heading.textContent=t(headingKey);info.textContent=t("privacy");preliminaryInfo.textContent=t(hybrid?"hybridPrecheckInfo":"precheckInfo");
+  heading.textContent=t(headingKey);info.textContent=t("privacy");preliminaryInfo.textContent=t(noticeKey);
   status.textContent=t(statusKey);signIn.textContent=t("signin");
   for(const option of kind.options)option.textContent=t(option.value);
   form.querySelector('label[for="remoteDemoKind"]').textContent=t("kind");
   form.querySelector('label[for="remoteDemoCopies"]').textContent=t(single?"requests":"copies");
-  form.querySelector('label[for="remoteDemoRecord"]').textContent=t("sampleRecord");
+  form.querySelector('label[for="remoteDemoRecord"]').textContent=t(recordLabel);
+  for(const option of recordSelect.options)option.textContent=recordName(option.value);
   form.querySelector('label[for="remoteDemoDelivery"]').textContent=t("delivery");
   for(const option of delivery.options)option.textContent=t(option.value);
   ack.parentElement.querySelector("span").textContent=t("ack");
@@ -124,6 +130,19 @@ function mountRemoteDemo(panel,svc,remoteUi,connect,evidenceLabels){
  addEventListener("hm:sample-payment",()=>{if(current())void run("status");});
  sync();
  void (async()=>{try{const restored=await connect();if(disposed)return;api=restored.api;account=restored.account;if(current())await run("status");else if(section.isConnected){statusKey="needSignin";status.textContent=t(statusKey);}}catch{if(section.isConnected){statusKey="unavailable";status.textContent=t(statusKey);}}})();
+}
+function mountWasteTimetable(panel,ui){
+ const section=createEl("section",{id:"demoWastePanel",className:"surface-card mt-4"});
+ let selected="A",shown=false;
+ const words=()=>ui[document.documentElement.lang]||ui.en;
+ const render=()=>{
+  const w=words(),picker=createEl("select",{id:"demoWasteArea",className:"form-select"},["A","B"].map(v=>createEl("option",{value:v},[w["waste"+v]])));
+  picker.value=selected;
+  picker.addEventListener("change",()=>{selected=picker.value;shown=false;render();});
+  section.replaceChildren(createEl("h3",{},[w.wasteHeading]),createEl("p",{className:"text-sm"},[w.wasteNotice]),createEl("label",{for:"demoWasteArea",className:"form-label"},[w.wasteChoose]),picker,createEl("button",{id:"demoWasteLookup",type:"button",className:"btn btn-primary mt-3",onClick:()=>{shown=true;render();}},[w.wasteLookup]),createEl("p",{id:"demoWasteResult",role:"status","aria-live":"polite",className:"mt-3"},[shown?w["waste"+selected+"Result"]:""]));
+ };
+ panel.before(section);render();addEventListener("hm:languagechange",render);
+ addEventListener("pagehide",()=>removeEventListener("hm:languagechange",render),{once:true});
 }
 async function showGuide(){
  void bootPlatform().catch(()=>{});
@@ -151,10 +170,10 @@ async function showGuide(){
    const checks=steps.map((item,i)=>{const box=createEl("input",{type:"checkbox"});box.checked=selections[i];box.addEventListener("change",()=>{selections[i]=box.checked;update();});return {box,label:createEl("label",{className:"form-label svc-guide-check"},[box,createEl("span",{},[item])])};});
    update();
    const actions=createEl("div",{className:"svc-guide-actions"},[createEl("a",{className:"btn btn-primary",href:link,target:"_blank",rel:"noopener noreferrer"},[ui.open]),createEl("button",{className:"btn btn-outline",type:"button",onClick:()=>{selections.fill(false);checks.forEach(x=>x.box.checked=false);update();}},[ui.clear])]);
-   if(localDemo&&(remoteDemoIds.has(svc.id)||["traffic-fines","assessment-tax"].includes(svc.id)||svc.id==="passport")){
+   if(localDemo&&(remoteDemoIds.has(svc.id)||["traffic-fines","assessment-tax"].includes(svc.id)||svc.id==="passport"||svc.id==="waste-collection")){
     const labels={en:"Start inside HARIMAGA",si:"HARIMAGA තුළ ආරම්භ කරන්න",ta:"HARIMAGA இல் தொடங்கவும்"};
     const external=actions.firstElementChild;external.className="btn btn-outline";external.textContent=detail.source;
-    actions.prepend(createEl("a",{className:"btn btn-primary",href:svc.id==="passport"?"detail.html?id=passport&mode=demo":remoteDemoIds.has(svc.id)?"#remoteDemoPanel":"#demoPaymentPanel"},[labels[lang]]));
+    actions.prepend(createEl("a",{className:"btn btn-primary",href:svc.id==="passport"?"detail.html?id=passport&mode=demo":remoteDemoIds.has(svc.id)?"#remoteDemoPanel":svc.id==="waste-collection"?"#demoWastePanel":"#demoPaymentPanel"},[labels[lang]]));
    }
    const review=detail[svc.procedure.status==="source_reviewed"?"reviewed":svc.procedure.status==="partial"?"partial":"pending"];
    const evidence=createEl("p",{id:"procedureReview",className:"text-sm mb-3"},[review," ",createEl("a",{href:reference,target:"_blank",rel:"noopener noreferrer"},[detail.source])," · "+svc.procedure.checkedOn]);
@@ -169,6 +188,7 @@ async function showGuide(){
   let connection;
   const connect=()=>connection??=(async()=>{const api=(await import("../../js/integration/page-bootstrap.mjs")).client;const account=await api.restoreSession();return {api,account};})();
   if(localDemo&&remoteDemoIds.has(svc.id))mountRemoteDemo(panel,svc,data.remoteUi,connect,data.remoteEvidence);
+  if(localDemo&&svc.id==="waste-collection")mountWasteTimetable(panel,data.remoteUi);
   if(localDemo&&(["traffic-fines","assessment-tax"].includes(svc.id)||feeServices.has(svc.id))){
    const {mountDemoPayments}=await import("../pages/payments.js");
    const host=createEl("section",{id:"demoPaymentPanel",className:"surface-card mt-4"});panel.before(host);mountDemoPayments(host,svc.id,()=>{},connect);

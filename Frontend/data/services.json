@@ -3695,7 +3695,27 @@
       "attendance_precheck": "Fictional preparation and authority follow-up",
       "authority_followup": "Authority follow-up / attendance if required",
       "hybridPrecheckInfo": "Complete a fictional preparation review here. The actual authority must still carry out required identity checks, examinations, legal procedures or inspections. No appointment is booked and no official approval is issued.",
-      "hybridDone": "Preparation review complete. Follow the service's physical or authority instructions below; this is not an official approval or appointment."
+      "hybridDone": "Preparation review complete. Follow the service's physical or authority instructions below; this is not an official approval or appointment.",
+      "appointment_request": "Sample appointment request",
+      "maintenance_report": "Sample maintenance report",
+      "appointmentChoice": "Choose fictional clinic session",
+      "maintenanceChoice": "Choose fictional council issue",
+      "medical01": "Sample morning clinic session",
+      "medical02": "Sample afternoon clinic session",
+      "civic01": "Sample streetlight outage · Zone A",
+      "civic02": "Sample missed waste collection · Zone B",
+      "medicalNotice": "Request a fictional clinic session for review. No medical details, actual availability or hospital booking.",
+      "civicNotice": "Report one fictional council issue for review. No real address, photo or dispatch is involved.",
+      "medicalDone": "Sample request reviewed. No hospital appointment is booked; confirm actual availability with the hospital.",
+      "civicDone": "Sample maintenance report reviewed. No actual repair or dispatch is confirmed.",
+      "wasteHeading": "Sample waste collection timetable",
+      "wasteNotice": "Fictional areas and weekly times for demonstration only. This is not a current council schedule.",
+      "wasteChoose": "Choose a sample area",
+      "wasteA": "Sample Zone A",
+      "wasteB": "Sample Zone B",
+      "wasteAResult": "Monday and Thursday · 08:00–10:00",
+      "wasteBResult": "Tuesday and Friday · 14:00–16:00",
+      "wasteLookup": "View sample timetable"
     },
     "si": {
       "heading": "ආදර්ශ මාර්ගගත ඉල්ලීමක් අරඹන්න",
@@ -3761,7 +3781,27 @@
       "attendance_precheck": "මනඃකල්පිත සූදානම් කිරීම සහ අධිකාරි පසු විපරම",
       "authority_followup": "අධිකාරි පසු විපරම / අවශ්‍ය විට පැමිණීම",
       "hybridPrecheckInfo": "මෙහි මනඃකල්පිත සූදානම් කිරීමේ සමාලෝචනය සම්පූර්ණ කරන්න. අදාළ අධිකාරිය අවශ්‍ය අනන්‍යතා තහවුරු කිරීම්, විභාග, නීතිමය ක්‍රියාපටිපාටි හෝ පරීක්ෂණ සිදු කළ යුතුය. හමුවීමක් වෙන් නොකෙරෙන අතර නිල අනුමැතියක් නිකුත් නොවේ.",
-      "hybridDone": "සූදානම් කිරීමේ සමාලෝචනය අවසන්. පහත සේවාවේ භෞතික හෝ අධිකාරි උපදෙස් අනුගමනය කරන්න. මෙය නිල අනුමැතියක් හෝ හමුවීමක් නොවේ."
+      "hybridDone": "සූදානම් කිරීමේ සමාලෝචනය අවසන්. පහත සේවාවේ භෞතික හෝ අධිකාරි උපදෙස් අනුගමනය කරන්න. මෙය නිල අනුමැතියක් හෝ හමුවීමක් නොවේ.",
+      "appointment_request": "ආදර්ශ හමුවීම් ඉල්ලීම",
+      "maintenance_report": "ආදර්ශ නඩත්තු පැමිණිල්ල",
+      "appointmentChoice": "මනඃකල්පිත සායන වේලාව තෝරන්න",
+      "maintenanceChoice": "මනඃකල්පිත සභා ගැටලුව තෝරන්න",
+      "medical01": "ආදර්ශ උදෑසන සායනය",
+      "medical02": "ආදර්ශ දහවල් සායනය",
+      "civic01": "ආදර්ශ වීදි ලාම්පු දෝෂය · A කලාපය",
+      "civic02": "ආදර්ශ කසළ එකතු නොකිරීම · B කලාපය",
+      "medicalNotice": "සමාලෝචනය සඳහා මනඃකල්පිත සායන වේලාවක් ඉල්ලන්න. සැබෑ වෛද්‍ය දත්ත හෝ රෝහල් වෙන් කිරීමක් නැත.",
+      "civicNotice": "සමාලෝචනය සඳහා මනඃකල්පිත සභා ගැටලුවක් වාර්තා කරන්න. සැබෑ ලිපිනයක්, ඡායාරූපයක් හෝ සේවා යැවීමක් නැත.",
+      "medicalDone": "ආදර්ශ ඉල්ලීම සමාලෝචනය කර ඇත. සැබෑ රෝහල් හමුවීමක් වෙන් කර නැත; රෝහලෙන් තහවුරු කරන්න.",
+      "civicDone": "ආදර්ශ නඩත්තු වාර්තාව සමාලෝචනය කර ඇත. සැබෑ අලුත්වැඩියාවක් හෝ සේවා යැවීමක් තහවුරු වී නැත.",
+      "wasteHeading": "ආදර්ශ කසළ එකතු කිරීමේ කාලසටහන",
+      "wasteNotice": "මනඃකල්පිත ප්‍රදේශ හා වේලාවන් පමණි. මෙය සභාවේ වත්මන් කාලසටහන නොවේ.",
+      "wasteChoose": "ආදර්ශ ප්‍රදේශයක් තෝරන්න",
+      "wasteA": "ආදර්ශ A කලාපය",
+      "wasteB": "ආදර්ශ B කලාපය",
+      "wasteAResult": "සඳුදා සහ බ්‍රහස්පතින්දා · 08:00–10:00",
+      "wasteBResult": "අඟහරුවාදා සහ සිකුරාදා · 14:00–16:00",
+      "wasteLookup": "ආදර්ශ කාලසටහන බලන්න"
     },
     "ta": {
       "heading": "மாதிரி இணையக் கோரிக்கையைத் தொடங்கவும்",
@@ -3827,7 +3867,27 @@
       "attendance_precheck": "கற்பனைத் தயாரிப்பு மற்றும் அதிகார அமைப்பின் தொடர் நடவடிக்கை",
       "authority_followup": "அதிகார அமைப்பின் தொடர் நடவடிக்கை / தேவைப்பட்டால் நேரில் வருகை",
       "hybridPrecheckInfo": "இங்கே கற்பனைத் தயாரிப்புப் பரிசீலனையை நிறைவு செய்யுங்கள். தேவையான அடையாளச் சரிபார்ப்புகள், தேர்வுகள், சட்ட நடைமுறைகள் அல்லது ஆய்வுகளை உரிய அதிகார அமைப்பே செய்ய வேண்டும். சந்திப்பு முன்பதிவு செய்யப்படவில்லை; அதிகாரப்பூர்வ அனுமதி வழங்கப்படவில்லை.",
-      "hybridDone": "தயாரிப்புப் பரிசீலனை நிறைவடைந்தது. கீழே உள்ள சேவையின் நேரடி அல்லது அதிகார அமைப்பின் வழிமுறைகளைப் பின்பற்றுங்கள். இது அதிகாரப்பூர்வ அனுமதியோ சந்திப்போ அல்ல."
+      "hybridDone": "தயாரிப்புப் பரிசீலனை நிறைவடைந்தது. கீழே உள்ள சேவையின் நேரடி அல்லது அதிகார அமைப்பின் வழிமுறைகளைப் பின்பற்றுங்கள். இது அதிகாரப்பூர்வ அனுமதியோ சந்திப்போ அல்ல.",
+      "appointment_request": "மாதிரி சந்திப்புக் கோரிக்கை",
+      "maintenance_report": "மாதிரி பராமரிப்பு முறைப்பாடு",
+      "appointmentChoice": "கற்பனை மருத்துவ அமர்வைத் தேர்ந்தெடுக்கவும்",
+      "maintenanceChoice": "கற்பனைச் சபை பிரச்சினையைத் தேர்ந்தெடுக்கவும்",
+      "medical01": "மாதிரி காலை மருத்துவ அமர்வு",
+      "medical02": "மாதிரி பிற்பகல் மருத்துவ அமர்வு",
+      "civic01": "மாதிரி தெருவிளக்குப் பழுது · மண்டலம் A",
+      "civic02": "மாதிரி கழிவு சேகரிக்கப்படவில்லை · மண்டலம் B",
+      "medicalNotice": "பரிசீலனைக்காக கற்பனை மருத்துவ அமர்வைக் கோருங்கள். உண்மையான மருத்துவத் தகவலோ மருத்துவமனை முன்பதிவோ இல்லை.",
+      "civicNotice": "பரிசீலனைக்காக கற்பனைச் சபை பிரச்சினையைப் புகாரளிக்கவும். உண்மையான முகவரி, படம் அல்லது பணியாளர் அனுப்புதல் இல்லை.",
+      "medicalDone": "மாதிரிக் கோரிக்கை பரிசீலிக்கப்பட்டது. மருத்துவமனை சந்திப்பு முன்பதிவு செய்யப்படவில்லை; மருத்துவமனையிடம் உறுதிப்படுத்தவும்.",
+      "civicDone": "மாதிரி பராமரிப்பு முறைப்பாடு பரிசீலிக்கப்பட்டது. உண்மையான பழுதுபார்த்தல் அல்லது பணியாளர் அனுப்புதல் உறுதிப்படுத்தப்படவில்லை.",
+      "wasteHeading": "மாதிரி கழிவு சேகரிப்பு அட்டவணை",
+      "wasteNotice": "கற்பனைப் பகுதிகளும் நேரங்களும் மட்டுமே. இது தற்போதைய சபை அட்டவணை அல்ல.",
+      "wasteChoose": "மாதிரிப் பகுதியைத் தேர்ந்தெடுக்கவும்",
+      "wasteA": "மாதிரி மண்டலம் A",
+      "wasteB": "மாதிரி மண்டலம் B",
+      "wasteAResult": "திங்கள் மற்றும் வியாழன் · 08:00–10:00",
+      "wasteBResult": "செவ்வாய் மற்றும் வெள்ளி · 14:00–16:00",
+      "wasteLookup": "மாதிரி அட்டவணையைப் பார்க்கவும்"
     }
   },
   "procedureUi": {
@@ -3994,6 +4054,14 @@
       "marriage-certificate-correction": [
         "Existing certificate and evidence for correction.",
         "Court records where required."
+      ],
+      "medical-appointments": [
+        "Fictional clinic session request",
+        "Sample appointment conditions"
+      ],
+      "civic-maintenance-report": [
+        "Fictional council issue reference",
+        "Sample area record"
       ]
     },
     "si": {
@@ -4112,6 +4180,14 @@
       "marriage-certificate-correction": [
         "දැනට ඇති සහතිකය හා නිවැරදි කිරීමේ සාක්ෂි.",
         "අවශ්‍ය විට අධිකරණ වාර්තා."
+      ],
+      "medical-appointments": [
+        "මනඃකල්පිත සායන ඉල්ලීම",
+        "ආදර්ශ හමුවීම් කොන්දේසි"
+      ],
+      "civic-maintenance-report": [
+        "මනඃකල්පිත සභා ගැටලුව",
+        "ආදර්ශ ප්‍රදේශ වාර්තාව"
       ]
     },
     "ta": {
@@ -4230,6 +4306,14 @@
       "marriage-certificate-correction": [
         "தற்போதைய சான்றிதழ் மற்றும் திருத்தத்திற்கான ஆதாரம்.",
         "தேவைப்படும்போது நீதிமன்றப் பதிவுகள்."
+      ],
+      "medical-appointments": [
+        "கற்பனை மருத்துவ அமர்வுக் கோரிக்கை",
+        "மாதிரி சந்திப்பு நிபந்தனைகள்"
+      ],
+      "civic-maintenance-report": [
+        "கற்பனைச் சபை பிரச்சினைக் குறிப்பு",
+        "மாதிரிப் பகுதி பதிவு"
       ]
     }
   }

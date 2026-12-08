@@ -57,7 +57,7 @@ async function main(){
  }
  try{
   const citizen=await makeUser("citizen"),other=await makeUser("citizen"),officer=await makeUser("officer");
-  const remoteOfficers={department_immigration_emigration:officer};for(const d of ["department_police","department_inland_revenue","department_provincial_revenue","department_divisional_secretariat","department_local_government","department_motor_traffic","department_registration_persons","department_justice","department_registrar_general"])remoteOfficers[d]=await makeUser("officer",d);
+  const remoteOfficers={department_immigration_emigration:officer};for(const d of ["department_police","department_inland_revenue","department_provincial_revenue","department_divisional_secretariat","department_local_government","department_motor_traffic","department_registration_persons","department_justice","department_health","department_registrar_general"])remoteOfficers[d]=await makeUser("officer",d);
   server=createCompetitionDemoServer();server.listen(0,"127.0.0.1");await once(server,"listening");
   const origin="http://127.0.0.1:"+server.address().port;
   stage="BROWSER_START";
@@ -248,15 +248,21 @@ async function main(){
   await go("/pages/dashboard/index.html");await contains("dashPaymentSummary","2 sample payments completed");
   await logout();await login(other,"citizen");await go("/pages/services/online/detail.html?id=traffic-fines");await contains("demoPaymentFine","Awaiting sample payment");
   await logout();await login(citizen,"citizen");console.log("FUNCTIONAL_PASS: "+stage);
+  stage="WASTE_TIMETABLE";
+  await go("/pages/services/online/detail.html?id=waste-collection");
+  await contains("demoWastePanel","not a current council schedule");
+  await click("demoWasteLookup");await contains("demoWasteResult",guideData.remoteUi.en.wasteAResult);
+  await select("demoWasteArea","B");await click("demoWasteLookup");await contains("demoWasteResult",guideData.remoteUi.en.wasteBResult);
+  console.log("FUNCTIONAL_PASS: "+stage);
   stage="REMOTE_CERTIFICATE_REQUESTS";
-  for(const service of ["birth-certificate","marriage-certificate","death-certificate","land-deed-copy","police-clearance","tin-registration","vehicle-revenue-licence","income-certificate","trade-licence","national-id","driving-licence","birth-registration","vehicle-transfer","land-transfer","statutory-declarations","residence-certificate","business-name-registration","nic-endorsement","street-building-line","building-plan-approval","certificate-of-conformity","disability-assistance","educational-assistance","cemetery-permission","lost-passport","passport-amendment","driving-licence-duplicate","marriage-registration","marriage-certificate-correction"]){
+  for(const service of ["birth-certificate","marriage-certificate","death-certificate","land-deed-copy","police-clearance","tin-registration","vehicle-revenue-licence","income-certificate","trade-licence","national-id","driving-licence","birth-registration","vehicle-transfer","land-transfer","statutory-declarations","residence-certificate","business-name-registration","nic-endorsement","street-building-line","building-plan-approval","certificate-of-conformity","disability-assistance","educational-assistance","cemetery-permission","lost-passport","passport-amendment","driving-licence-duplicate","marriage-registration","marriage-certificate-correction","medical-appointments","civic-maintenance-report"]){
    await go("/pages/services/online/detail.html?id="+service);
    await contains("remoteDemoStatus","Ready to submit");
    check(await evaluate(id("remoteDemoSubmit")+".disabled"),"fictional acknowledgement required");
    if(service==="land-deed-copy")await select("remoteDemoKind","extract");
-   const single=["police-clearance","tin-registration","vehicle-revenue-licence","income-certificate","trade-licence","national-id","driving-licence","birth-registration","vehicle-transfer","land-transfer","statutory-declarations","residence-certificate","business-name-registration","nic-endorsement","street-building-line","building-plan-approval","certificate-of-conformity","disability-assistance","educational-assistance","cemetery-permission","lost-passport","passport-amendment","driving-licence-duplicate","marriage-registration","marriage-certificate-correction"].includes(service);
+   const single=["police-clearance","tin-registration","vehicle-revenue-licence","income-certificate","trade-licence","national-id","driving-licence","birth-registration","vehicle-transfer","land-transfer","statutory-declarations","residence-certificate","business-name-registration","nic-endorsement","street-building-line","building-plan-approval","certificate-of-conformity","disability-assistance","educational-assistance","cemetery-permission","lost-passport","passport-amendment","driving-licence-duplicate","marriage-registration","marriage-certificate-correction","medical-appointments","civic-maintenance-report"].includes(service);
    await select("remoteDemoCopies",single?"1":"2");
-   const prefix={"birth-certificate":"BIRTH","marriage-certificate":"MARRIAGE","death-certificate":"DEATH","land-deed-copy":"LAND","police-clearance":"POLICE","tin-registration":"TIN","vehicle-revenue-licence":"VEHICLE","income-certificate":"INCOME","trade-licence":"TRADE","national-id":"NIC","driving-licence":"DRIVING","birth-registration":"BIRTHREG","vehicle-transfer":"TRANSFER","land-transfer":"LANDTRANSFER","statutory-declarations":"DECLARATION","residence-certificate":"RESIDENCE","business-name-registration":"BUSINESS","nic-endorsement":"ENDORSEMENT","street-building-line":"STREETLINE","building-plan-approval":"BUILDINGPLAN","certificate-of-conformity":"CONFORMITY","disability-assistance":"DISABILITY","educational-assistance":"EDUCATION","cemetery-permission":"CEMETERY","lost-passport":"LOSTPASSPORT","passport-amendment":"PASSPORTCHANGE","driving-licence-duplicate":"DRIVINGDUP","marriage-registration":"MARRIAGEREG","marriage-certificate-correction":"MARRIAGEFIX"}[service];
+   const prefix={"birth-certificate":"BIRTH","marriage-certificate":"MARRIAGE","death-certificate":"DEATH","land-deed-copy":"LAND","police-clearance":"POLICE","tin-registration":"TIN","vehicle-revenue-licence":"VEHICLE","income-certificate":"INCOME","trade-licence":"TRADE","national-id":"NIC","driving-licence":"DRIVING","birth-registration":"BIRTHREG","vehicle-transfer":"TRANSFER","land-transfer":"LANDTRANSFER","statutory-declarations":"DECLARATION","residence-certificate":"RESIDENCE","business-name-registration":"BUSINESS","nic-endorsement":"ENDORSEMENT","street-building-line":"STREETLINE","building-plan-approval":"BUILDINGPLAN","certificate-of-conformity":"CONFORMITY","disability-assistance":"DISABILITY","educational-assistance":"EDUCATION","cemetery-permission":"CEMETERY","lost-passport":"LOSTPASSPORT","passport-amendment":"PASSPORTCHANGE","driving-licence-duplicate":"DRIVINGDUP","marriage-registration":"MARRIAGEREG","marriage-certificate-correction":"MARRIAGEFIX","medical-appointments":"MEDICAL","civic-maintenance-report":"CIVIC"}[service];
    await select("remoteDemoRecord","SAMPLE-"+prefix+"-02");
    const delivery=["national-id","driving-licence","birth-registration","vehicle-transfer","land-transfer","statutory-declarations","residence-certificate","business-name-registration","nic-endorsement","street-building-line","building-plan-approval","certificate-of-conformity","disability-assistance","educational-assistance","cemetery-permission","lost-passport","passport-amendment","driving-licence-duplicate","marriage-registration","marriage-certificate-correction"].includes(service)?"authority_followup":["birth-certificate","marriage-certificate","death-certificate","land-deed-copy"].includes(service)?"post":"digital_followup";
    await select("remoteDemoDelivery",delivery);
@@ -326,7 +332,7 @@ async function main(){
    await click("remoteOfficerLoad");
    await wait(id("remoteOfficerSelect")+".options.length>0","department pending requests");
    const refs=await evaluate("Array.from("+id("remoteOfficerSelect")+".options).map(o=>o.value)");
-   check(refs.length==={"department_registrar_general":7,"department_police":1,"department_inland_revenue":1,"department_provincial_revenue":1,"department_divisional_secretariat":6,"department_local_government":5,"department_registration_persons":1,"department_motor_traffic":3,"department_justice":1,"department_immigration_emigration":2}[department],"department isolated queue");
+   check(refs.length==={"department_registrar_general":7,"department_police":1,"department_inland_revenue":1,"department_provincial_revenue":1,"department_divisional_secretariat":6,"department_local_government":6,"department_registration_persons":1,"department_motor_traffic":3,"department_justice":1,"department_immigration_emigration":2,"department_health":1}[department],"department isolated queue");
    for(const reference of refs){await select("remoteOfficerSelect",reference);await contains("remoteOfficerDetails",reference);await contains("remoteOfficerDetails","SAMPLE-");await click("remoteOfficerAck");
     await click("remoteOfficerStart");await contains("remoteOfficerStatus","Sample review started");
     await contains("remoteOfficerDetails","in review");
@@ -376,18 +382,26 @@ async function main(){
    check(rec.status==="demo_completed"&&rec.delivery==="authority_followup","preparation review without official issuance");
    await verifyDownload("remoteDemoDownload",rec.reference);
   }
+  for(const [service,note,choice] of [["medical-appointments","medicalDone","medical02"],["civic-maintenance-report","civicDone","civic02"]]){
+   await go("/pages/services/online/detail.html?id="+service);
+   await contains("remoteDemoReceipt",guideData.remoteUi.en[note]);
+   await contains("remoteDemoReceipt",guideData.remoteUi.en[choice]);
+   const rec=(await db.collection("remoteDemoRequests").doc(citizen.uid).collection("services").doc(service).get()).data();
+   check(rec.status==="demo_completed"&&rec.delivery==="digital_followup","sample request reviewed only");
+   await verifyDownload("remoteDemoDownload",rec.reference);
+  }
   await go("/pages/services/online/detail.html?id=birth-certificate");await contains("remoteDemoReceipt","Sample processing completed");
   await click("remoteDemoRefresh");await contains("remoteDemoReceipt","Sample processing completed");
   await go("/pages/dashboard/index.html");
-  await wait("document.querySelectorAll(\"#dashRemoteRequests [data-remote-service]\").length===29","29 remote and preparation dashboard records");
-  await contains("dashRemoteStatus","29 sample requests");
+  await wait("document.querySelectorAll(\"#dashRemoteRequests [data-remote-service]\").length===31","31 remote and preparation dashboard records");
+  await contains("dashRemoteStatus","31 sample requests");
   await contains("dashRemoteRequests","SAMPLE-LAND-01");
   await contains("dashRemoteRequests",guideData.remoteUi.en.collect);
   await contains("dashPaymentSummary","7 sample payments completed");
   for(const lang of ["si","ta","en"]){
    await evaluate("(()=>{const e=document.getElementById(\"hmLanguageSelect\");e.value="+JSON.stringify(lang)+";e.dispatchEvent(new Event(\"change\",{bubbles:true}));return true})()");
    await wait(id("dashRemoteHeadingText")+".textContent==="+JSON.stringify(guideData.remoteUi[lang].dashHeading),"localized remote dashboard");
-   check(await evaluate(id("dashRemoteRequests")+".children.length===29"),"language preserves owned records");
+   check(await evaluate(id("dashRemoteRequests")+".children.length===31"),"language preserves owned records");
    await contains("dashRemoteRequests",guideData.remoteUi[lang].collect);
    await contains("dashRemoteRequests",guideData.remoteUi[lang].digital_followup);
    await contains("dashRemoteRequests","SAMPLE-LAND-01");
@@ -499,7 +513,7 @@ async function main(){
   if(pipe){try{await Promise.race([pipe.send("Browser.close").catch(()=>{}),sleep(2000)]);}catch{}pipe.stop();}
   if(child?.pid&&child.exitCode===null&&child.signalCode===null){await Promise.race([exit,sleep(4000)]);if(child.exitCode===null&&child.signalCode===null){child.kill();await Promise.race([exit,sleep(4000)]);}}
   if(server?.listening)await new Promise(resolve=>server.close(resolve));
-  try{for(const uid of users){await db.collection("officers").doc(uid).delete();for(const service of ["traffic-fines","assessment-tax","birth-certificate","marriage-certificate","death-certificate","land-deed-copy","police-clearance","vehicle-revenue-licence"])await db.collection("remoteDemoPayments").doc(uid).collection("bills").doc(service).delete();for(const service of ["birth-certificate","marriage-certificate","death-certificate","land-deed-copy","police-clearance","tin-registration","vehicle-revenue-licence","income-certificate","trade-licence","national-id","driving-licence","birth-registration","vehicle-transfer","land-transfer","statutory-declarations","residence-certificate","business-name-registration","nic-endorsement","street-building-line","building-plan-approval","certificate-of-conformity","disability-assistance","educational-assistance","cemetery-permission","lost-passport","passport-amendment","driving-licence-duplicate","marriage-registration","marriage-certificate-correction"])await db.collection("remoteDemoRequests").doc(uid).collection("services").doc(service).delete();await auth.deleteUser(uid);}for(const snap of (await db.collection("remoteDemoReviewAudit").get()).docs)await snap.ref.delete();for(const department of ["department_immigration_emigration","department_police","department_inland_revenue","department_provincial_revenue","department_divisional_secretariat","department_local_government","department_motor_traffic","department_registration_persons","department_justice","department_registrar_general"])for(const snap of (await db.collection("remoteDemoQueues").doc(department).collection("pending").get()).docs)await snap.ref.delete();}finally{await deleteApp(admin);}
+  try{for(const uid of users){await db.collection("officers").doc(uid).delete();for(const service of ["traffic-fines","assessment-tax","birth-certificate","marriage-certificate","death-certificate","land-deed-copy","police-clearance","vehicle-revenue-licence"])await db.collection("remoteDemoPayments").doc(uid).collection("bills").doc(service).delete();for(const service of ["birth-certificate","marriage-certificate","death-certificate","land-deed-copy","police-clearance","tin-registration","vehicle-revenue-licence","income-certificate","trade-licence","national-id","driving-licence","birth-registration","vehicle-transfer","land-transfer","statutory-declarations","residence-certificate","business-name-registration","nic-endorsement","street-building-line","building-plan-approval","certificate-of-conformity","disability-assistance","educational-assistance","cemetery-permission","lost-passport","passport-amendment","driving-licence-duplicate","marriage-registration","marriage-certificate-correction","medical-appointments","civic-maintenance-report"])await db.collection("remoteDemoRequests").doc(uid).collection("services").doc(service).delete();await auth.deleteUser(uid);}for(const snap of (await db.collection("remoteDemoReviewAudit").get()).docs)await snap.ref.delete();for(const department of ["department_immigration_emigration","department_police","department_inland_revenue","department_provincial_revenue","department_divisional_secretariat","department_local_government","department_motor_traffic","department_registration_persons","department_justice","department_health","department_registrar_general"])for(const snap of (await db.collection("remoteDemoQueues").doc(department).collection("pending").get()).docs)await snap.ref.delete();}finally{await deleteApp(admin);}
   if(child?.pid&&child.exitCode===null&&child.signalCode===null)throw Error("BROWSER_CLEANUP_FAILED");
   fs.rmSync(profile,{recursive:true,force:true,maxRetries:5,retryDelay:300});
  }

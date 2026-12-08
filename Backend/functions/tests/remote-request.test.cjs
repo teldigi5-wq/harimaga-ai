@@ -4,7 +4,7 @@ const {parseRemoteInput:parse,advanceRemoteRequest:advance,validateRemoteRecord:
 const {demoRecordChoices,demoDeliveryChoices}=require("../lib/remote/remoteRequestModel.js");
 const details=service=>({sampleRecord:demoRecordChoices(service)[0],delivery:demoDeliveryChoices(service)[0]});
 for(const service of remoteServices)test(service+" lifecycle",()=>{
- const single={"police-clearance":"clearance","tin-registration":"tax_registration","vehicle-revenue-licence":"revenue_renewal","income-certificate":"income_precheck","trade-licence":"trade_precheck","national-id":"attendance_precheck","driving-licence":"attendance_precheck","birth-registration":"attendance_precheck","vehicle-transfer":"attendance_precheck","land-transfer":"attendance_precheck","statutory-declarations":"attendance_precheck","residence-certificate":"attendance_precheck","business-name-registration":"attendance_precheck","nic-endorsement":"attendance_precheck","street-building-line":"attendance_precheck","building-plan-approval":"attendance_precheck","certificate-of-conformity":"attendance_precheck","disability-assistance":"attendance_precheck","educational-assistance":"attendance_precheck","cemetery-permission":"attendance_precheck","lost-passport":"attendance_precheck","passport-amendment":"attendance_precheck","driving-licence-duplicate":"attendance_precheck","marriage-registration":"attendance_precheck","marriage-certificate-correction":"attendance_precheck"}[service];
+ const single={"police-clearance":"clearance","tin-registration":"tax_registration","vehicle-revenue-licence":"revenue_renewal","income-certificate":"income_precheck","trade-licence":"trade_precheck","national-id":"attendance_precheck","driving-licence":"attendance_precheck","birth-registration":"attendance_precheck","vehicle-transfer":"attendance_precheck","land-transfer":"attendance_precheck","statutory-declarations":"attendance_precheck","residence-certificate":"attendance_precheck","business-name-registration":"attendance_precheck","nic-endorsement":"attendance_precheck","street-building-line":"attendance_precheck","building-plan-approval":"attendance_precheck","certificate-of-conformity":"attendance_precheck","disability-assistance":"attendance_precheck","educational-assistance":"attendance_precheck","cemetery-permission":"attendance_precheck","lost-passport":"attendance_precheck","passport-amendment":"attendance_precheck","driving-licence-duplicate":"attendance_precheck","marriage-registration":"attendance_precheck","marriage-certificate-correction":"attendance_precheck","medical-appointments":"appointment_request","civic-maintenance-report":"maintenance_report"}[service];
  const input={service,action:"submit",kind:single||(service==="land-deed-copy"?"extract":"certificate"),copies:single?1:2,ack:true,...details(service)};
  if(single)assert.throws(()=>parse({...input,copies:2}));
  const first=advance(parse(input),null);
@@ -170,7 +170,7 @@ test("only fictional gateway tokens authorize; real card fields rejected",()=>{
 test("each sample record is service-bound; no arbitrary identifiers or delivery data",()=>{
  for(const service of remoteServices){
   const choices=demoRecordChoices(service),delivery=demoDeliveryChoices(service)[0];
-  const single={"police-clearance":"clearance","tin-registration":"tax_registration","vehicle-revenue-licence":"revenue_renewal","income-certificate":"income_precheck","trade-licence":"trade_precheck","national-id":"attendance_precheck","driving-licence":"attendance_precheck","birth-registration":"attendance_precheck","vehicle-transfer":"attendance_precheck","land-transfer":"attendance_precheck","statutory-declarations":"attendance_precheck","residence-certificate":"attendance_precheck","business-name-registration":"attendance_precheck","nic-endorsement":"attendance_precheck","street-building-line":"attendance_precheck","building-plan-approval":"attendance_precheck","certificate-of-conformity":"attendance_precheck","disability-assistance":"attendance_precheck","educational-assistance":"attendance_precheck","cemetery-permission":"attendance_precheck","lost-passport":"attendance_precheck","passport-amendment":"attendance_precheck","driving-licence-duplicate":"attendance_precheck","marriage-registration":"attendance_precheck","marriage-certificate-correction":"attendance_precheck"}[service];
+  const single={"police-clearance":"clearance","tin-registration":"tax_registration","vehicle-revenue-licence":"revenue_renewal","income-certificate":"income_precheck","trade-licence":"trade_precheck","national-id":"attendance_precheck","driving-licence":"attendance_precheck","birth-registration":"attendance_precheck","vehicle-transfer":"attendance_precheck","land-transfer":"attendance_precheck","statutory-declarations":"attendance_precheck","residence-certificate":"attendance_precheck","business-name-registration":"attendance_precheck","nic-endorsement":"attendance_precheck","street-building-line":"attendance_precheck","building-plan-approval":"attendance_precheck","certificate-of-conformity":"attendance_precheck","disability-assistance":"attendance_precheck","educational-assistance":"attendance_precheck","cemetery-permission":"attendance_precheck","lost-passport":"attendance_precheck","passport-amendment":"attendance_precheck","driving-licence-duplicate":"attendance_precheck","marriage-registration":"attendance_precheck","marriage-certificate-correction":"attendance_precheck","medical-appointments":"appointment_request","civic-maintenance-report":"maintenance_report"}[service];
   const input={service,action:"submit",kind:single||(service==="land-deed-copy"?"deed":"certificate"),copies:1,ack:true,sampleRecord:choices[0],delivery};
   for(const other of remoteServices.filter(x=>x!==service))assert.throws(()=>parse({...input,sampleRecord:demoRecordChoices(other)[0]}));
   for(const invalid of [{...input,sampleRecord:""},{...input,address:"fictional street"},{...input,delivery:"other"}])assert.throws(()=>parse(invalid));
@@ -192,7 +192,7 @@ test("all remaining hybrid services stay preparation-only",()=>{
  const data=require("../../../Frontend/data/services.json");
  const expected=data.services.filter(s=>s.guidance.mode==="hybrid"&&!["passport","income-certificate","trade-licence"].includes(s.id)).map(s=>s.id).sort();
  assert.deepEqual([...hybridPreparationServices].sort(),expected);
- assert.equal(remoteServices.length,29);
+ assert.equal(remoteServices.length,31);
  for(const service of hybridPreparationServices){
   assert.equal(data.services.find(s=>s.id===service).guidance.remoteRoute,false);
   assert.equal(hasDemoFee(service),false);
@@ -200,4 +200,18 @@ test("all remaining hybrid services stay preparation-only",()=>{
   assert.throws(()=>parse({service,action:"submit",kind:"attendance_precheck",copies:1,ack:true,sampleRecord:demoRecordChoices(service)[0],delivery:"post"}));
  }
  for(const lang of ["en","si","ta"])assert.deepEqual(Object.keys(data.remoteEvidence[lang]).sort(),[...remoteServices].sort());
+});
+
+test("health and civic requests have no real booking, dispatch or fee",()=>{
+ const {hasDemoFee}=require("../lib/remote/remoteRequestModel.js");
+ for(const [service,kind,department] of [["medical-appointments","appointment_request","department_health"],["civic-maintenance-report","maintenance_report","department_local_government"]]){
+  assert.equal(remoteDepartments[service],department);
+  assert.equal(hasDemoFee(service),false);
+  const input={service,kind,action:"submit",copies:1,ack:true,...details(service)};
+  for(const extra of [{medicalHistory:"not allowed"},{address:"not allowed"},{slotId:"real"},{phone:"not allowed"}])assert.throws(()=>parse({...input,...extra}));
+  const first=advance(parse(input),null);
+  const reviewing=transitionRemoteReview(first,department,0,"officer_start");
+  assert.equal(completeRemoteReview(reviewing,department,remoteReviewChecks[service],1).status,"demo_completed");
+ }
+ assert.throws(()=>parse({service:"waste-collection",action:"submit"}));
 });

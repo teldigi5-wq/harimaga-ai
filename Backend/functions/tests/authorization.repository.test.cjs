@@ -145,7 +145,7 @@ test("Repository: all three internal departments are recognized", () => {
 
 
 test("Repository: extra departments require explicit local-demo scope",()=>{
- for(const departmentId of ["department_police","department_inland_revenue","department_provincial_revenue","department_divisional_secretariat","department_local_government","department_registration_persons","department_justice"]){
+ for(const departmentId of ["department_police","department_inland_revenue","department_provincial_revenue","department_divisional_secretariat","department_local_government","department_registration_persons","department_justice","department_health"]){
   const record={role:"officer",active:true,departmentId,authorizationVersion:1};
   assert.throws(()=>resolveStoredAuthorizationGrant("officer",1,record,null));
   assert.equal(resolveStoredAuthorizationGrant("officer",1,record,null,true).departmentId,departmentId);
