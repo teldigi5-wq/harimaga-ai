@@ -155,6 +155,7 @@ async function main(){
   async function verifyHeaderLayouts(authenticated){
    await wait("document.getElementById('siteHeader')?.dataset.hmHeaderInit==='true'","header controller initialized");
    const localeData=Object.fromEntries(["en","si","ta"].map(lang=>[lang,JSON.parse(fs.readFileSync(path.resolve(__dirname,"../Frontend/locales/"+lang+".json"),"utf8"))]));
+   const headerHeights=new Map();
    for(const lang of ["en","si","ta"]){
     await select("hmLanguageSelect",lang);
     await wait("document.documentElement.lang==="+JSON.stringify(lang)+"&&document.querySelector('.site-nav [data-nav-id=applications] span')?.textContent==="+JSON.stringify(localeData[lang].nav.applications),"translated header ready");
@@ -173,8 +174,12 @@ async function main(){
       const desktop=innerWidth>1450;
       return contained&&noOverlap&&navLabels&&h.scrollWidth<=h.clientWidth+2&&
        (desktop?[...nav.querySelectorAll("a")].every(visible):visible(document.getElementById("hmMobileDrawerBtn")))&&
-       (!desktop||document.documentElement.lang==="en"||nav.getBoundingClientRect().top>=controls.getBoundingClientRect().bottom-1);
+       (!desktop||(Math.abs((nav.getBoundingClientRect().top+nav.getBoundingClientRect().bottom)/2-(controls.getBoundingClientRect().top+controls.getBoundingClientRect().bottom)/2)<=2&&Math.abs((brand.getBoundingClientRect().top+brand.getBoundingClientRect().bottom)/2-(controls.getBoundingClientRect().top+controls.getBoundingClientRect().bottom)/2)<=2));
      })()`),"header layout "+lang+" "+width+" "+(authenticated?"signed-in":"guest"));
+     if(width>1450){
+      const height=await evaluate("document.getElementById('siteHeader').getBoundingClientRect().height");
+      if(lang==="en")headerHeights.set(width,height);else check(Math.abs(height-headerHeights.get(width))<=2,"same desktop header height across languages");
+     }
     }
     await click("hmMobileDrawerBtn");
     check(await evaluate("(()=>{const a=document.getElementById("+JSON.stringify(authenticated?"hmMobileAccountLink":"hmMobileSignIn")+"),b=document.getElementById("+JSON.stringify(authenticated?"hmMobileSignOut":"hmMobileRegister")+");return !document.getElementById('hmMobileDrawer').hidden&&a.getClientRects().length>0&&b.getClientRects().length>0&&a.getBoundingClientRect().right<=innerWidth+1&&b.getBoundingClientRect().right<=innerWidth+1})()"),"compact header account actions remain available");
@@ -325,6 +330,21 @@ async function main(){
   console.log("FUNCTIONAL_PASS: "+stage);
   stage="CITIZEN_SIGN_IN";await login(citizen,"citizen");await wait(id("dashServiceShortcuts")+".children.length>0","dashboard service data");
   check(await evaluate("performance.getEntriesByType('resource').filter(r=>new URL(r.name).pathname==='/data/services.json').length===1"),"dashboard loads public catalogue once");
+  console.log("FUNCTIONAL_PASS: "+stage);
+  stage="TRILINGUAL_DASHBOARD";
+  const dashboardValues=await evaluate("['dashApplicationsCount','dashWalletCount','dashAppointmentsCount'].map(id=>document.getElementById(id).textContent)");
+  for(const [lang,heading,account] of [["si","පුරවැසි සේවා පුවරුව","පුරවැසි ගිණුම සම්බන්ධයි"],["ta","குடிமக்கள் சேவை டாஷ்போர்டு","குடிமக்கள் கணக்கு இணைக்கப்பட்டுள்ளது"],["en","Citizen Portal Dashboard","Citizen account connected"]]){
+    await select("hmLanguageSelect",lang);
+    await wait("document.documentElement.lang==="+JSON.stringify(lang)+"&&document.querySelector('.dash-hero-bar h1').textContent==="+JSON.stringify(heading)+"&&document.getElementById('dashAccountState').textContent==="+JSON.stringify(account),"localized dashboard and authenticated state");
+    check(await evaluate("document.querySelectorAll('.dash-nav [data-dash-text]').length===8&&document.querySelectorAll('.dash-kpi-grid [data-dash-text]').length===4&&document.querySelectorAll('#dashServiceShortcuts a').length===4&&!document.getElementById('dashSignOut').hidden"),"dashboard navigation and shortcuts retained");
+    check(await evaluate("JSON.stringify(['dashApplicationsCount','dashWalletCount','dashAppointmentsCount'].map(id=>document.getElementById(id).textContent))==="+JSON.stringify(JSON.stringify(dashboardValues))),"dashboard values unchanged by language");
+    for(const width of [1723,1280,390]){
+      await send("Emulation.setDeviceMetricsOverride",{width,height:900,deviceScaleFactor:1,mobile:false});
+      check(await evaluate("(()=>{const m=document.querySelector('.dash-main'),s=document.querySelector('.dash-shell'),a=document.querySelector('.dash-sidebar');return s.scrollWidth<=s.clientWidth+2&&m.scrollWidth<=m.clientWidth+2&&a.scrollWidth<=a.clientWidth+2&&[...document.querySelectorAll('.dash-kpi-card,.dash-panel,.dash-nav-btn')].every(n=>n.scrollWidth<=n.clientWidth+2)})()"),"localized dashboard containment "+lang+" "+width);
+    }
+  }
+  await send("Emulation.setDeviceMetricsOverride",{width:1280,height:900,deviceScaleFactor:1,mobile:false});
+  check(await evaluate("performance.getEntriesByType('resource').filter(r=>new URL(r.name).pathname==='/data/services.json').length===1"),"translation does not refetch dashboard catalogue");
   console.log("FUNCTIONAL_PASS: "+stage);
   stage="TRILINGUAL_HEADER_SIGNED_IN";
   await go("/pages/services/online/detail.html?id=marriage-certificate-correction");
