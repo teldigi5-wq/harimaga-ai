@@ -12,11 +12,9 @@
     <title>Government Office Profile | Hari Maga</title>
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous" />
     <link rel="stylesheet" href="../../../styles/main.css" />
     <link rel="stylesheet" href="../../../styles/pages/services.css" />
 
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous" defer></script>
     <script type="module" src="../../../scripts/services/office-profile.js"></script>
 </head>
 <body data-page="services">
@@ -28,7 +26,7 @@
                 <div>
                     <nav class="mb-3 text-xs" aria-label="Breadcrumb">
                         <a href="../../../index.html">Home</a> /
-                        <a href="index.html">Offices &amp; Map</a> /
+                        <a href="index.html">Office directory</a> /
                         <span id="opBreadcrumb" aria-current="page">Office Profile</span>
                     </nav>
                     <span class="portal-pill mb-3" style="background:rgba(255,255,255,0.16);color:#fff;border-color:rgba(255,255,255,0.28);">
@@ -52,10 +50,7 @@
                         <small>Postal Code</small>
                         <strong id="opPostalCode">—</strong>
                     </div>
-                    <div class="service-meta-item">
-                        <small>Distance from You</small>
-                        <strong id="opDistance">Click "Calculate Distance"</strong>
-                    </div>
+
                 </div>
             </div>
         </section>
@@ -93,11 +88,9 @@
 
                 <aside>
                     <div class="detail-panel">
-                        <h2 class="detail-panel-title"><i class="fa-solid fa-map-pin" aria-hidden="true"></i> Map Location</h2>
-                        <div id="opMap" class="hm-leaflet-map" style="min-height:280px;" aria-label="Office location map"></div>
-                        <button type="button" id="opCalcDistanceBtn" class="btn btn-outline btn-sm w-full mt-3">
-                            <i class="fa-solid fa-location-crosshairs" aria-hidden="true"></i> Calculate Distance From My Location
-                        </button>
+                        <h2 class="detail-panel-title"><i class="fa-solid fa-map-pin" aria-hidden="true"></i> Planning your visit</h2>
+                        <p class="text-sm">Use the address and optional external direction links in the contact panel. Directory coordinates and opening hours are not authoritative; verify with the department before travelling.</p>
+                        <a href="index.html" class="btn btn-outline btn-sm w-full mt-3">Return to office directory</a>
                     </div>
 
                     <div class="detail-panel">

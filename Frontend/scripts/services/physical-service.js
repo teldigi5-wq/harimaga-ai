@@ -7,7 +7,6 @@
 import { bootPlatform } from "../core/app.js";
 import { fetchJson, resolveRootUrl } from "../core/config.js";
 import { createEl } from "../utils/dom.js";
-import { showToast } from "../components/notifications.js";
 import { OfficeMapController } from "./map-service.js";
 
 let allServices = [];
@@ -72,36 +71,6 @@ function filterOffices() {
     mapController?.setOffices(filtered);
 }
 
-function bindGeolocationButton() {
-    const btn = document.getElementById("officeLocateMeBtn");
-    const banner = document.getElementById("officeDistanceBanner");
-    if (!btn) return;
-
-    btn.addEventListener("click", () => {
-        if (!navigator.geolocation) {
-            showToast("Geolocation is not supported by your browser.", "warning");
-            return;
-        }
-        btn.disabled = true;
-        navigator.geolocation.getCurrentPosition(
-            (pos) => {
-                btn.disabled = false;
-                const coords = { lat: pos.coords.latitude, lng: pos.coords.longitude };
-                mapController?.setUserLocation(coords);
-                if (banner) {
-                    banner.hidden = false;
-                    banner.textContent = "Sorted offices by straight-line distance from your browser location.";
-                }
-                showToast("Offices sorted by proximity.", "success");
-            },
-            () => {
-                btn.disabled = false;
-                showToast("Location permission unavailable. Use Province, District, or Postal Code filters.", "warning");
-            }
-        );
-    });
-}
-
 async function initPhysicalPages() {
     await bootPlatform();
 
@@ -119,11 +88,10 @@ async function initPhysicalPages() {
     }
 
     mapController = new OfficeMapController({
-        mapElId: "hmOfficeMap",
+        countElId: "officeResultCount",
         listElId: "officeListPanel",
         detailElId: "selectedOfficeBox"
     });
-    mapController.initMap();
 
     const isDetailPage = document.body.dataset.physicalDetail === "true";
 
@@ -176,7 +144,6 @@ async function initPhysicalPages() {
     }
 
     renderPhysicalCards();
-    bindGeolocationButton();
 
     const provSel = document.getElementById("officeProvinceFilter");
     const distSel = document.getElementById("officeDistrictFilter");
