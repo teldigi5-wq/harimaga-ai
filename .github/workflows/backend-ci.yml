@@ -42,6 +42,9 @@ jobs:
       - name: Verify tracked repository credential boundaries
         run: node --test scripts/repository-guard.test.cjs && node scripts/repository-guard.cjs
 
+      - name: Verify competition release safety defaults
+        run: node --test scripts/release-safety.test.cjs
+
       - name: Configure Java
         uses: actions/setup-java@v5
         with:

@@ -1,52 +1,51 @@
-# HARIMAGA AI · හරිමග · அரிமகா
+# HARIMAGA AI
 
-**AI Kasthiram 2026 — multilingual public-service orchestration prototype**
+**AI-assisted public services, in English, Sinhala and Tamil.**
 
-Independent student project. Synthetic data only. No official government application, payment, identity verification, appointment, document issuance or legal entitlement is created by this prototype.
+Finding the right government service, understanding its requirements, and following an application across departments can be difficult. HARIMAGA AI brings service discovery, guided preparation, sample requests, departmental review, appointments and sandbox payments into one multilingual student competition prototype for Sri Lanka.
 
-## Competition checkpoint — 8 December 2026
+> AI Kasthiram 2026 · Independent student project. Synthetic data only. Not an official government portal; no real money, legal documents, government approvals or appointments.
 
-Accepted source branch: `feature/safe-service-expansion`. Release reconciliation branch: `integration/competition-release-20261208`.
+## What you can do
 
-Accepted application baseline: [6c07717](https://github.com/teldigi5-wq/harimaga-ai/commit/6c07717abd5045a539217275059fc4c29e8e7f8f) · [CI #238](https://github.com/teldigi5-wq/harimaga-ai/actions/runs/48042510456): 27/27 steps, 20/20 functional stages, 3,193 browser assertions, 174/174 static allowlist hashes and 495 tracked files scanned. This is automated emulator/browser acceptance, not public deployment or production certification. The release integration candidate preserves that application tree; only this README is updated.
-
-| Capability | Demonstration scope |
+| Citizen experience | Officer experience |
 | --- | --- |
-| Service discovery | 35 catalogue entries, 23 hybrid and 12 online guidance classifications; classification does not establish actual remote availability. |
-| Departmental workflows | 31 synthetic requests, department-scoped review, correction and completion. |
-| Departmental desks | 11 officer departments; fresh rehearsal provisions one citizen and eleven officers. |
-| Payments | Eight sample payment services, fixed demo card choices, server-mediated settlement and receipts. No real money or card details. |
-| Smart Access | Passport sample reservation and queue; 20 additional request-linked sample visit planners. No official capacity or queue claims. |
-| Documents | Printable watermarked demonstration HTML records, browser Save as PDF; not official documents. |
-| AI | Guarded Gemini integration and opt-in local Gemini Live voice; provider quotas apply. AI cannot approve, pay or issue records. |
-| Accessibility | Responsive original frontend, English/Sinhala/Tamil resources, preference controls. Translation quality is not independently certified. |
-| Information and feedback | Guidance only where official backend connections are absent. |
+| Discover 35 service guides and understand required next steps. | Review assigned fictional requests within 11 departmental desks. |
+| Submit and track 31 types of sample requests. | Check evidence, request corrections and complete sample processing. |
+| Make sandbox payments for eight services and download marked demonstration receipts. | Maintain server-authorized review and audit records. |
+| Prepare for in-person services with sample visit scheduling and Smart Access. | Manage sample passport queue operations. |
 
-## Architecture and security
+Hari AI provides local catalogue guidance without provider calls. Opt-in Gemini text and Gemini Live voice add advisory assistance where explicitly enabled. AI never authorizes payments, issues documents or approves requests.
 
-- HTML/CSS/JavaScript frontend with integrity-checked static allowlist; Node.js 24, TypeScript, Firebase Functions v2, Firebase Auth and Firestore.
-- Local demonstration uses `demo-harimaga-ai` and loopback-only emulators; private temporary document storage.
-- Direct Firestore and Storage client access is denied; server-side identity, grants, role and resource authorization remain mandatory.
-- Expanded requests, sandbox payments and sample visits are local-only; hosted review infrastructure is distinct and does not establish hosted acceptance of these features.
-- Live voice requires explicit fictional-audio consent, manual local rehearsal, one-use ephemeral token and a maximum of six attempts of up to four minutes each. Live text requires separate consent and the exact designated synthetic citizen; its six-attempt budget is shared with the legacy live fixture path, which remains disabled in combined rehearsal. Catalogue guidance uses no provider calls and is explicitly labelled. CI uses no live provider requests. Combined live acceptance is pending.
-- The new tracked-file credential guard checks common credential signatures and restricted filenames without printing matched values. It is not a complete secret scanner or historical Git audit.
+## Architecture
 
-## Running and validating
+```mermaid
+flowchart TD
+  A[Citizen and officer web interfaces] --> B[Verified identity and scoped client]
+  B --> C[Firebase Functions / authorization]
+  C --> D[Firestore and private document storage]
+  C --> E[Request review, sandbox payments and sample queues]
+  C --> F[Guarded Gemini guidance]
+  D -. direct browser access denied .- A
+```
 
-Use Node.js 24.22.1, Java 21 and Firebase CLI 15.37.0. Install locked backend dependencies with `npm ci` in `Backend/functions`, then `npm run lint` and `npm run build`. The CI workflow runs the isolated emulator suites and Chromium browser gate. Do not launch emulators against the default cloud project in `Backend/.firebaserc`.
+The original HTML/CSS/JavaScript frontend uses a local static-file integrity allowlist. TypeScript Firebase Functions enforce identity, role, department and resource authorization. The local competition runtime uses loopback-only emulators under `demo-harimaga-ai`. External assets are a separate trust boundary: Leaflet references have pinned SRI hashes, but this does not mean all CDN assets are integrity-pinned. The restricted local and hosted policies do not permit unpkg.
 
-For manual competition rehearsal use the verified checkpoint-specific local launcher with fresh emulators and temporary private storage. The source entry point is `scripts/original-frontend-rehearsal.cjs --manual`; it is not a standalone launcher. Never run `firebase deploy` for this demo. Do not share temporary rehearsal credentials or use real identity documents. Final Windows launcher and full live rehearsal acceptance remain separate.
+## Quick start
 
-## Remaining release gates
+Prerequisites: Node.js 24.22.1, Java 21, Firebase CLI 15.37.0 and access to the private repository.
 
-1. Current-tree credential guard accepted in CI #238; historical secret exposure and repository access remain separate checks.
-2. Final local browser/manual rehearsal, visual print checks and enhanced voice retest if provider quota allows.
-3. Record and review demonstration video; assemble submission package and verify judge access.
-4. Accept the reconciliation PR after its own full CI, confirm Git-triggered production deployment settings before merging into main, and retain older PRs as historical evidence until reviewed. Do not reintroduce replaced frontend or diagnostic tooling; hosted activation remains a separate gate.
+From the repository root:
 
-## Engineering references
+```sh
+cd Backend/functions
+npm ci
+npm run lint && npm run build
+```
 
-The historical [backend roadmap](Backend/docs/backend-roadmap.md), [architecture](Backend/docs/system-architecture.md), [API](Backend/docs/backend-api.md), [service registry](Backend/docs/service-registry-api.md), [RBAC](Backend/docs/rbac-authorization.md) and [LifePath acceptance](Backend/docs/lifepath-acceptance.md) describe earlier milestones. Their original three-service scope is not the current expanded demonstration inventory. Preserve historical evidence; use this checkpoint and current source for release scope.
+These commands validate the backend; they do not start the application. Use the checkpoint-specific Windows rehearsal launcher to start the isolated application and provision disposable accounts. The launcher is distributed with the competition preparation package. Do not launch against a real cloud project or run Firebase deployment commands. The default project is the demo project on this review branch.
+
+For validation procedures, exact accepted CI evidence, security boundaries and release limitations, see [Release and verification](docs/RELEASE.md).
 
 ## Team
 
@@ -55,3 +54,7 @@ Existing repository roster (retain subject to team confirmation):
 - [Poojana Kaveesh Sellahewa](https://github.com/teldigi5-wq) — backend architecture, security and AI integration.
 - Iqbal Fazlullah — frontend authentication and UI.
 - Senith Kuruvitage — frontend design and service pages.
+
+## Project status
+
+The merged competition baseline passed CI #241. This follow-up hardening branch requires its own CI acceptance. The local synthetic prototype is distinct from hosted production readiness. Demo recording and final live provider verification are not claimed here. No open-source license has been selected by the team.
