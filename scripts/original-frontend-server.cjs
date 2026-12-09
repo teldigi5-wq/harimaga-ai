@@ -158,7 +158,7 @@ const FILES = Object.freeze({
   "styles/components/dropdowns.css": "2867d0fa54e51dec5efa762340d2dbda0743b22d",
   "styles/components/footer.css": "2ce0d0ba2ac23b1ab9cd40e88cef3615c4b334b7",
   "styles/components/forms.css": "4001fceaa1938e19d7205768a56c55695fbf3538",
-  "styles/components/header.css": "0180aeeeae6cd7e34cdc6829f39d3fcd0c2895d8",
+  "styles/components/header.css": "5d122c48792d08a7f2fbf5dcdf88f442a6845ed0",
   "styles/components/loaders.css": "0c8b36ddd731928ba8a78c2067a8a3eb5a073320",
   "styles/components/modals.css": "8b70325c6198bd1136811464f6c36906aa3a04b0",
   "styles/components/modules.css": "6a74fde3a4f5f0bba3e4cc3e4bb60d1de48d9948",
