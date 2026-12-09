@@ -50,4 +50,4 @@ The POSIX manual command above is derived from the CI emulator runner; it has no
 3. Submit a fictional birth-certificate request, sign out, then sign in as the designated Registrar General officer to review it.
 4. Return as the citizen, complete the sandbox payment and download the demonstration receipt.
 
-The application is a synthetic prototype. Live provider acceptance, official government integrations and hosted production activation are separate. See [release evidence](RELEASE.md). A recording and screenshot gallery will be linked when genuine demonstration captures are available; no fabricated screenshots are supplied.
+The application is a synthetic prototype. The team reported successful opt-in live Gemini text and voice rehearsal at the accepted application checkpoint. The offline Bash instructions above do not enable live providers; official government integrations and hosted production activation remain separate. See [release evidence](RELEASE.md). A recording and screenshot gallery will be linked when genuine demonstration captures are available; no fabricated screenshots are supplied.
