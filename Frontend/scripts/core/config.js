@@ -6,7 +6,7 @@
 
 export const APP_CONFIG = Object.freeze({
     appName: "Hari Maga | Right Path",
-    tagline: "Independent public-service guidance",
+    tagline: "Your Government. One Digital Path.",
     defaultLanguage: "en",
     supportedLanguages: ["en", "si", "ta"],
     defaultTheme: "light",
@@ -27,16 +27,9 @@ export const APP_CONFIG = Object.freeze({
  * @returns {string}
  */
 export function resolveRootUrl(relativePath = "") {
-    if (typeof relativePath !== "string" || /[\\\u0000-\u0020]/.test(relativePath) || /^(?:[a-z][a-z0-9+.-]*:|\/)/i.test(relativePath)) throw new Error("Invalid local path");
-    const rawPath = relativePath.split(/[?#]/, 1)[0];
-    for (const part of rawPath.split("/")) {
-        const decoded = decodeURIComponent(part);
-        if (decoded === "." || decoded === ".." || /[\\/:\u0000-\u001f%]/.test(decoded)) throw new Error("Invalid path segment");
-    }
+    const clean = String(relativePath).replace(/^\/+/, "");
     const rootUrl = new URL("../../", import.meta.url);
-    const result = new URL(relativePath, rootUrl);
-    if (result.origin !== rootUrl.origin || !result.pathname.startsWith(rootUrl.pathname) || result.username || result.password) throw new Error("Path outside frontend root");
-    return result.href;
+    return new URL(clean, rootUrl).href;
 }
 
 /**
@@ -46,7 +39,7 @@ export function resolveRootUrl(relativePath = "") {
  */
 export async function fetchJson(relativePath) {
     const url = resolveRootUrl(relativePath);
-    const response = await fetch(url, { credentials: "omit", redirect: "error" });
+    const response = await fetch(url);
     if (!response.ok) {
         throw new Error(`Failed to load ${relativePath} (${response.status})`);
     }

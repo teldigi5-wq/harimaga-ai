@@ -1,32 +1,371 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><meta name="description" content="Independent student prototype for public-service guidance."><title>HARIMAGA AI | Right Path</title><link rel="stylesheet" href="styles/main.css"><link rel="stylesheet" href="styles/pages/home.css"><style>.hm-demo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}.hm-demo-grid article{min-width:0;display:flex;flex-direction:column;align-items:flex-start}.hm-demo-grid article a{margin-top:auto;white-space:normal}@media(max-width:900px){.hm-demo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.hm-demo-grid{grid-template-columns:1fr}}</style><script type="module" src="scripts/pages/home.js"></script></head><body data-page="home"><div id="site-header"></div><main id="main-content" class="page-main"><p class="hm-prototype-notice hm-home-fallback-notice"><strong>Independent student prototype — not an official government website.</strong> Fictional records only. No official transactions.</p><p class="hm-prototype-notice" lang="si">මෙය ස්වාධීන ශිෂ්‍ය ව්‍යාපෘතියකි. සැබෑ පෞද්ගලික තොරතුරු ඇතුළත් නොකරන්න.</p><p class="hm-prototype-notice" lang="ta">இது ஒரு சுயாதீன மாணவர் முன்மாதிரி. உண்மையான தனிப்பட்ட தகவல்களை உள்ளிட வேண்டாம்.</p><section aria-labelledby="heroHeading" class="hm-hero">
-<div aria-hidden="true" class="hm-hero-bg">
-<div class="hero-slide active"><img alt="" src="assets/images/hero/hero-1.png"/></div>
-<div class="hero-slide"><img alt="" loading="lazy" src="assets/images/hero/hero-2.png"/></div>
-<div class="hero-slide"><img alt="" loading="lazy" src="assets/images/hero/hero-3.png"/></div>
-<div class="hero-slide"><img alt="" loading="lazy" src="assets/images/hero/hero-4.png"/></div>
-</div>
-<div aria-hidden="true" class="hm-hero-overlay"></div>
-<div class="container hm-hero-inner"><div>
-<span class="hm-hero-eyebrow">
-<i aria-hidden="true" class="fa-solid fa-compass"></i>
-<span data-i18n="home.heroEyebrow">Independent public-service guidance prototype</span>
-</span>
-<h1 data-i18n="home.heroTitle" id="heroHeading">Explore public-service guidance.</h1>
-<p class="hm-hero-sub" data-i18n="home.heroSubtitle">
-                        Explore planned guidance and prototype workflows in English, Sinhala and Tamil. Use fictional information only.
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="scripts/core/prepaint.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=DM+Sans:wght@500;600;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" />
+    <meta name="description" content="Hari Maga (හරි මඟ | Right Path) — Unified Sri Lankan Government Digital Services Platform." />
+    <meta name="theme-color" content="#092B55" />
+    <title>හරි මඟ | Hari Maga — Right Path</title>
+
+    
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+    <link rel="stylesheet" href="styles/main.css" />
+    <link rel="stylesheet" href="styles/pages/home.css" />
+
+    <script type="module" src="scripts/pages/home.js"></script>
+</head>
+<body data-page="home">
+    <div id="site-header"></div>
+
+    <main id="main-content" class="page-main">
+        <!-- 01. HERO + PROMINENT SERVICE SEARCH -->
+        <section class="hm-hero" aria-labelledby="heroHeading">
+            <div class="hm-hero-bg" aria-hidden="true">
+                <div class="hero-slide active"><img src="assets/images/hero/hero-1.jpg" alt="" fetchpriority="high" /></div>
+                <div class="hero-slide"><img src="assets/images/hero/hero-2.jpg" alt="" loading="lazy" decoding="async" fetchpriority="low" /></div>
+                <div class="hero-slide"><img src="assets/images/hero/hero-3.jpg" alt="" loading="lazy" decoding="async" fetchpriority="low" /></div>
+                <div class="hero-slide"><img src="assets/images/hero/hero-4.jpg" alt="" loading="lazy" decoding="async" fetchpriority="low" /></div>
+            </div>
+            <div class="hm-hero-overlay" aria-hidden="true"></div>
+
+            <div class="container hm-hero-inner">
+                <div>
+                    <span class="hm-hero-eyebrow">
+                        <i class="fa-solid fa-compass" aria-hidden="true"></i>
+                        <span>Independent student project · Not a government website</span>
+                    </span>
+
+                    <h1 id="heroHeading">Find the right public service.</h1>
+                    <p class="hm-hero-sub" data-i18n="home.heroSubtitle">
+                        Discover Sri Lankan government services, prepare required documents, locate regional offices, organize personal records, and access trilingual portal tools in English, Sinhala, and Tamil.
                     </p>
 
+                    <div class="hm-search-wrap">
+                        <form id="hmHeroSearchForm" class="hm-search-bar" role="search" aria-label="Government service search">
+                            <i class="fa-solid fa-magnifying-glass search-lead-icon" aria-hidden="true"></i>
+                            <label for="hmHeroSearchInput" class="sr-only" data-i18n="home.searchPlaceholder">Search government services</label>
+                            <input
+                                type="search"
+                                id="hmHeroSearchInput"
+                                autocomplete="off"
+                                placeholder="Search services, documents, offices, or public notices..."
+                                data-i18n-placeholder="home.searchPlaceholder"
+                            />
+                            <button type="submit" class="btn btn-primary" data-i18n="home.searchButton">Find Service</button>
+                        </form>
+                        <div id="hmHeroSearchSuggestions" class="hm-search-suggestions" hidden></div>
+                    </div>
 
-<div class="hm-hero-actions">
-<a class="btn hm-hero-btn-light" data-i18n="home.exploreServices" href="pages/services/index.html">Explore All Services</a>
-<a class="btn hm-hero-btn-ghost" href="pages/ai-assistance/index.html">
-<i aria-hidden="true" class="fa-solid fa-robot"></i>
-<span data-i18n="home.openAi">Open Hari AI</span>
-</a>
-<a class="btn hm-hero-btn-ghost" href="pages/dashboard/index.html">
-<i aria-hidden="true" class="fa-solid fa-gauge-high"></i>
-<span data-i18n="nav.dashboard">Dashboard</span>
-</a>
-</div>
-</div></div>
-</section><section class="container section"><h2>Explore project workflows</h2><p>Sign in with a verified project account to access connected operations. Availability is determined by the backend.</p><div class="hm-demo-grid"><article class="hm-category-card"><h3>Service registry</h3><p>Browse services returned by the authenticated project backend.</p><a class="btn btn-primary" href="pages/services/index.html">Open workflow</a></article><article class="hm-category-card"><h3>Document readiness</h3><p>Generate fictional supporting evidence and prepare internal applications.</p><a class="btn btn-primary" href="pages/portal/citizen.html">Open workflow</a></article><article class="hm-category-card"><h3>Application tracking</h3><p>Read server-confirmed internal application milestones.</p><a class="btn btn-primary" href="pages/applications/index.html">Open workflow</a></article><article class="hm-category-card"><h3>Appointments</h3><p>Manage synthetic slots and queue status.</p><a class="btn btn-primary" href="pages/appointments/index.html">Open workflow</a></article><article class="hm-category-card"><h3>LifePath AI</h3><p>Explore guarded fictional journeys in English, Sinhala or Tamil.</p><a class="btn btn-primary" href="pages/ai-assistance/index.html">Open workflow</a></article><article class="hm-category-card"><h3>Project account</h3><p>Access verified-email sign-in and account management.</p><a class="btn btn-primary" href="pages/authentication/signin.html">Open workflow</a></article></div></section></main><div id="site-footer"></div></body></html>
+                    <div class="hm-hero-popular">
+                        <span data-i18n="home.popularLabel">Popular:</span>
+                        <button type="button" class="hm-popular-chip" data-popular-query="Passport">Passport</button>
+                        <button type="button" class="hm-popular-chip" data-popular-query="NIC">National ID</button>
+                        <button type="button" class="hm-popular-chip" data-popular-query="Birth Certificate">Birth Certificate</button>
+                        <button type="button" class="hm-popular-chip" data-popular-query="Driving Licence">Driving Licence</button>
+                    </div>
+
+                    <div class="hm-hero-actions">
+                        <a href="pages/services/index.html" class="btn hm-hero-btn-light" data-i18n="home.exploreServices">Explore All Services</a>
+                        <a href="pages/ai-assistance/index.html" class="btn hm-hero-btn-ghost">
+                            <i class="fa-solid fa-robot" aria-hidden="true"></i>
+                            <span data-i18n="home.openAi">Open Hari AI</span>
+                        </a>
+                        <a href="pages/dashboard/index.html" class="btn hm-hero-btn-ghost">
+                            <i class="fa-solid fa-gauge-high" aria-hidden="true"></i>
+                            <span data-i18n="nav.dashboard">Dashboard</span>
+                        </a>
+                    </div>
+                </div>
+
+                <aside class="hm-hero-card" aria-label="Quick Citizen Access">
+                    <div class="hm-hero-card-title">
+                        <strong>Quick Citizen Access</strong>
+                        <span class="portal-pill">Portal Modules</span>
+                    </div>
+                    <div class="hm-quick-links">
+                        <a href="pages/applications/index.html" class="hm-quick-tile">
+                            <i class="fa-solid fa-file-signature" aria-hidden="true"></i>
+                            <strong data-i18n="nav.applications">Applications</strong>
+                            <span>Forms, tracking &amp; appeals</span>
+                        </a>
+                        <a href="pages/services/physical/index.html" class="hm-quick-tile">
+                            <i class="fa-solid fa-map-location-dot" aria-hidden="true"></i>
+                            <strong data-i18n="nav.physicalServices">Offices &amp; Map</strong>
+                            <span>Locate regional offices</span>
+                        </a>
+                        <a href="pages/digital-wallet.html" class="hm-quick-tile">
+                            <i class="fa-solid fa-wallet" aria-hidden="true"></i>
+                            <strong data-i18n="nav.digitalWallet">Digital Wallet</strong>
+                            <span>Documents &amp; QR tools</span>
+                        </a>
+                        <a href="pages/appointments/index.html" class="hm-quick-tile">
+                            <i class="fa-solid fa-calendar-check" aria-hidden="true"></i>
+                            <strong data-i18n="nav.appointments">Appointments</strong>
+                            <span>Booking &amp; queue status</span>
+                        </a>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- 02. EMERGENCY SERVICES QUICK BANNER -->
+        <section class="section-sm section-surface" aria-label="Emergency Public Services">
+            <div class="container">
+                <div class="emergency-strip">
+                    <div class="flex items-center gap-3">
+                        <div class="badge badge-danger">
+                            <i class="fa-solid fa-kit-medical" aria-hidden="true"></i>
+                            <span>Emergency &amp; Essential Public Services</span>
+                        </div>
+                        <p class="text-sm">Access Police, Ambulance, Fire &amp; Rescue, Disaster Management, and Public Helpline directories.</p>
+                    </div>
+                    <a href="pages/emergency/index.html" class="btn btn-danger btn-sm">Open Emergency Services</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 03. POPULAR SERVICES -->
+        <section class="section section-surface" id="popular-services">
+            <div class="container">
+                <div class="section-heading section-top">
+                    <div>
+                        <span class="section-eyebrow" data-i18n="home.popularEyebrow">Essential Services</span>
+                        <h2 data-i18n="home.popularTitle">Core Sri Lankan Citizen Services</h2>
+                        <p data-i18n="home.popularSubtitle">Inspect online application workflows or check physical office procedures and locations.</p>
+                    </div>
+                    <a href="pages/services/index.html" class="view-all">
+                        <span data-i18n="common.viewAll">View All</span>
+                        <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                    </a>
+                </div>
+                <div id="hmPopularServices" class="hm-services-grid"></div>
+            </div>
+        </section>
+
+        <!-- 04. SERVICE CATEGORIES -->
+        <section class="section section-subtle" id="categories">
+            <div class="container">
+                <div class="section-heading section-top">
+                    <div>
+                        <span class="section-eyebrow" data-i18n="home.categoriesEyebrow">Service Categories</span>
+                        <h2 data-i18n="home.categoriesTitle">Browse Government Services by Category</h2>
+                        <p data-i18n="home.categoriesSubtitle">Explore structured eligibility checklists, required documents, and office guidance across citizen life events.</p>
+                    </div>
+                    <a href="pages/services/index.html" class="view-all">
+                        <span data-i18n="nav.allServices">All Services</span>
+                        <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                    </a>
+                </div>
+                <div id="hmHomeCategories" class="hm-category-grid"></div>
+            </div>
+        </section>
+
+        <!-- 05. CITIZEN JOURNEY & CORE ACCESS CARDS (OFFICE LOCATOR, TRACKING, WALLET) -->
+        <section class="section section-surface" id="how-it-works">
+            <div class="container">
+                <div class="section-heading">
+                    <span class="section-eyebrow" data-i18n="home.howEyebrow">Citizen Journey</span>
+                    <h2 data-i18n="home.howTitle">Clear Guidance Across Every Government Service</h2>
+                </div>
+                <div class="hm-steps-grid">
+                    <article class="hm-step-card">
+                        <div class="hm-step-badge"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></div>
+                        <h3 data-i18n="home.step1Title">1. Discover Requirements</h3>
+                        <p data-i18n="home.step1Desc">Search across service categories, inspect eligibility rules, and review official forms.</p>
+                    </article>
+                    <article class="hm-step-card">
+                        <div class="hm-step-badge"><i class="fa-solid fa-list-check" aria-hidden="true"></i></div>
+                        <h3 data-i18n="home.step2Title">2. Prepare Documents</h3>
+                        <p data-i18n="home.step2Desc">Stage supporting files in your Digital Wallet, complete multi-step forms, or locate nearby offices.</p>
+                    </article>
+                    <article class="hm-step-card">
+                        <div class="hm-step-badge"><i class="fa-solid fa-circle-check" aria-hidden="true"></i></div>
+                        <h3 data-i18n="home.step3Title">3. Track &amp; Manage</h3>
+                        <p data-i18n="home.step3Desc">Follow application milestones, appointment tickets, payment receipts, and official notices in one hub.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 06. PLATFORM ECOSYSTEM + HARI AI SPOTLIGHT -->
+        <section class="section section-subtle" id="ecosystem">
+            <div class="container">
+                <div class="section-heading">
+                    <span class="section-eyebrow" data-i18n="home.ecosystemEyebrow">Platform Modules</span>
+                    <h2 data-i18n="home.ecosystemTitle">Unified Citizen Portal Architecture</h2>
+                </div>
+
+                <div class="hm-eco-grid mb-6">
+                    <article class="hm-eco-card">
+                        <div class="hm-eco-icon"><i class="fa-solid fa-wallet" aria-hidden="true"></i></div>
+                        <h3 data-i18n="home.walletCardTitle">Digital Government Wallet</h3>
+                        <p data-i18n="home.walletCardDesc">Separate officially issued government records from user-uploaded documents with QR verification and sharing controls.</p>
+                        <a href="pages/digital-wallet.html" class="btn btn-primary" data-i18n="home.walletCardBtn">Open Digital Wallet</a>
+                    </article>
+
+                    <article class="hm-eco-card">
+                        <div class="hm-eco-icon"><i class="fa-solid fa-id-card" aria-hidden="true"></i></div>
+                        <h3 data-i18n="home.profileCardTitle">Digital Citizen Profile</h3>
+                        <p data-i18n="home.profileCardDesc">Structured personal, government service, security, consent, and verification status views.</p>
+                        <a href="pages/digital-profile.html" class="btn btn-outline" data-i18n="home.profileCardBtn">Open Digital Profile</a>
+                    </article>
+
+                    <article class="hm-eco-card">
+                        <div class="hm-eco-icon"><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i></div>
+                        <h3>Government Office Locator</h3>
+                        <p>Search offices by Province, District, DS Division, City, or Postal Code with interactive map and accessibility profiles.</p>
+                        <a href="pages/services/physical/index.html" class="btn btn-outline">Open Office Locator</a>
+                    </article>
+                </div>
+
+                <div class="hm-eco-grid mb-6">
+                    <article class="hm-eco-card">
+                        <div class="hm-eco-icon"><i class="fa-solid fa-file-signature" aria-hidden="true"></i></div>
+                        <h3>Application Tracking</h3>
+                        <p>Search applications, review 11 milestone states, download forms, and manage resubmissions or appeals.</p>
+                        <a href="pages/applications/index.html" class="btn btn-outline">Open Applications</a>
+                    </article>
+
+                    <article class="hm-eco-card">
+                        <div class="hm-eco-icon"><i class="fa-solid fa-credit-card" aria-hidden="true"></i></div>
+                        <h3>Payments &amp; Appointments</h3>
+                        <p>Inspect government payment history, refund tracking, appointment bookings, digital tickets, and queue status views.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <a href="pages/payments/index.html" class="btn btn-outline btn-sm">Payments</a>
+                            <a href="pages/appointments/index.html" class="btn btn-outline btn-sm">Appointments</a>
+                        </div>
+                    </article>
+
+                    <article class="hm-eco-card">
+                        <div class="hm-eco-icon"><i class="fa-solid fa-comment-dots" aria-hidden="true"></i></div>
+                        <h3>Citizen Feedback &amp; Complaints</h3>
+                        <p>Submit service issues, suggestions, or complaints, track reference statuses, and rate citizen satisfaction.</p>
+                        <a href="pages/feedback/index.html" class="btn btn-outline">Open Feedback Portal</a>
+                    </article>
+                </div>
+
+                <!-- Hari AI Assistant Spotlight and remote services -->
+                <div class="hm-ai-spotlight">
+                    <div>
+                        <span class="hm-hero-eyebrow">
+                            <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
+                            <span>Hari AI • Trilingual Service Assistant</span>
+                        </span>
+                        <h2>Hari AI Government Assistant</h2>
+                        <p>Explore fictional service journeys and multilingual preparation guidance. Live AI is available only when authorized and verified.</p>
+                        <div class="hm-ai-prompts">
+                            <a href="pages/ai-assistance/index.html?q=Passport+renewal+checklist" class="hm-ai-prompt-pill">Passport renewal checklist</a>
+                            <a href="pages/ai-assistance/index.html?q=NIC+documents+required" class="hm-ai-prompt-pill">NIC document checklist</a>
+                            <a href="pages/ai-assistance/index.html?q=Birth+certificate+copy" class="hm-ai-prompt-pill">Birth certificate copy</a>
+                        </div>
+                        <a href="pages/ai-assistance/index.html" class="btn hm-hero-btn-light">
+                            <i class="fa-solid fa-comments" aria-hidden="true"></i>
+                            <span data-i18n="home.aiCardBtn">Launch Hari AI</span>
+                        </a>
+                    </div>
+
+                    <div class="hm-remote-panel">
+                        <h3><i class="fa-solid fa-laptop" aria-hidden="true"></i> Services from home</h3>
+                        <p>Find services with an online route. No project account is needed to browse; official authorities process all requests.</p>
+                        <div class="hm-remote-links">
+                            <a class="hm-ai-prompt-pill" href="pages/services/online/detail.html?id=birth-certificate">Birth certificate copies</a>
+                            <a class="hm-ai-prompt-pill" href="pages/services/online/detail.html?id=land-deed-copy">Land deed &amp; extract copies</a>
+                            <a class="hm-ai-prompt-pill" href="pages/services/online/detail.html?id=tin-registration">TIN registration</a>
+                            <a class="hm-ai-prompt-pill" href="pages/services/online/detail.html?id=police-clearance">Police clearance</a>
+                        </div>
+                        <a id="hmRemoteServicesLink" href="pages/services/index.html?mode=remote" class="btn hm-hero-btn-light">Explore remote services</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 07. GOVERNMENT ANNOUNCEMENTS & IMPORTANT PUBLIC INFORMATION -->
+        <section class="section section-surface" id="announcements-transparency">
+            <div class="container">
+                <div class="section-heading section-top">
+                    <div>
+                        <span class="section-eyebrow">Transparency &amp; Public Notices</span>
+                        <h2>Government Announcements &amp; Official Gazette</h2>
+                        <p>Centralized access to official announcements, circulars, gazettes, public notices, service regulations, and FAQs.</p>
+                    </div>
+                    <a href="pages/info/index.html" class="view-all">
+                        <span>Open Transparency Portal</span>
+                        <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                    </a>
+                </div>
+
+                <div class="hm-grid-2">
+                    <article class="surface-card">
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <h3><i class="fa-solid fa-bullhorn text-primary-brand mr-2" aria-hidden="true"></i> Government Announcements</h3>
+                            <span class="unverified-pill">Feed Not Connected</span>
+                        </div>
+                        <div class="empty-state">
+                            <div class="empty-state-icon"><i class="fa-solid fa-newspaper" aria-hidden="true"></i></div>
+                            <h4>No Live Announcements Loaded</h4>
+                            <p>Official government announcements and public notices will appear here once an authorized government information feed is connected.</p>
+                            <a href="pages/info/index.html#announcements" class="btn btn-outline btn-sm">View Announcements Portal</a>
+                        </div>
+                    </article>
+
+                    <article class="surface-card">
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <h3><i class="fa-solid fa-landmark text-primary-brand mr-2" aria-hidden="true"></i> Important Public Information</h3>
+                            <span class="badge badge-primary">11 Categories</span>
+                        </div>
+                        <p class="text-sm mb-4">Browse structured interfaces for Official Circulars, Government Gazette, Policies, Service Regulations, Public Service Guidelines, Department Directory, and Public Information Access.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <a href="pages/info/index.html#circulars" class="btn btn-outline btn-sm">Circulars</a>
+                            <a href="pages/info/index.html#gazette" class="btn btn-outline btn-sm">Gazette</a>
+                            <a href="pages/info/index.html#guidelines" class="btn btn-outline btn-sm">Guidelines</a>
+                            <a href="pages/info/index.html#departments" class="btn btn-outline btn-sm">Departments</a>
+                            <a href="pages/info/index.html#faq" class="btn btn-outline btn-sm">FAQ</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 08. PRIVACY & ACCESSIBILITY TRUST -->
+        <section class="section section-subtle" id="trust-security">
+            <div class="container">
+                <div class="section-heading">
+                    <span class="section-eyebrow" data-i18n="home.trustEyebrow">Privacy &amp; Accessibility</span>
+                    <h2 data-i18n="home.trustTitle">Engineered for Citizen Trust</h2>
+                    <p data-i18n="home.trustSubtitle">Strict client-side privacy boundary: no sensitive personal records, identity numbers, or credentials stored in browser persistence.</p>
+                </div>
+
+                <div class="hm-trust-grid">
+                    <article class="hm-trust-item">
+                        <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+                        <h3>Zero Sensitive Persistence</h3>
+                        <p>Only UI preferences (theme, language, accessibility) persist in browser storage. Identity and document fields stay session-only.</p>
+                    </article>
+                    <article class="hm-trust-item">
+                        <i class="fa-solid fa-check-double" aria-hidden="true"></i>
+                        <h3>Clear Verification States</h3>
+                        <p>Profile and Wallet modules explicitly separate unverified user entries from officially issued registry records.</p>
+                    </article>
+                    <article class="hm-trust-item">
+                        <i class="fa-solid fa-language" aria-hidden="true"></i>
+                        <h3>Trilingual Accessibility</h3>
+                        <p>English, Sinhala, and Tamil interface with WCAG-conscious contrast, text scaling, reduced motion, and keyboard support.</p>
+                    </article>
+                    <article class="hm-trust-item">
+                        <i class="fa-solid fa-server" aria-hidden="true"></i>
+                        <h3>Honest Service Boundaries</h3>
+                        <p>Backend-dependent submissions, payments, verifications, and live feeds are clearly labeled until authorized APIs are connected.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="site-footer"></div>
+</body>
+</html>

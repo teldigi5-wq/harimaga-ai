@@ -1,1 +1,240 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>Digital wallet | HARIMAGA AI</title><link rel="stylesheet" href="../styles/main.css"><link rel="stylesheet" href="../styles/layouts/dashboard.css"><style>.remaining-page{max-width:940px;margin:1.5rem auto;display:grid;gap:1rem}.remaining-page a.btn{margin:.35rem .25rem .35rem 0;white-space:normal}.remaining-page p{overflow-wrap:anywhere}[hidden]{display:none!important}</style><script type="module" src="../scripts/pages/digital-wallet.js"></script></head><body data-page="wallet"><main id="main-content" class="container remaining-page"><nav aria-label="Project navigation"><a class="btn btn-outline" href="../index.html">Home</a> <a class="btn btn-outline" href="../pages/dashboard/index.html">Citizen dashboard</a></nav><header class="dash-hero-bar"><div><h1>Digital wallet</h1><p>Synthetic document preparation and readiness.</p></div></header><section class="dash-panel"><h2>Independent student prototype</h2><p>Not an official government website. Use fictional records only. No official applications, identity verification, payments or approvals.</p><p lang="si">මෙය ස්වාධීන ශිෂ්‍ය ව්‍යාපෘතියකි. සැබෑ පෞද්ගලික තොරතුරු ඇතුළත් නොකරන්න.</p><p lang="ta">இது ஒரு சுயாதீன மாணவர் முன்மாதிரி. உண்மையான தனிப்பட்ட தகவல்களை உள்ளிட வேண்டாம்.</p></section><section class="dash-panel"><h2>Project document workspace</h2><p>Use the authenticated citizen workspace to generate, replace and retrieve fictional evidence for supported services. This wallet does not accept real files, identity numbers or verification references. Official records, QR verification, sharing and expiry reminders are not connected.</p><a class="btn btn-outline" href="portal/citizen.html">Open authenticated document workspace</a></section></main></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#092B55" />
+    <script src="../scripts/core/prepaint.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=DM+Sans:wght@500;600;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" />
+    <meta name="description" content="Hari Maga Digital Government Wallet — Officially issued records, user-uploaded documents, QR verification, document sharing, expiry reminders, and access history." />
+    <title>Digital Government Wallet | Hari Maga</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+    <link rel="stylesheet" href="../styles/main.css" />
+    <link rel="stylesheet" href="../styles/layouts/dashboard.css" />
+    <link rel="stylesheet" href="../styles/pages/digital-wallet.css" />
+    <script type="module" src="../scripts/pages/digital-wallet.js"></script>
+</head>
+<body data-page="wallet">
+    <div id="site-header"></div>
+
+    <main id="main-content" class="page-main">
+        <div class="container dash-shell">
+            <aside class="dash-sidebar" aria-label="Digital Wallet Navigation">
+                <div class="portal-pill is-neutral">
+                    <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+                    <span>Session Memory Only • No Sensitive Storage</span>
+                </div>
+
+                <nav class="dash-nav">
+                    <button type="button" class="dash-nav-btn is-active" data-wallet-view="official">
+                        <span class="dash-nav-label"><i class="fa-solid fa-landmark" aria-hidden="true"></i> Officially Issued</span>
+                        <span class="svc-pill">0</span>
+                    </button>
+                    <button type="button" class="dash-nav-btn" data-wallet-view="uploaded">
+                        <span class="dash-nav-label"><i class="fa-solid fa-cloud-arrow-up" aria-hidden="true"></i> User-Uploaded</span>
+                        <span id="walletUploadCountBadge" class="svc-pill">—</span>
+                    </button>
+                    <button type="button" class="dash-nav-btn" data-wallet-view="verify">
+                        <span class="dash-nav-label"><i class="fa-solid fa-qrcode" aria-hidden="true"></i> Verification &amp; QR</span>
+                    </button>
+                    <button type="button" class="dash-nav-btn" data-wallet-view="sharing">
+                        <span class="dash-nav-label"><i class="fa-solid fa-share-nodes" aria-hidden="true"></i> Sharing &amp; Revoke</span>
+                    </button>
+                    <button type="button" class="dash-nav-btn" data-wallet-view="reminders">
+                        <span class="dash-nav-label"><i class="fa-solid fa-bell" aria-hidden="true"></i> Expiry &amp; Access Log</span>
+                    </button>
+                </nav>
+
+                <div class="more-menu-divider"></div>
+                <a href="digital-profile.html" class="btn btn-outline btn-sm w-full">Digital Profile</a>
+                <a href="payments/index.html" class="btn btn-outline btn-sm w-full">Payment Management</a>
+            </aside>
+
+            <div class="dash-main">
+                <header class="dash-hero-bar">
+                    <div>
+                        <h1>Digital Government Wallet</h1>
+                        <p>Manage Digital Identity, Birth &amp; Marriage Certificates, Driving Licences, Passports, and Educational Certificates.</p>
+                    </div>
+                    <button type="button" id="walletOpenUploadBtn" class="btn hm-hero-btn-light" disabled><i class="fa-solid fa-plus" aria-hidden="true"></i> Prepare Documents</button>
+                </header>
+
+                <!-- KPIs -->
+                <div class="dash-kpi-grid">
+                    <div class="dash-kpi-card">
+                        <small>Officially Issued Docs</small>
+                        <strong id="kpiOfficialDocs">—</strong>
+                    </div>
+                    <div class="dash-kpi-card">
+                        <small>User-Uploaded Docs (Session)</small>
+                        <strong id="kpiUploadedDocs">—</strong>
+                    </div>
+                    <div class="dash-kpi-card">
+                        <small>Expiry &amp; Renewal Alerts</small>
+                        <strong>0</strong>
+                    </div>
+                    <div class="dash-kpi-card">
+                        <small>Active Shared Links</small>
+                        <strong>0</strong>
+                    </div>
+                </div>
+
+                <!-- 1. OFFICIALLY ISSUED DOCUMENTS PANEL -->
+                <section id="walletPanel-official" class="dash-panel">
+                    <div class="dash-panel-header">
+                        <div>
+                            <h2 class="dash-panel-title"><i class="fa-solid fa-building-columns" aria-hidden="true"></i> 1. Officially Issued Government Documents</h2>
+                            <p class="text-xs text-muted">Records issued directly by authorized Sri Lankan government departments.</p>
+                        </div>
+                        <span class="unverified-pill">Registry Connection Required</span>
+                    </div>
+
+                    <div id="walletOfficialCats" class="wallet-filter-tabs" role="tablist" aria-label="Official Document Categories">
+                        <button type="button" class="wallet-tab-btn is-active" data-official-cat="all">All Categories</button>
+                        <button type="button" class="wallet-tab-btn" data-official-cat="nic">Digital Identity (NIC)</button>
+                        <button type="button" class="wallet-tab-btn" data-official-cat="birth">Birth Certificates</button>
+                        <button type="button" class="wallet-tab-btn" data-official-cat="marriage">Marriage Certificates</button>
+                        <button type="button" class="wallet-tab-btn" data-official-cat="driving">Driving Licences</button>
+                        <button type="button" class="wallet-tab-btn" data-official-cat="passport">Passport Information</button>
+                        <button type="button" class="wallet-tab-btn" data-official-cat="education">Educational Certificates</button>
+                        <button type="button" class="wallet-tab-btn" data-official-cat="other">Other Gov Docs</button>
+                    </div>
+
+                    <div id="walletOfficialContent" class="empty-state">
+                        <div class="empty-state-icon"><i class="fa-solid fa-folder-closed" aria-hidden="true"></i></div>
+                        <h3>No Officially Issued Documents Available</h3>
+                        <p>Officially issued documents (NIC, Passport, Birth/Marriage Certificates, Driving Licence, Educational Certificates) require an authenticated connection to the issuing government registries.</p>
+                        <button type="button" class="btn btn-outline btn-sm" disabled>Sync Official Wallet (Requires Backend)</button>
+                    </div>
+                </section>
+
+                <!-- 2. USER-UPLOADED DOCUMENTS PANEL -->
+                <section id="walletPanel-uploaded" class="dash-panel" hidden>
+                    <div class="dash-panel-header">
+                        <div>
+                            <h2 class="dash-panel-title"><i class="fa-solid fa-file-arrow-up" aria-hidden="true"></i> 2. User-Uploaded Documents</h2>
+                            <p class="text-xs text-muted">Personal PDFs or images staged in browser session memory only (never verified as official records).</p>
+                        </div>
+                        <div class="flex gap-2 items-center">
+                            <label for="walletDocSearch" class="sr-only">Search uploaded documents</label>
+                            <input type="search" id="walletDocSearch" class="form-input" placeholder="Filter uploaded files..." style="min-height:38px;max-width:220px;" />
+                        </div>
+                    </div>
+
+                    <div id="walletUploadedGrid" class="wallet-docs-grid"></div>
+                </section>
+
+                <!-- 3. DOCUMENT VERIFICATION & QR VERIFICATION -->
+                <section id="walletPanel-verify" class="dash-panel" hidden>
+                    <div class="dash-panel-header">
+                        <h2 class="dash-panel-title"><i class="fa-solid fa-qrcode" aria-hidden="true"></i> Document &amp; QR Verification</h2>
+                        <span class="unverified-pill">Verification Service Offline</span>
+                    </div>
+
+                    <div class="hm-grid-2">
+                        <div class="qr-verification-box">
+                            <div class="qr-frame-icon"><i class="fa-solid fa-qrcode" aria-hidden="true"></i></div>
+                            <strong>QR Document Verification Interface</strong>
+                            <p class="text-xs text-muted">Use the issuing authority’s official verification service. Do not scan or upload real credentials here.</p>
+                            <button type="button" class="btn btn-outline btn-sm" disabled>Launch QR Scanner (Requires Backend)</button>
+                        </div>
+
+                        <div class="surface-card"><h3>Official verification</h3><p>Verify documents only through their issuing authority. Do not enter certificate codes or scan real credentials here.</p><a href="services/index.html" class="btn btn-outline btn-sm mt-3">Find the responsible service</a></div>
+                    </div>
+                </section>
+
+                <!-- 4. DOCUMENT SHARING & REVOKE ACCESS -->
+                <section id="walletPanel-sharing" class="dash-panel" hidden>
+                    <div class="dash-panel-header">
+                        <h2 class="dash-panel-title"><i class="fa-solid fa-share-nodes" aria-hidden="true"></i> Document Sharing &amp; Access Revocation</h2>
+                        <span class="unverified-pill">Backend Required</span>
+                    </div>
+
+                    <div class="empty-state mb-4">
+                        <div class="empty-state-icon"><i class="fa-solid fa-user-lock" aria-hidden="true"></i></div>
+                        <h3>Official document sharing unavailable</h3>
+                        <p>No official records or sharing permissions are connected. HARIMAGA does not create sharing links or grant access to government documents.</p>
+                    </div>
+
+                    <div class="dash-table-wrap">
+                        <table class="dash-table">
+                            <thead>
+                                <tr>
+                                    <th>Document</th>
+                                    <th>Recipient / Department</th>
+                                    <th>Expires</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td colspan="5" class="text-center text-muted">Document sharing unavailable.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- 5. EXPIRY NOTIFICATIONS, RENEWAL REMINDERS & ACCESS HISTORY -->
+                <section id="walletPanel-reminders" class="dash-panel" hidden>
+                    <div class="dash-panel-header">
+                        <h2 class="dash-panel-title"><i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i> Expiry Reminders &amp; Access History</h2>
+                    </div>
+
+                    <div class="hm-grid-2 mb-4">
+                        <div class="surface-card">
+                            <h3 class="mb-2">Expiry Notifications &amp; Renewal Reminders</h3>
+                            <p class="text-sm text-muted">No expiry alerts scheduled. Official validity alerts for Passports and Driving Licences appear once registry documents are connected.</p>
+                        </div>
+                        <div class="surface-card">
+                            <h3 class="mb-2">Access History</h3>
+                            <p class="text-sm text-muted">No external department access events logged.</p>
+                        </div>
+                    </div>
+
+                    <h3 class="mb-2 text-sm">Session Activity</h3>
+                    <div id="walletSessionActivity" class="wallet-activity-list"></div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- Upload Document Modal -->
+    <div id="walletUploadBackdrop" class="a11y-modal-backdrop" hidden>
+        <section class="a11y-modal" role="dialog" aria-modal="true" aria-labelledby="walletUploadTitle">
+            <div class="a11y-modal-header">
+                <h2 id="walletUploadTitle" class="a11y-modal-title">Add User-Uploaded Document (Session Only)</h2>
+                <button type="button" id="walletUploadClose" class="icon-btn" aria-label="Close upload dialog">
+                    <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                </button>
+            </div>
+            <div class="surface-card"><p>Real document uploads are unavailable. The local fictional passport demonstration uses generated samples only.</p><a href="services/online/detail.html?id=passport" class="btn btn-outline btn-sm">Passport preparation guide</a></div>
+        </section>
+    </div>
+
+    <!-- Preview Modal -->
+    <div id="walletPreviewBackdrop" class="a11y-modal-backdrop" hidden>
+        <section class="a11y-modal" style="width:min(640px,100%);" role="dialog" aria-modal="true" aria-labelledby="walletPreviewTitle">
+            <div class="a11y-modal-header">
+                <h2 id="walletPreviewTitle" class="a11y-modal-title">Document Preview</h2>
+                <button type="button" id="walletPreviewClose" class="icon-btn" aria-label="Close preview">
+                    <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                </button>
+            </div>
+            <div id="walletPreviewBody"></div>
+            <div class="a11y-modal-footer">
+                <a id="walletPreviewDownload" href="#" download class="btn btn-outline btn-sm" hidden>
+                    <i class="fa-solid fa-download" aria-hidden="true"></i> Download File
+                </a>
+                <button type="button" id="walletPreviewDone" class="btn btn-primary btn-sm">Close</button>
+            </div>
+        </section>
+    </div>
+
+    <div id="site-footer"></div>
+</body>
+</html>

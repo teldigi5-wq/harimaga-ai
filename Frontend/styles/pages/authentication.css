@@ -81,3 +81,268 @@
 .auth-footer-links a:hover {
     text-decoration: underline;
 }
+
+/* ================================================================= */
+
+/* ==========================================
+   EMAIL VERIFICATION INSTRUCTIONS
+========================================== */
+
+.hm-email-instructions {
+    display: block !important;
+    width: 100%;
+    box-sizing: border-box;
+
+    padding: 22px;
+
+    margin-bottom: 24px;
+
+    background: rgba(37, 99, 235, 0.12);
+
+    border: 1px solid rgba(147, 197, 253, 0.65);
+
+    border-radius: 14px;
+
+    color: #dbeafe;
+}
+
+/* Prevent unwanted columns and flex layouts */
+
+.hm-email-instructions > *,
+.hm-email-instructions p,
+.hm-email-instructions ol,
+.hm-email-instructions li {
+    display: block;
+    float: none;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+/* Introduction */
+
+.hm-email-intro {
+    margin: 0 0 22px;
+
+    font-size: 14px;
+    line-height: 1.8;
+
+    color: #dbeafe;
+}
+
+.hm-email-intro strong {
+    color: #ffffff;
+    font-weight: 700;
+}
+
+/* Steps */
+
+.hm-email-steps {
+    display: block;
+    margin-bottom: 20px;
+}
+
+.hm-email-steps h3 {
+    margin: 0 0 14px;
+
+    font-size: 15px;
+    font-weight: 700;
+
+    color: #ffffff;
+}
+
+.hm-email-steps ol {
+    margin: 0;
+    padding-left: 25px;
+
+    list-style-type: decimal;
+}
+
+.hm-email-steps li {
+    display: list-item !important;
+
+    margin-bottom: 11px;
+    padding-left: 5px;
+
+    font-size: 14px;
+    line-height: 1.7;
+
+    color: #dbeafe;
+}
+
+.hm-email-steps li::marker {
+    color: #93c5fd;
+    font-weight: 700;
+}
+
+.hm-email-steps li strong {
+    color: #ffffff;
+}
+
+/* Important Notice */
+
+.hm-email-important {
+    display: flex !important;
+
+    align-items: flex-start;
+    gap: 12px;
+
+    width: 100%;
+
+    padding: 14px 16px;
+
+    box-sizing: border-box;
+
+    background: rgba(245, 158, 11, 0.10);
+
+    border: 1px solid rgba(251, 191, 36, 0.35);
+
+    border-radius: 10px;
+}
+
+.hm-email-important > i {
+    flex-shrink: 0;
+
+    margin-top: 3px;
+
+    color: #fbbf24;
+    font-size: 17px;
+}
+
+.hm-email-important p {
+    margin: 0;
+
+    font-size: 13px;
+    line-height: 1.7;
+
+    color: #e2e8f0;
+}
+
+.hm-email-important strong {
+    color: #fcd34d;
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 576px) {
+
+    .hm-email-instructions {
+        padding: 17px;
+        border-radius: 12px;
+    }
+
+    .hm-email-intro {
+        font-size: 13px;
+    }
+
+    .hm-email-steps h3 {
+        font-size: 14px;
+    }
+
+    .hm-email-steps li {
+        font-size: 13px;
+        line-height: 1.7;
+    }
+
+    .hm-email-important {
+        padding: 12px;
+    }
+
+    .hm-email-important p {
+        font-size: 12px;
+    }
+
+}
+
+/* =========================================================
+   HARI MAGA | MULTI-STEP CITIZEN REGISTRATION
+   ========================================================= */
+.hm-registration-card { width: min(620px, 100%); }
+.hm-registration-steps {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: .5rem;
+    margin: 0 0 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--hm-border);
+}
+.hm-step {
+    min-height: 42px;
+    padding: .65rem .55rem;
+    border: 1px solid var(--hm-border);
+    border-radius: 10px;
+    background: transparent;
+    color: var(--hm-text-secondary);
+    font: inherit;
+    font-size: .78rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+.hm-step:disabled { opacity: .58; cursor: not-allowed; }
+.hm-step.is-active {
+    color: #fff;
+    background: var(--hm-blue);
+    border-color: var(--hm-blue);
+}
+.hm-step-title { margin: 0 0 1rem; font-size: 1.05rem; }
+.hm-step-description { margin: -.25rem 0 1.25rem; font-size: .9rem; line-height: 1.6; color: var(--hm-text-secondary); }
+.hm-optional-label { font-size: .72em; font-weight: 500; opacity: .85; }
+.hm-field-hint { display: block; margin-top: .35rem; color: var(--hm-text-secondary); font-size: .72rem; }
+.hm-password-rules { display: grid; grid-template-columns: 1fr 1fr; gap: .35rem .8rem; }
+.hm-password-rules li { font-size: .76rem; }
+.hm-password-rules li.is-met { color: #22a06b; }
+.hm-match-status { display: block; min-height: 1.1rem; margin-top: .35rem; font-size: .76rem; }
+.hm-match-status.is-match { color: #22a06b; }
+.hm-match-status.is-mismatch { color: #dc5454; }
+.hm-consent-fieldset {
+    min-width: 0;
+    margin: .5rem 0 1.2rem;
+    padding: 1rem;
+    border: 1px solid var(--hm-border);
+    border-radius: 12px;
+}
+.hm-consent-fieldset legend { padding: 0 .35rem; font-size: .9rem; font-weight: 700; }
+.hm-consent-option { display: flex; align-items: flex-start; gap: .65rem; margin: .75rem 0; font-size: .82rem; line-height: 1.5; cursor: pointer; }
+.hm-consent-option input { flex: 0 0 auto; width: 16px; height: 16px; margin-top: .15rem; accent-color: var(--hm-blue); }
+.hm-consent-option a { color: var(--hm-blue); text-decoration: underline; text-underline-offset: 2px; }
+.hm-consent-note { margin: .6rem 0 0; color: var(--hm-text-secondary); font-size: .72rem; }
+.hm-next-button { display: flex; align-items: center; justify-content: center; gap: .55rem; }
+.hm-inline-status { margin: .8rem 0; padding: .8rem .9rem; border: 1px solid var(--hm-border); border-radius: 10px; font-size: .82rem; line-height: 1.5; }
+.hm-inline-status.is-success { color: #16845b; background: rgba(34,160,107,.08); border-color: rgba(34,160,107,.3); }
+.hm-inline-status.is-error { color: #c34242; background: rgba(220,84,84,.08); border-color: rgba(220,84,84,.3); }
+.hm-inline-status.is-info { color: var(--hm-text-secondary); background: rgba(100,130,170,.08); }
+.hm-verification-notice {
+    display: flex; gap: .9rem; margin-top: 1.2rem; padding: 1rem;
+    border: 1px solid rgba(61,130,246,.35); border-radius: 12px;
+    background: rgba(61,130,246,.07);
+}
+.hm-notice-icon { flex: 0 0 36px; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 10px; background: rgba(61,130,246,.14); color: var(--hm-blue); }
+.hm-verification-notice h3, .hm-email-verified h3 { margin: 0 0 .4rem; font-size: .9rem; }
+.hm-verification-notice p, .hm-email-verified p { margin: 0 0 .5rem; font-size: .8rem; line-height: 1.6; color: var(--hm-text-secondary); }
+.hm-verification-notice .hm-notice-small { margin-bottom: 0; font-size: .72rem; }
+.hm-email-verified { margin-top: 1rem; padding: 1.25rem; text-align: center; border: 1px solid rgba(34,160,107,.35); border-radius: 12px; background: rgba(34,160,107,.07); }
+.hm-verified-icon { margin: 0 auto .65rem; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 50%; background: rgba(34,160,107,.15); color: #22a06b; font-size: 1.35rem; }
+.hm-email-verified .btn { margin-top: .65rem; }
+.hm-step-actions { display: flex; justify-content: space-between; gap: .75rem; margin-top: 1.25rem; }
+.hm-step-actions > * { flex: 1; text-align: center; justify-content: center; }
+@media (max-width: 520px) {
+    .hm-registration-card { padding: 1.25rem; }
+    .hm-registration-steps { gap: .3rem; }
+    .hm-step { padding: .55rem .25rem; font-size: .68rem; }
+    .hm-password-rules { grid-template-columns: 1fr; }
+    .hm-step-actions { flex-direction: column; }
+}
+
+
+/* One shared role-aware sign-in form; no redundant credential fields after login. */
+.auth-signin-stage { align-items: flex-start; padding-block: clamp(1rem, 3vw, 2rem); }
+.auth-signin-stage .auth-card { width: min(540px, 100%); padding: clamp(1rem, 3vw, 1.75rem); }
+.auth-signin-stage .auth-card-header { margin-bottom: 0.9rem; }
+.auth-signin-stage .form { gap: 1rem; }
+.auth-role-guide { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0.6rem; margin-block: 1rem; }
+.auth-role-guide > div { display: grid; gap: 0.35rem; padding: 0.8rem; border: 1px solid var(--hm-border); background: var(--hm-bg-subtle); border-radius: var(--radius-md); overflow-wrap: anywhere; }
+.auth-role-guide i { color: var(--hm-blue); }
+.auth-role-guide strong { font-size: 0.95rem; }
+.auth-role-guide small { font-size: 0.8rem; line-height: 1.4; color: var(--hm-text-muted); }
+.auth-signin-stage .btn { min-height: 44px; white-space: normal; }
+@media(max-width: 380px){.auth-role-guide {grid-template-columns: minmax(0,1fr);}}

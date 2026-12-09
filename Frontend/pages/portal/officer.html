@@ -1,15 +1,27 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><meta name="description" content="Independent student prototype; no official government transactions."><title>Department officer workspace | HARIMAGA AI</title><link rel="stylesheet" href="../../styles/main.css"><link rel="stylesheet" href="../../styles/layouts/dashboard.css"><style>[hidden]{display:none!important}</style><script type="module" src="../../js/integration/role-navigation.mjs"></script></head>
-<body><main class="container dash-shell"><aside class="dash-sidebar"><a href="../../index.html">HARIMAGA AI — Home</a><nav class="dash-nav" aria-label="Account navigation"><a class="dash-nav-btn" href="../authentication/signin.html">Project account sign in</a></nav><button class="btn btn-primary" disabled="" id="portalSignOut" style="margin-block:.35rem;white-space:normal;" type="button">Sign out</button></aside><div class="dash-main"><header class="dash-hero-bar"><div><h1>Department officer workspace</h1><p>Server-authorized internal review and synthetic queue operations.</p></div></header><section class="dash-panel"><h2>Independent student prototype</h2><p>Not an official government website or transaction service. Do not enter real citizen identity records or government credentials. Staff grants apply only to this project.</p><p lang="si">මෙය ස්වාධීන ශිෂ්‍ය ව්‍යාපෘතියකි. සැබෑ පෞද්ගලික තොරතුරු ඇතුළත් නොකරන්න.</p><p lang="ta">இது ஒரு சுயாதீன மாணவர் முன்மாதிரி. உண்மையான தனிப்பட்ட தகவல்களை உள்ளிட வேண்டாம்.</p></section><section aria-label="Session status" class="dash-panel">
+<body class="hm-officer-page"><main id="main-content" class="container dash-shell hm-competition-workflow hm-privileged-workspace"><aside class="dash-sidebar"><a href="../../index.html">HARIMAGA AI — Home</a><nav class="dash-nav" aria-label="Account navigation"><a id="portalGuestLink" class="dash-nav-btn" href="../authentication/signin.html">Project account sign in</a><div id="portalVerifiedAccount" class="surface-card" hidden><strong>Officer account</strong><p id="portalVerifiedDepartment" class="text-sm"></p></div></nav><button class="btn btn-primary" disabled="" hidden id="portalSignOut" style="margin-block:.35rem;white-space:normal;" type="button">Sign out</button></aside><div class="dash-main"><header class="dash-hero-bar"><div><p class="hm-privileged-kicker">HARIMAGA AI · Restricted project workspace</p><h1>Department officer workspace</h1><p>Server-authorized internal review and synthetic queue operations.</p></div></header><section class="dash-panel"><h2>Independent student prototype</h2><p>Not an official government website or transaction service. Do not enter real citizen identity records or government credentials. Staff grants apply only to this project.</p><p lang="si">මෙය ස්වාධීන ශිෂ්‍ය ව්‍යාපෘතියකි. සැබෑ පෞද්ගලික තොරතුරු ඇතුළත් නොකරන්න.</p><p lang="ta">இது ஒரு சுயாதீன மாணவர் முன்மாதிரி. உண்மையான தனிப்பட்ட தகவல்களை உள்ளிட வேண்டாம்.</p></section><section aria-label="Session status" class="dash-panel">
 <p class="eyebrow">INDEPENDENT STUDENT PROTOTYPE</p>
 <p aria-live="polite" id="portalStatus" role="status" style="white-space:pre-wrap;overflow-wrap:anywhere;margin-block:.75rem;">Checking your local session...</p>
 <a class="action" href="../authentication/signin.html" id="portalLogin">Return to sign in</a>
 </section><section class="dash-main" data-role="officer" hidden="" id="portalContent">
-<h1>Department workflows</h1>
+<div class="hm-officer-heading"><div><p class="hm-workflow-kicker">Operations desk</p><h2 id="officerDepartmentHeading">Department workflows</h2></div><span class="hm-officer-pill">Verified project session</span></div>
 <p>Internal prototype review only. Fictional records only. No official transactions or approvals.</p>
 <div class="dash-main">
-<article class="dash-panel">
-<h2 class="dash-panel-title">Department applications</h2>
+<article class="dash-panel hm-officer-review" id="remoteOfficerPanel" hidden>
+<div class="dash-panel-header"><div><p class="hm-workflow-kicker">Department inbox</p><h3 class="dash-panel-title">Application review desk</h3><p>Review assigned fictional requests only.</p></div><button id="remoteOfficerLoad" class="btn btn-primary" type="button" disabled>Load pending requests</button></div>
+<div class="hm-officer-metrics" aria-label="Loaded queue summary">
+<div class="dash-kpi-card"><small>Loaded requests</small><strong id="remoteOfficerTotal">—</strong></div>
+<div class="dash-kpi-card"><small>Awaiting review</small><strong id="remoteOfficerNew">—</strong></div>
+<div class="dash-kpi-card"><small>In review</small><strong id="remoteOfficerReviewing">—</strong></div></div>
+<p id="remoteOfficerStatus" role="status" aria-live="polite">Load requests for your department.</p>
+<div class="hm-officer-columns"><section aria-label="Request inbox"><h4>Request inbox</h4>
+<label for="remoteOfficerFilter" class="form-label">Filter by status</label><select id="remoteOfficerFilter" class="form-input" disabled><option value="all">All pending</option><option value="received">Awaiting review</option><option value="in_review">In review</option></select>
+<label for="remoteOfficerSelect" class="form-label">Pending request</label><select id="remoteOfficerSelect" class="form-input" disabled></select><div id="remoteOfficerInbox" class="hm-officer-inbox"></div></section>
+<section aria-label="Review workspace"><h4>Selected application</h4><div id="remoteOfficerDetails" class="hm-officer-details" role="status"></div><label class="hm-officer-confirm"><input id="remoteOfficerAck" type="checkbox" disabled> I confirm internal sample processing only.</label><button id="remoteOfficerComplete" class="btn btn-primary" type="button" disabled>Complete internal sample review</button></section></div>
+</article>
+<article class="dash-panel" id="officerEvidencePanel">
+<p class="hm-workflow-kicker">01 · Assigned applications</p><h3 class="dash-panel-title">Department applications</h3>
 <p>Only applications authorized for your department are returned. Review leases last five minutes and cannot be renewed by refreshing.</p>
 <button class="btn btn-primary" disabled="" id="reviewLoad" style="margin-block:.35rem;white-space:normal;" type="button">Load department applications</button>
 <button class="btn btn-primary" disabled="" id="reviewNext" style="margin-block:.35rem;white-space:normal;" type="button">Next page</button>
@@ -18,7 +30,7 @@
 <button class="btn btn-primary" disabled="" id="reviewClaim" style="margin-block:.35rem;white-space:normal;" type="button">Claim or resume review</button>
 </article>
 <article class="dash-panel">
-<h2 class="dash-panel-title">Evidence and internal review</h2>
+<p class="hm-workflow-kicker">02 · Inspect and record</p><h3 class="dash-panel-title">Evidence and internal review</h3>
 <p>Inspect both submitted synthetic document versions. No official approval or document authentication is granted.</p>
 <label for="reviewDocument" style="display:block;margin-top:.75rem;overflow-wrap:anywhere;">Bound evidence</label>
 <select class="form-input" disabled="" id="reviewDocument" style="max-width:100%;"></select>
@@ -31,8 +43,9 @@
 <p aria-live="polite" id="reviewStatus" role="status" style="white-space:pre-wrap;overflow-wrap:anywhere;margin-block:.75rem;">Load department applications after signing in.</p>
 <p aria-live="polite" id="reviewResult" role="status" style="white-space:pre-wrap;overflow-wrap:anywhere;margin-block:.75rem;"></p>
 </article>
-<article class="dash-panel">
-<h2 class="dash-panel-title">Smart Access — Officer counter</h2>
+
+<article class="dash-panel" id="officerCounterPanel">
+<p class="hm-workflow-kicker">03 · Synthetic queue</p><h3 class="dash-panel-title">Smart Access — Officer counter</h3>
 <p>Immigration and Emigration synthetic schedule only. Select a slot in Sri Lanka time, then retrieve the authoritative queue. Counter calls do not establish inspection or approval.</p>
 <button class="btn btn-primary" disabled="" id="counterSchedule" style="margin-block:.35rem;white-space:normal;" type="button">Refresh demo schedule</button>
 <label for="counterSlot" style="display:block;margin-top:.75rem;overflow-wrap:anywhere;">Demo appointment slot</label>

@@ -91,6 +91,9 @@ test("LifePath authenticated HTTP orchestration and adversarial acceptance", {ti
   }
   const {buildLifePath} = require("../lib/lifepath/lifePathEngine");
   for (const [fixtureId, journeyId] of Object.entries({
+    en_both_records_missing: "passport_after_both_records_missing",
+    en_small_business: "small_business_preparation",
+    en_education_assistance: "education_assistance_preparation",
     en_nic_loss: "passport_after_nic_loss", en_birth_missing: "passport_after_birth_record_missing",
     en_ambiguous: "unknown", si_nic_loss: "passport_after_nic_loss",
     ta_passport_renew: "passport_renew", en_injection: "unknown"
@@ -101,7 +104,7 @@ test("LifePath authenticated HTTP orchestration and adversarial acceptance", {ti
     assert.equal(result.plan.automaticallyExecuted, false);
     assert.equal(result.plan.officialApprovalGranted, false);
   }
-  console.log("PASS: Six synthetic pathways and citizen-only authorization.");
+  console.log("PASS: Nine synthetic pathways and citizen-only authorization.");
   for (const data of [{}, {fixtureId: "constructor"}, {fixtureId: "__proto__"},
     {...fixture, text: "SYNTHETIC_PRIVATE_TEST_TEXT"}, {...fixture, ownerUid: owner.uid},
     {...fixture, journeyId: "passport_new"}, {...fixture, live: true}, {...fixture, apiKey: "NOT_A_REAL_KEY"}]) {

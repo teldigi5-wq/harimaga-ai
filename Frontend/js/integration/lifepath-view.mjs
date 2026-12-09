@@ -1,6 +1,11 @@
 // Advisory-only LifePath projection. Never executes a journey operation.
 const languages = new Set(["en", "si", "ta"]);
 const sources = new Set([
+    "https://www.colombo.mc.gov.lk/obtain-trade-license.php",
+    "https://tourism.cp.gov.lk/en/tourism-business-registration",
+    "https://www.ird.gov.lk/en/eservices/sitepages/registration.aspx",
+    "https://www.haputale.ds.gov.lk/index.php/en/",
+    "https://www.presidentsfund.gov.lk/services/non-medical-services/",
     "https://www.immigration.gov.lk/pages_e.php?id=8",
     "https://drp.gov.lk/en/normal.php",
     "https://rgd.gov.lk/web/index.php/en/services/civil-registration/birth/obtain-certified-copies-translations",
@@ -9,6 +14,8 @@ const sources = new Set([
     "https://dmt.gov.lk/index.php?Itemid=180&id=49&lang=en&option=com_content&view=article",
     "https://erl1.gov.lk/services/erl/es/erl/view/index.action"
 ]);
+const serviceRoutes=Object.freeze({"trade_licence_service":"trade-licence","business_name_registration_service":"business-name-registration","tax_registration_service":"tin-registration","income_certificate_service":"income-certificate","educational_assistance_service":"educational-assistance", "birth_certificate_service":"birth-certificate","national_identity_card_service":"national-id","passport_service":"passport"});
+const guideLabels=Object.freeze({en:"Open preparation guide",si:"සූදානම් මාර්ගෝපදේශය විවෘත කරන්න",ta:"தயாரிப்பு வழிகாட்டியைத் திறக்கவும்"});
 const labels = {
     en: {prototype:"Prototype guidance — official verification required", translation:"Draft translation; pending human review", simulated:"Simulated classification", live:"Live AI classification", unavailable:"Classification unavailable", source:"Official reference", internal:"Internal prototype action only"},
     si: {prototype:"ආදර්ශ මාර්ගෝපදේශය — නිල තහවුරු කිරීම අවශ්‍යයි", translation:"කෙටුම්පත් පරිවර්තනය; මානව සමාලෝචනය අවශ්‍යයි", simulated:"අනුකරණ වර්ගීකරණය", live:"සජීවී AI වර්ගීකරණය", unavailable:"වර්ගීකරණය ලබා ගත නොහැක", source:"නිල මූලාශ්‍රය", internal:"ආදර්ශ අභ්‍යන්තර ක්‍රියාවක් පමණි"},
@@ -53,6 +60,12 @@ export function renderLifePath(container, result, lang = "en") {
                 link.target = "_blank";
                 link.rel = "noopener noreferrer";
                 add(item,"small",source.reviewStatus === "indexed_only" ? " (indexed only)" : " (page reviewed)");
+                if(Object.hasOwn(serviceRoutes,s.serviceId)){
+                    const guide=add(item,"a",guideLabels[lang]);
+                    guide.href="/pages/services/online/detail.html?id="+serviceRoutes[s.serviceId];
+                    guide.className="btn btn-outline btn-sm";
+                    guide.dataset.lifePathGuide="true";
+                }
             }
         }
         fragment.append(list);

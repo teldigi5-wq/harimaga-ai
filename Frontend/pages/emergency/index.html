@@ -1,1 +1,100 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>Emergency information | HARIMAGA AI</title><link rel="stylesheet" href="../../styles/main.css"><link rel="stylesheet" href="../../styles/layouts/dashboard.css"><style>.remaining-page{max-width:940px;margin:1.5rem auto;display:grid;gap:1rem}.remaining-page a.btn{margin:.35rem .25rem .35rem 0;white-space:normal}.remaining-page p{overflow-wrap:anywhere}[hidden]{display:none!important}</style><script type="module" src="../../scripts/pages/emergency.js"></script></head><body data-page="emergency"><main id="main-content" class="container remaining-page"><nav aria-label="Project navigation"><a class="btn btn-outline" href="../../index.html">Home</a> <a class="btn btn-outline" href="../../pages/dashboard/index.html">Citizen dashboard</a></nav><header class="dash-hero-bar"><div><h1>Emergency information</h1><p>This prototype cannot dispatch emergency assistance.</p></div></header><section class="dash-panel"><h2>Independent student prototype</h2><p>Not an official government website. Use fictional records only. No official applications, identity verification, payments or approvals.</p><p lang="si">මෙය ස්වාධීන ශිෂ්‍ය ව්‍යාපෘතියකි. සැබෑ පෞද්ගලික තොරතුරු ඇතුළත් නොකරන්න.</p><p lang="ta">இது ஒரு சுயாதீன மாணவர் முன்மாதிரி. உண்மையான தனிப்பட்ட தகவல்களை உள்ளிட வேண்டாம்.</p></section><section class="dash-panel"><h2>Not an emergency service</h2><p>In a real emergency, contact the appropriate local emergency service through a verified official channel. This prototype cannot locate responders, make emergency calls, dispatch assistance or verify emergency contact information.</p></section></main></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#092B55" />
+    <script src="../../scripts/core/prepaint.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=DM+Sans:wght@500;600;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" />
+    <meta name="description" content="Hari Maga Emergency & Essential Public Services — Police Emergency, Ambulance, Fire & Rescue, Disaster Management, and Public Helplines." />
+    <title>Emergency &amp; Essential Public Services | Hari Maga</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+    <link rel="stylesheet" href="../../styles/main.css" />
+    <script type="module" src="../../scripts/pages/emergency.js"></script>
+</head>
+<body data-page="emergency">
+    <div id="site-header"></div>
+
+    <main id="main-content" class="page-main">
+        <section class="emergency-hero">
+            <div class="container">
+                <nav class="mb-3 text-xs" aria-label="Breadcrumb">
+                    <a href="../../index.html">Home</a> /
+                    <span aria-current="page">Emergency &amp; Essential Public Services</span>
+                </nav>
+                <div class="flex justify-between items-center flex-wrap gap-4">
+                    <div>
+                        <span class="portal-pill mb-3" style="background:rgba(255,255,255,0.18);color:#fff;border-color:rgba(255,255,255,0.35);">
+                            <i class="fa-solid fa-kit-medical" aria-hidden="true"></i>
+                            <span>Emergency Public Services Hub</span>
+                        </span>
+                        <h1>Emergency &amp; Essential Public Services</h1>
+                        <p style="max-width:62ch;">Dedicated citizen access interface for Police Emergency, Ambulance Services, Fire &amp; Rescue, Disaster Management, and Public Helplines.</p>
+                    </div>
+                    <a href="../services/physical/index.html" class="btn hm-hero-btn-danger-light">
+                        <i class="fa-solid fa-map-location-dot" aria-hidden="true"></i> Locate District Offices
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section-surface">
+            <div class="container">
+                <div class="alert alert-warning mb-6" role="alert">
+                    <div class="alert-icon"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i></div>
+                    <div class="alert-content">
+                        <strong class="alert-title">Authoritative Official Feed Required for Live Emergency Numbers</strong>
+                        <p class="alert-message">Per platform integrity policy, emergency contact numbers, dispatch routing, and district duty rosters are populated only from verified official government emergency directory feeds. Do not rely on unverified entries during a real emergency.</p>
+                    </div>
+                </div>
+
+                <!-- Core Emergency Service Categories -->
+                <div class="hm-grid-3 mb-8" id="emergCategoryGrid"></div>
+
+                <!-- Emergency Contact Directory -->
+                <div class="surface-card">
+                    <div class="flex justify-between items-center flex-wrap gap-3 mb-4">
+                        <div>
+                            <h2>Emergency Contact Directory</h2>
+                            <p class="text-xs text-muted">Filter essential service categories and inspect verification status.</p>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <label for="emergSearchInput" class="sr-only">Search emergency directory</label>
+                            <input type="search" id="emergSearchInput" class="form-input" style="min-height:38px;max-width:240px;" placeholder="Filter services..." />
+                            <label for="emergCategoryFilter" class="sr-only">Filter category</label>
+                            <select id="emergCategoryFilter" class="form-select" style="min-height:38px;max-width:200px;">
+                                <option value="all">All Categories</option>
+                                <option value="police">Police Emergency</option>
+                                <option value="ambulance">Ambulance Services</option>
+                                <option value="fire">Fire &amp; Rescue</option>
+                                <option value="disaster">Disaster Management</option>
+                                <option value="helpline">Public Helplines</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="dash-table-wrap">
+                        <table class="dash-table">
+                            <thead>
+                                <tr>
+                                    <th>Service</th>
+                                    <th>Category</th>
+                                    <th>Responsible Authority</th>
+                                    <th>Verified Hotline</th>
+                                    <th>Directory Feed Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="emergDirectoryBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="site-footer"></div>
+</body>
+</html>

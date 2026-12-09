@@ -1,3 +1,118 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Independent student prototype; no official government transactions."><title>Physical service guidance | HARIMAGA AI</title><link rel="stylesheet" href="../../../styles/main.css"><link rel="stylesheet" href="../../../styles/pages/services.css"></head>
-<body data-page="services"><main id="main-content" class="page-main"><section class="svc-page-banner"><div class="container"><nav aria-label="Breadcrumb"><a href="../../../index.html" style="color:inherit">Home</a> / <a href="../../../pages/services/index.html" style="color:inherit">Services</a></nav><h1>Physical service guidance</h1><p>The independent prototype does not confirm office procedures or availability. Verify information with the relevant authority.</p></div></section><section class="section"><div class="container"><div class="svc-card"><div class="svc-card-body"><h2>Independent educational prototype</h2><p>Not an official government website or transaction service. Use fictional data only. Service availability and requirements are unverified prototype guidance.</p><p>මෙය ස්වාධීන ශිෂ්‍ය ව්‍යාපෘතියකි. සැබෑ පෞද්ගලික තොරතුරු ඇතුළත් නොකරන්න.</p><p>இது ஒரு சுயாதீன மாணவர் முன்மாதிரி. உண்மையான தனிப்பட்ட தகவல்களை உள்ளிட வேண்டாம்.</p><div class="svc-card-actions"><a class="btn btn-primary" href="../../../pages/authentication/signin.html">Project account sign in</a><a class="btn btn-outline" href="../../../pages/portal/citizen.html">Open citizen workspace</a></div></div></div></div></section></main></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#092B55" />
+    <script src="../../../scripts/core/prepaint.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=DM+Sans:wght@500;600;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" />
+    <meta name="description" content="Physical Government Service Details, Required Documents, and Office Locations on Hari Maga." />
+    <title>Physical Service Guide | Hari Maga</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="../../../styles/main.css" />
+    <link rel="stylesheet" href="../../../styles/pages/services.css" />
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
+    <script type="module" src="../../../scripts/services/physical-service.js"></script>
+</head>
+<body data-page="services" data-physical-detail="true">
+    <div id="site-header"></div>
+
+    <main id="main-content" class="page-main">
+        <section class="service-hero">
+            <div class="container service-hero-grid">
+                <div>
+                    <nav class="mb-3 text-xs" aria-label="Breadcrumb">
+                        <a href="../../../index.html">Home</a> /
+                        <a href="../index.html">All Services</a> /
+                        <a href="index.html">Offices &amp; Physical Services</a> /
+                        <span id="physBreadcrumbTitle" aria-current="page">Service</span>
+                    </nav>
+                    <span class="portal-pill mb-3" style="background:rgba(255,255,255,0.16);color:#fff;border-color:rgba(255,255,255,0.28);">
+                        <i class="fa-solid fa-building-columns" aria-hidden="true"></i>
+                        <span>Physical Office Preparation Guide</span>
+                    </span>
+                    <h1 id="physTitle">Loading Physical Service...</h1>
+                    <p id="physSummary"></p>
+                </div>
+
+                <div class="service-meta-card">
+                    <div class="service-meta-item">
+                        <small>Department</small>
+                        <strong id="physDept">—</strong>
+                    </div>
+                    <div class="service-meta-item">
+                        <small>Category</small>
+                        <strong id="physCategory">—</strong>
+                    </div>
+                    <div class="service-meta-item">
+                        <small>Fee Schedule</small>
+                        <strong id="physFee">—</strong>
+                    </div>
+                    <div class="service-meta-item">
+                        <small>Processing Schedule</small>
+                        <strong id="physTimeline">—</strong>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container service-detail-grid">
+                <div>
+                    <div class="detail-panel">
+                        <h2 class="detail-panel-title"><i class="fa-solid fa-user-check" aria-hidden="true"></i> Eligibility</h2>
+                        <ul id="physEligibilityList" class="check-list"></ul>
+                    </div>
+
+                    <div class="detail-panel">
+                        <h2 class="detail-panel-title"><i class="fa-solid fa-clipboard-check" aria-hidden="true"></i> Documents to Bring</h2>
+                        <ul id="physDocsList" class="check-list"></ul>
+                    </div>
+
+                    <div class="detail-panel">
+                        <h2 class="detail-panel-title"><i class="fa-solid fa-shoe-prints" aria-hidden="true"></i> In-Person Visit Steps</h2>
+                        <ul id="physStepsList" class="check-list"></ul>
+                        <p id="physProcedureReview" class="text-sm mt-3" role="status"></p>
+                        <a id="physOfficialSource" class="btn btn-outline btn-sm" target="_blank" rel="noopener noreferrer">Procedure reference</a>
+                    </div>
+
+                    <div class="detail-panel">
+                        <h2 class="detail-panel-title"><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i> Matching Service Offices</h2>
+                        <div class="locator-shell" style="grid-template-columns: 1fr;">
+                            <p id="physOfficeNotice" class="text-sm mb-3"></p>
+                            <div id="hmOfficeMap" class="hm-leaflet-map"></div>
+                            <div id="selectedOfficeBox" class="selected-office-box"></div>
+                            <div id="officeListPanel" class="office-list-panel" style="max-height:280px;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <aside>
+                    <div class="detail-panel">
+                        <h2 class="detail-panel-title"><i class="fa-solid fa-laptop" aria-hidden="true"></i> Online Form Preparation</h2>
+                        <p class="text-sm mb-4">Prepare application details and attach digital files using the online form interface.</p>
+                        <a id="physOnlineSwitchLink" href="../online/detail.html" class="btn btn-primary w-full">Preparation and official service guide</a>
+                    </div>
+                    <div class="detail-panel">
+                        <h2 class="detail-panel-title"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i> Book Appointment</h2>
+                        <p class="text-sm mb-4">Inspect appointment scheduling and live counter queue interfaces.</p>
+                        <a href="../../appointments/index.html" class="btn btn-outline w-full">Appointments &amp; Queue</a>
+                    </div>
+                    <div class="detail-panel">
+                        <h2 class="detail-panel-title"><i class="fa-solid fa-robot" aria-hidden="true"></i> Hari AI Guidance</h2>
+                        <p class="text-sm mb-4">Open Hari AI with this service context.</p>
+                        <a id="physAiHelpLink" href="../../ai-assistance/index.html" class="btn btn-outline w-full">Open Hari AI Assistant</a>
+                    </div>
+                </aside>
+            </div>
+        </section>
+    </main>
+
+    <div id="site-footer"></div>
+</body>
+</html>

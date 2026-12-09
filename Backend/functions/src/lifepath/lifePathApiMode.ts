@@ -58,14 +58,21 @@ export const requireNaturalLifePathLiveMode = (
 ): void => {
   const selected = env.HARIMAGA_LIFEPATH_API_UID;
   const fixtureFlag = env.HARIMAGA_LIFEPATH_API_LIVE;
+  const rehearsalFlag = env.HARIMAGA_NATURAL_REHEARSAL;
+  const selectedIsAllowed = typeof selected === "string" &&
+    (rehearsalFlag === "true" ?
+      /^competition-rehearsal-[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/
+        .test(selected) :
+      (rehearsalFlag === undefined || rehearsalFlag === "") &&
+      /^lifepath-live-[a-z0-9-]{1,64}$/.test(selected));
   if (env.HARIMAGA_NATURAL_LIFEPATH_LIVE !== "true" || env.CI ||
+    env.GITHUB_ACTIONS || env.HARIMAGA_RUNTIME_MODE ||
     !isLocalDocumentStorageEnvironment(env) ||
     env.HARIMAGA_LIVE_LIFEPATH !== "true" ||
     env.HARIMAGA_NATURAL_LIFEPATH_CONSENT !== "fictional-text-only" ||
     (fixtureFlag !== undefined && fixtureFlag !== "" &&
       fixtureFlag !== "false") ||
-    !selected || !/^lifepath-live-[a-z0-9-]{1,64}$/.test(selected) ||
-    !env.GEMINI_API_KEY?.trim()) {
+    !selectedIsAllowed || !env.GEMINI_API_KEY?.trim()) {
     return invalid();
   }
   if (uid !== selected) {

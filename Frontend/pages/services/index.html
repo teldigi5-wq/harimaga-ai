@@ -1,3 +1,91 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Independent student prototype; no official government transactions."><title>Service discovery | HARIMAGA AI</title><link rel="stylesheet" href="../../styles/main.css"><link rel="stylesheet" href="../../styles/pages/services.css"><script type="module" src="../../scripts/services/services-catalog.js"></script></head>
-<body data-page="services"><main id="main-content" class="page-main"><section class="svc-page-banner"><div class="container"><nav aria-label="Breadcrumb"><a href="../../index.html" style="color:inherit">Home</a> / <a href="../../pages/services/index.html" style="color:inherit">Services</a></nav><h1>Service discovery</h1><p>Browse the actual HARIMAGA prototype service registry after verifying your project account.</p></div></section><section class="section"><div class="container"><div class="svc-card"><div class="svc-card-body"><h2>Independent educational prototype</h2><p>Not an official government website or transaction service. Use fictional data only. Service availability and requirements are unverified prototype guidance.</p><p>මෙය ස්වාධීන ශිෂ්‍ය ව්‍යාපෘතියකි. සැබෑ පෞද්ගලික තොරතුරු ඇතුළත් නොකරන්න.</p><p>இது ஒரு சுயாதீன மாணவர் முன்மாதிரி. உண்மையான தனிப்பட்ட தகவல்களை உள்ளிட வேண்டாம்.</p><div class="svc-card-actions"><a class="btn btn-primary" href="../../pages/authentication/signin.html">Project account sign in</a><a class="btn btn-outline" href="../../pages/portal/citizen.html">Open citizen workspace</a></div></div></div><button type="button" id="registryLoad" class="btn btn-primary" data-portal="../../pages/portal/citizen.html" disabled>Load prototype services</button><p id="registryStatus" role="status" aria-live="polite">Registry is not loaded. JavaScript and a verified project session are required.</p><div id="svcCatalogGrid" class="svc-catalog-grid"></div></div></section></main></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#092B55" />
+    <script src="../../scripts/core/prepaint.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=DM+Sans:wght@500;600;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" />
+    <meta name="description" content="Browse all Sri Lankan government services on Hari Maga — filter by category, online workflows, and physical office procedures." />
+    <title>All Government Services | Hari Maga</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+    <link rel="stylesheet" href="../../styles/main.css" />
+    <link rel="stylesheet" href="../../styles/pages/services.css" />
+    <script type="module" src="../../scripts/services/services-catalog.js"></script>
+</head>
+<body data-page="services" data-catalog-mode="all">
+    <div id="site-header"></div>
+
+    <main id="main-content" class="page-main">
+        <section class="svc-page-banner">
+            <div class="container">
+                <nav class="mb-4" aria-label="Breadcrumb">
+                    <a href="../../index.html" class="text-sm">Home</a>
+                    <span class="mx-2">/</span>
+                    <span class="text-sm" aria-current="page">All Services</span>
+                </nav>
+                <h1 data-i18n="services.pageTitle">All Government Services</h1>
+                <p data-i18n="services.pageSubtitle">Search and filter Sri Lankan public services across online application guides and physical office procedures.</p>
+                <div class="mt-4 flex flex-wrap gap-3">
+                    <a href="index.html?mode=remote" class="btn btn-sm hm-hero-btn-light">
+                        <i class="fa-solid fa-laptop" aria-hidden="true"></i>
+                        <span>Services from home</span>
+                    </a>
+                    <a href="physical/index.html" class="btn btn-sm hm-hero-btn-ghost">
+                        <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                        <span data-i18n="nav.physicalServices">Offices &amp; Map</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <div class="svc-toolbar" role="search" aria-label="Filter government services">
+                    <div class="form-group">
+                        <label for="svcSearchInput" class="sr-only">Search services</label>
+                        <input
+                            type="search"
+                            id="svcSearchInput"
+                            class="form-input"
+                            placeholder="Search services (e.g. Passport, NIC, Birth Certificate, Licence)..."
+                            data-i18n-placeholder="services.searchPlaceholder"
+                        />
+                    </div>
+                    <div class="form-group">
+                        <label for="svcCategoryFilter" class="sr-only">Category</label>
+                        <select id="svcCategoryFilter" class="form-select">
+                            <option value="all" data-i18n="services.allCategories">All Categories</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="svcModeFilter" class="sr-only">Delivery Mode</label>
+                        <select id="svcModeFilter" class="form-select">
+                            <option value="all" data-i18n="services.allModes">All Modes</option>
+                            <option value="remote">Remote services — online route available</option>
+                            <option value="online">Online preparation guides</option>
+                            <option value="physical" data-i18n="services.physicalOnly">Physical Offices</option>
+                        </select>
+                    </div>
+                    <button type="button" id="svcResetFilters" class="btn btn-outline btn-sm" data-i18n="common.clear">Clear</button>
+                </div>
+
+                <div class="flex justify-between items-center mb-4 flex-wrap gap-2">
+                    <p id="svcResultCount" class="text-sm text-muted">Loading services...</p>
+                    <span class="portal-pill is-neutral">
+                        <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+                        <span data-i18n="common.serviceNotice">Frontend Portal Interface • Live Government API Not Connected</span>
+                    </span>
+                </div>
+
+                <div id="svcCatalogGrid" class="svc-catalog-grid"></div>
+            </div>
+        </section>
+    </main>
+
+    <div id="site-footer"></div>
+</body>
+</html>

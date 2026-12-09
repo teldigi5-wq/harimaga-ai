@@ -1,3 +1,60 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Independent student prototype; no official government transactions."><title>Online prototype services | HARIMAGA AI</title><link rel="stylesheet" href="../../../styles/main.css"><link rel="stylesheet" href="../../../styles/pages/services.css"><script type="module" src="../../../scripts/services/services-catalog.js"></script></head>
-<body data-page="services"><main id="main-content" class="page-main"><section class="svc-page-banner"><div class="container"><nav aria-label="Breadcrumb"><a href="../../../index.html" style="color:inherit">Home</a> / <a href="../../../pages/services/index.html" style="color:inherit">Services</a></nav><h1>Online prototype services</h1><p>Discover backend-supported workflows. No official government application is submitted here.</p></div></section><section class="section"><div class="container"><div class="svc-card"><div class="svc-card-body"><h2>Independent educational prototype</h2><p>Not an official government website or transaction service. Use fictional data only. Service availability and requirements are unverified prototype guidance.</p><p>මෙය ස්වාධීන ශිෂ්‍ය ව්‍යාපෘතියකි. සැබෑ පෞද්ගලික තොරතුරු ඇතුළත් නොකරන්න.</p><p>இது ஒரு சுயாதீன மாணவர் முன்மாதிரி. உண்மையான தனிப்பட்ட தகவல்களை உள்ளிட வேண்டாம்.</p><div class="svc-card-actions"><a class="btn btn-primary" href="../../../pages/authentication/signin.html">Project account sign in</a><a class="btn btn-outline" href="../../../pages/portal/citizen.html">Open citizen workspace</a></div></div></div><button type="button" id="registryLoad" class="btn btn-primary" data-portal="../../../pages/portal/citizen.html" disabled>Load prototype services</button><p id="registryStatus" role="status" aria-live="polite">Registry is not loaded. JavaScript and a verified project session are required.</p><div id="svcCatalogGrid" class="svc-catalog-grid"></div></div></section></main></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#092B55" />
+    <script src="../../../scripts/core/prepaint.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=DM+Sans:wght@500;600;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" />
+    <meta name="description" content="Online Government Services — Multi-step application forms, eligibility requirements, document checklists, and digital signature preparation." />
+    <title>Online Services | Hari Maga</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+    <link rel="stylesheet" href="../../../styles/main.css" />
+    <link rel="stylesheet" href="../../../styles/pages/services.css" />
+    <script type="module" src="../../../scripts/services/services-catalog.js"></script>
+</head>
+<body data-page="services" data-catalog-mode="online">
+    <div id="site-header"></div>
+
+    <main id="main-content" class="page-main">
+        <section class="svc-page-banner">
+            <div class="container">
+                <nav class="mb-4" aria-label="Breadcrumb">
+                    <a href="../../../index.html" class="text-sm">Home</a> /
+                    <a href="../index.html" class="text-sm">All Services</a> /
+                    <span class="text-sm" aria-current="page">Online Services</span>
+                </nav>
+                <h1 data-i18n="nav.onlineServices">Online Services</h1>
+                <p>Explore multi-step digital application forms, eligibility requirements, document attachments, and application preview workflows.</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <div class="svc-toolbar">
+                    <div class="form-group">
+                        <label for="svcSearchInput" class="sr-only">Search online services</label>
+                        <input type="search" id="svcSearchInput" class="form-input" placeholder="Search online services..." />
+                    </div>
+                    <div class="form-group">
+                        <label for="svcCategoryFilter" class="sr-only">Category</label>
+                        <select id="svcCategoryFilter" class="form-select">
+                            <option value="all">All Categories</option>
+                        </select>
+                    </div>
+                    <input type="hidden" id="svcModeFilter" value="online" />
+                    <button type="button" id="svcResetFilters" class="btn btn-outline btn-sm">Clear</button>
+                </div>
+
+                <p id="svcResultCount" class="text-sm text-muted mb-4">Loading online services...</p>
+                <div id="svcCatalogGrid" class="svc-catalog-grid"></div>
+            </div>
+        </section>
+    </main>
+
+    <div id="site-footer"></div>
+</body>
+</html>

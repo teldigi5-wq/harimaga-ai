@@ -14,6 +14,15 @@ import { initNotifications } from "../components/notifications.js";
 
 let bootPromise = null;
 
+function waitForDomReady() {
+    if (document.readyState !== "loading") {
+        return Promise.resolve();
+    }
+    return new Promise((resolve) => {
+        document.addEventListener("DOMContentLoaded", resolve, { once: true });
+    });
+}
+
 /**
  * Initializes shared design system state, injected header/footer/panels,
  * theme, accessibility, notifications, and multilingual translations.
@@ -23,6 +32,7 @@ export function bootPlatform() {
     if (bootPromise) return bootPromise;
 
     bootPromise = (async () => {
+        await waitForDomReady();
         initTheme();
 
         try {
@@ -45,10 +55,4 @@ export function bootPlatform() {
     return bootPromise;
 }
 
-if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", () => {
-        bootPlatform();
-    });
-} else {
-    bootPlatform();
-}
+bootPlatform();

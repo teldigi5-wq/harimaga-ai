@@ -38,8 +38,45 @@ const birthCopy = step(
   "guidance", "Confirm how to obtain a certified birth record."
 );
 
+const trade = step(
+  "trade_licence_service", "preparation_guidance", "guidance",
+  "Check the relevant council's trade licence and inspection " +
+  "requirements; Colombo is an example."
+);
+
+const business = step(
+  "business_name_registration_service", "preparation_guidance", "guidance",
+  "Confirm business name registration and the correct order " +
+  "with your province and Divisional Secretariat."
+);
+
+const tax = step(
+  "tax_registration_service", "tin_guidance", "guidance",
+  "Check taxpayer registration and any relevant tax obligations " +
+  "with Inland Revenue."
+);
+
+const income = step(
+  "income_certificate_service", "preparation_guidance", "guidance",
+  "If the assistance programme requires income evidence, ask " +
+  "your Divisional Secretariat how to prepare it."
+);
+
+const education = step(
+  "educational_assistance_service", "preparation_guidance", "guidance",
+  "Check the relevant education assistance programme and its " +
+  "eligibility; no award is guaranteed."
+);
+
 const catalog = Object.freeze({
   passport_new: passportSteps,
+  passport_after_both_records_missing: Object.freeze([
+    birthCopy, nicReplacement, ...passportSteps,
+  ]),
+  small_business_preparation: Object.freeze([trade, business, tax]),
+  education_assistance_preparation: Object.freeze([
+    education, income, birthCopy,
+  ]),
   passport_after_nic_loss: Object.freeze([
     nicReplacement, ...passportSteps,
   ]),

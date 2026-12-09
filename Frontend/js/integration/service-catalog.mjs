@@ -52,6 +52,7 @@ function service(entry) {
     return {id: entry.serviceId, title: english(entry.title), description: english(entry.description),
         disclaimer: english(entry.disclaimer), version: entry.configurationVersion, available: entry.availability === "prototype_available"};
 }
+export function validateServiceList(result) { return unique(result?.services, "serviceId").map(service); }
 function category(entry) {
     check(ids(entry?.categoryId));
     return {id: entry.categoryId, title: english(entry.title), description: english(entry.description)};

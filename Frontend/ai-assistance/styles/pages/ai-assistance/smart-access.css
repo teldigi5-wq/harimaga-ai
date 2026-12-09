@@ -1,0 +1,67 @@
+/* ==========================================================
+   HARI MAGA AI
+   SMART ACCESS HUB ITEMS
+   ========================================================== */
+
+.smart-saved-list,
+.smart-shortcuts-list {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.smart-item-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 9px 10px;
+    border-radius: var(--radius-sm);
+    background: var(--color-bg-secondary);
+    border: 1px solid var(--color-border);
+    font-size: var(--font-size-xs);
+    color: var(--color-text-primary);
+}
+
+.smart-item-card__btn {
+    flex: 1;
+    min-width: 0;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.smart-item-card__btn strong {
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.smart-item-card__btn small {
+    color: var(--color-text-muted);
+    font-size: 0.72rem;
+}
+
+.smart-shortcut-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+    padding: 8px 10px;
+    border-radius: var(--radius-sm);
+    background: var(--color-bg-secondary);
+    border: 1px solid var(--color-border);
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-xs);
+    text-align: left;
+}
+
+.smart-shortcut-btn:hover {
+    color: var(--color-text-primary);
+    border-color: var(--color-border-light);
+    background: var(--color-surface-hover);
+}

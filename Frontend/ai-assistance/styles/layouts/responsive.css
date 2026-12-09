@@ -1,0 +1,191 @@
+/* ==========================================================
+   HARI MAGA AI
+   UNIFIED RESPONSIVE LAYOUT SYSTEM
+   Breakpoints: 1200px (Smart Access drawer), 1024px (Sidebar drawer),
+                768px (Tablet/Mobile), 480px (Small Mobile)
+   ========================================================== */
+
+/* <= 1200px: Smart Access converts to slide-over drawer */
+@media (max-width: 1200px) {
+    .main-content-grid,
+    body.context-collapsed .main-content-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .context-panel,
+    body.context-collapsed .context-panel {
+        position: fixed;
+        top: 0;
+        right: 0;
+        width: min(350px, 92vw);
+        height: 100vh;
+        height: 100dvh;
+        z-index: var(--z-modal);
+        background: var(--color-bg-secondary);
+        border-left: 1px solid var(--color-border-light);
+        box-shadow: var(--shadow-lg);
+        padding: 18px 16px;
+        transform: translateX(100%);
+        visibility: hidden;
+        transition: transform var(--transition-normal), visibility var(--transition-normal);
+    }
+
+    body.context-open .context-panel {
+        transform: translateX(0);
+        visibility: visible;
+    }
+
+    .context-close {
+        display: inline-flex;
+    }
+
+    body.context-open::after {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.62);
+        z-index: calc(var(--z-modal) - 1);
+    }
+}
+
+/* <= 1024px: Sidebar converts to slide-over drawer */
+@media (max-width: 1024px) {
+    .sidebar,
+    body.sidebar-collapsed .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: min(292px, 86vw);
+        min-width: 0;
+        height: 100vh;
+        height: 100dvh;
+        z-index: var(--z-modal);
+        transform: translateX(-100%);
+        visibility: hidden;
+        box-shadow: var(--shadow-lg);
+        transition: transform var(--transition-normal), visibility var(--transition-normal);
+    }
+
+    body.sidebar-open .sidebar {
+        transform: translateX(0);
+        visibility: visible;
+    }
+
+    .sidebar-collapse-desktop,
+    .sidebar-desktop-expand,
+    body.sidebar-collapsed .sidebar-desktop-expand {
+        display: none;
+    }
+
+    .sidebar-close,
+    .menu-toggle {
+        display: inline-flex;
+    }
+
+    .sidebar-overlay {
+        position: fixed;
+        inset: 0;
+        display: block;
+        background: rgba(0, 0, 0, 0.65);
+        opacity: 0;
+        visibility: hidden;
+        z-index: calc(var(--z-modal) - 1);
+        transition: opacity var(--transition-normal), visibility var(--transition-normal);
+    }
+
+    body.sidebar-open .sidebar-overlay {
+        opacity: 1;
+        visibility: visible;
+    }
+}
+
+/* <= 768px: Mobile Layout Adjustments */
+@media (max-width: 768px) {
+    .main-header {
+        height: 56px;
+        min-height: 56px;
+        padding: 0 12px;
+    }
+
+    .page-title__badge {
+        display: none;
+    }
+
+    .chat-panel-content {
+        padding: 16px 14px 12px;
+    }
+
+    .message-composer {
+        padding: 8px 12px max(12px, env(safe-area-inset-bottom));
+    }
+
+    .message-row {
+        gap: 10px;
+    }
+
+    .message-avatar {
+        width: 30px;
+        height: 30px;
+        font-size: 0.72rem;
+    }
+
+    .message-row--user .message-bubble {
+        max-width: 90%;
+    }
+
+    .history-row-actions {
+        opacity: 1;
+    }
+
+    .scroll-to-bottom-btn {
+        bottom: 118px;
+    }
+}
+
+/* <= 480px: Small Mobile (320px–480px) */
+@media (max-width: 480px) {
+    .connection-status {
+        display: none;
+    }
+
+    .header-left,
+    .header-right {
+        gap: 4px;
+    }
+
+    .icon-button {
+        width: 34px;
+        height: 34px;
+    }
+
+    .composer-inner {
+        padding: 6px 8px;
+        gap: 4px;
+    }
+
+    .composer-tools .icon-button,
+    .composer-actions-right .icon-button,
+    .voice-mode-trigger,
+    .send-button {
+        width: 34px;
+        height: 34px;
+    }
+
+    .composer-disclaimer {
+        font-size: 0.72rem;
+    }
+
+    .composer-char-count {
+        display: none;
+    }
+
+    .modal-backdrop {
+        padding: 10px;
+        align-items: flex-end;
+    }
+
+    .modal-dialog {
+        max-height: 90dvh;
+        border-radius: var(--radius-lg);
+    }
+}

@@ -6,6 +6,7 @@ const {ENDPOINTS:CITIZEN}=require("./hostedPublicCitizenGateway.cjs");
 const {ENDPOINTS:STAFF}=require("./hostedPrivilegedStaffGateway.cjs");
 const {AI_PATH,MAX_AI_BODY_BYTES,isHostedAiEnabled}=require("./hostedLifePathRoute.cjs");
 const {MAX_REQUEST_BYTES,MAX_RESPONSE_BYTES}=require("./hostedGateway.cjs");
+const {readAppCheckToken,verifyHostedAppCheck,requiresLimitedUseToken}=require("./hostedAppCheck.cjs");
 const PROJECT="harimaga-ai-2026";
 const MAX_IN_FLIGHT=4;
 const BODY_DEADLINE_MS=5000;
@@ -31,11 +32,13 @@ function route(request,c,aiEnabled){
   if(!/^application\/json(?:;\s*charset=utf-8)?$/i.test(request.headers.get("content-type")??"")||request.headers.has("content-encoding"))throw fault(400);
   const authorization=request.headers.get("authorization")??"";
   if(authorization.length>16384||!/^Bearer [A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/i.test(authorization))throw fault(401);
+  const appCheckToken=readAppCheckToken(request.headers);
+  if(appCheckToken===null)throw fault(403);
   const maxBytes=u.pathname===AI_PATH?MAX_AI_BODY_BYTES:MAX_REQUEST_BYTES;
   const length=request.headers.get("content-length");
   if(length!==null){if(!/^\d{1,9}$/.test(length))throw fault(400);if(Number(length)>maxBytes)throw fault(413);}
   if(!request.body||request.bodyUsed||request.signal.aborted)throw fault(400);
-  return {authorization,length,maxBytes};
+  return {authorization,appCheckToken,length,maxBytes};
 }
 async function boundedBody(request,length,deadline,maxBytes){
   const reader=request.body.getReader();let timer,abort,completed=false;
@@ -67,8 +70,8 @@ async function boundedBody(request,length,deadline,maxBytes){
     try{reader.releaseLock();}catch{/* pending read was cancelled */}
   }
 }
-function createHostedHttpEntry({configuration,enabled,initialize,clock=Date.now,maxInFlight=MAX_IN_FLIGHT,bodyDeadlineMs=BODY_DEADLINE_MS,aiEnabled=()=>false}){
-  if(![configuration,enabled,initialize,clock,aiEnabled].every(f=>typeof f==="function")||!Number.isSafeInteger(maxInFlight)||maxInFlight<1||maxInFlight>MAX_IN_FLIGHT||!Number.isSafeInteger(bodyDeadlineMs)||bodyDeadlineMs<1||bodyDeadlineMs>BODY_DEADLINE_MS)throw new TypeError("Invalid HTTP entry configuration");
+function createHostedHttpEntry({configuration,enabled,initialize,verifyAppCheck,clock=Date.now,maxInFlight=MAX_IN_FLIGHT,bodyDeadlineMs=BODY_DEADLINE_MS,aiEnabled=()=>false}){
+  if(![configuration,enabled,initialize,verifyAppCheck,clock,aiEnabled].every(f=>typeof f==="function")||!Number.isSafeInteger(maxInFlight)||maxInFlight<1||maxInFlight>MAX_IN_FLIGHT||!Number.isSafeInteger(bodyDeadlineMs)||bodyDeadlineMs<1||bodyDeadlineMs>BODY_DEADLINE_MS)throw new TypeError("Invalid HTTP entry configuration");
   let active=0,initialization=null,pinned=null;
   const current=()=>{if(enabled()!==true)throw fault(503);return validConfig(configuration(),clock);};
   const check=c=>{if(!same(c,current()))throw fault(503);};
@@ -80,12 +83,14 @@ function createHostedHttpEntry({configuration,enabled,initialize,clock=Date.now,
   return async function handle(request){
     let slot=false;
     try{
-      const c=current(),{authorization,length,maxBytes}=route(request,c,aiEnabled);
+      const c=current(),{authorization,appCheckToken,length,maxBytes}=route(request,c,aiEnabled);
       if(active>=maxInFlight)throw fault(429);
       active++;slot=true;
       const bytes=await boundedBody(request,length,bodyDeadlineMs,maxBytes);
       check(c);if(request.signal.aborted)throw fault(400);
       const dispatch=await runtime(c);check(c);if(request.signal.aborted)throw fault(400);
+      if(await verifyAppCheck(appCheckToken,requiresLimitedUseToken(new URL(request.url).pathname))!==true)throw fault(403);
+      check(c);if(request.signal.aborted)throw fault(400);
       // Reconstruct only validated transport fields. Never forward cookies,
       // forwarding headers, injected identity headers or untrusted host values.
       const forwarded=new Request(request.url,{method:"POST",headers:{origin:c.origin,authorization,"content-type":"application/json; charset=utf-8","content-length":String(bytes.length)},body:bytes});
@@ -122,7 +127,7 @@ function parseCredential(raw){
 }
 function createProductionHttpEntry(){
   const enabled=()=>process.env.HARIMAGA_HOSTED_PUBLIC_ACCESS==="true";
-  return createHostedHttpEntry({enabled,aiEnabled:()=>isHostedAiEnabled(process.env),configuration(){
+  return createHostedHttpEntry({enabled,verifyAppCheck:(token,consume)=>verifyHostedAppCheck(token,(t,options)=>require("firebase-admin/app-check").getAppCheck().verifyToken(t,options),Date.now,consume),aiEnabled:()=>isHostedAiEnabled(process.env),configuration(){
     const {resolveHostedConfiguration}=require("../lib/security/hostedCompetition.js");
     return {...resolveHostedConfiguration(process.env),deploymentFingerprint:deploymentSettings(process.env).deploymentFingerprint};
   },initialize(c){

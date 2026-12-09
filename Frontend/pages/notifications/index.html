@@ -1,17 +1,129 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Independent student prototype; no official government transactions."><title>Milestone notifications | HARIMAGA AI</title><link rel="stylesheet" href="../../styles/main.css"><link rel="stylesheet" href="../../styles/layouts/dashboard.css"><script type="module" src="../../scripts/pages/notifications.js"></script></head>
-<body data-page="notifications"><main id="main-content" class="container dash-shell"><aside class="dash-sidebar"><a href="../../index.html">HARIMAGA AI — Home</a><nav class="dash-nav" aria-label="Citizen navigation"><a class="dash-nav-btn" href="../dashboard/index.html">Citizen dashboard</a><a class="dash-nav-btn" href="../services/index.html">Service discovery</a><a class="dash-nav-btn" href="../applications/index.html">Applications</a><a class="dash-nav-btn" href="../appointments/index.html">Appointments</a><a class="dash-nav-btn" href="../portal/citizen.html">Citizen workspace</a></nav><button class="btn btn-outline" id="portalSignOut" type="button" disabled>Sign out</button></aside><div class="dash-main"><header class="dash-hero-bar"><div><h1>Milestone notifications</h1><p>Load server-confirmed internal application milestones in your selected language.</p></div></header><section class="dash-panel"><h2>Independent student prototype</h2><p>Not an official government website or transaction service. Fictional records only. Do not enter real personal information.</p><p lang="si">මෙය ස්වාධීන ශිෂ්‍ය ව්‍යාපෘතියකි. සැබෑ පෞද්ගලික තොරතුරු ඇතුළත් නොකරන්න.</p><p lang="ta">இது ஒரு சுயாதீன மாணவர் முன்மாதிரி. உண்மையான தனிப்பட்ட தகவல்களை உள்ளிட வேண்டாம்.</p><p id="portalStatus" role="status" aria-live="polite">Checking your project session. Controls remain locked until verified.</p><a id="portalLogin" class="btn btn-primary" href="../authentication/signin.html">Return to project account sign-in</a></section><section id="portalContent" data-role="citizen" hidden><article class="dash-panel">
-<h2 class="dash-panel-title">Application tracking and notifications</h2>
-<p>Read-only internal prototype history. No official approval, unread counters, SMS, email or push notifications.</p>
-<button class="btn btn-primary btn-sm" disabled="" id="trackingLoad" style="margin-block:0.35rem;white-space:normal;" type="button">Load my applications</button>
-<button class="btn btn-primary btn-sm" disabled="" id="trackingNext" style="margin-block:0.35rem;white-space:normal;" type="button">Next page</button>
-<label for="trackingSelect" style="display:block;margin-top:0.75rem;overflow-wrap:anywhere;">Application</label>
-<select class="form-input" disabled="" id="trackingSelect"></select>
-<button class="btn btn-primary btn-sm" disabled="" id="trackingDetail" style="margin-block:0.35rem;white-space:normal;" type="button">View application status</button>
-<p aria-live="polite" id="trackingStatus" role="status" style="white-space:pre-wrap;overflow-wrap:anywhere;margin-block:0.75rem;">Load applications after signing in.</p>
-<p aria-live="polite" id="trackingResult" role="status" style="white-space:pre-wrap;overflow-wrap:anywhere;margin-block:0.75rem;"></p>
-<label for="trackingLanguage" style="display:block;margin-top:0.75rem;overflow-wrap:anywhere;">Notification language</label>
-<select class="form-input" disabled="" id="trackingLanguage"><option value="en">English</option><option value="si">සිංහල</option><option value="ta">தமிழ்</option></select>
-<button class="btn btn-primary btn-sm" disabled="" id="trackingNotify" style="margin-block:0.35rem;white-space:normal;" type="button">Load milestone notifications</button>
-<p aria-live="polite" id="trackingNotices" role="status" style="white-space:pre-wrap;overflow-wrap:anywhere;margin-block:0.75rem;"></p>
-</article><section class="dash-panel"><h2>Prepare a new application</h2><p>Use the citizen workspace for synthetic passport document readiness and internal submission. Resubmission, withdrawal, appeals, official letters and receipts are not connected.</p><a class="btn btn-outline" href="../portal/citizen.html">Open citizen workspace</a></section></section></div></main></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#092B55" />
+    <script src="../../scripts/core/prepaint.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=DM+Sans:wght@500;600;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" />
+    <meta name="description" content="Hari Maga Smart Notification & Alert Center — Manage application updates, payment notifications, appointment reminders, expiry alerts, and channel preferences." />
+    <title>Notification &amp; Alert Center | Hari Maga</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+    <link rel="stylesheet" href="../../styles/main.css" />
+    <link rel="stylesheet" href="../../styles/layouts/dashboard.css" />
+    <script type="module" src="../../scripts/pages/notifications.js"></script>
+</head>
+<body data-page="notifications">
+    <div id="site-header"></div>
+
+    <main id="main-content" class="page-main">
+        <div class="container dash-shell">
+            <aside class="dash-sidebar" aria-label="Notification Center Navigation">
+                <div class="portal-pill is-neutral">
+                    <i class="fa-regular fa-bell" aria-hidden="true"></i>
+                    <span>Notification Feed Offline</span>
+                </div>
+                <nav class="dash-nav">
+                    <button type="button" class="dash-nav-btn is-active" data-notif-tab="inbox"><span class="dash-nav-label"><i class="fa-solid fa-inbox" aria-hidden="true"></i> Inbox &amp; Categories</span></button>
+                    <button type="button" class="dash-nav-btn" data-notif-tab="history"><span class="dash-nav-label"><i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i> Notification History</span></button>
+                    <button type="button" class="dash-nav-btn" data-notif-tab="preferences"><span class="dash-nav-label"><i class="fa-solid fa-sliders" aria-hidden="true"></i> Channel Preferences</span></button>
+                </nav>
+            </aside>
+
+            <div class="dash-main">
+                <header class="dash-hero-bar">
+                    <div>
+                        <h1>Smart Notification &amp; Alert Center</h1>
+                        <p>Manage notifications across 7 citizen categories and 4 delivery channels (Email, SMS, Push, In-App).</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button type="button" id="ncMarkAllBtn" class="btn btn-sm hm-hero-btn-light" disabled>Mark All as Read</button>
+                        <button type="button" id="ncClearAllBtn" class="btn btn-sm hm-hero-btn-ghost" disabled>Delete All</button>
+                    </div>
+                </header>
+
+                <!-- INBOX & 7 CATEGORIES -->
+                <section id="ncPanel-inbox" class="dash-panel">
+                    <div class="dash-panel-header">
+                        <h2 class="dash-panel-title"><i class="fa-regular fa-bell" aria-hidden="true"></i> Notification Categories</h2>
+                        <span id="ncCountBadge" class="unverified-pill">Not loaded</span>
+                    </div>
+
+                    <div id="ncCategoryTabs" class="wallet-filter-tabs" role="tablist" aria-label="Notification Categories">
+                        <button type="button" class="wallet-tab-btn is-active" data-nc-cat="all">All</button>
+                        <button type="button" class="wallet-tab-btn" data-nc-cat="applications">Application Updates</button>
+                        <button type="button" class="wallet-tab-btn" data-nc-cat="payments">Payment Notifications</button>
+                        <button type="button" class="wallet-tab-btn" data-nc-cat="appointments">Appointment Reminders</button>
+                        <button type="button" class="wallet-tab-btn" data-nc-cat="expiry">Document Expiry Alerts</button>
+                        <button type="button" class="wallet-tab-btn" data-nc-cat="announcements">Government Announcements</button>
+                        <button type="button" class="wallet-tab-btn" data-nc-cat="security">Security Alerts</button>
+                        <button type="button" class="wallet-tab-btn" data-nc-cat="service-updates">Service Updates</button>
+                    </div>
+
+                    <div id="ncListContainer" class="empty-state">
+                        <div class="empty-state-icon"><i class="fa-regular fa-bell-slash" aria-hidden="true"></i></div>
+                        <h3>No Notifications in Selected Category</h3>
+                        <p>Live notifications will appear once connected to the citizen notification and messaging gateway.</p>
+                    </div>
+                </section>
+
+                <!-- HISTORY -->
+                <section id="ncPanel-history" class="dash-panel" hidden>
+                    <div class="dash-panel-header">
+                        <h2 class="dash-panel-title"><i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i> Notification History</h2>
+                    </div>
+                    <div class="dash-table-wrap">
+                        <table class="dash-table">
+                            <thead>
+                                <tr>
+                                    <th>Date &amp; Time</th>
+                                    <th>Category</th>
+                                    <th>Subject</th>
+                                    <th>Channels</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td colspan="5" class="text-center text-muted">No historical notifications recorded.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- CHANNEL PREFERENCES (4 CHANNELS) -->
+                <section id="ncPanel-preferences" class="dash-panel" hidden>
+                    <div class="dash-panel-header">
+                        <div>
+                            <h2 class="dash-panel-title"><i class="fa-solid fa-sliders" aria-hidden="true"></i> Notification Channel Preferences</h2>
+                            <p class="text-xs text-muted">Configure Email, SMS, Push Notifications, and In-App UI preferences.</p>
+                        </div>
+                        <button type="button" id="ncResetPrefsBtn" class="btn btn-outline btn-sm">Reset Defaults</button>
+                    </div>
+
+                    <div class="dash-table-wrap">
+                        <table class="dash-table">
+                            <thead>
+                                <tr>
+                                    <th>Category</th>
+                                    <th>Email</th>
+                                    <th>SMS</th>
+                                    <th>Push Notifications</th>
+                                    <th>In-App</th>
+                                </tr>
+                            </thead>
+                            <tbody id="ncPrefsTableBody"></tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <div id="site-footer"></div>
+</body>
+</html>

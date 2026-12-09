@@ -6,6 +6,7 @@ on:
     branches:
       - main
       - 'feature/**'
+      - 'integration/**'
 
   pull_request:
     branches:
@@ -38,6 +39,9 @@ jobs:
           cache: npm
           cache-dependency-path: Backend/functions/package-lock.json
 
+      - name: Verify tracked repository credential boundaries
+        run: node --test scripts/repository-guard.test.cjs && node scripts/repository-guard.cjs
+
       - name: Configure Java
         uses: actions/setup-java@v5
         with:
@@ -67,21 +71,50 @@ jobs:
         working-directory: Backend/functions
         run: npm audit
 
-      - name: Run Firebase security and API tests
-        working-directory: Backend
+      - name: Check frontend JavaScript syntax
+        shell: bash
         run: |
-          umask 077
-          private_dir="$(node -e 'const fs=require("node:fs");const path=require("node:path");const os=require("node:os");const crypto=require("node:crypto");const dir=path.join(fs.realpathSync(os.tmpdir()),"harimaga-private-"+crypto.randomBytes(16).toString("hex"));fs.mkdirSync(dir,{mode:0o700});process.stdout.write(dir);')"
-          export HARIMAGA_PRIVATE_STORAGE_DIR="$private_dir"
-          test -d "$private_dir"
-          test "$(stat -c %a "$private_dir")" = 700
-          firebase emulators:exec \
-            --project demo-harimaga-ai \
-            --only auth,firestore,functions,storage \
-            "npm --prefix functions run test:ci"
-          rm -f -- \
-            "$private_dir/documents.sqlite" \
-            "$private_dir/documents.sqlite-journal" \
-            "$private_dir/documents.sqlite-wal" \
-            "$private_dir/documents.sqlite-shm"
-          rmdir -- "$private_dir"
+          set -euo pipefail
+          find Frontend/scripts Frontend/js/integration -type f \( -name '*.js' -o -name '*.mjs' \) -print0 | while IFS= read -r -d '' file; do
+            node --input-type=module --check < "$file"
+          done
+
+      - name: Verify hosted App Check and gateway boundaries (offline)
+        working-directory: Backend/functions
+        run: node --test tests/hosted-app-check.test.cjs tests/hosted-gateway-adapter.test.cjs
+
+      - name: Verify hosted browser attestation and configuration (offline)
+        run: node --test Frontend/tests/hosted-app-check.test.mjs scripts/hosted-public-config.test.cjs
+
+      - name: Verify isolated hosted application build (offline)
+        run: node --test scripts/build-hosted-review.test.cjs
+
+      - name: Verify remote request state machine (offline)
+        working-directory: Backend/functions
+        run: node --test tests/remote-request.test.cjs tests/voice-model.test.cjs
+
+      - name: Verify queue HTTP transport deadlines (offline)
+        working-directory: Backend/functions
+        run: node --test tests/queue-http.test.cjs
+
+      - name: Verify isolated emulator runner (offline)
+        run: node --test scripts/ci-emulator-suite.test.cjs
+
+      - name: Run Firebase security and API tests - foundation
+        timeout-minutes: 8
+        run: bash scripts/ci-emulator-suite.sh foundation
+
+      - name: Run Firebase security and API tests - applications and queues
+        timeout-minutes: 8
+        run: bash scripts/ci-emulator-suite.sh applications
+
+      - name: Run Firebase security and API tests - review, tracking and SDK
+        timeout-minutes: 8
+        run: bash scripts/ci-emulator-suite.sh remaining
+
+      - name: Verify browser interception lifecycle (offline)
+        run: node --test scripts/original-browser-support.test.cjs
+
+      - name: Verify integrated original frontend in fresh browser and emulators
+        timeout-minutes: 8
+        run: bash scripts/ci-emulator-suite.sh browser

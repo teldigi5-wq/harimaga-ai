@@ -4,6 +4,8 @@ const {test, before, after} = require("node:test");
 const assert = require("node:assert/strict");
 const {randomUUID} = require("node:crypto");
 const {setTimeout: delay} = require("node:timers/promises");
+const {postJson} = require("./helpers/queue-http.cjs");
+let requestSequence = 0;
 
 const PROJECT = "demo-harimaga-ai";
 
@@ -106,28 +108,17 @@ before(async () => {
 });
 
 const signIn = async user => {
-  const response = await fetch(
-    "http://127.0.0.1:9099/" +
-    "identitytoolkit.googleapis.com/v1/" +
+  const label = "auth-" + (++requestSequence);
+  console.log("QUEUE_TEST_BEGIN " + label);
+  const response = await postJson(
+    "http://127.0.0.1:9099/identitytoolkit.googleapis.com/v1/" +
     "accounts:signInWithPassword?key=demo-key",
-    {
-      method: "POST",
-      redirect: "error",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({
-        email: user.email,
-        password: user.password,
-        returnSecureToken: true
-      }),
-      signal: AbortSignal.timeout(10000)
-    }
+    {email: user.email, password: user.password, returnSecureToken: true},
+    {"Content-Type": "application/json"}, label, 10000
   );
-
-  assert.equal(response.ok, true);
-
-  const result = await response.json();
+  console.log("QUEUE_TEST_END " + label + " HTTP " + response.status);
+  assert.equal(response.status, 200);
+  const result = response.body;
 
   assert.equal(result.localId, user.uid);
   assert.equal(typeof result.idToken, "string");
@@ -206,24 +197,15 @@ const call = async (endpoint, user, data) => {
     "/asia-south1/" +
     endpoint;
 
-  const response = await fetch(url, {
-    method: "POST",
-    redirect: "error",
-    headers,
-    body: JSON.stringify({
-      data: ["uploadDocument", "replaceDocument"].includes(endpoint) &&
-        !Object.hasOwn(data, "idempotencyKey") ?
-        {...data, idempotencyKey: randomUUID()} :
-        data
-    }),
-    signal: AbortSignal.timeout(60000)
-  });
-
-  return {
-    status: response.status,
-    cacheControl: response.headers.get("cache-control"),
-    body: await response.json()
-  };
+  const label = endpoint + "-" + (++requestSequence);
+  console.log("QUEUE_TEST_BEGIN " + label);
+  const response = await postJson(url, {
+    data: ["uploadDocument", "replaceDocument"].includes(endpoint) &&
+      !Object.hasOwn(data, "idempotencyKey") ?
+      {...data, idempotencyKey: randomUUID()} : data
+  }, headers, label);
+  console.log("QUEUE_TEST_END " + label + " HTTP " + response.status);
+  return response;
 };
 
 const success = response => {
@@ -287,6 +269,7 @@ const upload = async user => {
 };
 
 after(async () => {
+  console.log("QUEUE_TEST_BEGIN cleanup");
   try {
     const reservationIds = new Set();
 
@@ -409,8 +392,9 @@ after(async () => {
     }
   } finally {
     await deleteApp(app);
+    console.log("QUEUE_TEST_END cleanup");
   }
-});
+}, {timeout: 120000});
 
 
 
@@ -532,6 +516,7 @@ test("queue HTTP authorization and clock-injected transaction acceptance",
     const withSdk = async (user, operation) => {
       const client = integration.createHarimagaClient({appSdk, authSdk, functionsSdk,
         origin: "http://127.0.0.1:8000"});
+      console.log("QUEUE_TEST_BEGIN sdk-" + (++requestSequence));
       try {
         const session = await client.signIn(user.email, user.password);
         assert.equal(session.uid, user.uid);
@@ -541,6 +526,7 @@ test("queue HTTP authorization and clock-injected transaction acceptance",
         finally {
           const instance = appSdk.getApps().find(item => item.name === "harimaga-local-integration");
           if (instance) await appSdk.deleteApp(instance);
+          console.log("QUEUE_TEST_END sdk");
         }
       }
     };
@@ -640,7 +626,9 @@ test("queue HTTP authorization and clock-injected transaction acceptance",
     assert.equal(open.revision, 0);
     assert.equal((await view(b)).ticketsAhead, 1);
     await assert.rejects(next(otherOfficer, 0), {code: "permission-denied"});
+    console.log("QUEUE_TEST_BEGIN concurrent-advance");
     const races = await Promise.allSettled([next(officer, 0), next(officer, 0)]);
+    console.log("QUEUE_TEST_END concurrent-advance");
     assert.equal(races.filter(r => r.status === "fulfilled").length, 1);
     const rejected = races.find(r => r.status === "rejected");
     assert.equal(rejected.reason.code, "failed-precondition");
@@ -662,6 +650,7 @@ test("queue HTTP authorization and clock-injected transaction acceptance",
     // Verify the new queue collection remains denied to all client roles.
     const {initializeTestEnvironment, assertFails} = require("@firebase/rules-unit-testing");
     const {doc, getDoc, getDocs, setDoc, updateDoc, deleteDoc} = require("firebase/firestore");
+    console.log("QUEUE_TEST_BEGIN direct-rules");
     const environment = await initializeTestEnvironment({projectId: PROJECT,
       firestore: {host: "127.0.0.1", port: 8080}});
     const queueBefore = (await queueRef.get()).data();
@@ -682,6 +671,7 @@ test("queue HTTP authorization and clock-injected transaction acceptance",
       await environment.cleanup();
     }
     assert.deepEqual((await queueRef.get()).data(), queueBefore);
+    console.log("QUEUE_TEST_END direct-rules");
     console.log("PASS: 25 direct queue access checks denied.");
     await auth.updateUser(officer.uid, {disabled: true});
     try {

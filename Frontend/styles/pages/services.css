@@ -96,7 +96,7 @@
 
 .svc-pill.is-popular {
     background-color: var(--hm-gold-light);
-    color: #8A5A00;
+    color: var(--hm-gold-text);
 }
 
 .svc-card-body h3 {
@@ -259,4 +259,24 @@
     .hm-leaflet-map {
         height: 300px;
     }
+}
+
+/* Scoped usability improvements: preserve the existing palette and card layout. */
+.svc-toolbar > *, .svc-card-body, .svc-card-meta > *, .svc-card-actions > *, .service-detail-grid > *, .service-hero-grid > * { min-width: 0; }
+.svc-card-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.svc-card-actions > :only-child { grid-column: 1 / -1; }
+.svc-card-actions .btn, #onlineWorkflowPanel .btn { white-space: normal; overflow-wrap: anywhere; min-height: 44px; }
+.svc-card-meta { flex-wrap: wrap; }
+.svc-card-body h3, .svc-card-meta, .service-meta-item, #onlineWorkflowPanel { overflow-wrap: anywhere; }
+.svc-guide-check { display: flex; align-items: center; gap: .75rem; min-height: 48px; padding: .65rem .75rem; margin-bottom: .5rem; border: 1px solid var(--hm-border); border-radius: var(--radius-md); cursor: pointer; }
+.svc-guide-check input { flex: 0 0 24px; width: 24px; height: 24px; accent-color: var(--hm-blue); }
+.svc-guide-check span { min-width: 0; }
+.svc-guide-check:focus-within { outline: var(--focus-outline); outline-offset: 2px; }
+.svc-guide-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+.svc-guide-actions > * { max-width: 100%; }
+#onlineWorkflowPanel { scroll-margin-top: calc(var(--header-height) + 1rem); }
+@media (max-width: 640px) {
+    .svc-card-actions { grid-template-columns: minmax(0, 1fr); }
+    .svc-guide-actions > * { width: 100%; }
+    #onlineWorkflowPanel { scroll-margin-top: calc(var(--header-height-mobile) + 1rem); }
 }

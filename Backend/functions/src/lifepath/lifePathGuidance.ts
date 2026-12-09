@@ -4,15 +4,41 @@ import {HttpsError} from "firebase-functions/v2/https";
 const source = (
   authority: string,
   url: string,
-  reviewStatus: "page_reviewed" | "indexed_only"
+  reviewStatus: "page_reviewed" | "indexed_only",
+  checkedOn = "2026-11-28"
 ) => Object.freeze({
-  authority, url, reviewStatus, checkedOn: "2026-11-28",
+  authority, url, reviewStatus, checkedOn,
   statutoryRequirementsVerified: false as const,
 });
 
 type OfficialSource = ReturnType<typeof source>;
 
 const sources = Object.freeze({
+  trade: source(
+    "Colombo Municipal Council (local example)",
+    "https://www.colombo.mc.gov.lk/obtain-trade-license.php",
+    "indexed_only", "2026-12-07"
+  ),
+  business: source(
+    "Central Province business registration (provincial example)",
+    "https://tourism.cp.gov.lk/en/tourism-business-registration",
+    "indexed_only", "2026-12-07"
+  ),
+  tax: source(
+    "Inland Revenue Department",
+    "https://www.ird.gov.lk/en/eservices/sitepages/registration.aspx",
+    "indexed_only", "2026-12-07"
+  ),
+  income: source(
+    "Haputale Divisional Secretariat (local example)",
+    "https://www.haputale.ds.gov.lk/index.php/en/",
+    "indexed_only", "2026-12-07"
+  ),
+  education: source(
+    "President's Fund",
+    "https://www.presidentsfund.gov.lk/services/non-medical-services/",
+    "indexed_only", "2026-12-07"
+  ),
   passport: source(
     "Department of Immigration and Emigration",
     "https://www.immigration.gov.lk/pages_e.php?id=8",
@@ -60,6 +86,56 @@ const entry = (si: string, ta: string, officialSource: OfficialSource | null) =>
   Object.freeze({si, ta, officialSource});
 
 const entries = new Map<string, ReturnType<typeof entry>>([
+  [
+    "trade_licence_service|preparation_guidance|guidance",
+    entry(
+      "අදාළ පළාත් පාලන සභාවේ වෙළඳ බලපත්‍ර හා පරීක්ෂණ අවශ්‍යතා " +
+      "බලන්න. කොළඹ උදාහරණයකි.",
+      "சம்பந்தப்பட்ட சபையின் வர்த்தக உரிமம் மற்றும் ஆய்வுத் " +
+      "தேவைகளைப் பார்க்கவும். கொழும்பு ஓர் எடுத்துக்காட்டு.",
+      sources.trade
+    ),
+  ],
+  [
+    "business_name_registration_service|preparation_guidance|guidance",
+    entry(
+      "ව්‍යාපාර නාම ලියාපදිංචිය සහ නිවැරදි පියවර අනුපිළිවෙළ පළාතෙන් " +
+      "හා ප්‍රාදේශීය ලේකම් කාර්යාලයෙන් තහවුරු කරගන්න.",
+      "வணிகப் பெயர் பதிவு மற்றும் சரியான படிமுறை குறித்து உங்கள் " +
+      "மாகாணத்திலும் பிரதேச செயலகத்திலும் உறுதிப்படுத்துங்கள்.",
+      sources.business
+    ),
+  ],
+  [
+    "tax_registration_service|tin_guidance|guidance",
+    entry(
+      "බදු ගෙවන්නා ලියාපදිංචිය සහ අදාළ බදු වගකීම් දේශීය ආදායම් " +
+      "දෙපාර්තමේන්තුවෙන් තහවුරු කරන්න.",
+      "வரி செலுத்துவோர் பதிவு மற்றும் பொருந்தும் வரிக் கடமைகளை " +
+      "உள்நாட்டு இறைவரித் திணைக்களத்திடம் உறுதிப்படுத்துங்கள்.",
+      sources.tax
+    ),
+  ],
+  [
+    "income_certificate_service|preparation_guidance|guidance",
+    entry(
+      "ආධාර වැඩසටහනට ආදායම් සාක්ෂි අවශ්‍ය නම් ඒවා සූදානම් කරන ආකාරය " +
+      "ප්‍රාදේශීය ලේකම් කාර්යාලයෙන් විමසන්න.",
+      "உதவித் திட்டத்திற்கு வருமான ஆதாரம் தேவைப்பட்டால் அதைத் " +
+      "தயாரிப்பது குறித்து உங்கள் பிரதேச செயலகத்தில் கேளுங்கள்.",
+      sources.income
+    ),
+  ],
+  [
+    "educational_assistance_service|preparation_guidance|guidance",
+    entry(
+      "අදාළ අධ්‍යාපන ආධාර වැඩසටහන සහ සුදුසුකම් බලන්න. ආධාර ලැබීම " +
+      "සහතික නොවේ.",
+      "பொருத்தமான கல்வி உதவித் திட்டத்தையும் அதன் தகுதியையும் " +
+      "பார்க்கவும். உதவி உறுதி செய்யப்படவில்லை.",
+      sources.education
+    ),
+  ],
   [
     "passport_service|new_passport|guidance",
     entry(

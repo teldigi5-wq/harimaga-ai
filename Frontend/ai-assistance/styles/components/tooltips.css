@@ -1,0 +1,36 @@
+/* ==========================================================
+   HARI MAGA AI
+   LIGHTWEIGHT CSS TOOLTIPS
+   ========================================================== */
+
+[data-tooltip] {
+    position: relative;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    [data-tooltip]::after {
+        content: attr(data-tooltip);
+        position: absolute;
+        bottom: calc(100% + 7px);
+        left: 50%;
+        transform: translateX(-50%) translateY(3px);
+        padding: 5px 9px;
+        background: #050506;
+        color: var(--color-text-primary);
+        border: 1px solid var(--color-border-light);
+        border-radius: var(--radius-xs);
+        font-size: var(--font-size-xs);
+        font-weight: var(--font-weight-medium);
+        white-space: nowrap;
+        pointer-events: none;
+        opacity: 0;
+        z-index: var(--z-toast);
+        transition: opacity var(--transition-fast), transform var(--transition-fast);
+    }
+
+    [data-tooltip]:hover::after,
+    [data-tooltip]:focus-visible::after {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+    }
+}

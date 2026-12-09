@@ -54,12 +54,20 @@ async function main() {
     }
     process.env[key] = value;
   }
-  const {createLiveSyntheticLifePathClassifier, LIFE_PATH_FIXTURE_IDS} =
+  const {createLiveSyntheticLifePathClassifier, LIFE_PATH_FIXTURE_IDS,
+    requireApprovedLiveFixture} =
     require("../lib/lifepath/lifePathClassifier");
   const {VERIFIED_GEMINI_MODEL} = require("../lib/config/geminiConfig");
   const ids = Object.keys(cases);
-  if (LIFE_PATH_FIXTURE_IDS.length !== ids.length ||
-      !ids.every(id => LIFE_PATH_FIXTURE_IDS.includes(id))) {
+  const approved = LIFE_PATH_FIXTURE_IDS.filter(fixtureId => {
+    try { requireApprovedLiveFixture({fixtureId}); return true; }
+    catch (error) {
+      if (error?.code !== "failed-precondition") throw error;
+      return false;
+    }
+  });
+  if (approved.length !== ids.length ||
+      !ids.every(id => approved.includes(id))) {
     console.error("FAIL: Synthetic fixture inventory mismatch.");
     return false;
   }

@@ -28,7 +28,9 @@ export function applyAccessibilityPrefs() {
 
 function syncAccessibilityUI({ textSize, highContrast, reducedMotion }) {
     document.querySelectorAll("[data-textsize-choice]").forEach((btn) => {
-        btn.classList.toggle("is-active", btn.dataset.textsizeChoice === textSize);
+        const selected=btn.dataset.textsizeChoice === textSize;
+        btn.classList.toggle("is-active", selected);
+        btn.setAttribute("aria-pressed", String(selected));
     });
 
     const contrastSwitch = document.getElementById("hmContrastSwitch");
@@ -45,7 +47,7 @@ function syncAccessibilityUI({ textSize, highContrast, reducedMotion }) {
 export function openAccessibilityPanel() {
     const backdrop = document.getElementById("hmA11yBackdrop");
     const modal = document.getElementById("hmA11yModal");
-    if (!backdrop || !modal) return;
+    if (!backdrop || !modal || !backdrop.hidden) return;
 
     lastFocusedBeforeModal = document.activeElement;
     backdrop.hidden = false;
@@ -66,8 +68,17 @@ export function closeAccessibilityPanel() {
     }
 }
 
+let a11yBound = false;
+
 export function bindAccessibilityEvents() {
     const backdrop = document.getElementById("hmA11yBackdrop");
+    if (a11yBound || backdrop?.dataset.hmA11yInit === "true") {
+        applyAccessibilityPrefs();
+        return;
+    }
+    a11yBound = true;
+    if (backdrop) backdrop.dataset.hmA11yInit = "true";
+
     const closeBtn = document.getElementById("hmA11yClose");
     const doneBtn = document.getElementById("hmA11yDone");
     const resetBtn = document.getElementById("hmA11yReset");

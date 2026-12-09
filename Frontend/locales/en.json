@@ -1,7 +1,7 @@
 {
   "brand": {
     "name": "හරි මඟ | Hari Maga",
-    "tagline": "Independent public-service guidance"
+    "tagline": "Your Government. One Digital Path."
   },
   "common": {
     "skipToContent": "Skip to main content",
@@ -64,7 +64,7 @@
   },
   "notifications": {
     "markAll": "Mark all read",
-    "empty": "No live notification feed is connected. Open milestone notifications to load project records.",
+    "empty": "No notifications available. Connect an official citizen notification feed to receive real-time alerts.",
     "openCenter": "Open Notification Center"
   },
   "a11y": {
@@ -83,9 +83,9 @@
     "done": "Done"
   },
   "home": {
-    "heroEyebrow": "Independent public-service guidance prototype",
-    "heroTitle": "Explore public-service guidance.",
-    "heroSubtitle": "Explore planned guidance and prototype workflows in English, Sinhala and Tamil. Use fictional information only.",
+    "heroEyebrow": "Sri Lanka Unified Citizen Digital Platform",
+    "heroTitle": "Your Government. One Digital Path.",
+    "heroSubtitle": "Discover Sri Lankan government services, prepare required documents, locate regional offices, organize personal records, and access trilingual portal tools in English, Sinhala, and Tamil.",
     "searchPlaceholder": "Search services, documents, offices, or public notices...",
     "searchButton": "Find Service",
     "popularLabel": "Popular:",
@@ -139,10 +139,15 @@
     "newChat": "New Conversation",
     "clearChat": "Clear Thread",
     "inputPlaceholder": "Ask about Sri Lankan government services, documents, or procedures...",
-    "send": "Send"
+    "send": "Send",
+    "voiceStart": "Start voice input",
+    "voiceStop": "Stop",
+    "voiceStopLabel": "Stop voice recording",
+    "voiceListening": "Listening",
+    "voiceSpeakPrompt": "Speak clearly into your microphone. Edit or tap Send when ready."
   },
   "footer": {
-    "about": "Independent student prototype, not an official government service.",
+    "about": "හරි Maga AI is a unified Sri Lankan digital citizen services frontend designed for accessibility, clarity, and trilingual support in English, Sinhala, and Tamil.",
     "servicesTitle": "Services & Access",
     "citizenTitle": "Citizen Portal",
     "supportTitle": "Transparency & Help"
