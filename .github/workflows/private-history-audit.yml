@@ -1,0 +1,109 @@
+name: Private historical credential audit
+on:
+  push:
+    branches:
+      - audit/pre-publication-history
+permissions:
+  contents: read
+jobs:
+  history-scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Scan complete accessible mirror without printing secrets
+        env:
+          AUDIT_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import os, re, subprocess, tempfile, pathlib, json, collections, sys
+          baseline = "9c5979c29513544cc4ff7dc1f0937abf980ea37a"
+          known = set(["9c5979c29513544cc4ff7dc1f0937abf980ea37a","7d7f47ecf417505e84c497b5c7263efdbf7e51bf","0a8f65bd96172bbe9d8faf50b66a5fb3488ff95c","fa85f7ac256574c4d069c5ca0f086fd50bb9f225","91a426d9705fd1313c6d3c10a18da32495d01270","8102777b48ebc8f2b348004b654d655400a3b93c","c26f7a3648a1725d0fdb2bd914b6275bb6187318","8c21d777b2afaee1178fa99f83a56488124c4de8","a7b23dc54183a264bf3b6074d6b9ec763dcb6145","00e0fc35a98954a7ea842013f7aa8e7df9e58ff9","295d62d321b06588c88e4ce25b31d99849d0fae3","321d1f74e75357568f73d8b6ecd716161863cdad","9578c55c15fc0392675b14ba4729a0a820742970","1b7877715e6667240c58af642091d08f1e38dd3b","a9322051cd0194cd69f6ce4412e583d2dbba6e30","fd248fd14c5ac821911da34ce3bbb14be6746534","c64fd7a875dfad23b45fc76f665b73e8a5d035e0","4706bb0ef2ce02fc2368249e7e253729ac48873c","884dda393628eb23da5ec26a7c69134e90b7715b","994f948f60604258a3d48f7009d667095657c15f","810c89629a21c2fb44e709fe8acff0632a61a1ca","adb9af8cde13635095b3f11890ef898f44a49585","41eb7d48723227e2d526cdfed405e9cc8effe149","b88f7f0ca1a422309b0b3c78ed5b0e2bf0715505","883665b910ab859f1dfcdf8e896c13321190b81f","24a82f12d18d877aac3d148df65ec60ed9dfb786","2776504b498aa1bfbd2c2b7fa4527eb77bfa6445","c9fdd2e91f56e6d88c5de2680f1c1ef3c3d61b6a","3c75fe0cb240013fb5dd42b1dfaef85537208bda","17ec13e6597e49ff341321d2170fb5513c09d458","d7cab92a8cee63cec8388154ee3981cf976ac774","d49c34ef2890a8acc8191bb429c1c6a9a1938f08","42f8f8b661cf4c35b6d390960b0d01a4bb891e2d","43a02d405201f01eeb1821b94cd69ea5b2def836","2b297b8374a1b13604de90ab024980840760d51e","dc12b6e0d69db61e570b76e9f05721acb7e716c7"])
+          patterns = {
+           "private-key": rb"-----BEGIN (?:RSA |EC |DSA |OPENSSH |ENCRYPTED )?PRIVATE KEY-----(?:[\t \r\n]|\\[rn])+[A-Za-z0-9+/=]{16,}",
+           "google-api-key": rb"\bAIza[0-9A-Za-z_-]{35}\b",
+           "github-token": rb"\b(?:gh[pousr]_[A-Za-z0-9]{36,}|github_pat_[A-Za-z0-9_]{60,})\b",
+           "service-account-key": rb'"private_key"\s*:\s*"[^"]{30,}"',
+           "aws-access-key-id": rb"\b(?:AKIA|ASIA)[A-Z0-9]{16}\b",
+           "stripe-live-key": rb"\b(?:sk|rk)_live_[A-Za-z0-9]{16,}\b",
+           "slack-token": rb"\bxox[baprs]-[A-Za-z0-9-]{20,}\b",
+           "credential-in-url": rb"(?:https?|postgres(?:ql)?|mongodb(?:\+srv)?|redis)://[^\s/@:]+:[^\s/@]+@[^\s/]+",
+           "possible-hardcoded-secret": rb"""\b(?:api[_-]?key|client[_-]?secret|access[_-]?token|password|secret[_-]?key|authorization)\s*["']?\s*[:=]\s*["'][A-Za-z0-9+/_.=-]{20,}["']""",
+           "vercel-token": rb"\b(?:vcp|vct)_[a-zA-Z0-9_]{24,}\b",
+           "resend-key": rb"\bre_[A-Za-z0-9]{20,}\b"
+          }
+          compiled = {k: re.compile(v, re.I if k in ("credential-in-url","possible-hardcoded-secret") else 0) for k,v in patterns.items()}
+          def git(repo, *args):
+           return subprocess.check_output(["git", "-C", str(repo), *args], stderr=subprocess.DEVNULL)
+          def restricted(n):
+           return bool((re.match(rb"^\.(?:env|secret)(?:\.|$)",n,re.I) and not re.match(rb"^\.(?:env|secret)\.example$",n,re.I)) or re.search(rb"\.(?:pem|key|p12|pfx|sqlite(?:3)?|db)(?:-(?:wal|shm|journal))?$",n,re.I) or re.match(rb"^(?:service[-_]?account|credentials|.*firebase-adminsdk.*)\.json$",n,re.I))
+          def main():
+           with tempfile.TemporaryDirectory(prefix="harimaga-history-") as td:
+            base=pathlib.Path(td)
+            repo=base/"mirror.git"
+            helper=base/"askpass.sh"
+            helper.write_text('#!/bin/sh\ncase "$1" in *Username*) printf "%s\\n" x-access-token;; *) printf "%s\\n" "$AUDIT_TOKEN";; esac\n')
+            helper.chmod(0o700)
+            os.environ["GIT_ASKPASS"]=str(helper)
+            os.environ["GIT_TERMINAL_PROMPT"]="0"
+            subprocess.run(["git","clone","--mirror","https://github.com/teldigi5-wq/harimaga-ai.git",str(repo)],check=True,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+            assert git(repo,"rev-parse","--is-shallow-repository").strip()==b"false"
+            assert git(repo,"rev-parse","--is-bare-repository").strip()==b"true"
+            assert git(repo,"rev-parse","refs/heads/main").decode().strip()==baseline
+            def remote():
+             return dict((ref.decode(),sha.decode()) for sha,ref in (line.split() for line in git(repo,"ls-remote","--refs","origin").splitlines()))
+            advertised=remote()
+            local=dict((ref.decode(),sha.decode()) for sha,ref in (line.split() for line in git(repo,"for-each-ref","--format=%(objectname) %(refname)").splitlines()))
+            assert advertised
+            missing_refs=sum(local.get(k)!=v for k,v in advertised.items())
+            git(repo,"fsck","--full","--no-reflogs")
+            inventory=[(oid.decode(),kind.decode(),int(size)) for oid,kind,size in (line.split() for line in git(repo,"cat-file","--batch-all-objects","--batch-check=%(objectname) %(objecttype) %(objectsize)").splitlines())]
+            ids={x[0] for x in inventory}
+            assert inventory and len(ids)==len(inventory)
+            counts=collections.Counter(); findings=collections.Counter(); candidates=[]; skips=0; incomplete=0
+            with subprocess.Popen(["git","-C",str(repo),"cat-file","--batch"],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL) as proc:
+             for oid,kind,size in inventory:
+              if size>64*1024*1024:
+               skips+=1; continue
+              proc.stdin.write((oid+"\n").encode());proc.stdin.flush()
+              assert proc.stdout.readline().strip()==f"{oid} {kind} {size}".encode()
+              body=proc.stdout.read(size)
+              assert len(body)==size and proc.stdout.read(1)==b"\n"
+              counts[kind]+=1
+              hits=set()
+              if kind=="tree":
+               at=0
+               while at<len(body):
+                sp=body.index(b" ",at);nul=body.index(b"\0",sp+1);mode=body[at:sp];name=body[sp+1:nul]
+                assert mode in (b"40000",b"100644",b"100755",b"120000",b"160000") and nul+21<=len(body)
+                if restricted(name):hits.add("restricted-historical-filename")
+                if mode==b"160000":hits.add("submodule-not-scanned");incomplete+=1
+                if mode==b"120000":hits.add("historical-symbolic-link")
+                at=nul+21
+              else:
+               hits={name for name,rx in compiled.items() if rx.search(body)}
+               if kind=="blob" and body.startswith(b"version https://git-lfs.github.com/spec/v1\n"):incomplete+=1
+              for hit in sorted(hits):
+               findings[hit]+=1
+               if len(candidates)<250:candidates.append({"object":oid,"type":kind,"category":hit})
+             proc.stdin.close()
+             assert proc.wait()==0
+            changed=advertised!=remote()
+            missing_known=len(known-ids)
+            missing_remote=sum(v not in ids for v in advertised.values())
+            summary={"baseline":baseline,"advertisedRefs":len(advertised),"localRefs":len(local),"knownHeads":len(known),"missingKnownHeads":missing_known,"missingRefs":missing_refs,"missingRemoteObjects":missing_remote,"refsChangedDuringScan":changed,"totalObjects":len(inventory),"scanned":sum(counts.values()),"types":dict(counts),"findings":dict(findings),"findingCount":sum(findings.values()),"skipped":skips,"incomplete":incomplete}
+            for candidate in candidates:print("AUDIT_CANDIDATE "+json.dumps(candidate),flush=True)
+            print("AUDIT_SUMMARY "+json.dumps(summary),flush=True)
+            if missing_known or missing_refs or missing_remote or changed or skips or incomplete or sum(counts.values())!=len(inventory):
+             print("AUDIT_INCOMPLETE",flush=True);return 2
+            if findings:
+             print("AUDIT_REVIEW_REQUIRED",flush=True);return 1
+            print("AUDIT_SIGNATURE_SCAN_CLEAR",flush=True);return 0
+          try:
+           assert compiled["google-api-key"].search(b"AI"+b"za"+b"Q"*35)
+           assert restricted(b".env") and not restricted(b".env.example")
+           sys.exit(main())
+          except Exception:
+           print("AUDIT_INCOMPLETE: Git access, object verification or scan failed; raw details suppressed.",flush=True)
+           sys.exit(2)
+          PY
