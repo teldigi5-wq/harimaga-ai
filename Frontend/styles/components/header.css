@@ -366,29 +366,19 @@
 @media(max-width: 1120px){ #hmAccountLink { max-width: 150px; white-space: normal; } }
 
 
-/* Reserve independent layout space for navigation and account controls.
-   Translated navigation gets a second row instead of clipping or overlapping. */
+/* Consistent, single-row desktop navigation in every language.
+   Equal navigation tracks and stable account widths prevent collisions. */
 .header-inner > *, .site-brand-text, .site-nav-link, .site-nav-link span {
     min-width: 0;
 }
 .site-brand { max-width: 15rem; }
 .site-brand-name, .site-brand-sub { overflow-wrap: anywhere; }
-.site-nav-link {
-    white-space: normal;
-    overflow-wrap: anywhere;
-    line-height: 1.4;
-    min-height: 44px;
-}
+.site-nav-link { white-space: normal; overflow-wrap: anywhere; line-height: 1.35; min-height: 44px; }
 .site-nav-link i, .header-controls > .icon-btn, .more-menu-wrap, .header-controls .lang-select {
     flex-shrink: 0;
 }
 .header-auth-group { min-width: 0; }
-.header-auth-group .header-btn-sm {
-    white-space: normal;
-    overflow-wrap: anywhere;
-    max-width: 12rem;
-    min-height: 38px;
-}
+.header-auth-group .header-btn-sm { white-space: normal; overflow-wrap: anywhere; min-height: 38px; }
 .mobile-drawer-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .mobile-drawer-actions .btn { min-width: 0; white-space: normal; overflow-wrap: anywhere; }
 .mobile-drawer-link { min-width: 0; overflow-wrap: anywhere; }
@@ -396,45 +386,49 @@
 @media (min-width: 1451px) {
     .header-inner {
         display: grid;
-        grid-template-columns: minmax(0, max-content) minmax(0, 1fr) max-content;
+        grid-template-columns: minmax(0, 12rem) minmax(0, 1fr) max-content;
+        gap: .65rem;
         align-items: center;
+        padding-block: .25rem;
     }
+    .site-brand { max-width: 100%; }
+    .site-brand-text { flex: 1 1 auto; }
     .site-nav {
-        min-width: 0;
-        justify-content: center;
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        align-items: stretch;
+        gap: .2rem;
     }
     .site-nav-link {
-        flex: 0 1 auto;
-        padding-inline: .45rem;
-    }
-    html:lang(si), html:lang(ta) { --header-height: 124px; }
-    html:lang(si) .header-inner, html:lang(ta) .header-inner {
-        grid-template-columns: minmax(0, 1fr) max-content;
-        grid-template-rows: auto auto;
-        gap: .25rem 1rem;
-        padding-block: .5rem;
-    }
-    html:lang(si) .site-brand, html:lang(ta) .site-brand { grid-area: 1 / 1; }
-    html:lang(si) .header-controls, html:lang(ta) .header-controls { grid-area: 1 / 2; }
-    html:lang(si) .site-nav, html:lang(ta) .site-nav {
-        grid-area: 2 / 1 / 3 / -1;
-        flex-wrap: wrap;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
         justify-content: center;
-        border-top: 1px solid var(--hm-border);
-        padding-top: .25rem;
-        gap: .25rem .75rem;
+        text-align: center;
+        gap: .2rem;
+        min-height: 60px;
+        padding: .25rem .15rem;
     }
-    html:lang(si) .site-nav-link, html:lang(ta) .site-nav-link {
-        flex: 0 0 auto;
+    .site-nav-link span {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 2.7em;
         max-width: 100%;
-        padding-inline: .85rem;
+        text-align: center;
     }
+    .header-controls .lang-select { width: 5.8rem; }
+    .header-auth-group {
+        display: grid;
+        grid-template-columns: minmax(0, 8.6rem) minmax(0, 6.3rem);
+    }
+    .header-auth-group .header-btn-sm { padding-inline: .35rem; min-height: 44px; }
 }
 @media (max-width: 1450px) {
     .site-brand { flex: 1 1 auto; }
+    .header-auth-group .header-btn-sm { max-width: 12rem; }
 }
 @media (max-width: 960px) {
-    /* Full account actions remain available in the navigation drawer. */
     .header-auth-group { display: none; }
 }
 @media (max-width: 640px) {

@@ -29,31 +29,31 @@
                 </div>
 
                 <nav class="dash-nav">
-                    <a href="index.html" class="dash-nav-btn is-active"><span class="dash-nav-label"><i class="fa-solid fa-gauge-high" aria-hidden="true"></i> Dashboard Overview</span></a>
-                    <a href="../digital-profile.html" class="dash-nav-btn"><span class="dash-nav-label"><i class="fa-solid fa-id-card" aria-hidden="true"></i> Digital Profile</span></a>
-                    <a href="../digital-wallet.html" class="dash-nav-btn"><span class="dash-nav-label"><i class="fa-solid fa-wallet" aria-hidden="true"></i> Digital Wallet</span></a>
-                    <a href="../applications/index.html" class="dash-nav-btn"><span class="dash-nav-label"><i class="fa-solid fa-file-signature" aria-hidden="true"></i> Applications</span></a>
-                    <a href="../appointments/index.html" class="dash-nav-btn"><span class="dash-nav-label"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i> Appointments</span></a>
-                    <a href="../payments/index.html" class="dash-nav-btn"><span class="dash-nav-label"><i class="fa-solid fa-credit-card" aria-hidden="true"></i> Payments</span></a>
-                    <a href="../notifications/index.html" class="dash-nav-btn"><span class="dash-nav-label"><i class="fa-regular fa-bell" aria-hidden="true"></i> Notifications</span></a>
-                    <a href="../authentication/security.html" class="dash-nav-btn"><span class="dash-nav-label"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Account Security</span></a>
+                    <a href="index.html" class="dash-nav-btn is-active"><span class="dash-nav-label"><i class="fa-solid fa-gauge-high" aria-hidden="true"></i> <span data-dash-text="s0">Dashboard Overview</span></span></a>
+                    <a href="../digital-profile.html" class="dash-nav-btn"><span class="dash-nav-label"><i class="fa-solid fa-id-card" aria-hidden="true"></i> <span data-dash-text="s1">Digital Profile</span></span></a>
+                    <a href="../digital-wallet.html" class="dash-nav-btn"><span class="dash-nav-label"><i class="fa-solid fa-wallet" aria-hidden="true"></i> <span data-dash-text="s2">Digital Wallet</span></span></a>
+                    <a href="../applications/index.html" class="dash-nav-btn"><span class="dash-nav-label"><i class="fa-solid fa-file-signature" aria-hidden="true"></i> <span data-dash-text="s3">Applications</span></span></a>
+                    <a href="../appointments/index.html" class="dash-nav-btn"><span class="dash-nav-label"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i> <span data-dash-text="s4">Appointments</span></span></a>
+                    <a href="../payments/index.html" class="dash-nav-btn"><span class="dash-nav-label"><i class="fa-solid fa-credit-card" aria-hidden="true"></i> <span data-dash-text="s5">Payments</span></span></a>
+                    <a href="../notifications/index.html" class="dash-nav-btn"><span class="dash-nav-label"><i class="fa-regular fa-bell" aria-hidden="true"></i> <span data-dash-text="s6">Notifications</span></span></a>
+                    <a href="../authentication/security.html" class="dash-nav-btn"><span class="dash-nav-label"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> <span data-dash-text="s7">Account Security</span></span></a>
                 </nav>
 
                 <div class="more-menu-divider"></div>
-                <a href="../authentication/signin.html" id="dashSignIn" class="btn btn-primary btn-sm w-full">Sign In</a>
-                <button type="button" id="dashSignOut" class="btn btn-primary btn-sm w-full" disabled hidden>Sign Out</button>
-                <a href="../services/index.html" class="btn btn-outline btn-sm w-full">Browse Services</a>
+                <a href="../authentication/signin.html" id="dashSignIn" class="btn btn-primary btn-sm w-full"><span data-dash-text="s8">Sign In</span></a>
+                <button type="button" id="dashSignOut" class="btn btn-primary btn-sm w-full" disabled hidden><span data-dash-text="s9">Sign Out</span></button>
+                <a href="../services/index.html" class="btn btn-outline btn-sm w-full"><span data-dash-text="s10">Browse Services</span></a>
             </aside>
 
             <div class="dash-main">
                 <header class="dash-hero-bar">
                     <div>
-                        <h1>Citizen Portal Dashboard</h1>
-                        <p>Central overview of your citizen profile, security posture, applications, wallet documents, payments, and appointments.</p>
+                        <h1><span data-dash-text="s11">Citizen Portal Dashboard</span></h1>
+                        <p><span data-dash-text="s12">Central overview of your citizen profile, security posture, applications, wallet documents, payments, and appointments.</span></p>
                     </div>
                     <div class="flex flex-wrap gap-2">
-                        <a href="../services/index.html" class="btn btn-sm hm-hero-btn-light">Find a Service</a>
-                        <a href="../emergency/index.html" class="btn btn-danger btn-sm">Emergency Services</a>
+                        <a href="../services/index.html" class="btn btn-sm hm-hero-btn-light"><span data-dash-text="s13">Find a Service</span></a>
+                        <a href="../emergency/index.html" class="btn btn-danger btn-sm"><span data-dash-text="s14">Emergency Services</span></a>
                     </div>
                 </header>
 
@@ -61,7 +61,7 @@
                 <div class="alert alert-info" role="status">
                     <div class="alert-icon"><i class="fa-solid fa-circle-info" aria-hidden="true"></i></div>
                     <div class="alert-content">
-                        <strong class="alert-title">Independent student prototype</strong>
+                        <strong class="alert-title"><span data-dash-text="s15">Independent student prototype</span></strong>
                         <p class="alert-message" id="dashSessionStatus">Checking your project account. No official transactions or real personal data.</p>
                     </div>
                 </div>
@@ -69,19 +69,19 @@
                 <!-- KPIs -->
                 <div class="dash-kpi-grid">
                     <div class="dash-kpi-card">
-                        <small>Active Applications</small>
+                        <small><span data-dash-text="s16">Active Applications</span></small>
                         <strong id="dashApplicationsCount">—</strong>
                     </div>
                     <div class="dash-kpi-card">
-                        <small>Wallet Documents</small>
+                        <small><span data-dash-text="s17">Wallet Documents</span></small>
                         <strong id="dashWalletCount">—</strong>
                     </div>
                     <div class="dash-kpi-card">
-                        <small>Upcoming Appointments</small>
+                        <small><span data-dash-text="s18">Upcoming Appointments</span></small>
                         <strong id="dashAppointmentsCount">—</strong>
                     </div>
                     <div class="dash-kpi-card">
-                        <small>Unread Notifications</small>
+                        <small><span data-dash-text="s19">Unread Notifications</span></small>
                         <strong id="dashNotificationsCount">—</strong>
                     </div>
                 </div>
@@ -90,7 +90,7 @@
                 <div class="hm-grid-2">
                     <section class="dash-panel" aria-labelledby="dashProfileHeading">
                         <div class="dash-panel-header">
-                            <h2 id="dashProfileHeading" class="dash-panel-title"><i class="fa-solid fa-user-shield" aria-hidden="true"></i> Profile Overview</h2>
+                            <h2 id="dashProfileHeading" class="dash-panel-title"><i class="fa-solid fa-user-shield" aria-hidden="true"></i> <span data-dash-text="s20">Profile Overview</span></h2>
                             <span class="unverified-pill" id="dashProfileState">Not verified</span>
                         </div>
                         <div class="empty-state">
@@ -98,40 +98,40 @@
                             <h3 id="dashProfileTitle">Checking account…</h3>
                             <p id="dashProfileMessage">Your project account is separate from any government identity record.</p>
                             <div class="flex flex-wrap gap-2">
-                                <a href="../digital-profile.html" class="btn btn-primary btn-sm">Open Profile Screen</a>
-                                <a href="../authentication/signin.html" class="btn btn-outline btn-sm">Sign In Screen</a>
+                                <a href="../digital-profile.html" class="btn btn-primary btn-sm"><span data-dash-text="s21">Open Profile Screen</span></a>
+                                <a href="../authentication/signin.html" class="btn btn-outline btn-sm"><span data-dash-text="s22">Sign In Screen</span></a>
                             </div>
                         </div>
                     </section>
 
                     <section class="dash-panel" aria-labelledby="dashSecurityHeading">
                         <div class="dash-panel-header">
-                            <h2 id="dashSecurityHeading" class="dash-panel-title"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Account Security Overview</h2>
-                            <span class="unverified-pill">MFA Unavailable</span>
+                            <h2 id="dashSecurityHeading" class="dash-panel-title"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> <span data-dash-text="s23">Account Security Overview</span></h2>
+                            <span class="unverified-pill"><span data-dash-text="s24">MFA Unavailable</span></span>
                         </div>
                         <div class="flex flex-col gap-3 text-sm mb-4">
                             <div class="flex justify-between items-center">
-                                <span class="text-muted">Multi-Factor Authentication</span>
-                                <span class="unverified-pill">Not Configured</span>
+                                <span class="text-muted"><span data-dash-text="s25">Multi-Factor Authentication</span></span>
+                                <span class="unverified-pill"><span data-dash-text="s26">Not Configured</span></span>
                             </div>
                             <div class="flex justify-between items-center">
-                                <span class="text-muted">Active Sessions &amp; Devices</span>
+                                <span class="text-muted"><span data-dash-text="s27">Active Sessions &amp; Devices</span></span>
                                 <strong id="dashSessionCount">—</strong>
                             </div>
                             <div class="flex justify-between items-center">
-                                <span class="text-muted">Suspicious Login Alerts</span>
-                                <strong>Unavailable</strong>
+                                <span class="text-muted"><span data-dash-text="s28">Suspicious Login Alerts</span></span>
+                                <strong><span data-dash-text="s29">Unavailable</span></strong>
                             </div>
                         </div>
-                        <a href="../authentication/security.html" class="btn btn-outline btn-sm">Manage Account Security</a>
+                        <a href="../authentication/security.html" class="btn btn-outline btn-sm"><span data-dash-text="s30">Manage Account Security</span></a>
                     </section>
                 </div>
 
                 <!-- Government Service Shortcuts -->
                 <section class="dash-panel" aria-labelledby="dashShortcutsHeading">
                     <div class="dash-panel-header">
-                        <h2 id="dashShortcutsHeading" class="dash-panel-title"><i class="fa-solid fa-compass" aria-hidden="true"></i> Government Service Shortcuts</h2>
-                        <a href="../services/index.html" class="btn btn-outline btn-sm">All Services</a>
+                        <h2 id="dashShortcutsHeading" class="dash-panel-title"><i class="fa-solid fa-compass" aria-hidden="true"></i> <span data-dash-text="s31">Government Service Shortcuts</span></h2>
+                        <a href="../services/index.html" class="btn btn-outline btn-sm"><span data-dash-text="s32">All Services</span></a>
                     </div>
                     <div id="dashServiceShortcuts" class="hm-grid-4"></div>
                 </section>
@@ -150,45 +150,45 @@
                 <div class="hm-grid-2">
                     <section class="dash-panel">
                         <div class="dash-panel-header">
-                            <h2 class="dash-panel-title"><i class="fa-solid fa-file-signature" aria-hidden="true"></i> Application Overview</h2>
-                            <a href="../applications/index.html" class="btn btn-outline btn-sm">Open Tracker</a>
+                            <h2 class="dash-panel-title"><i class="fa-solid fa-file-signature" aria-hidden="true"></i> <span data-dash-text="s33">Application Overview</span></h2>
+                            <a href="../applications/index.html" class="btn btn-outline btn-sm"><span data-dash-text="s34">Open Tracker</span></a>
                         </div>
                         <div class="empty-state">
                             <p id="dashApplicationSummary">Sign in to load your internal applications.</p>
-                            <a href="../applications/index.html" class="btn btn-primary btn-sm">Go to Applications</a>
+                            <a href="../applications/index.html" class="btn btn-primary btn-sm"><span data-dash-text="s35">Go to Applications</span></a>
                         </div>
                     </section>
 
                     <section class="dash-panel">
                         <div class="dash-panel-header">
-                            <h2 class="dash-panel-title"><i class="fa-solid fa-wallet" aria-hidden="true"></i> Document Wallet Access</h2>
-                            <a href="../digital-wallet.html" class="btn btn-outline btn-sm">Open Wallet</a>
+                            <h2 class="dash-panel-title"><i class="fa-solid fa-wallet" aria-hidden="true"></i> <span data-dash-text="s36">Document Wallet Access</span></h2>
+                            <a href="../digital-wallet.html" class="btn btn-outline btn-sm"><span data-dash-text="s37">Open Wallet</span></a>
                         </div>
                         <div class="empty-state">
-                            <p>Officially issued documents are not connected. Use the document workspace for supported project documents.</p>
-                            <a href="../digital-wallet.html" class="btn btn-primary btn-sm">Open Digital Wallet</a>
+                            <p><span data-dash-text="s38">Officially issued documents are not connected. Use the document workspace for supported project documents.</span></p>
+                            <a href="../digital-wallet.html" class="btn btn-primary btn-sm"><span data-dash-text="s39">Open Digital Wallet</span></a>
                         </div>
                     </section>
 
                     <section class="dash-panel">
                         <div class="dash-panel-header">
-                            <h2 class="dash-panel-title"><i class="fa-solid fa-credit-card" aria-hidden="true"></i> Payment History Access</h2>
-                            <a href="../payments/index.html" class="btn btn-outline btn-sm">Open Payments</a>
+                            <h2 class="dash-panel-title"><i class="fa-solid fa-credit-card" aria-hidden="true"></i> <span data-dash-text="s40">Payment History Access</span></h2>
+                            <a href="../payments/index.html" class="btn btn-outline btn-sm"><span data-dash-text="s41">Open Payments</span></a>
                         </div>
                         <div class="empty-state">
                             <p id="dashPaymentSummary">No government payment transactions recorded. Official payment gateway connection is required for real receipts and refunds.</p>
-                            <a href="../payments/index.html" class="btn btn-outline btn-sm">Payment Management</a>
+                            <a href="../payments/index.html" class="btn btn-outline btn-sm"><span data-dash-text="s42">Payment Management</span></a>
                         </div>
                     </section>
 
                     <section class="dash-panel">
                         <div class="dash-panel-header">
-                            <h2 class="dash-panel-title"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i> Appointment Overview</h2>
-                            <a href="../appointments/index.html" class="btn btn-outline btn-sm">Manage Queue</a>
+                            <h2 class="dash-panel-title"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i> <span data-dash-text="s43">Appointment Overview</span></h2>
+                            <a href="../appointments/index.html" class="btn btn-outline btn-sm"><span data-dash-text="s44">Manage Queue</span></a>
                         </div>
                         <div class="empty-state">
                             <p id="dashAppointmentSummary">Sign in to check your demo appointment.</p>
-                            <a href="../appointments/index.html" class="btn btn-outline btn-sm">Open Appointments</a>
+                            <a href="../appointments/index.html" class="btn btn-outline btn-sm"><span data-dash-text="s45">Open Appointments</span></a>
                         </div>
                     </section>
                 </div>
@@ -197,21 +197,21 @@
                 <div class="hm-grid-2">
                     <section class="dash-panel">
                         <div class="dash-panel-header">
-                            <h2 class="dash-panel-title"><i class="fa-regular fa-bell" aria-hidden="true"></i> Notification Center</h2>
-                            <a href="../notifications/index.html" class="btn btn-outline btn-sm">All Notifications</a>
+                            <h2 class="dash-panel-title"><i class="fa-regular fa-bell" aria-hidden="true"></i> <span data-dash-text="s46">Notification Center</span></h2>
+                            <a href="../notifications/index.html" class="btn btn-outline btn-sm"><span data-dash-text="s47">All Notifications</span></a>
                         </div>
                         <div class="empty-state">
-                            <p>Open the Notification Center. External delivery and unread totals are not available.</p>
+                            <p><span data-dash-text="s48">Open the Notification Center. External delivery and unread totals are not available.</span></p>
                         </div>
                     </section>
 
                     <section class="dash-panel">
                         <div class="dash-panel-header">
-                            <h2 class="dash-panel-title"><i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i> Recent Activities</h2>
-                            <a href="../feedback/index.html" class="btn btn-outline btn-sm">Feedback &amp; Complaints</a>
+                            <h2 class="dash-panel-title"><i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i> <span data-dash-text="s49">Recent Activities</span></h2>
+                            <a href="../feedback/index.html" class="btn btn-outline btn-sm"><span data-dash-text="s50">Feedback &amp; Complaints</span></a>
                         </div>
                         <div class="empty-state">
-                            <p>No citizen portal activity events recorded in this session.</p>
+                            <p><span data-dash-text="s51">No citizen portal activity events recorded in this session.</span></p>
                         </div>
                     </section>
                 </div>

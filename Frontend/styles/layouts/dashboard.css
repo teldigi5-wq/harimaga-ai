@@ -247,3 +247,14 @@ body[data-page="payments"] .hm-demo-payment-metrics { grid-template-columns: rep
  .hm-demo-payment-card .btn { width: 100%; align-self: stretch; }
  .hm-demo-payment-metrics .dash-kpi-card { padding: 0.75rem; }
 }
+
+/* Keep localized headings, status pills and actions within their cards. */
+.dash-main, .dash-main > *, .dash-nav-label, .dash-panel-header > *, .dash-kpi-card small {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+.dash-nav-label i, .dash-panel-title i { flex-shrink: 0; }
+.dash-panel-header { align-items: flex-start; gap: .65rem; }
+.dash-panel-header .unverified-pill { max-width: 100%; white-space: normal; text-align: center; }
+.dash-main .btn, .dash-sidebar .btn { white-space: normal; overflow-wrap: anywhere; max-width: 100%; }
+.dash-sidebar .portal-pill { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
