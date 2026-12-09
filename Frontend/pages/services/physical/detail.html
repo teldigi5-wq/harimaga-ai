@@ -12,11 +12,9 @@
     <title>Physical Service Guide | Hari Maga</title>
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous" />
     <link rel="stylesheet" href="../../../styles/main.css" />
     <link rel="stylesheet" href="../../../styles/pages/services.css" />
 
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous" defer></script>
     <script type="module" src="../../../scripts/services/physical-service.js"></script>
 </head>
 <body data-page="services" data-physical-detail="true">
@@ -85,9 +83,9 @@
                         <h2 class="detail-panel-title"><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i> Matching Service Offices</h2>
                         <div class="locator-shell" style="grid-template-columns: 1fr;">
                             <p id="physOfficeNotice" class="text-sm mb-3"></p>
-                            <div id="hmOfficeMap" class="hm-leaflet-map"></div>
-                            <div id="selectedOfficeBox" class="selected-office-box"></div>
-                            <div id="officeListPanel" class="office-list-panel" style="max-height:280px;"></div>
+                            <p id="officeResultCount" class="text-sm" role="status" aria-live="polite">Loading office directory…</p>
+                            <div id="officeListPanel" class="office-list-panel" role="group" aria-label="Matching offices"></div>
+                            <div id="selectedOfficeBox" class="selected-office-box" role="region" aria-label="Selected office details"></div>
                         </div>
                     </div>
                 </div>

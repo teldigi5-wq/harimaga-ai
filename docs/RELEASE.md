@@ -6,9 +6,11 @@ Independent student project. Synthetic data only. No official government applica
 
 ## Accepted competition baseline — 9 December 2026
 
+PR #32 was merged at `920c678ec8cad40ddb87503a6ff94996f74a506c`. [Main CI #244](https://github.com/teldigi5-wq/harimaga-ai/actions/runs/48232534168) passed 28/28 steps, 20/20 functional stages, 3,193 browser assertions and three release safety tests; 497 tracked files were scanned. All 174 static allowlist entries matched. This is the accepted baseline preceding the office-directory follow-up.
+
 The competition release was merged into main at `a5c8e4f6bb37d7b4956e5f6bc1f8482e21272fbc`. [CI #241](https://github.com/teldigi5-wq/harimaga-ai/actions/runs/48216042736) passed 27/27 steps and 20/20 browser stages with 3,193 assertions; 495 tracked files were scanned. Earlier source acceptance is retained below for provenance.
 
-Accepted application baseline: [6c07717](https://github.com/teldigi5-wq/harimaga-ai/commit/6c07717abd5045a539217275059fc4c29e8e7f8f) · [CI #238](https://github.com/teldigi5-wq/harimaga-ai/actions/runs/48042510456): 27/27 steps, 20/20 functional stages, 3,193 browser assertions, 174/174 static allowlist hashes and 495 tracked files scanned. This is automated emulator/browser acceptance, not public deployment or production certification. The release integration candidate preserves that application tree; only this README is updated.
+Accepted application baseline: [6c07717](https://github.com/teldigi5-wq/harimaga-ai/commit/6c07717abd5045a539217275059fc4c29e8e7f8f) · [CI #238](https://github.com/teldigi5-wq/harimaga-ai/actions/runs/48042510456): 27/27 steps, 20/20 functional stages, 3,193 browser assertions, 174/174 static allowlist hashes and 495 tracked files scanned. This is automated emulator/browser acceptance, not public deployment or production certification. The earlier reconciliation preserved the accepted application tree and updated its documentation.
 
 | Capability | Demonstration scope |
 | --- | --- |
@@ -33,13 +35,13 @@ Accepted application baseline: [6c07717](https://github.com/teldigi5-wq/harimaga
 
 ## Running and validating
 
-Use Node.js 24.22.1, Java 21 and Firebase CLI 15.37.0. Install locked backend dependencies with `npm ci` in `Backend/functions`, then `npm run lint` and `npm run build`. The CI workflow runs the isolated emulator suites and Chromium browser gate. Always explicitly select the local demo project when running emulators. The review hardening branch changes the default to the demo project and removes the npm deployment shortcut; explicit Firebase CLI deployment with other credentials remains an operator risk.
+Use Node.js 24.22.1, Java 21 and Firebase CLI 15.37.0. Install locked backend dependencies with `npm ci` in `Backend/functions`, then `npm run lint` and `npm run build`. The CI workflow runs the isolated emulator suites and Chromium browser gate. Always explicitly select the local demo project when running emulators. Merged PR #32 changed the default to the demo project and removed the npm deployment shortcut; explicit Firebase CLI deployment with other credentials remains an operator risk.
 
 For manual competition rehearsal use the verified checkpoint-specific local launcher with fresh emulators and temporary private storage. The source entry point is `scripts/original-frontend-rehearsal.cjs --manual`; it is not a standalone launcher. Never run `firebase deploy` for this demo. Do not share temporary rehearsal credentials or use real identity documents. Final Windows launcher and full live rehearsal acceptance remain separate.
 
 ## Remaining release gates
 
-1. Current-tree credential guard accepted in CI #238; historical secret exposure and repository access remain separate checks.
+1. Current-tree credential guard accepted in CI #244; historical secret exposure and repository access remain separate checks.
 2. Final local browser/manual rehearsal, visual print checks and enhanced voice retest if provider quota allows.
 3. Record and review demonstration video; assemble submission package and verify judge access.
 4. PR #31 and main CI #241 passed. Hosted activation and production deployment settings remain separate gates. Preserve historical branches.
@@ -58,7 +60,7 @@ Existing repository roster (retain subject to team confirmation):
 
 ## Post-review hardening
 
-This follow-up is based on the accepted main commit above. It adds a deployment-default regression test, pins the three Leaflet pages to the upstream 1.9.4 CSS/JS SRI values ([Leaflet quick start](https://leafletjs.com/examples-v1/quick-start/)), and clarifies the static allowlist boundary. Neither restricted CSP is expanded. Other external stylesheets, SDK imports and external assets have not been comprehensively pinned.
+PR #32 added deployment-default tests and pinned the three Leaflet pages to upstream SRI values. The subsequent directory-first follow-up removes these blocked map dependencies altogether rather than expanding the CSP. Bundled office records, filtering, profiles and user-initiated directions remain; embedded maps and unavailable geolocation controls are deliberately removed. Neither restricted CSP is expanded. Other external stylesheets, SDK imports and external assets have not been comprehensively pinned. The new directory browser and safety tests require their own CI acceptance.
 
 ### Secret and AI boundaries
 

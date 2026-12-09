@@ -8,15 +8,13 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=DM+Sans:wght@500;600;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" />
-    <meta name="description" content="Find Sri Lankan government offices by Province, District, DS Division, City, Postal Code, or nearby location with interactive OpenStreetMap directions." />
+    <meta name="description" content="Find Sri Lankan government offices by Province, District, DS Division, City, Postal Code, with an offline office directory and optional external directions." />
     <title>Government Office Locator &amp; Physical Services | Hari Maga</title>
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous" />
     <link rel="stylesheet" href="../../../styles/main.css" />
     <link rel="stylesheet" href="../../../styles/pages/services.css" />
 
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous" defer></script>
     <script type="module" src="../../../scripts/services/physical-service.js"></script>
 </head>
 <body data-page="services" data-catalog-mode="physical">
@@ -31,23 +29,20 @@
                     <span class="text-sm" aria-current="page">Offices &amp; Physical Services</span>
                 </nav>
                 <h1 data-i18n="nav.physicalServices">Government Office &amp; Location Services</h1>
-                <p>Search Sri Lankan government offices by Province, District, DS Division, City, or Postal Code, calculate distance, and inspect office profiles.</p>
+                <p>Search Sri Lankan government offices by Province, District, DS Division, City, or Postal Code, and inspect office profiles before planning a visit.</p>
             </div>
         </section>
 
-        <!-- Interactive Map & Office Locator -->
+        <!-- Local Office Directory -->
         <section class="section section-surface">
             <div class="container">
                 <div class="section-heading section-top">
                     <div>
-                        <span class="section-eyebrow">Interactive Office Locator</span>
+                        <span class="section-eyebrow">Office Directory</span>
                         <h2>Find Government Offices Across Sri Lanka</h2>
                         <p id="officeDirectoryNotice" class="text-sm">Office directory structure for frontend discovery. Verify official hours and holiday schedules before travelling.</p>
                     </div>
-                    <button type="button" id="officeLocateMeBtn" class="btn btn-primary btn-sm">
-                        <i class="fa-solid fa-location-crosshairs" aria-hidden="true"></i>
-                        <span>Find Nearby Offices</span>
-                    </button>
+
                 </div>
 
                 <div class="svc-toolbar" style="grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));">
@@ -82,13 +77,12 @@
                     <button type="button" id="officeResetBtn" class="btn btn-outline btn-sm">Clear</button>
                 </div>
 
-                <p id="officeDistanceBanner" class="text-xs text-muted mb-3" hidden></p>
+                <p id="officeResultCount" class="text-sm mb-3" role="status" aria-live="polite">Loading office directory…</p>
 
                 <div class="locator-shell">
-                    <div id="officeListPanel" class="office-list-panel" role="listbox" aria-label="Government Offices"></div>
-                    <div class="map-column">
-                        <div id="hmOfficeMap" class="hm-leaflet-map" aria-label="Interactive map of Sri Lankan government office locations"></div>
-                        <div id="selectedOfficeBox" class="selected-office-box"></div>
+                    <div id="officeListPanel" class="office-list-panel" role="group" aria-label="Government offices"></div>
+                    <div class="office-detail-column">
+                        <div id="selectedOfficeBox" class="selected-office-box" role="region" aria-label="Selected office details"></div>
                     </div>
                 </div>
             </div>

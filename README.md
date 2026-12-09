@@ -29,7 +29,7 @@ flowchart TD
   D -. direct browser access denied .- A
 ```
 
-The original HTML/CSS/JavaScript frontend uses a local static-file integrity allowlist. TypeScript Firebase Functions enforce identity, role, department and resource authorization. The local competition runtime uses loopback-only emulators under `demo-harimaga-ai`. External assets are a separate trust boundary: Leaflet references have pinned SRI hashes, but this does not mean all CDN assets are integrity-pinned. The restricted local and hosted policies do not permit unpkg.
+The original HTML/CSS/JavaScript frontend uses a local static-file integrity allowlist. TypeScript Firebase Functions enforce identity, role, department and resource authorization. The local competition runtime uses loopback-only emulators under `demo-harimaga-ai`. The office directory uses bundled records and provides optional external direction links without embedding remote map tiles or collecting device location. Other external assets are a separate trust boundary; the local static allowlist does not imply that every CDN asset is integrity-pinned.
 
 ## Quick start
 
@@ -43,7 +43,7 @@ npm ci
 npm run lint && npm run build
 ```
 
-These commands validate the backend; they do not start the application. Use the checkpoint-specific Windows rehearsal launcher to start the isolated application and provision disposable accounts. The launcher is distributed with the competition preparation package. Do not launch against a real cloud project or run Firebase deployment commands. The default project is the demo project on this review branch.
+These commands validate the backend; to start the application, follow the [local demonstration instructions](docs/LOCAL-DEMO.md). They explain how to start fresh emulators and provision disposable citizen and officer accounts without live AI credentials. Windows users can also use the checkpoint-specific rehearsal launcher in the competition preparation package. Do not launch against a real cloud project or run Firebase deployment commands. The default Firebase project is `demo-harimaga-ai`.
 
 For validation procedures, exact accepted CI evidence, security boundaries and release limitations, see [Release and verification](docs/RELEASE.md).
 
@@ -57,4 +57,4 @@ Existing repository roster (retain subject to team confirmation):
 
 ## Project status
 
-The merged competition baseline passed CI #241. This follow-up hardening branch requires its own CI acceptance. The local synthetic prototype is distinct from hosted production readiness. Demo recording and final live provider verification are not claimed here. No open-source license has been selected by the team.
+The merged competition baseline passed [CI #241](https://github.com/teldigi5-wq/harimaga-ai/actions/runs/48216042736). Deployment safety and dependency hardening subsequently passed [main CI #244](https://github.com/teldigi5-wq/harimaga-ai/actions/runs/48232534168) at commit `920c678`. The office-directory follow-up requires independent CI acceptance. The local synthetic prototype is distinct from hosted production readiness. Demo recording and final live provider verification are not claimed here. No open-source license has been selected by the team.

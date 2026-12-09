@@ -6,9 +6,7 @@
 
 import { bootPlatform } from "../core/app.js";
 import { fetchJson, resolveRootUrl } from "../core/config.js";
-import { createEl, escapeHtml } from "../utils/dom.js";
-import { haversineKm } from "../utils/formatters.js";
-import { showToast } from "../components/notifications.js";
+import { createEl } from "../utils/dom.js";
 
 async function initOfficeProfile() {
     await bootPlatform();
@@ -23,8 +21,13 @@ async function initOfficeProfile() {
 
     const offices = officesData.offices || [];
     const services = servicesData.services || [];
-    const office = offices.find((o) => o.id === officeId) || offices[0];
-    if (!office) return;
+    const office = offices.find((o) => o.id === officeId);
+    if (!office) {
+        document.getElementById("opBreadcrumb").textContent = "Office unavailable";
+        document.getElementById("opName").textContent = "Office unavailable";
+        document.getElementById("opNotes").textContent = "Return to the directory to choose a listed office. No location has been selected.";
+        return;
+    }
 
     document.title = `${office.name} — Office Profile | Hari Maga`;
     document.getElementById("opBreadcrumb").textContent = office.name;
@@ -95,42 +98,7 @@ async function initOfficeProfile() {
         });
     }
 
-    const mapEl = document.getElementById("opMap");
-    if (mapEl && typeof window.L !== "undefined") {
-        try {
-            const map = window.L.map(mapEl, { scrollWheelZoom: false }).setView([office.lat, office.lng], 15);
-            window.L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-                maxZoom: 18,
-                attribution: "&copy; OpenStreetMap contributors"
-            }).addTo(map);
-            window.L.marker([office.lat, office.lng]).addTo(map).bindPopup(`<strong>${escapeHtml(office.name)}</strong>`).openPopup();
-            window.setTimeout(() => map.invalidateSize(), 150);
-        } catch {
-            mapEl.textContent = "Map preview unavailable.";
-        }
-    } else if (mapEl) {
-        mapEl.innerHTML = "";
-        mapEl.appendChild(
-            createEl("div", { className: "empty-state", style: "height:100%;border:none;" }, [
-                createEl("i", { className: "fa-solid fa-map-location-dot fa-2x text-primary-brand", "aria-hidden": "true" }),
-                createEl("p", { className: "text-xs text-muted" }, ["Interactive map unavailable offline. Use the OpenStreetMap or Google Maps direction buttons."])
-            ])
-        );
-    }
 
-    document.getElementById("opCalcDistanceBtn")?.addEventListener("click", () => {
-        if (!navigator.geolocation) {
-            showToast("Geolocation unavailable in this browser.", "warning");
-            return;
-        }
-        navigator.geolocation.getCurrentPosition(
-            (pos) => {
-                const km = haversineKm(pos.coords.latitude, pos.coords.longitude, office.lat, office.lng);
-                document.getElementById("opDistance").textContent = `${km.toFixed(1)} km (straight-line)`;
-            },
-            () => showToast("Unable to access device location.", "warning")
-        );
-    });
 }
 
 initOfficeProfile();

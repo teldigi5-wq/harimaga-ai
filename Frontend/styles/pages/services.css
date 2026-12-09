@@ -280,3 +280,18 @@
     .svc-guide-actions > * { width: 100%; }
     #onlineWorkflowPanel { scroll-margin-top: calc(var(--header-height-mobile) + 1rem); }
 }
+
+
+/* Directory-first layout: local records remain usable without map tiles. */
+.office-detail-column, .locator-shell > *, .selected-office-box {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+.office-card { min-height: 48px; }
+.office-card:focus-visible { outline: 3px solid var(--hm-blue); outline-offset: -3px; }
+.selected-office-box .btn { min-height: 44px; white-space: normal; text-align: center; }
+@media (max-width: 640px) {
+    .office-list-panel { max-height: 300px; }
+    .selected-office-box { padding: 1rem; }
+    .selected-office-box .btn { width: 100%; justify-content: center; }
+}
