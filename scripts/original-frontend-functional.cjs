@@ -152,6 +152,39 @@ async function main(){
    await go("/pages/authentication/signin.html");await wait(enabled("loginSignOut"),"verified sign-out available");await click("loginSignOut");await wait(enabled("loginSubmit"),"logout confirmed");
    await wait("(()=>{const a=document.getElementById('hmAccountLink');return a&&a.hidden&&document.getElementById('hmMobileAccountLink').hidden&&!document.getElementById('hmSignInLink').hidden&&!document.getElementById('hmRegisterLink').hidden&&document.getElementById('hmHeaderSignOut').hidden})()","guest header restored after logout");
   }
+  async function verifyHeaderLayouts(authenticated){
+   await wait("document.getElementById('siteHeader')?.dataset.hmHeaderInit==='true'","header controller initialized");
+   const localeData=Object.fromEntries(["en","si","ta"].map(lang=>[lang,JSON.parse(fs.readFileSync(path.resolve(__dirname,"../Frontend/locales/"+lang+".json"),"utf8"))]));
+   for(const lang of ["en","si","ta"]){
+    await select("hmLanguageSelect",lang);
+    await wait("document.documentElement.lang==="+JSON.stringify(lang)+"&&document.querySelector('.site-nav [data-nav-id=applications] span')?.textContent==="+JSON.stringify(localeData[lang].nav.applications),"translated header ready");
+    if(authenticated)await wait("document.getElementById('hmAccountLink')?.textContent==="+JSON.stringify({en:"My dashboard",si:"මගේ උපකරණ පුවරුව",ta:"என் முகப்பு"}[lang]),"translated verified account");
+    for(const width of [1920,1723,1697,1451,1280,961,768,390,320]){
+     await send("Emulation.setDeviceMetricsOverride",{width,height:900,deviceScaleFactor:1,mobile:false});
+     check(await evaluate(`(()=>{
+      const h=document.querySelector(".header-inner"),nav=h.querySelector(".site-nav"),controls=h.querySelector(".header-controls"),brand=h.querySelector(".site-brand");
+      const visible=e=>!!e.getClientRects().length&&!e.closest("[hidden]");
+      const nodes=[brand,...nav.querySelectorAll("a"),...controls.querySelectorAll("a,button,select")].filter(visible);
+      const rects=nodes.map(e=>e.getBoundingClientRect()),hr=h.getBoundingClientRect();
+      const separated=(a,b)=>a.right<=b.left+1||b.right<=a.left+1||a.bottom<=b.top+1||b.bottom<=a.top+1;
+      const contained=rects.every(r=>r.width>0&&r.height>0&&r.left>=hr.left-1&&r.right<=hr.right+1&&r.top>=hr.top-1&&r.bottom<=hr.bottom+1);
+      const noOverlap=rects.every((a,i)=>rects.slice(i+1).every(b=>separated(a,b)));
+      const navLabels=[...nav.querySelectorAll("a span")].filter(visible).every(s=>{const range=document.createRange();range.selectNodeContents(s);const a=s.closest("a").getBoundingClientRect();return [...range.getClientRects()].every(r=>r.left>=a.left-1&&r.right<=a.right+1&&r.top>=a.top-1&&r.bottom<=a.bottom+1);});
+      const desktop=innerWidth>1450;
+      return contained&&noOverlap&&navLabels&&h.scrollWidth<=h.clientWidth+2&&
+       (desktop?[...nav.querySelectorAll("a")].every(visible):visible(document.getElementById("hmMobileDrawerBtn")))&&
+       (!desktop||document.documentElement.lang==="en"||nav.getBoundingClientRect().top>=controls.getBoundingClientRect().bottom-1);
+     })()`),"header layout "+lang+" "+width+" "+(authenticated?"signed-in":"guest"));
+    }
+    await click("hmMobileDrawerBtn");
+    check(await evaluate("(()=>{const a=document.getElementById("+JSON.stringify(authenticated?"hmMobileAccountLink":"hmMobileSignIn")+"),b=document.getElementById("+JSON.stringify(authenticated?"hmMobileSignOut":"hmMobileRegister")+");return !document.getElementById('hmMobileDrawer').hidden&&a.getClientRects().length>0&&b.getClientRects().length>0&&a.getBoundingClientRect().right<=innerWidth+1&&b.getBoundingClientRect().right<=innerWidth+1})()"),"compact header account actions remain available");
+    await click("hmMobileDrawerClose");
+   }
+   await send("Emulation.setDeviceMetricsOverride",{width:1280,height:900,deviceScaleFactor:1,mobile:false});
+   await wait("document.documentElement.lang==='ta'","last language");
+   await select("hmLanguageSelect","en");
+   await wait("document.documentElement.lang==='en'&&document.querySelector('.site-nav [data-nav-id=applications] span')?.textContent==='Applications'","English restored");
+  }
   stage="HOME_REMOTE_SERVICES";
   await go("/");
   await wait("Boolean(document.getElementById('hmRemoteServicesLink'))&&Boolean(document.getElementById('siteHeader'))","homepage ready");
@@ -227,6 +260,11 @@ async function main(){
   check(await evaluate("document.documentElement.scrollWidth<=innerWidth+1&&Array.from(document.querySelectorAll('#officeListPanel button')).every(b=>b.getBoundingClientRect().height>=44)"),"mobile directory fits viewport and touch targets");
   await send("Emulation.setDeviceMetricsOverride",{width:1280,height:900,deviceScaleFactor:1,mobile:false});
   console.log("FUNCTIONAL_PASS: "+stage);
+  stage="TRILINGUAL_HEADER_GUEST";
+  await go("/pages/services/online/detail.html?id=marriage-certificate-correction");
+  await wait("Boolean(document.getElementById('hmLanguageSelect'))&&document.getElementById('svcTitle')?.textContent!=='Loading Service...'","guest service header ready");
+  await verifyHeaderLayouts(false);
+  console.log("FUNCTIONAL_PASS: "+stage);
   stage="TRILINGUAL_PUBLIC_GUIDANCE";
   await go("/pages/services/online/detail.html?id=passport");
   await wait("document.querySelectorAll('#onlineWorkflowPanel input[type=checkbox]').length===3","guide ready");
@@ -287,6 +325,11 @@ async function main(){
   console.log("FUNCTIONAL_PASS: "+stage);
   stage="CITIZEN_SIGN_IN";await login(citizen,"citizen");await wait(id("dashServiceShortcuts")+".children.length>0","dashboard service data");
   check(await evaluate("performance.getEntriesByType('resource').filter(r=>new URL(r.name).pathname==='/data/services.json').length===1"),"dashboard loads public catalogue once");
+  console.log("FUNCTIONAL_PASS: "+stage);
+  stage="TRILINGUAL_HEADER_SIGNED_IN";
+  await go("/pages/services/online/detail.html?id=marriage-certificate-correction");
+  await wait("document.getElementById('hmAccountLink')?.hidden===false","verified citizen restored on service page");
+  await verifyHeaderLayouts(true);
   console.log("FUNCTIONAL_PASS: "+stage);
   stage="IN_APP_DEMO_PAYMENTS";
   for(const [service,suffix] of [["traffic-fines","Fine"],["assessment-tax","Tax"]]){
