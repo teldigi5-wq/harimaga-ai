@@ -1,6 +1,6 @@
 # Run the local competition demonstration
 
-This repository is private. Obtain authorized access before cloning. The application is not a production government portal. Use only fictional records and disposable accounts.
+The application is not a production government portal. Use only fictional records and disposable accounts.
 
 ## Requirements
 

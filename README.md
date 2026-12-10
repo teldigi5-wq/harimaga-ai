@@ -61,9 +61,21 @@ flowchart TD
 
 The competition runtime is isolated on loopback under `demo-harimaga-ai`. Bundled office directory records support user-initiated external directions without device-location collection. External CDN assets remain a separate trust boundary.
 
+## Repository structure
+
+| Path | Contents |
+| --- | --- |
+| `Frontend/` | Citizen and officer web interface: pages, scripts, styles, locales (English, Sinhala, Tamil) and Hari AI assistant |
+| `Backend/functions/src/` | TypeScript Firebase Functions: applications, reviews, tracking, appointments, remote requests, LifePath guidance, Gemini integration and security |
+| `Backend/functions/tests/` | Emulator, API, authorization and storage test suites |
+| `Backend/firestore.rules`, `Backend/storage.rules` | Deny-all client rules; all data access goes through the backend |
+| `scripts/` | Local demo server, browser functional checks, CI emulator runner and repository guards |
+| `docs/` | [Local demonstration guide](docs/LOCAL-DEMO.md) and [release evidence](docs/RELEASE.md) |
+| `.github/workflows/` | GitHub Actions CI pipeline |
+
 ## Run the prototype
 
-Prerequisites: **Node.js 24.22.1**, **Java 21**, **Firebase CLI 15.37.0**, Git and authorized repository access.
+Prerequisites: **Node.js 24.22.1**, **Java 21**, **Firebase CLI 15.37.0** and Git.
 
 From the repository root:
 
@@ -101,6 +113,6 @@ See [Release and verification](docs/RELEASE.md) for evidence, limitations and re
 
 ## Project scope
 
-Developed for AI Kasthiram 2026 to explore accessible, human-centered digital public services in Sri Lanka. The repository is private; access and any future licensing remain subject to team approval. No open-source license has been selected.
+Developed for AI Kasthiram 2026 to explore accessible, human-centered digital public services in Sri Lanka. The source is publicly viewable for competition review. No open-source license has been selected; all rights are reserved by the team.
 
 **Simplifying services. Empowering citizens.**
